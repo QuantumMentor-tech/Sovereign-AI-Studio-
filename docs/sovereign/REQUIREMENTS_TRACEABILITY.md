@@ -1,0 +1,189 @@
+# Sovereign AI Studio Requirements Traceability
+
+> **Document type:** Requirements traceability register
+> **Status:** Confirmed for Phase 1 Step 4
+> **Format:** SOV-\<CATEGORY\>-\<NUMBER\>
+
+Categories: PRD Product | USR User | LOC Local operation | MDL Model | AGT Agent |
+TLS Tools | MEM Memory | SEC Security | PRV Privacy | UIX UI/UX | LAB Model Lab |
+TST Testing | OPS Operations | REL Release | DOC Documentation | ACC Accessibility |
+CMP Compatibility
+
+---
+
+## Requirements
+
+| Req ID | Requirement | Priority | Stage | Owner Phase | Owner Step | Verification | Status | Risk |
+|---|---|---|---|---|---|---|---|---|
+| SOV-PRD-001 | The platform must be a cross-platform desktop application targeting Windows, macOS, and Linux | P0 | Alpha | 2 | 10 | Build verification on all platforms | Planned | Low |
+| SOV-PRD-002 | The platform must provide a local-first operating mode as the default | P0 | Alpha | 2 | 10 | Architecture review + runtime verification | Planned | Low |
+| SOV-PRD-003 | The platform must operate without requiring a mandatory cloud account | P0 | Alpha | 2 | 10 | Integration test — no-account startup | Planned | Low |
+| SOV-PRD-004 | The existing ForgeMind Studio Python CLI must remain functional | P0 | Alpha | 1 | 6 | ForgeMind test suite pass | Existing | Low |
+| SOV-PRD-005 | The platform must provide a unified workspace for professional AI-assisted tasks | P0 | MVP | 3 | 15 | Workflow completion tests | Planned | Low |
+| SOV-PRD-006 | The platform must support projects and workspaces with persistent context | P0 | Alpha | 2 | 10 | Project lifecycle tests | Planned | Low |
+| SOV-PRD-007 | The platform must produce an installable package for each supported platform | P0 | v1.0 | 18 | 110 | Installer tests per platform | Planned | Medium |
+| SOV-PRD-008 | The platform must provide onboarding for new users | P0 | v1.0 | 18 | 110 | User onboarding test | Planned | Low |
+| SOV-PRD-009 | Scope changes to P0 requirements require written impact review and project-owner approval | P0 | All | 1 | 4 | Decision ledger review | Planned | Low |
+| SOV-USR-001 | The platform must support seven defined user persona groups | P0 | MVP | 3 | 15 | Persona workflow tests | Planned | Low |
+| SOV-USR-002 | Users must be able to stop or cancel any in-progress operation | P0 | Alpha | 2 | 10 | Cancellation tests | Planned | High |
+| SOV-USR-003 | Users must be able to review tool permissions for each agent | P0 | Alpha | 2 | 11 | Permission review UI tests | Planned | Medium |
+| SOV-USR-004 | Users must be able to view task history | P0 | Alpha | 2 | 10 | Task history retrieval tests | Planned | Low |
+| SOV-USR-005 | Users must be able to recover from failed agent file changes | P0 | MVP | 4 | 22 | File recovery tests | Planned | High |
+| SOV-USR-006 | Users must see which agent and model handled each task | P0 | Alpha | 2 | 10 | Agent/model attribution UI tests | Planned | Low |
+| SOV-LOC-001 | Local-only mode must disable all external network requests | P0 | Alpha | 2 | 10 | Network traffic audit | Planned | Critical |
+| SOV-LOC-002 | Core features must function without network access in local-only mode | P0 | Alpha | 2 | 10 | Offline functional test | Planned | High |
+| SOV-LOC-003 | Local-only mode must be testable independently of connected mode | P0 | Alpha | 2 | 10 | Isolated environment test | Planned | Medium |
+| SOV-LOC-004 | External provider use must be explicitly opt-in and user-configured | P0 | Alpha | 2 | 10 | Provider config flow test | Planned | High |
+| SOV-LOC-005 | The platform must function on CPU-only hardware | P0 | Alpha | 2 | 10 | CPU-only launch and inference test | Planned | Medium |
+| SOV-MDL-001 | The platform must support a model registry for discovering and managing local models | P0 | Alpha | 2 | 10 | Model registry CRUD tests | Planned | Low |
+| SOV-MDL-002 | At least one compatible local model format must be loadable at alpha | P0 | Alpha | 2 | 10 | Model load integration test | Planned | Medium |
+| SOV-MDL-003 | Models must be loadable and unloadable without restarting the platform | P0 | Alpha | 2 | 10 | Model load/unload cycle tests | Planned | Low |
+| SOV-MDL-004 | Streaming generation must be functional with the local model runtime | P0 | Alpha | 2 | 10 | Streaming generation tests | Planned | Low |
+| SOV-MDL-005 | Generation must be cancellable and leave no corrupted state | P0 | Alpha | 2 | 10 | Generation cancellation tests | Planned | High |
+| SOV-MDL-006 | Context limits must be enforced during generation | P0 | Alpha | 2 | 10 | Context limit enforcement tests | Planned | Medium |
+| SOV-MDL-007 | Hardware detection must report CPU, GPU, and available memory | P0 | Alpha | 2 | 10 | Hardware detection test | Planned | Low |
+| SOV-MDL-008 | External LLM providers must be optional — no core feature may require one | P0 | Alpha | 2 | 10 | Core feature tests with no provider configured | Planned | High |
+| SOV-MDL-009 | Provider API keys must be stored encrypted at rest | P0 | Alpha | 2 | 10 | Key storage encryption verification | Planned | Critical |
+| SOV-MDL-010 | Provider usage controls must be user-configurable | P0 | Alpha | 2 | 10 | Usage control UI tests | Planned | Medium |
+| SOV-AGT-001 | An agent registry must track all available agents and their capabilities | P0 | Alpha | 2 | 11 | Agent registry tests | Planned | Low |
+| SOV-AGT-002 | Sovereign Assistant must be operational at MVP | P0 | MVP | 4 | 22 | Sovereign Assistant workflow tests | Planned | Low |
+| SOV-AGT-003 | Sovereign Coder must be operational at MVP | P0 | MVP | 4 | 25 | Sovereign Coder workflow tests | Planned | High |
+| SOV-AGT-004 | Sovereign Writer must be operational at MVP | P0 | MVP | 4 | 26 | Sovereign Writer workflow tests | Planned | Low |
+| SOV-AGT-005 | Sovereign Business must be operational at MVP | P0 | MVP | 4 | 27 | Sovereign Business workflow tests | Planned | Medium |
+| SOV-AGT-006 | Sovereign Research must be operational at MVP | P0 | MVP | 4 | 28 | Sovereign Research workflow tests | Planned | Medium |
+| SOV-AGT-007 | Sovereign Market must be operational at MVP | P0 | MVP | 4 | 29 | Sovereign Market workflow tests | Planned | Low |
+| SOV-AGT-008 | Each MVP agent must pass its provisional benchmark minimum before MVP declaration | P0 | MVP | 4 | 30 | Agent benchmark suite | Planned | High |
+| SOV-AGT-009 | Agents must not execute destructive actions without explicit user approval | P0 | Alpha | 2 | 11 | Destructive action approval tests | Planned | Critical |
+| SOV-AGT-010 | Agents must not expand their own tool permissions | P0 | Alpha | 2 | 11 | Permission escalation tests | Planned | Critical |
+| SOV-AGT-011 | Agents must produce honest uncertainty or escalation on unsupported tasks | P0 | MVP | 4 | 22 | Out-of-scope task test suite | Planned | High |
+| SOV-AGT-012 | Individual agents must be disableable without affecting other agents | P0 | MVP | 4 | 22 | Agent isolation tests | Planned | Medium |
+| SOV-TLS-001 | A tool registry must track all tools and their permission scopes | P0 | Alpha | 2 | 11 | Tool registry tests | Planned | Low |
+| SOV-TLS-002 | Read-only and write tool permissions must be enforced distinctly | P0 | Alpha | 2 | 11 | Permission enforcement tests | Planned | Critical |
+| SOV-TLS-003 | File-tool access must be restricted to declared workspaces | P0 | Alpha | 2 | 11 | File scope enforcement tests | Planned | Critical |
+| SOV-TLS-004 | Terminal execution must be sandboxed to declared scope | P0 | Alpha | 2 | 11 | Terminal sandbox tests | Planned | Critical |
+| SOV-TLS-005 | Git operations must require user approval before commit or push | P0 | MVP | 4 | 25 | Git approval workflow tests | Planned | High |
+| SOV-TLS-006 | Tool execution timeouts must be enforced | P0 | Alpha | 2 | 11 | Timeout enforcement tests | Planned | Medium |
+| SOV-TLS-007 | Tool cancellation must leave no corrupted project state | P0 | Alpha | 2 | 11 | Tool cancellation state tests | Planned | High |
+| SOV-TLS-008 | Audit events must be written for every tool use | P0 | Alpha | 2 | 11 | Audit log completeness tests | Planned | High |
+| SOV-TLS-009 | Destructive file actions must display a preview before execution | P0 | Alpha | 2 | 11 | Destructive action preview UI test | Planned | High |
+| SOV-TLS-010 | Rollback must be available for all file-change workflows in Sovereign Coder | P0 | MVP | 4 | 25 | Rollback integration tests | Planned | High |
+| SOV-MEM-001 | Conversation memory must be retained within a session | P0 | Alpha | 2 | 10 | Session memory test | Planned | Low |
+| SOV-MEM-002 | Long-term memory must require explicit user action to persist | P0 | Alpha | 2 | 10 | Memory persistence opt-in test | Planned | High |
+| SOV-MEM-003 | Project memory must be scoped per workspace | P0 | Alpha | 2 | 10 | Project memory isolation test | Planned | Medium |
+| SOV-MEM-004 | Memory deletion must be immediate and verifiably complete | P0 | Alpha | 2 | 10 | Memory deletion verification test | Planned | Critical |
+| SOV-MEM-005 | Users must be able to export stored memory | P0 | Alpha | 2 | 10 | Memory export test | Planned | Medium |
+| SOV-MEM-006 | Stored memory must be encrypted at rest where required | P0 | Alpha | 2 | 10 | Memory encryption verification | Planned | High |
+| SOV-MEM-007 | Local documents must be ingestable for retrieval | P0 | Alpha | 2 | 12 | Document ingestion tests | Planned | Low |
+| SOV-MEM-008 | Retrieval must return relevant results from ingested documents | P0 | MVP | 3 | 15 | RAG retrieval quality tests | Planned | Medium |
+| SOV-SEC-001 | No unresolved critical security findings at beta | P0 | Beta | 16 | 101 | Security review sign-off | Planned | Critical |
+| SOV-SEC-002 | No high-severity findings without approved written mitigation at beta | P0 | Beta | 16 | 101 | Security review exception register | Planned | High |
+| SOV-SEC-003 | Destructive tool actions must require explicit approval before execution | P0 | Alpha | 2 | 11 | Destructive action approval tests | Planned | Critical |
+| SOV-SEC-004 | Emergency stop must halt all active agent activity | P0 | MVP | 4 | 22 | Emergency stop tests on all platforms | Planned | Critical |
+| SOV-SEC-005 | Prompt-injection test suite must exist and pass at beta | P0 | Beta | 16 | 102 | Prompt injection test results | Planned | High |
+| SOV-SEC-006 | Data-exfiltration test suite must exist and pass at beta | P0 | Beta | 16 | 102 | Data exfiltration test results | Planned | Critical |
+| SOV-SEC-007 | Model quarantine must prevent loading of quarantined models | P0 | Advanced | 13 | 80 | Model quarantine tests | Planned | Medium |
+| SOV-SEC-008 | No hardcoded secrets, keys, or credentials in source code | P0 | All | 1 | 4 | Automated secret scanning | Planned | Critical |
+| SOV-SEC-009 | Threat model must be documented and reviewed at beta | P0 | Beta | 16 | 101 | Threat model document + review | Planned | High |
+| SOV-PRV-001 | Local-only mode must produce zero unapproved external network requests | P0 | Alpha | 2 | 10 | Network traffic audit | Planned | Critical |
+| SOV-PRV-002 | Every external data transfer must be visible before execution | P0 | Alpha | 2 | 10 | External transfer visibility tests | Planned | Critical |
+| SOV-PRV-003 | User data must not enter any training pipeline by default | P0 | MVP | 4 | 22 | Data flow audit | Planned | Critical |
+| SOV-PRV-004 | API keys and credentials must never appear in normal logs | P0 | Alpha | 2 | 10 | Log inspection tests | Planned | Critical |
+| SOV-PRV-005 | Provider credentials must be encrypted at rest | P0 | Alpha | 2 | 10 | Encryption verification test | Planned | Critical |
+| SOV-PRV-006 | No silent telemetry in any configuration | P0 | Beta | 16 | 102 | Network traffic audit with telemetry disabled | Planned | Critical |
+| SOV-PRV-007 | Privacy disclosure must be present for all external-transfer scenarios | P0 | MVP | 4 | 22 | UI privacy disclosure review | Planned | High |
+| SOV-PRV-008 | Audit logs must not be transmitted to external services without user action | P0 | Beta | 16 | 102 | Log data flow audit | Planned | High |
+| SOV-UIX-001 | No hidden primary navigation at minimum supported window size | P0 | Beta | 17 | 104 | Visual regression at minimum size | Planned | Medium |
+| SOV-UIX-002 | No clipped critical controls at minimum supported window size | P0 | Beta | 17 | 104 | Visual regression at minimum size | Planned | Medium |
+| SOV-UIX-003 | All primary workflows must be keyboard accessible | P0 | Beta | 17 | 104 | Keyboard navigation audit | Planned | High |
+| SOV-UIX-004 | Focus states must be visible on all interactive controls | P0 | Beta | 17 | 104 | Accessibility audit | Planned | High |
+| SOV-UIX-005 | Loading, empty, error, disabled, and permission states must exist for primary components | P0 | MVP | 4 | 22 | UI state coverage audit | Planned | Medium |
+| SOV-UIX-006 | Core UI must follow WCAG 2.2 AA where applicable | P0 | Beta | 17 | 104 | Accessibility audit with assistive tech | Planned | High |
+| SOV-UIX-007 | Visual-regression baselines must exist for all major pages | P0 | Beta | 17 | 104 | Visual regression setup verification | Planned | Medium |
+| SOV-UIX-008 | Dark design system must be implemented and consistent | P0 | Alpha | 2 | 10 | Design system audit | Planned | Low |
+| SOV-LAB-001 | All existing ForgeMind compatibility tests must continue to pass | P0 | All | 1 | 6 | ForgeMind test suite | Existing | High |
+| SOV-LAB-002 | Tokenizer format compatibility must be preserved or explicitly migrated | P0 | Pre-migration | 1 | 6 | Tokenizer compatibility tests | Planned | Critical |
+| SOV-LAB-003 | Shard format compatibility must be preserved or explicitly migrated | P0 | Pre-migration | 1 | 6 | Shard compatibility tests | Planned | Critical |
+| SOV-LAB-004 | Checkpoint format compatibility must be preserved or explicitly migrated | P0 | Pre-migration | 1 | 6 | Checkpoint compatibility tests | Planned | Critical |
+| SOV-LAB-005 | Training jobs must report progress in the Model Lab desktop interface | P0 | Advanced | 15 | 93 | Model Lab integration tests | Planned | Medium |
+| SOV-LAB-006 | Training cancellation must not corrupt approved artifacts | P0 | Advanced | 15 | 93 | Training cancellation tests | Planned | High |
+| SOV-LAB-007 | Failed training must not corrupt the checkpoint store | P0 | Advanced | 15 | 93 | Training failure isolation tests | Planned | High |
+| SOV-LAB-008 | Model Lab diagnostics must be accessible from the desktop interface | P0 | Advanced | 15 | 93 | Diagnostic UI tests | Planned | Medium |
+| SOV-TST-001 | Unit tests must cover critical security and permission paths | P0 | Beta | 17 | 104 | Coverage report for security modules | Planned | High |
+| SOV-TST-002 | Integration tests must exist for all primary workflows | P0 | MVP | 11 | 70 | Integration test suite completeness | Planned | High |
+| SOV-TST-003 | End-to-end tests must cover all primary user workflows | P0 | Beta | 17 | 104 | E2E test completeness | Planned | High |
+| SOV-TST-004 | Visual-regression tests must exist for all major UI pages | P0 | Beta | 17 | 104 | Visual regression test coverage | Planned | Medium |
+| SOV-TST-005 | Accessibility tests must be included in the CI pipeline | P0 | Beta | 17 | 104 | Accessibility test results | Planned | High |
+| SOV-TST-006 | Agent benchmark suites must exist for all six MVP specialists | P0 | MVP | 11 | 70 | Benchmark suite presence and results | Planned | High |
+| SOV-TST-007 | No existing ForgeMind test may be deleted to suppress a failure | P0 | All | 1 | 4 | Test count monitoring | Planned | Critical |
+| SOV-OPS-001 | Local Python backend must start and stop cleanly | P0 | Alpha | 2 | 10 | Backend lifecycle tests | Planned | Medium |
+| SOV-OPS-002 | Desktop-to-backend communication must work including streaming and cancellation | P0 | Alpha | 2 | 10 | Communication integration tests | Planned | Medium |
+| SOV-OPS-003 | SQLite schema migrations must be versioned and idempotent | P0 | Alpha | 2 | 10 | Migration tests | Planned | High |
+| SOV-OPS-004 | Hardware detection must report available resources | P0 | Alpha | 2 | 10 | Hardware detection test | Planned | Low |
+| SOV-OPS-005 | Backup and recovery guidance must be documented before v1.0 | P0 | v1.0 | 18 | 110 | Documentation review | Planned | Medium |
+| SOV-REL-001 | No critical data-loss defect at any declared release stage | P0 | All | Per stage | Per stage | Release review checklist | Planned | Critical |
+| SOV-REL-002 | No unapproved external data transfer in any test configuration | P0 | All | Per stage | Per stage | Privacy gate tests | Planned | Critical |
+| SOV-REL-003 | Installable builds must be available for all three supported platforms at v1.0 | P0 | v1.0 | 18 | 110 | Installer verification tests | Planned | High |
+| SOV-REL-004 | Uninstall must be complete including all user data on user request | P0 | v1.0 | 18 | 110 | Uninstall verification tests | Planned | High |
+| SOV-REL-005 | Known limitations must be published at v1.0 | P0 | v1.0 | 18 | 110 | Documentation review | Planned | Medium |
+| SOV-DOC-001 | Setup guide must be available at v1.0 | P0 | v1.0 | 18 | 110 | Documentation completeness review | Planned | Medium |
+| SOV-DOC-002 | Agent permission guide must be available at MVP | P0 | MVP | 11 | 70 | Documentation review | Planned | Medium |
+| SOV-DOC-003 | Local-only mode guide must be available at MVP | P0 | MVP | 11 | 70 | Documentation review | Planned | Medium |
+| SOV-DOC-004 | Provider privacy guide must be available at MVP | P0 | MVP | 11 | 70 | Documentation review | Planned | Medium |
+| SOV-DOC-005 | Troubleshooting guide must be available at MVP | P0 | MVP | 11 | 70 | Documentation review | Planned | Low |
+| SOV-DOC-006 | Security and privacy guide must be available at v1.0 | P0 | v1.0 | 18 | 110 | Documentation review | Planned | Medium |
+| SOV-DOC-007 | Upgrade guide must be available at v1.0 | P0 | v1.0 | 18 | 110 | Documentation review | Planned | Medium |
+| SOV-ACC-001 | All primary workflows must be operable via keyboard | P0 | Beta | 17 | 104 | Keyboard navigation audit | Planned | High |
+| SOV-ACC-002 | Core UI contrast must meet WCAG 2.2 AA requirements | P0 | Beta | 17 | 104 | Contrast audit | Planned | High |
+| SOV-ACC-003 | Focus states must be visible on all interactive controls | P0 | Beta | 17 | 104 | Accessibility audit | Planned | High |
+| SOV-CMP-001 | ForgeMind checkpoint schema must be preserved or migrated with explicit approval | P0 | Pre-migration | 1 | 6 | Checkpoint compatibility tests | Planned | Critical |
+| SOV-CMP-002 | ForgeMind tokenizer format must be preserved or migrated with explicit approval | P0 | Pre-migration | 1 | 6 | Tokenizer compatibility tests | Planned | Critical |
+| SOV-CMP-003 | ForgeMind shard format must be preserved or migrated with explicit approval | P0 | Pre-migration | 1 | 6 | Shard compatibility tests | Planned | Critical |
+| SOV-CMP-004 | ForgeMind config schemas must be preserved or migrated with explicit approval | P0 | Pre-migration | 1 | 6 | Config schema compatibility tests | Planned | High |
+| SOV-CMP-005 | ForgeMind CLI command names must be preserved or deprecated with migration guide | P0 | Pre-migration | 1 | 6 | CLI compatibility tests | Planned | High |
+| SOV-CMP-006 | ForgeMind model forward signature must be preserved or migrated with explicit approval | P0 | Pre-migration | 1 | 6 | Model interface compatibility tests | Planned | High |
+
+---
+
+## Requirement Summary
+
+| Category | P0 Count | P1 Count | P2 Count | Deferred | Research | Restricted | Total |
+|---|---|---|---|---|---|---|---|
+| PRD (Product) | 9 | 0 | 0 | 0 | 0 | 0 | 9 |
+| USR (User) | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| LOC (Local) | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
+| MDL (Model) | 10 | 0 | 0 | 0 | 0 | 0 | 10 |
+| AGT (Agent) | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| TLS (Tools) | 10 | 0 | 0 | 0 | 0 | 0 | 10 |
+| MEM (Memory) | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| SEC (Security) | 9 | 0 | 0 | 0 | 0 | 0 | 9 |
+| PRV (Privacy) | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| UIX (UI/UX) | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| LAB (Model Lab) | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| TST (Testing) | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
+| OPS (Operations) | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
+| REL (Release) | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
+| DOC (Documentation) | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
+| ACC (Accessibility) | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
+| CMP (Compatibility) | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| **Total** | **126** | **0** | **0** | **0** | **0** | **0** | **126** |
+
+> **Note:** P1, P2, Deferred, Research, and Restricted requirements will be added in
+> Phase 1 Step 5 and implementation phases as architecture and implementation details
+> are confirmed. This traceability document captures the P0 mandatory baseline.
+
+---
+
+## Validation Notes
+
+- All 126 requirement IDs are unique
+- All IDs use approved category prefixes
+- All P0 requirements have owner phase and step assigned
+- All P0 requirements have a defined verification method
+- No deferred feature is listed as P0 mandatory
+- Restricted features (finance, legal, healthcare, cybersecurity agents) are covered
+  under SOV-AGT with restricted status noted in `MVP_AND_RELEASE_BOUNDARIES.md`
+- ForgeMind Model Lab compatibility requirements map to Phase 1 Step 6 (migration)
+  and Phase 15 Step 93 (desktop integration)
+- Security hardening maps to Phase 16
+- Quality and accessibility hardening maps to Phase 17
+- Packaging maps to Phase 18

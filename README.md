@@ -714,7 +714,12 @@ eventually be built around this ForgeMind foundation. Key confirmed decisions:
 - No private datacenter is required for the initial project
 - External LLM providers are optional teachers and fallbacks — never mandatory
 - The approved roadmap contains **18 phases and 110 steps**
-- Current progress: **Phase 1, Step 3** — Vision Rebaseline complete
+- Current progress: **Phase 1, Step 4** — Product Scope complete
+- Internal alpha target: **Phase 10, Step 63**
+- Practical MVP target: **Phase 11, Step 70**
+- Production beta target: **Phase 17, Step 105**
+- Version 1.0 target: **Phase 18, Step 110**
+- Six MVP specialists defined: Sovereign Assistant, Sovereign Coder, Sovereign Writer, Sovereign Business, Sovereign Research, Sovereign Market
 
 **The Sovereign application is not yet implemented.** No Sovereign desktop UI, agent
 framework, model runtime, provider integration, or orchestration layer exists in this
@@ -730,6 +735,9 @@ repository.
 | [`docs/sovereign/IDENTITY_AND_TERMINOLOGY.md`](docs/sovereign/IDENTITY_AND_TERMINOLOGY.md) | Official naming and term definitions |
 | [`docs/sovereign/STRATEGIC_CAPABILITY_MAP.md`](docs/sovereign/STRATEGIC_CAPABILITY_MAP.md) | Capability layers and profession map |
 | [`docs/sovereign/DECISION_LEDGER.md`](docs/sovereign/DECISION_LEDGER.md) | Confirmed decisions and open questions |
+| [`docs/sovereign/PRODUCT_SCOPE.md`](docs/sovereign/PRODUCT_SCOPE.md) | Product scope, workflows, and boundaries |
+| [`docs/sovereign/SUCCESS_CRITERIA_AND_KPIS.md`](docs/sovereign/SUCCESS_CRITERIA_AND_KPIS.md) | Success criteria and release gates |
+| [`docs/sovereign/NON_GOALS_AND_EXCLUSIONS.md`](docs/sovereign/NON_GOALS_AND_EXCLUSIONS.md) | Non-goals and exclusions |
 | [`docs/legacy/FORGEMIND_BASELINE_FREEZE.md`](docs/legacy/FORGEMIND_BASELINE_FREEZE.md) | Legacy baseline freeze record |
 | [`docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md`](docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md) | Legacy compatibility contract |
 

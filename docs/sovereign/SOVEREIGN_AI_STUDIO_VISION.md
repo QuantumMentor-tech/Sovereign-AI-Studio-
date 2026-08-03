@@ -508,3 +508,21 @@ accessible throughout the Sovereign platform's development.
 This vision document reflects the confirmed strategic decisions as of Phase 1 Step 3.
 The project owner must review and approve the vision before detailed scope and architecture
 work proceeds in Steps 4 and 5.
+
+---
+
+## 21. Product Scope and Success Criteria
+
+Phase 1 Step 4 has defined the detailed product scope, user personas, release boundaries,
+and success measurement framework. The following documents provide the specifics:
+
+| Document | Contents |
+|---|---|
+| [`PRODUCT_SCOPE.md`](PRODUCT_SCOPE.md) | Full product definition, capability levels, workflows, and scope boundaries |
+| [`MVP_AND_RELEASE_BOUNDARIES.md`](MVP_AND_RELEASE_BOUNDARIES.md) | Alpha (Step 63), MVP (Step 70), Advanced (Step 93), Beta (Step 105), v1.0 (Step 110) boundaries |
+| [`SUCCESS_CRITERIA_AND_KPIS.md`](SUCCESS_CRITERIA_AND_KPIS.md) | Functional, reliability, privacy, security, agent quality, and UI/UX gates |
+| [`NON_GOALS_AND_EXCLUSIONS.md`](NON_GOALS_AND_EXCLUSIONS.md) | Explicit exclusions and deferred capabilities |
+| [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md) | 126 P0 requirements with owner phases, steps, and verification methods |
+
+The architecture has not yet been defined. Phase 1 Step 5 (Master System Architecture Blueprint)
+will define the technical architecture, service boundaries, and deployment topology.

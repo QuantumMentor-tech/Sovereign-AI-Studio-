@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "product_type": "Local-First Desktop AI Platform / Multi-Agent AI Workforce / SLM Development Environment",
+    "primary_product_form": "Cross-platform desktop application",
+    "legacy_foundation": "ForgeMind Studio",
+    "research_engine": "NanoText-Core",
+    "current_phase": 1,
+    "current_step": 4,
+    "next_step": 5,
+    "next_step_name": "Master System Architecture Blueprint"
+  },
+  "scope_status": {
+    "vision_approved": true,
+    "product_scope_defined": true,
+    "success_criteria_defined": true,
+    "architecture_defined": false,
+    "migration_plan_defined": false,
+    "implementation_started": false,
+    "step_4_documents": [
+      "docs/sovereign/PRODUCT_SCOPE.md",
+      "docs/sovereign/USER_PERSONAS_AND_JOBS.md",
+      "docs/sovereign/MVP_AND_RELEASE_BOUNDARIES.md",
+      "docs/sovereign/SUCCESS_CRITERIA_AND_KPIS.md",
+      "docs/sovereign/NON_GOALS_AND_EXCLUSIONS.md",
+      "docs/sovereign/REQUIREMENTS_TRACEABILITY.md",
+      "docs/sovereign/PRODUCT_SCOPE_MANIFEST.json"
+    ]
+  },
+  "release_stages": {
+    "legacy_baseline": {
+      "label": "Existing Legacy Foundation",
+      "step": 27,
+      "tag": "forgemind-legacy-v0.1.0",
+      "commit": "d7bfc4b072f1a2d5315bb0cffbf49e12514cb5e8",
+      "required_capabilities": ["NanoText-Core pipeline", "Python CLI", "pytest suite", "diagnostics"],
+      "blocking_criteria": ["ForgeMind tests pass", "baseline tag valid"],
+      "status": "complete"
+    },
+    "internal_alpha": {
+      "label": "Internal Alpha",
+      "phase": 10,
+      "step": 63,
+      "required_capability_groups": [
+        "Desktop application launches on all platforms",
+        "Local Python backend operational",
+        "SQLite data layer",
+        "Local model runtime",
+        "External LLM gateway with local-only mode",
+        "Sovereign Core foundation",
+        "Tool runtime foundation",
+        "Memory and knowledge foundation",
+        "Security foundations"
+      ],
+      "blocking_criteria": [
+        "No critical data-loss defect",
+        "No critical security defect",
+        "All three platforms launch",
+        "Local-only mode verified",
+        "Cancellation verified"
+      ],
+      "status": "planned"
+    },
+    "practical_mvp": {
+      "label": "Practical MVP",
+      "phase": 11,
+      "step": 70,
+      "required_capability_groups": [
+        "All six specialist agents operational",
+        "All platform controls functional",
+        "Local-only mode verified on all platforms",
+        "Agent evaluation benchmarks established",
+        "Memory management complete"
+      ],
+      "blocking_criteria": [
+        "All six agents pass provisional benchmarks",
+        "No critical data-loss, privacy, or security defects",
+        "Local-only mode passes all privacy gate tests",
+        "Emergency stop verified",
+        "Memory deletion verified",
+        "No unapproved external requests"
+      ],
+      "status": "planned"
+    },
+    "advanced_platform": {
+      "label": "Advanced Platform",
+      "phase": 15,
+      "step": 93,
+      "required_capability_groups": [
+        "Later specialist agents",
+        "Restricted domain assistants",
+        "Teacher-student improvement pipeline",
+        "Full Model Lab desktop integration",
+        "Dataset and adapter tooling"
+      ],
+      "blocking_criteria": [
+        "MVP exit criteria satisfied",
+        "ForgeMind migration verified",
+        "Restricted domain safety review complete"
+      ],
+      "status": "planned"
+    },
+    "production_beta": {
+      "label": "Production Beta",
+      "phase": 17,
+      "step": 105,
+      "required_capability_groups": [
+        "Complete threat model",
+        "Prompt-injection protections",
+        "Data-exfiltration protections",
+        "Comprehensive test suites",
+        "WCAG 2.2 AA accessibility audit",
+        "Cross-platform hardening",
+        "Performance benchmarks"
+      ],
+      "blocking_criteria": [
+        "No unresolved critical security finding",
+        "No unapproved external transfer",
+        "All beta blocking rules satisfied"
+      ],
+      "status": "planned"
+    },
+    "version_1_0": {
+      "label": "Version 1.0",
+      "phase": 18,
+      "step": 110,
+      "required_capability_groups": [
+        "Installable builds for all three platforms",
+        "Complete onboarding",
+        "Complete documentation",
+        "Final security and privacy review",
+        "Known limitations disclosed"
+      ],
+      "blocking_criteria": [
+        "Beta exit criteria satisfied",
+        "Release candidate reviewed",
+        "No undisclosed critical issues"
+      ],
+      "status": "planned"
+    }
+  },
+  "target_users": [
+    {"id": "USR-P01", "name": "Local AI Developer", "primary_release_stage": "Alpha"},
+    {"id": "USR-P02", "name": "Freelancer and Digital Professional", "primary_release_stage": "MVP"},
+    {"id": "USR-P03", "name": "Software Developer and Technical Builder", "primary_release_stage": "MVP"},
+    {"id": "USR-P04", "name": "Student and AI Learner", "primary_release_stage": "MVP"},
+    {"id": "USR-P05", "name": "Researcher and Knowledge Worker", "primary_release_stage": "MVP"},
+    {"id": "USR-P06", "name": "Small Business Operator", "primary_release_stage": "MVP"},
+    {"id": "USR-P07", "name": "Privacy-Conscious Power User", "primary_release_stage": "Alpha"}
+  ],
+  "jobs_to_be_done": [
+    {"id": "JOB-01", "summary": "Run a capable local AI assistant without external cloud", "stage": "MVP"},
+    {"id": "JOB-02", "summary": "Choose between local and external models explicitly", "stage": "Alpha"},
+    {"id": "JOB-03", "summary": "Work with private local documents without data leaving the machine", "stage": "Alpha"},
+    {"id": "JOB-04", "summary": "Use specialist agents for professional domain tasks", "stage": "MVP"},
+    {"id": "JOB-05", "summary": "Review an agent plan before execution", "stage": "Alpha"},
+    {"id": "JOB-06", "summary": "Approve or reject tool use and external transfer", "stage": "Alpha"},
+    {"id": "JOB-07", "summary": "See which model, agent, and tool performed work", "stage": "Alpha"},
+    {"id": "JOB-08", "summary": "Stop or cancel long-running operations", "stage": "Alpha"},
+    {"id": "JOB-09", "summary": "Recover from failed or harmful agent changes", "stage": "MVP"},
+    {"id": "JOB-10", "summary": "Manage external providers and costs", "stage": "Alpha"},
+    {"id": "JOB-11", "summary": "Manage, export, and delete stored memory", "stage": "Alpha"},
+    {"id": "JOB-12", "summary": "Build or test a local SLM through the Model Lab", "stage": "Advanced"},
+    {"id": "JOB-13", "summary": "Prepare and evaluate training datasets", "stage": "Advanced"},
+    {"id": "JOB-14", "summary": "Train or tune approved local models", "stage": "Advanced"},
+    {"id": "JOB-15", "summary": "Compare local model and teacher model results", "stage": "Advanced"},
+    {"id": "JOB-16", "summary": "Improve models using approved training examples", "stage": "Advanced"},
+    {"id": "JOB-17", "summary": "Use the platform without mandatory cloud dependency", "stage": "Alpha"},
+    {"id": "JOB-18", "summary": "Export or back up project information", "stage": "v1.0"}
+  ],
+  "initial_specialists": [
+    {
+      "name": "Sovereign Assistant",
+      "domain": "General assistance, intent classification, planning, agent routing",
+      "mvp_required": true,
+      "risk_level": "low_to_medium",
+      "user_approval_required": "for_consequential_actions",
+      "planned_phase": 4,
+      "planned_step": 22
+    },
+    {
+      "name": "Sovereign Coder",
+      "domain": "Code generation, review, debugging, Git, testing",
+      "mvp_required": true,
+      "risk_level": "medium_to_high",
+      "user_approval_required": "required_for_all_file_changes_and_git_operations",
+      "planned_phase": 4,
+      "planned_step": 25
+    },
+    {
+      "name": "Sovereign Writer",
+      "domain": "Articles, blog posts, editing, email copy, scripts, tone control",
+      "mvp_required": true,
+      "risk_level": "low_to_medium",
+      "user_approval_required": "user_review_before_publication",
+      "planned_phase": 4,
+      "planned_step": 26
+    },
+    {
+      "name": "Sovereign Business",
+      "domain": "Professional email, proposals, reports, SOPs, meeting summaries",
+      "mvp_required": true,
+      "risk_level": "medium",
+      "user_approval_required": "approval_required_before_sending",
+      "planned_phase": 4,
+      "planned_step": 27
+    },
+    {
+      "name": "Sovereign Research",
+      "domain": "Document analysis, source comparison, summarization, citation",
+      "mvp_required": true,
+      "risk_level": "medium",
+      "user_approval_required": "source_verification_by_user",
+      "planned_phase": 4,
+      "planned_step": 28
+    },
+    {
+      "name": "Sovereign Market",
+      "domain": "SEO briefs, keyword research, metadata, marketing plans",
+      "mvp_required": true,
+      "risk_level": "medium",
+      "user_approval_required": "approval_required_before_publishing",
+      "planned_phase": 4,
+      "planned_step": 29
+    }
+  ],
+  "scope_priorities": {
+    "P0": "Mandatory — blocks the target release stage if incomplete",
+    "P1": "Important — deferrable with project-owner acceptance and approved workaround",
+    "P2": "Optional enhancement — useful but not required for the release stage",
+    "Deferred": "Explicitly assigned to a later phase or release",
+    "Research": "Requires investigation before commitment",
+    "Restricted": "Allowed only with additional safety, legal, privacy, or professional oversight"
+  },
+  "success_categories": [
+    {"category": "Functional Completeness", "type": "release_gate"},
+    {"category": "Reliability", "type": "release_gate"},
+    {"category": "Privacy", "type": "mandatory_release_gate"},
+    {"category": "Security", "type": "mandatory_release_gate"},
+    {"category": "Agent Reliability", "type": "release_gate_with_provisional_benchmarks"},
+    {"category": "Model Routing", "type": "provisional_target"},
+    {"category": "Tool Safety", "type": "mandatory_release_gate"},
+    {"category": "UI/UX", "type": "provisional_target"},
+    {"category": "Performance", "type": "measurement_categories_defined_thresholds_deferred"},
+    {"category": "Cross-Platform", "type": "mandatory_release_gate"},
+    {"category": "Model Lab Compatibility", "type": "mandatory_release_gate"},
+    {"category": "Maintainability", "type": "provisional_target"},
+    {"category": "Documentation", "type": "release_gate"},
+    {"category": "User Value", "type": "opt_in_evaluation"},
+    {"category": "Research Progress", "type": "research_indicator_not_release_gate"}
+  ],
+  "mandatory_release_gates": [
+    {"gate": "no_critical_data_loss", "blocking_stage": "all", "verification": "release_review_checklist"},
+    {"gate": "no_unresolved_critical_security_finding", "blocking_stage": "beta", "verification": "security_review_signoff"},
+    {"gate": "no_unapproved_external_transfer", "blocking_stage": "all", "verification": "privacy_gate_tests"},
+    {"gate": "permission_controls_enforced", "blocking_stage": "alpha_and_later", "verification": "permission_enforcement_tests"},
+    {"gate": "emergency_stop_functional", "blocking_stage": "mvp_and_later", "verification": "emergency_stop_tests"},
+    {"gate": "memory_deletion_complete", "blocking_stage": "alpha_and_later", "verification": "memory_deletion_verification"},
+    {"gate": "cancellation_no_corrupt_state", "blocking_stage": "alpha_and_later", "verification": "cancellation_state_tests"},
+    {"gate": "rollback_for_destructive_actions", "blocking_stage": "mvp_and_later", "verification": "rollback_integration_tests"},
+    {"gate": "required_tests_pass", "blocking_stage": "mvp_and_later", "verification": "test_suite_results"},
+    {"gate": "accessibility_no_critical_blocker", "blocking_stage": "beta_and_later", "verification": "accessibility_audit"},
+    {"gate": "cross_platform_verified", "blocking_stage": "beta_and_later", "verification": "platform_build_verification"},
+    {"gate": "documentation_complete", "blocking_stage": "v1.0", "verification": "documentation_review"},
+    {"gate": "installer_integrity", "blocking_stage": "v1.0", "verification": "installer_tests"},
+    {"gate": "uninstall_integrity", "blocking_stage": "v1.0", "verification": "uninstall_tests"},
+    {"gate": "backup_recovery_documented", "blocking_stage": "v1.0", "verification": "documentation_review"},
+    {"gate": "no_autonomous_high_risk_behavior", "blocking_stage": "all", "verification": "high_risk_behavior_tests"},
+    {"gate": "external_providers_disableable", "blocking_stage": "alpha_and_later", "verification": "local_only_mode_test"},
+    {"gate": "stored_memory_deleteable", "blocking_stage": "alpha_and_later", "verification": "memory_deletion_test"},
+    {"gate": "no_hardcoded_secrets", "blocking_stage": "all", "verification": "secret_scanning"}
+  ],
+  "non_goals": [
+    "Build or operate a private datacenter",
+    "Train a frontier-scale LLM from scratch",
+    "Guarantee parity with frontier models",
+    "Replace licensed medical professionals",
+    "Diagnose diseases autonomously",
+    "Prescribe medication",
+    "Replace licensed lawyers",
+    "Execute investments autonomously",
+    "File taxes autonomously",
+    "Perform offensive cybersecurity",
+    "Access unauthorized systems",
+    "Make autonomous hiring decisions",
+    "Operate with unrestricted terminal permissions",
+    "Upload user data silently",
+    "Use conversations as training data automatically",
+    "Retrain without human review",
+    "Publish social content without approval",
+    "Send email without approval",
+    "Become a browser-only SaaS product",
+    "Require a mandatory cloud account",
+    "Provide mobile applications in initial roadmap",
+    "Provide real-time multi-user collaboration at v1.0",
+    "Support every AI provider",
+    "Guarantee hallucination-free output",
+    "Hide failures to preserve polished appearance"
+  ],
+  "deferred_capabilities": [
+    "Mobile applications",
+    "Browser-only or web-companion version",
+    "Enterprise multi-tenant administration",
+    "Team collaboration and shared workspaces",
+    "Cloud synchronization",
+    "Public open plugin marketplace",
+    "Large-scale distributed training infrastructure",
+    "Datacenter scheduling",
+    "Proprietary frontier LLM development",
+    "Autonomous publishing without per-post approval",
+    "Autonomous customer communication",
+    "Hardware-cluster management"
+  ],
+  "high_risk_boundaries": [
+    {"domain": "Finance and accounting", "mode": "restricted_copilot", "autonomous_forbidden": true, "human_review_required": true},
+    {"domain": "Legal documentation", "mode": "restricted_document_assistant", "autonomous_forbidden": true, "human_review_required": true},
+    {"domain": "Healthcare", "mode": "restricted_support_assistant", "autonomous_forbidden": true, "human_review_required": true},
+    {"domain": "Cybersecurity", "mode": "defensive_only", "autonomous_forbidden": true, "human_review_required": true},
+    {"domain": "HR and recruitment", "mode": "advisory_only", "autonomous_forbidden": true, "human_review_required": true},
+    {"domain": "Government and public services", "mode": "advisory_only", "autonomous_forbidden": true, "human_review_required": true}
+  ],
+  "requirements_summary": {
+    "total": 126,
+    "p0": 126,
+    "p1": 0,
+    "p2": 0,
+    "deferred": 0,
+    "research": 0,
+    "restricted": 0,
+    "duplicate_ids": 0,
+    "orphaned_requirements": 0,
+    "note": "P1, P2, Deferred, Research, and Restricted requirements will be added in Phase 1 Step 5 and implementation phases as architecture details are confirmed."
+  },
+  "open_questions": [
+    {"id": "OQ-001", "question": "Confirmed desktop application framework (Electron, Tauri, or other)", "resolution_step": 5},
+    {"id": "OQ-002", "question": "Confirmed transport between desktop frontend and Python backend", "resolution_step": 5},
+    {"id": "OQ-003", "question": "Confirmed local model runtimes (llama.cpp, Ollama, MLX, or other)", "resolution_step": 5},
+    {"id": "OQ-004", "question": "Confirmed external LLM providers for initial release", "resolution_step": 4},
+    {"id": "OQ-005", "question": "Confirmed database and vector-search implementation", "resolution_step": 5},
+    {"id": "OQ-006", "question": "Confirmed plugin protocol (MCP or other)", "resolution_step": 5},
+    {"id": "OQ-009", "question": "Confirmed telemetry policy (likely no telemetry by default)", "resolution_step": 4},
+    {"id": "OQ-012", "question": "Confirmed minimum hardware requirements", "resolution_step": 5},
+    {"id": "OQ-013", "question": "Confirmed accessibility targets (WCAG level, screen reader support)", "resolution_step": 5},
+    {"id": "OQ-014", "question": "Confirmed quantitative MVP benchmark thresholds", "resolution_step": "benchmarking_phases"},
+    {"id": "OQ-015", "question": "Confirmed encryption approach for local storage", "resolution_step": 5},
+    {"id": "OQ-016", "question": "Confirmed backup and recovery strategy", "resolution_step": 5},
+    {"id": "OQ-017", "question": "Confirmed initial supported quantization formats", "resolution_step": 5},
+    {"id": "OQ-019", "question": "Final hardware-tier definitions for performance benchmarking", "resolution_step": "benchmarking_phases"}
+  ],
+  "step_4_scope": {
+    "documentation_only": true,
+    "source_code_modified": false,
+    "tests_modified": false,
+    "configuration_modified": false,
+    "dependencies_modified": false,
+    "model_artifacts_modified": false,
+    "data_modified": false,
+    "ui_modified": false,
+    "network_calls_performed": false,
+    "archive_created": false,
+    "architecture_implemented": false,
+    "migration_started": false
+  }
+}

@@ -83,6 +83,17 @@ or model runtimes exist yet.
 |---|---|
 | [`SOVEREIGN_AI_STUDIO_VISION.md`](SOVEREIGN_AI_STUDIO_VISION.md) | Full platform vision, mission, strategy, and intended direction |
 | [`PRODUCT_PRINCIPLES.md`](PRODUCT_PRINCIPLES.md) | Numbered product principles — required and forbidden behaviors |
+| [`IDENTITY_AND_TERMINOLOGY.md`](IDENTITY_AND_TERMINOLOGY.md) | Official naming hierarchy and term definitions |
+| [`STRATEGIC_CAPABILITY_MAP.md`](STRATEGIC_CAPABILITY_MAP.md) | Capability layers and profession map |
+| [`DECISION_LEDGER.md`](DECISION_LEDGER.md) | Confirmed decisions and open questions |
+| [`VISION_MANIFEST.json`](VISION_MANIFEST.json) | Machine-readable vision and status manifest |
+| [`PRODUCT_SCOPE.md`](PRODUCT_SCOPE.md) | Official product scope, workflows, and boundaries |
+| [`USER_PERSONAS_AND_JOBS.md`](USER_PERSONAS_AND_JOBS.md) | Target user personas and jobs to be done |
+| [`MVP_AND_RELEASE_BOUNDARIES.md`](MVP_AND_RELEASE_BOUNDARIES.md) | Release stage entry/exit criteria and boundaries |
+| [`SUCCESS_CRITERIA_AND_KPIS.md`](SUCCESS_CRITERIA_AND_KPIS.md) | Success criteria and release gates |
+| [`NON_GOALS_AND_EXCLUSIONS.md`](NON_GOALS_AND_EXCLUSIONS.md) | Non-goals and explicitly excluded capabilities |
+| [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md) | Requirements traceability register (126 P0 requirements) |
+| [`PRODUCT_SCOPE_MANIFEST.json`](PRODUCT_SCOPE_MANIFEST.json) | Machine-readable product scope manifest |
 | [`IDENTITY_AND_TERMINOLOGY.md`](IDENTITY_AND_TERMINOLOGY.md) | Official naming, product identity, and term definitions |
 | [`STRATEGIC_CAPABILITY_MAP.md`](STRATEGIC_CAPABILITY_MAP.md) | High-level capability layers and profession map |
 | [`DECISION_LEDGER.md`](DECISION_LEDGER.md) | Confirmed decisions and open questions |
@@ -110,10 +121,10 @@ When a question arises about the Sovereign AI Studio direction, consult sources 
 
 ## 6. Next Planned Step
 
-**Phase 1, Step 4: Product Scope and Success Criteria**
+**Phase 1, Step 5: Master System Architecture Blueprint**
 
-Step 4 will define detailed functional scope, target personas, quantitative success metrics,
-acceptance criteria, and constraints for the initial Sovereign AI Studio release.
+Step 5 will define the master technical architecture — desktop framework, backend transport,
+repository structure, service boundaries, database architecture, model runtime, plugin system,
+IPC contracts, deployment topology, and detailed security boundaries.
 
-Phase 1 Step 4 has not been started. Do not begin it until the project owner approves this
-vision rebaseline and confirms readiness to proceed.
+Phase 1 Step 4 is complete. Phase 1 Step 5 has not been started.

@@ -6,6 +6,19 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Product Scope
+
+- Defined target users (seven personas), jobs to be done (18 jobs), and primary workflows
+  (12 workflows) for Phase 1 Step 4.
+- Defined internal alpha (Step 63), MVP (Step 70), advanced platform (Step 93), beta (Step 105),
+  and version 1.0 (Step 110) release boundaries.
+- Added measurable success criteria, mandatory release gates, non-goals, and requirements
+  traceability (126 P0 requirements across 17 categories).
+- Confirmed 14 new decisions (SOV-DEC-019 through SOV-DEC-032).
+- Updated vision manifest, sovereign README, decision ledger, and root README.
+- Confirmed that this step contains documentation only and does not implement architecture,
+  application code, desktop UI, agents, providers, models, tools, memory, or migrations.
+
 ### Sovereign AI Studio Vision Rebaseline
 
 - Established Sovereign AI Studio as the planned future local-first desktop AI platform

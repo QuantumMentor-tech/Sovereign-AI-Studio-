@@ -312,3 +312,213 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | OQ-016 | What is the confirmed backup and recovery strategy? | Phase 1 Step 5 |
 | OQ-017 | What are the confirmed initial supported quantization formats? | Phase 1 Step 5 |
 | OQ-018 | What is the confirmed approach for handling model downloads and updates securely? | Phase 1 Step 5 |
+
+---
+
+### SOV-DEC-019
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-019 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | The internal alpha is targeted at **Phase 10, Step 63**. |
+| **Reason** | Phases 2–9 are required to establish architecture, foundation, and platform infrastructure before an alpha can be declared. |
+| **Impact** | No alpha declaration may occur before Step 63 criteria are met. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | If the roadmap is restructured with project-owner approval. |
+
+---
+
+### SOV-DEC-020
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-020 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | The first practical MVP is targeted at **Phase 11, Step 70**. |
+| **Reason** | The MVP requires all six specialist agents and full platform controls operational. |
+| **Impact** | MVP declaration is blocked until all six agents pass their provisional benchmarks. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | If the roadmap is restructured with project-owner approval. |
+
+---
+
+### SOV-DEC-021
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-021 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | The MVP includes all six specialist agents: Sovereign Assistant, Coder, Writer, Business, Research, and Market. |
+| **Reason** | These six domains cover the primary use cases for the initial target user groups. |
+| **Impact** | All six agents must be operational and pass provisional benchmarks before MVP can be declared. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Only if the project owner approves a scope change to the initial specialist set. |
+
+---
+
+### SOV-DEC-022
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-022 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | The MVP does not include unrestricted autonomous execution. All consequential actions require user approval. |
+| **Reason** | Human authority over consequential actions is a foundational product principle. |
+| **Impact** | All MVP agents must implement approval gates for consequential actions. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Never — this is a permanent foundational principle. |
+
+---
+
+### SOV-DEC-023
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-023 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | High-risk agents (finance, legal, healthcare, cybersecurity) remain restricted copilots or advisors requiring human supervision at all release stages. |
+| **Reason** | Autonomous AI decisions in these domains can cause significant real-world harm. |
+| **Impact** | High-risk agents must implement restricted advisor mode, display professional-review disclaimers, and enforce approval gates. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Never for the human oversight requirement. Specific implementation may evolve. |
+
+---
+
+### SOV-DEC-024
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-024 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Version 1.0 does not require a proprietary frontier LLM developed by this project. |
+| **Reason** | Building a frontier LLM requires years of additional research, compute, and data investment beyond the initial scope. |
+| **Impact** | No frontier LLM development is planned in the 18-phase roadmap. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Only with a fundamental product pivot and project-owner decision. |
+
+---
+
+### SOV-DEC-025
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-025 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Version 1.0 does not require datacenter infrastructure. |
+| **Reason** | The platform targets personal computers and developer workstations. |
+| **Impact** | All architecture and deployment must target consumer-scale hardware. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Only with an explicit enterprise expansion decision. |
+
+---
+
+### SOV-DEC-026
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-026 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | A mandatory cloud account is not required for any core Sovereign AI Studio functionality. |
+| **Reason** | Mandatory cloud accounts undermine local-first operation and are a barrier to privacy-conscious users. |
+| **Impact** | Every core feature must function without a cloud account. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Never — this is a permanent product principle. |
+
+---
+
+### SOV-DEC-027
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-027 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Local-only mode is a required product capability at alpha and all later stages. |
+| **Reason** | Local-only mode is essential for privacy-conscious users and for verifying that no data leaves the machine. |
+| **Impact** | Local-only mode must be implemented, tested, and verified at alpha and every subsequent release. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Never — local-only mode is a foundational capability. |
+
+---
+
+### SOV-DEC-028
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-028 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Unapproved external data transfer blocks release at all stages. |
+| **Reason** | Uncontrolled data transfer is a critical privacy violation and a fundamental breach of the local-first strategy. |
+| **Impact** | Privacy gate tests confirming zero unapproved external transfer are mandatory at every release stage. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Never — this is a critical privacy gate. |
+
+---
+
+### SOV-DEC-029
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-029 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Critical data-loss or security defects block release at all stages. |
+| **Reason** | User trust and data integrity are non-negotiable. |
+| **Impact** | Zero critical data-loss and zero unresolved critical security findings are hard gates. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Never. |
+
+---
+
+### SOV-DEC-030
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-030 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Success must be measured using release gates, benchmarks, tests, and user-value indicators. Vanity metrics are not release gates. |
+| **Reason** | Objective, verifiable criteria are required to ensure claims match actual capability. |
+| **Impact** | Every success criterion must be specific, measurable, and assigned to a verification method. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | Individual metrics may be refined, but the requirement for objective measurement is permanent. |
+
+---
+
+### SOV-DEC-031
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-031 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Final hardware-specific performance targets are deferred to dedicated benchmarking phases. Performance measurement categories are defined in Step 4 but thresholds are not set. |
+| **Reason** | Setting thresholds without hardware baseline data produces arbitrary and potentially misleading targets. |
+| **Impact** | Performance measurement categories are defined. Thresholds will be established during benchmarking phases (Phase 9 and later). |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | When benchmarking data is available in later phases. |
+
+---
+
+### SOV-DEC-032
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-032 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Product scope changes require written impact review and project-owner approval. |
+| **Reason** | Uncontrolled scope changes create quality, schedule, and compatibility risks. |
+| **Impact** | All P0 requirement changes, release-stage changes, and non-goal removals require the formal scope-change process. |
+| **Source** | Phase 1 Step 4 |
+| **Revisit condition** | The scope-change process itself may be refined, but the requirement for formal approval is permanent. |
