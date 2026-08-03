@@ -1,0 +1,119 @@
+# Sovereign AI Studio Documentation
+
+> **Directory type:** Authoritative future-platform documentation
+> **Created:** Phase 1, Step 3 — Sovereign AI Studio Vision Rebaseline
+> **Status:** Vision rebaseline complete — Sovereign application implementation not started
+
+---
+
+## 1. Purpose of This Documentation Area
+
+This directory contains the authoritative strategic documentation for the Sovereign AI Studio
+platform. Documents here define what the future platform is intended to become, how it relates
+to the existing ForgeMind Studio foundation, what principles guide its development, and which
+decisions have been formally confirmed.
+
+These documents govern all future Sovereign AI Studio phases. Before beginning any implementation
+work, developers, agents, designers, and reviewers should read the documents in this directory to
+understand the project's direction, constraints, and confirmed decisions.
+
+This directory does not contain application code, runtime configuration, or executable components.
+It contains product strategy, governance, and planning documentation only.
+
+---
+
+## 2. Relationship to ForgeMind Studio
+
+**ForgeMind Studio remains fully preserved.**
+
+ForgeMind Studio is the existing offline Python and PyTorch SLM toolkit. It is not being replaced
+or discarded. It is the technical foundation from which Sovereign AI Studio will grow.
+
+**NanoText-Core remains the scratch Transformer research engine.**
+
+NanoText-Core is the internal model engine of ForgeMind Studio. It will continue to be identifiable
+as the scratch-model research workflow — dataset preparation, custom BPE tokenizer, binary shards,
+Transformer architecture, training, validation, checkpoints, local inference, and diagnostics.
+
+**Sovereign AI Studio will integrate the legacy foundation — not replace it.**
+
+In a future phase, Sovereign AI Studio will place a professional desktop application,
+orchestration system, agent framework, memory system, tool system, and governance layer around
+the preserved ForgeMind model-development foundation. That integration has not started yet.
+
+**Legacy baseline documents remain under `docs/legacy/`.**
+
+The audit, baseline freeze, compatibility contract, manifest, and checksums are preserved at:
+
+```
+docs/legacy/FORGEMIND_BASELINE_FREEZE.md
+docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md
+docs/legacy/FORGEMIND_BASELINE_MANIFEST.json
+docs/legacy/FORGEMIND_BASELINE_CHECKSUMS.sha256
+```
+
+Those documents must not be modified. They are the permanent historical record of the ForgeMind
+state before migration work began.
+
+---
+
+## 3. Current Development Status
+
+| Milestone | Status |
+|---|---|
+| Phase 1 Step 1 — ForgeMind repository audit | Complete |
+| Phase 1 Step 2 — Legacy baseline freeze and version tag | Complete |
+| Phase 1 Step 3 — Sovereign AI Studio vision rebaseline | Complete |
+| Phase 1 Step 4 — Product scope and success criteria | Not started |
+| Sovereign AI Studio application implementation | **Not started** |
+| Desktop UI | **Not started** |
+| Agent framework | **Not started** |
+| External provider integration | **Not started** |
+| Local model runtime | **Not started** |
+
+The current repository contains ForgeMind Studio source code and legacy-preservation documentation.
+No Sovereign AI Studio application code, UI components, agent framework, provider integrations,
+or model runtimes exist yet.
+
+---
+
+## 4. Authoritative Documents
+
+| Document | Purpose |
+|---|---|
+| [`SOVEREIGN_AI_STUDIO_VISION.md`](SOVEREIGN_AI_STUDIO_VISION.md) | Full platform vision, mission, strategy, and intended direction |
+| [`PRODUCT_PRINCIPLES.md`](PRODUCT_PRINCIPLES.md) | Numbered product principles — required and forbidden behaviors |
+| [`IDENTITY_AND_TERMINOLOGY.md`](IDENTITY_AND_TERMINOLOGY.md) | Official naming, product identity, and term definitions |
+| [`STRATEGIC_CAPABILITY_MAP.md`](STRATEGIC_CAPABILITY_MAP.md) | High-level capability layers and profession map |
+| [`DECISION_LEDGER.md`](DECISION_LEDGER.md) | Confirmed decisions and open questions |
+| [`VISION_MANIFEST.json`](VISION_MANIFEST.json) | Machine-readable vision and status manifest |
+
+---
+
+## 5. Documentation Authority Order
+
+When a question arises about the Sovereign AI Studio direction, consult sources in this order:
+
+1. **Approved project-owner decisions** — explicit written decisions take highest precedence
+2. **Current Sovereign vision documents** (this directory)
+3. **Legacy compatibility contract** — `docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md`
+4. **Approved roadmap** — 18 phases, 110 steps, as recorded in `DECISION_LEDGER.md`
+5. **Existing ForgeMind implementation** — the actual working source code
+6. **Older exploratory notes** — any pre-formal documents, ideas, or drafts
+
+> **Important:** Vision documents define the intended direction. They do not override existing
+> compatibility guarantees without a formal migration process documented in Phase 1 Step 6.
+> The `FORGEMIND_COMPATIBILITY_CONTRACT.md` remains binding on all work that touches ForgeMind
+> formats, schemas, CLI commands, or data pipelines until a deliberate migration replaces it.
+
+---
+
+## 6. Next Planned Step
+
+**Phase 1, Step 4: Product Scope and Success Criteria**
+
+Step 4 will define detailed functional scope, target personas, quantitative success metrics,
+acceptance criteria, and constraints for the initial Sovereign AI Studio release.
+
+Phase 1 Step 4 has not been started. Do not begin it until the project owner approves this
+vision rebaseline and confirms readiness to proceed.

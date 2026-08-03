@@ -687,3 +687,51 @@ python -m src.release_prep
 | `docs/CHANGELOG.md` | Project change history |
 
 > **Note:** Step 27 does not build a package, release archive, installer, executable, or publishable distribution. It prepares documentation and release readiness checks only.
+
+---
+
+## Future Platform Direction: Sovereign AI Studio
+
+> **Note:** ForgeMind Studio is fully preserved and operational. This section describes
+> the planned future direction. The Sovereign AI Studio application has not been implemented yet.
+
+**ForgeMind Studio remains preserved.** All existing CLI commands, configuration schemas,
+tokenizer formats, shard formats, checkpoint formats, and model behavior remain authoritative
+for current runtime use. Nothing in this section changes existing ForgeMind functionality.
+
+**NanoText-Core remains the scratch-model research engine.** The full dataset preparation,
+custom BPE tokenizer, binary shards, Transformer architecture, training, validation,
+checkpointing, local inference, and diagnostics pipeline is intact and unchanged.
+
+**Sovereign AI Studio** is the planned future local-first desktop AI platform that will
+eventually be built around this ForgeMind foundation. Key confirmed decisions:
+
+- The future primary product is a cross-platform desktop application (Windows, macOS, Linux)
+- The platform is local-first — external services are optional and user-controlled
+- ForgeMind Studio will become the **Sovereign Model Lab** foundation inside Sovereign AI Studio
+- Six initial specialist agents are planned: Sovereign Assistant, Sovereign Coder, Sovereign Writer, Sovereign Business, Sovereign Research, Sovereign Market
+- A central orchestrator called **Sovereign Core** will manage routing, permissions, and approvals
+- No private datacenter is required for the initial project
+- External LLM providers are optional teachers and fallbacks — never mandatory
+- The approved roadmap contains **18 phases and 110 steps**
+- Current progress: **Phase 1, Step 3** — Vision Rebaseline complete
+
+**The Sovereign application is not yet implemented.** No Sovereign desktop UI, agent
+framework, model runtime, provider integration, or orchestration layer exists in this
+repository.
+
+### Documentation Links
+
+| Document | Purpose |
+|---|---|
+| [`docs/sovereign/README.md`](docs/sovereign/README.md) | Sovereign AI Studio documentation index |
+| [`docs/sovereign/SOVEREIGN_AI_STUDIO_VISION.md`](docs/sovereign/SOVEREIGN_AI_STUDIO_VISION.md) | Full platform vision and strategy |
+| [`docs/sovereign/PRODUCT_PRINCIPLES.md`](docs/sovereign/PRODUCT_PRINCIPLES.md) | Binding product principles |
+| [`docs/sovereign/IDENTITY_AND_TERMINOLOGY.md`](docs/sovereign/IDENTITY_AND_TERMINOLOGY.md) | Official naming and term definitions |
+| [`docs/sovereign/STRATEGIC_CAPABILITY_MAP.md`](docs/sovereign/STRATEGIC_CAPABILITY_MAP.md) | Capability layers and profession map |
+| [`docs/sovereign/DECISION_LEDGER.md`](docs/sovereign/DECISION_LEDGER.md) | Confirmed decisions and open questions |
+| [`docs/legacy/FORGEMIND_BASELINE_FREEZE.md`](docs/legacy/FORGEMIND_BASELINE_FREEZE.md) | Legacy baseline freeze record |
+| [`docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md`](docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md) | Legacy compatibility contract |
+
+For current ForgeMind Studio commands and usage, the existing documentation above this
+section remains authoritative.

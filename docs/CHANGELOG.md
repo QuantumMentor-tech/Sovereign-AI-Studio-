@@ -6,6 +6,23 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Vision Rebaseline
+
+- Established Sovereign AI Studio as the planned future local-first desktop AI platform
+  (Phase 1, Step 3 — documentation only).
+- Preserved ForgeMind Studio and NanoText-Core as the future Sovereign Model Lab foundation.
+- Added product vision (`docs/sovereign/SOVEREIGN_AI_STUDIO_VISION.md`), product principles
+  (`docs/sovereign/PRODUCT_PRINCIPLES.md`), identity and terminology
+  (`docs/sovereign/IDENTITY_AND_TERMINOLOGY.md`), strategic capability map
+  (`docs/sovereign/STRATEGIC_CAPABILITY_MAP.md`), decision ledger
+  (`docs/sovereign/DECISION_LEDGER.md`), and machine-readable vision manifest
+  (`docs/sovereign/VISION_MANIFEST.json`).
+- Confirmed 18 confirmed decisions (SOV-DEC-001 through SOV-DEC-018) and 18 open questions.
+- Updated root README with a future-platform direction section.
+- No Sovereign application code, desktop UI, agent framework, provider integration,
+  model behavior, data format, checkpoint format, CLI behavior, or dependency was
+  implemented or changed in this step.
+
 ### Legacy Baseline
 
 - Audited and preserved the ForgeMind Studio and NanoText-Core state before Sovereign AI Studio

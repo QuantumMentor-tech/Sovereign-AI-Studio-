@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "short_name": "Sovereign",
+    "project_type": "Local-First Desktop AI Platform / Multi-Agent AI Workforce / SLM Development Environment",
+    "primary_form": "Cross-platform desktop application",
+    "advanced_interface": "Local CLI (existing ForgeMind Studio Python CLI preserved)",
+    "target_platforms": ["Windows", "macOS", "Linux"],
+    "operation_model": "Local-first with optional external provider support",
+    "status": "Vision and legacy-preservation stage — application implementation not started"
+  },
+  "legacy_foundation": {
+    "project_name": "ForgeMind Studio",
+    "engine_name": "NanoText-Core",
+    "baseline_tag": "forgemind-legacy-v0.1.0",
+    "baseline_commit": "d7bfc4b072f1a2d5315bb0cffbf49e12514cb5e8",
+    "source_audit_commit": "8ff79929a5247ed72961148d99013f4d9d61a47e",
+    "future_role": "Sovereign Model Lab — model development and scratch-model research foundation",
+    "preservation_required": true,
+    "compatibility_contract": "docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md"
+  },
+  "vision": {
+    "mission": "Give individuals and small teams a locally-owned, privacy-respecting AI work environment that handles private and specialized tasks locally, provides useful specialist assistance across practical professional domains, allows controlled use of external LLM assistance when needed, keeps the user in authority over models, tools, data, and memory, and preserves a full scratch-model research and development workflow.",
+    "vision_statement": "Sovereign AI Studio will be the local AI work platform where individuals and teams accomplish meaningful work with specialist AI agents, remain in control of their data and decisions, build and improve local language models, and choose when and whether external AI assistance is used — all from a professional desktop environment that respects privacy, operates offline by default, and never acts without the user's knowledge.",
+    "working_positioning": "Sovereign AI Studio is a local-first, human-controlled AI work platform that coordinates local models, specialist agents, optional external LLM teachers, controlled tools, memory, knowledge, and a preserved SLM Model Lab.",
+    "working_brand_line": "Local Intelligence. Specialist Agents. Human Control.",
+    "working_brand_line_status": "Provisional — requires project-owner approval before public use",
+    "local_first": true,
+    "human_controlled": true,
+    "datacenter_required_initially": false,
+    "external_llms_optional": true,
+    "self_training_by_default": false
+  },
+  "product_pillars": [
+    {
+      "id": "P01",
+      "name": "Local Intelligence",
+      "description": "Prioritize useful local processing, privacy, responsiveness, and offline capability"
+    },
+    {
+      "id": "P02",
+      "name": "Specialist Agents",
+      "description": "Use focused agents and tools instead of claiming one model can master every profession"
+    },
+    {
+      "id": "P03",
+      "name": "Human Authority",
+      "description": "The user controls permissions, external transfers, memory, tools, automation, and model promotion"
+    },
+    {
+      "id": "P04",
+      "name": "Multi-Model Orchestration",
+      "description": "Use the appropriate local or external model for each task under explicit policies"
+    },
+    {
+      "id": "P05",
+      "name": "Governed Learning",
+      "description": "Use approved, traceable, versioned, and reversible model-improvement workflows"
+    },
+    {
+      "id": "P06",
+      "name": "Safe Tool Use",
+      "description": "Agents must not receive unrestricted OS, file, network, email, Git, browser, or account access"
+    },
+    {
+      "id": "P07",
+      "name": "Transparent Decisions",
+      "description": "The platform exposes which agent, model, tool, and policy handled important work"
+    },
+    {
+      "id": "P08",
+      "name": "Preserved Model Laboratory",
+      "description": "ForgeMind Studio and NanoText-Core remain a first-class model-development foundation"
+    },
+    {
+      "id": "P09",
+      "name": "Modular Expansion",
+      "description": "New agents, tools, models, and knowledge packs should be addable without destabilizing the platform"
+    },
+    {
+      "id": "P10",
+      "name": "Cross-Platform Experience",
+      "description": "The product is designed for Windows, macOS, and Linux, subject to verified capability differences"
+    }
+  ],
+  "model_strategy": {
+    "practical_local_model_path": {
+      "description": "Supports practical local open-weight models and compatible runtimes for useful daily work",
+      "techniques": ["quantization", "prompt_specialization", "retrieval_augmented_generation", "lora", "qlora", "fine_tuning", "distillation", "domain_specific_adapters", "specialist_model_profiles"],
+      "status": "planned"
+    },
+    "nanotext_core_research_path": {
+      "description": "Preserves the scratch-model learning and research workflow via ForgeMind Studio",
+      "capabilities": ["dataset_preparation", "custom_bpe_tokenizer", "token_shards", "transformer_architecture", "training", "validation", "checkpoints", "local_inference", "diagnostics", "evaluation"],
+      "status": "existing_in_forgemind"
+    },
+    "external_teacher_role": {
+      "description": "External LLMs may serve as teachers, reviewers, planners, evaluators, or difficult-task fallbacks",
+      "optional": true,
+      "requires_user_approval": true,
+      "status": "planned"
+    },
+    "fine_tuning_governance": {
+      "description": "Training data requires explicit human approval at each pipeline stage",
+      "conversation_data_is_training_data_by_default": false,
+      "versioned": true,
+      "reversible": true,
+      "status": "planned"
+    },
+    "promotion_and_rollback": {
+      "description": "Model promotion requires evaluation approval; rollback must always be available",
+      "status": "planned"
+    }
+  },
+  "orchestration_strategy": {
+    "orchestrator_name": "Sovereign Core",
+    "orchestrator_status": "planned",
+    "planned_responsibilities": [
+      "intent_classification",
+      "task_decomposition",
+      "agent_selection",
+      "model_selection",
+      "tool_selection",
+      "confidence_evaluation",
+      "privacy_policy_enforcement",
+      "permission_checks",
+      "human_approval_routing",
+      "retry_and_recovery",
+      "rollback_coordination",
+      "observability",
+      "audit_history",
+      "emergency_stop"
+    ]
+  },
+  "initial_specialists": [
+    {
+      "name": "Sovereign Assistant",
+      "domain": "General assistance, productivity, scheduling, task coordination",
+      "status": "planned",
+      "risk_level": "low_to_medium",
+      "human_approval_required": "for_consequential_actions"
+    },
+    {
+      "name": "Sovereign Coder",
+      "domain": "Code generation, review, debugging, refactoring, documentation",
+      "status": "planned",
+      "risk_level": "medium_to_high",
+      "human_approval_required": "required_for_all_code_changes"
+    },
+    {
+      "name": "Sovereign Writer",
+      "domain": "Drafting, editing, proofreading, content structure, publishing preparation",
+      "status": "planned",
+      "risk_level": "low_to_medium",
+      "human_approval_required": "user_review_before_publication"
+    },
+    {
+      "name": "Sovereign Business",
+      "domain": "Email drafting, proposals, business documents, meeting notes, workflow",
+      "status": "planned",
+      "risk_level": "medium",
+      "human_approval_required": "approval_required_for_sending"
+    },
+    {
+      "name": "Sovereign Research",
+      "domain": "Summarizing sources, literature review, fact extraction, citation assistance",
+      "status": "planned",
+      "risk_level": "medium",
+      "human_approval_required": "source_verification_by_user"
+    },
+    {
+      "name": "Sovereign Market",
+      "domain": "SEO strategy, keyword research, content briefs, campaign planning",
+      "status": "planned",
+      "risk_level": "medium",
+      "human_approval_required": "campaign_execution_approval"
+    }
+  ],
+  "future_capability_families": [
+    {"family": "UI/UX and product design", "status": "future_research"},
+    {"family": "Image generation and editing workflows", "status": "future_research"},
+    {"family": "Audio and voice workflows", "status": "future_research"},
+    {"family": "Video planning and editing coordination", "status": "future_research"},
+    {"family": "Social media management", "status": "future_research"},
+    {"family": "Education and tutoring", "status": "future_research"},
+    {"family": "Data analysis", "status": "future_research"},
+    {"family": "Finance and accounting support", "status": "restricted_future_capability"},
+    {"family": "Legal document support", "status": "restricted_future_capability"},
+    {"family": "Healthcare administration and education support", "status": "restricted_future_capability"},
+    {"family": "Defensive cybersecurity and compliance support", "status": "restricted_future_capability"},
+    {"family": "HR and recruitment support", "status": "restricted_future_capability"},
+    {"family": "E-commerce", "status": "future_research"},
+    {"family": "Engineering and technical support", "status": "future_research"},
+    {"family": "Agriculture", "status": "future_research"},
+    {"family": "Government and public-service support", "status": "restricted_future_capability"}
+  ],
+  "high_risk_policy": {
+    "implementation_mode": "restricted_advisor_or_controlled_copilot",
+    "human_oversight": "mandatory",
+    "autonomous_actions_forbidden": [
+      "medical_diagnosis",
+      "prescription_or_dosage_decisions",
+      "replacing_licensed_medical_professionals",
+      "final_legal_judgments",
+      "acting_as_autonomous_lawyer",
+      "executing_investments",
+      "transferring_funds",
+      "filing_taxes_autonomously",
+      "accessing_unauthorized_systems",
+      "offensive_cybersecurity_operations",
+      "autonomous_hiring_decisions",
+      "autonomous_public_service_eligibility_decisions"
+    ]
+  },
+  "development_status": {
+    "legacy_audit_complete": true,
+    "legacy_baseline_frozen": true,
+    "vision_rebaseline_complete": true,
+    "sovereign_application_implementation_started": false,
+    "desktop_ui_started": false,
+    "agent_framework_started": false,
+    "external_provider_integration_started": false,
+    "local_model_runtime_started": false,
+    "memory_system_started": false,
+    "tool_runtime_started": false
+  },
+  "roadmap": {
+    "total_phases": 18,
+    "total_steps": 110,
+    "current_phase": 1,
+    "current_step": 3,
+    "current_step_name": "Sovereign AI Studio Vision Rebaseline",
+    "next_step": 4,
+    "next_step_name": "Product Scope and Success Criteria",
+    "next_step_status": "not_started"
+  },
+  "decisions": [
+    {"id": "SOV-DEC-001", "summary": "Official project name is Sovereign AI Studio", "status": "confirmed"},
+    {"id": "SOV-DEC-002", "summary": "ForgeMind Studio preserved as legacy SLM toolkit foundation", "status": "confirmed"},
+    {"id": "SOV-DEC-003", "summary": "NanoText-Core remains the scratch Transformer research engine", "status": "confirmed"},
+    {"id": "SOV-DEC-004", "summary": "Primary product form is a cross-platform desktop application", "status": "confirmed"},
+    {"id": "SOV-DEC-005", "summary": "Python CLI remains a first-class developer and Model Lab interface", "status": "confirmed"},
+    {"id": "SOV-DEC-006", "summary": "Platform is local-first with optional external services", "status": "confirmed"},
+    {"id": "SOV-DEC-007", "summary": "No private datacenter required for initial project", "status": "confirmed"},
+    {"id": "SOV-DEC-008", "summary": "External LLM providers are optional teachers and fallbacks", "status": "confirmed"},
+    {"id": "SOV-DEC-009", "summary": "Single SLM not presented as expert in every profession", "status": "confirmed"},
+    {"id": "SOV-DEC-010", "summary": "Specialist agents required with bounded domain scope", "status": "confirmed"},
+    {"id": "SOV-DEC-011", "summary": "Initial MVP has six specialist agents", "status": "confirmed"},
+    {"id": "SOV-DEC-012", "summary": "User approval required for risky external and tool actions", "status": "confirmed"},
+    {"id": "SOV-DEC-013", "summary": "Conversation data is not training data by default", "status": "confirmed"},
+    {"id": "SOV-DEC-014", "summary": "Model improvement must be governed, versioned, and reversible", "status": "confirmed"},
+    {"id": "SOV-DEC-015", "summary": "High-risk professional domains require mandatory human oversight", "status": "confirmed"},
+    {"id": "SOV-DEC-016", "summary": "Development follows the approved 18-phase 110-step roadmap", "status": "confirmed"},
+    {"id": "SOV-DEC-017", "summary": "Each step must be detailed, testable, rollback-aware, and UI/UX-safe", "status": "confirmed"},
+    {"id": "SOV-DEC-018", "summary": "Phase 1 Step 3 is documentation-only — no implementation", "status": "confirmed"}
+  ],
+  "open_questions": [
+    {"id": "OQ-001", "question": "Confirmed desktop application framework (Electron, Tauri, or other)", "resolution_step": 5},
+    {"id": "OQ-002", "question": "Confirmed transport between desktop frontend and Python backend", "resolution_step": 5},
+    {"id": "OQ-003", "question": "Confirmed local model runtimes (llama.cpp, Ollama, MLX, or other)", "resolution_step": 5},
+    {"id": "OQ-004", "question": "Confirmed external LLM providers for initial release", "resolution_step": 4},
+    {"id": "OQ-005", "question": "Confirmed database and vector-search implementation", "resolution_step": 5},
+    {"id": "OQ-006", "question": "Confirmed plugin protocol (MCP or other)", "resolution_step": 5},
+    {"id": "OQ-007", "question": "Confirmed licensing model", "resolution_step": "future_business_decision"},
+    {"id": "OQ-008", "question": "Confirmed commercial distribution model", "resolution_step": "future_business_decision"},
+    {"id": "OQ-009", "question": "Confirmed telemetry policy (likely no telemetry by default)", "resolution_step": 4},
+    {"id": "OQ-010", "question": "Approved final public tagline", "resolution_step": "marketing_review"},
+    {"id": "OQ-011", "question": "Confirmed model download policy for practical local models", "resolution_step": 5},
+    {"id": "OQ-012", "question": "Confirmed minimum hardware requirements", "resolution_step": 4},
+    {"id": "OQ-013", "question": "Confirmed accessibility targets", "resolution_step": 4},
+    {"id": "OQ-014", "question": "Confirmed quantitative MVP success criteria", "resolution_step": 4},
+    {"id": "OQ-015", "question": "Confirmed encryption approach for local storage and memory", "resolution_step": 5},
+    {"id": "OQ-016", "question": "Confirmed backup and recovery strategy", "resolution_step": 5},
+    {"id": "OQ-017", "question": "Confirmed initial supported quantization formats", "resolution_step": 5},
+    {"id": "OQ-018", "question": "Confirmed approach for model downloads and updates security", "resolution_step": 5}
+  ],
+  "step_3_scope": {
+    "documentation_only": true,
+    "source_code_modified": false,
+    "tests_modified": false,
+    "configuration_modified": false,
+    "dependencies_modified": false,
+    "model_artifacts_modified": false,
+    "data_modified": false,
+    "ui_modified": false,
+    "network_calls_performed": false,
+    "archive_created": false,
+    "branch_pushed": false,
+    "tag_created": false
+  }
+}
