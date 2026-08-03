@@ -522,3 +522,237 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Impact** | All P0 requirement changes, release-stage changes, and non-goal removals require the formal scope-change process. |
 | **Source** | Phase 1 Step 4 |
 | **Revisit condition** | The scope-change process itself may be refined, but the requirement for formal approval is permanent. |
+
+---
+
+### SOV-DEC-033
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-033 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Desktop framework: **Electron + React + TypeScript + Vite**. See ADR-001. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Electron security model fundamentally broken, or project owner approves migration to Tauri. |
+
+---
+
+### SOV-DEC-034
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-034 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Local AI backend: **Python + FastAPI-compatible + Uvicorn**. See ADR-002. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Python becomes unsuitable; compelling alternative with better AI ecosystem emerges. |
+
+---
+
+### SOV-DEC-035
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-035 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Backend binds to **loopback only (127.0.0.1)**. No configuration option changes this to 0.0.0.0. See ADR-012. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Never — this is a permanent security requirement. |
+
+---
+
+### SOV-DEC-036
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-036 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Renderer runs with **context isolation enabled and Node integration disabled**. The renderer never has direct Node.js access. See ADR-001. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Never — this is a permanent security requirement. |
+
+---
+
+### SOV-DEC-037
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-037 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | All renderer-to-backend communication goes through a **typed preload bridge**. The renderer never communicates directly with the Python backend. See ADR-003. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Never — this is a permanent security requirement. |
+
+---
+
+### SOV-DEC-038
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-038 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Electron main owns backend process lifecycle** and holds the session authentication token. The renderer never receives the token. See ADR-003. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Never — this is a permanent security requirement. |
+
+---
+
+### SOV-DEC-039
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-039 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Local database: **SQLite with versioned migrations, WAL mode, and foreign key enforcement**. See ADR-004. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Application requires multi-user or server-side sync; SQLite write bottleneck confirmed. |
+
+---
+
+### SOV-DEC-040
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-040 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Provider-neutral model runtime adapter interface**. Agents never depend on specific runtimes. See ADR-005. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | A new model format emerges that cannot adapt to the existing interface. |
+
+---
+
+### SOV-DEC-041
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-041 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Sovereign Core is decomposed into replaceable services** (Intake, Classifier, Planner, Policy Engine, Router, Confidence Evaluator, Executor, Validator, Recovery Manager, Audit Recorder). See ADR-006. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Service decomposition creates unacceptable overhead for simple requests. |
+
+---
+
+### SOV-DEC-042
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-042 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Versioned declarative agent manifests** define agent behavior. Agents are not monolithic classes. See ADR-006. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Manifest format becomes insufficient for agent complexity. |
+
+---
+
+### SOV-DEC-043
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-043 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Tool sandbox with per-permission-class isolated workers**. Nine permission classes defined. See ADR-007. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Container isolation becomes available without installer complexity on all target platforms. |
+
+---
+
+### SOV-DEC-044
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-044 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **User-controlled memory with explicit opt-in for persistence**. Replaceable vector store adapter. Local embeddings by default. See ADR-008. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Local vector performance is insufficient for realistic knowledge collections. |
+
+---
+
+### SOV-DEC-045
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-045 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Secrets stored in OS credential manager**. Never in SQLite, never in renderer, never in logs. Encrypted fallback only when OS manager unavailable. See ADR-009. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | OS credential manager API changes; security audit finds fallback weakness. |
+
+---
+
+### SOV-DEC-046
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-046 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Capability-manifest plugins** with isolated workers. **MCP as a controlled optional integration**, not an automatically trusted channel. No public marketplace required for v1.0. See ADR-010. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Plugin security standard emerges; marketplace becomes a product priority. |
+
+---
+
+### SOV-DEC-047
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-047 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **ForgeMind Studio integrated via compatibility adapter** — wrap rather than rewrite. No ForgeMind source file is modified. See ADR-011. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Formal migration plan is approved and executed (Phase 1 Step 6 and later). |
+
+---
+
+### SOV-DEC-048
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-048 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **No direct renderer access to secrets or backend**. The renderer is the least-trusted process. Provider secrets never cross the renderer boundary. See ADR-003, ADR-009. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Never — this is a permanent security requirement. |
+
+---
+
+### SOV-DEC-049
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-049 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **No mandatory cloud vector database**. Local-first retrieval with replaceable adapter. See ADR-008. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Local performance is insufficient and user approves external vector service. |
+
+---
+
+### SOV-DEC-050
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-050 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **No public plugin marketplace in version 1.0**. Plugins are local-install only. See ADR-010. |
+| **Source** | Phase 1 Step 5 |
+| **Revisit condition** | Marketplace becomes a product priority in a future phase with separate governance. |

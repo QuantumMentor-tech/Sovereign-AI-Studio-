@@ -219,7 +219,7 @@
     "vision_rebaseline_complete": true,
     "product_scope_defined": true,
     "success_criteria_defined": true,
-    "architecture_defined": false,
+    "architecture_defined": true,
     "sovereign_application_implementation_started": false,
     "desktop_ui_started": false,
     "agent_framework_started": false,
@@ -232,10 +232,10 @@
     "total_phases": 18,
     "total_steps": 110,
     "current_phase": 1,
-    "current_step": 4,
-    "current_step_name": "Product Scope and Success Criteria",
-    "next_step": 5,
-    "next_step_name": "Master System Architecture Blueprint",
+    "current_step": 5,
+    "current_step_name": "Master System Architecture Blueprint",
+    "next_step": 6,
+    "next_step_name": "Migration Roadmap and Compatibility Contract",
     "next_step_status": "not_started"
   },
   "decisions": [
@@ -257,7 +257,7 @@
     {"id": "SOV-DEC-016", "summary": "Development follows the approved 18-phase 110-step roadmap", "status": "confirmed"},
     {"id": "SOV-DEC-017", "summary": "Each step must be detailed, testable, rollback-aware, and UI/UX-safe", "status": "confirmed"},
     {"id": "SOV-DEC-018", "summary": "Phase 1 Step 3 is documentation-only — no implementation", "status": "confirmed"}
-  ],
+     ],
   "open_questions": [
     {"id": "OQ-001", "question": "Confirmed desktop application framework (Electron, Tauri, or other)", "resolution_step": 5},
     {"id": "OQ-002", "question": "Confirmed transport between desktop frontend and Python backend", "resolution_step": 5},

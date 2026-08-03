@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "product_type": "Local-First Desktop AI Platform",
+    "primary_product_form": "Cross-platform desktop application",
+    "legacy_foundation": "ForgeMind Studio",
+    "research_engine": "NanoText-Core",
+    "current_phase": 1,
+    "current_step": 5,
+    "next_step": 6,
+    "next_step_name": "Migration Roadmap and Compatibility Contract"
+  },
+  "architecture_status": {
+    "blueprint_defined": true,
+    "implementation_started": false,
+    "monorepo_created": false,
+    "desktop_created": false,
+    "backend_created": false,
+    "database_created": false,
+    "agents_created": false,
+    "providers_integrated": false,
+    "models_integrated": false,
+    "tool_runtime_created": false,
+    "memory_system_created": false,
+    "model_lab_adapter_created": false
+  },
+  "technology_stack": {
+    "desktop_framework": "Electron",
+    "ui_framework": "React",
+    "ui_language": "TypeScript",
+    "build_tool": "Vite",
+    "code_editor_component": "Monaco Editor",
+    "backend_language": "Python",
+    "backend_api_style": "FastAPI-compatible",
+    "backend_server": "Uvicorn-compatible",
+    "backend_validation": "Pydantic-compatible",
+    "local_database": "SQLite with WAL mode",
+    "secret_store": "OS credential manager (Keychain / Windows Credential Manager / libsecret)",
+    "vector_store_first_strategy": "Local file-based or SQLite-compatible adapter",
+    "model_runtime_strategy": "Provider-neutral adapter",
+    "communication_protocol": "Authenticated loopback HTTP + SSE streaming",
+    "testing_desktop": "Vitest + React Testing Library + Playwright",
+    "testing_backend": "pytest",
+    "testing_e2e": "Playwright"
+  },
+  "processes": [
+    {
+      "name": "Electron Main",
+      "technology": "Node.js + Electron",
+      "trust_level": "high",
+      "owns": ["desktop lifecycle", "backend process", "session token", "preload bridge"],
+      "must_not": ["contain AI business logic", "expose provider secrets to renderer"]
+    },
+    {
+      "name": "Renderer",
+      "technology": "React + TypeScript (Chromium)",
+      "trust_level": "lower",
+      "owns": ["UI", "user interaction", "view state"],
+      "must_not": ["access Node.js", "communicate with backend directly", "hold provider secrets"]
+    },
+    {
+      "name": "Python Backend",
+      "technology": "Python + FastAPI-compatible",
+      "trust_level": "high",
+      "owns": ["AI orchestration", "model runtimes", "agent execution", "tool coordination", "memory", "security policy"],
+      "must_not": ["bind to non-loopback address", "accept unauthenticated requests", "run after desktop closes"]
+    },
+    {
+      "name": "Model Runtime Workers",
+      "technology": "Python subprocess or thread pool",
+      "trust_level": "medium",
+      "owns": ["local inference", "embeddings", "NanoText-Core training"],
+      "isolation_rationale": "GPU memory pressure and crashes isolated from main backend"
+    },
+    {
+      "name": "Sandboxed Tool Workers",
+      "technology": "Isolated Python processes",
+      "trust_level": "low",
+      "owns": ["terminal execution", "file modifications", "git operations", "plugin execution"],
+      "isolation_rationale": "Tool failures and escapes isolated from main backend"
+    },
+    {
+      "name": "External Providers",
+      "technology": "Cloud LLM APIs",
+      "trust_level": "untrusted",
+      "owns": ["external text generation"],
+      "rules": ["optional only", "policy-gated", "responses treated as untrusted input", "blocked in local-only mode"]
+    }
+  ],
+  "trust_zones": [
+    {"id": "A", "name": "User and Approved Local Workspace", "contents": ["user actions", "approved project files", "local model files"]},
+    {"id": "B", "name": "Sovereign Desktop", "contents": ["Electron main", "preload bridge", "renderer"]},
+    {"id": "C", "name": "Sovereign Backend", "contents": ["orchestrator", "policy engine", "model adapters", "agent engine", "job manager", "memory services", "database"]},
+    {"id": "D", "name": "Tool Sandbox", "contents": ["terminal workers", "file workers", "browser workers", "plugin workers"]},
+    {"id": "E", "name": "Legacy Model Lab", "contents": ["ForgeMind Studio modules", "NanoText-Core", "datasets", "tokenizers", "shards", "checkpoints"]},
+    {"id": "F", "name": "External Providers", "contents": ["cloud LLM APIs", "search services", "remote model endpoints"]},
+    {"id": "G", "name": "Third-Party Plugins", "contents": ["plugin workers declared by capability manifests"]}
+  ],
+  "components": [
+    {"id": "SVC-DSK-001", "name": "Electron Main", "owner_phase": 3, "status": "planned"},
+    {"id": "SVC-DSK-002", "name": "Preload Bridge", "owner_phase": 3, "status": "planned"},
+    {"id": "SVC-DSK-003", "name": "React Renderer", "owner_phase": 3, "status": "planned"},
+    {"id": "SVC-DSK-004", "name": "Design System", "owner_phase": 3, "status": "planned"},
+    {"id": "SVC-BCK-001", "name": "API Gateway", "owner_phase": 4, "status": "planned"},
+    {"id": "SVC-BCK-002", "name": "Request Intake", "owner_phase": 4, "status": "planned"},
+    {"id": "SVC-BCK-003", "name": "Intent Classifier", "owner_phase": 6, "status": "planned"},
+    {"id": "SVC-BCK-004", "name": "Planner", "owner_phase": 6, "status": "planned"},
+    {"id": "SVC-BCK-005", "name": "Policy Engine", "owner_phase": 4, "status": "planned"},
+    {"id": "SVC-BCK-006", "name": "Router", "owner_phase": 6, "status": "planned"},
+    {"id": "SVC-BCK-007", "name": "Confidence Evaluator", "owner_phase": 8, "status": "planned"},
+    {"id": "SVC-BCK-008", "name": "Executor", "owner_phase": 6, "status": "planned"},
+    {"id": "SVC-BCK-009", "name": "Validator", "owner_phase": 6, "status": "planned"},
+    {"id": "SVC-BCK-010", "name": "Recovery Manager", "owner_phase": 7, "status": "planned"},
+    {"id": "SVC-BCK-011", "name": "Audit Recorder", "owner_phase": 4, "status": "planned"},
+    {"id": "SVC-BCK-012", "name": "Job Manager", "owner_phase": 4, "status": "planned"},
+    {"id": "SVC-MDL-001", "name": "Model Registry", "owner_phase": 5, "status": "planned"},
+    {"id": "SVC-MDL-002", "name": "Model Runtime Adapter", "owner_phase": 5, "status": "planned"},
+    {"id": "SVC-MDL-007", "name": "Provider Gateway", "owner_phase": 5, "status": "planned"},
+    {"id": "SVC-AGT-001", "name": "Agent Registry", "owner_phase": 6, "status": "planned"},
+    {"id": "SVC-AGT-002", "name": "Agent Engine", "owner_phase": 6, "status": "planned"},
+    {"id": "SVC-AGT-003", "name": "Sovereign Assistant", "owner_phase": 11, "status": "planned"},
+    {"id": "SVC-AGT-004", "name": "Sovereign Coder", "owner_phase": 11, "status": "planned"},
+    {"id": "SVC-AGT-005", "name": "Sovereign Writer", "owner_phase": 11, "status": "planned"},
+    {"id": "SVC-AGT-006", "name": "Sovereign Business", "owner_phase": 11, "status": "planned"},
+    {"id": "SVC-AGT-007", "name": "Sovereign Research", "owner_phase": 11, "status": "planned"},
+    {"id": "SVC-AGT-008", "name": "Sovereign Market", "owner_phase": 11, "status": "planned"},
+    {"id": "SVC-TLS-001", "name": "Tool Registry", "owner_phase": 7, "status": "planned"},
+    {"id": "SVC-MEM-001", "name": "Conversation Memory", "owner_phase": 8, "status": "planned"},
+    {"id": "SVC-MEM-006", "name": "Retrieval Service", "owner_phase": 8, "status": "planned"},
+    {"id": "SVC-INT-001", "name": "ForgeMind Compatibility Adapter", "owner_phase": 14, "status": "planned"},
+    {"id": "SVC-SEC-007", "name": "Emergency Stop", "owner_phase": 10, "status": "planned"}
+  ],
+  "data_stores": [
+    {"id": "SVC-DAT-001", "name": "Application Database (SQLite)", "technology": "SQLite WAL", "owner_phase": 4},
+    {"id": "SVC-DAT-002", "name": "Secret Store", "technology": "OS credential manager", "owner_phase": 4},
+    {"id": "SVC-DAT-003", "name": "Artifact Store", "technology": "Filesystem", "owner_phase": 4},
+    {"id": "SVC-DAT-004", "name": "Audit Store", "technology": "Separate SQLite", "owner_phase": 4},
+    {"id": "SVC-DAT-005", "name": "Cache Store", "technology": "Filesystem or in-memory", "owner_phase": 4},
+    {"id": "SVC-MEM-008", "name": "Vector Index Adapter", "technology": "Local file-based or SQLite-compat", "owner_phase": 8}
+  ],
+  "model_runtimes": [
+    {"id": "SVC-MDL-003", "name": "llama.cpp-compatible runtime", "formats": ["GGUF"], "owner_phase": 5},
+    {"id": "SVC-MDL-004", "name": "Transformers-compatible runtime", "formats": ["SafeTensors", "HuggingFace"], "owner_phase": 5},
+    {"id": "SVC-MDL-005", "name": "NanoText-Core runtime", "formats": ["PyTorch .pt"], "owner_phase": 14}
+  ],
+  "provider_adapters": [
+    {"id": "SVC-MDL-008", "name": "OpenAI-compatible adapter", "owner_phase": 5},
+    {"name": "Anthropic adapter", "owner_phase": 5},
+    {"name": "Google Gemini adapter", "owner_phase": 5}
+  ],
+  "agent_system": {
+    "orchestrator": "Sovereign Core (decomposed services)",
+    "manifest_strategy": "versioned declarative manifests",
+    "agent_isolation": "agents receive minimum required context, tools, and memory",
+    "approval_gates": "required for all consequential actions",
+    "initial_agents": ["sovereign.assistant", "sovereign.coder", "sovereign.writer", "sovereign.business", "sovereign.research", "sovereign.market"]
+  },
+  "tool_system": {
+    "permission_classes": ["no_side_effects", "read_only", "local_write", "destructive_local", "network_read", "network_write", "account_action", "high_risk", "restricted"],
+    "isolation_strategy": "isolated subprocess workers per tool category",
+    "approval_required_for": ["local_write", "destructive_local", "network_write", "account_action", "high_risk", "restricted"],
+    "rollback_support": ["local_write", "destructive_local via restore"]
+  },
+  "memory_system": {
+    "types": ["conversation", "long_term_user_approved", "project", "agent_working", "knowledge_collections"],
+    "default_persistence": "session only — long-term requires explicit user action",
+    "vector_store": "local adapter (replaceable)",
+    "embedding_default": "local embedding model",
+    "deletion_contract": "hard delete, immediate, verified"
+  },
+  "model_lab": {
+    "foundation": "ForgeMind Studio (preserved as-is)",
+    "integration_strategy": "ForgeMind Compatibility Adapter",
+    "adapter_owner_phase": 14,
+    "desktop_interface_owner_phase": 14,
+    "compatibility_contract": "docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md"
+  },
+  "security_controls": [
+    {"id": "SEC-CTL-001", "name": "Context isolation", "type": "desktop", "owner_phase": 3},
+    {"id": "SEC-CTL-002", "name": "Content Security Policy", "type": "desktop", "owner_phase": 3},
+    {"id": "SEC-CTL-003", "name": "Loopback-only backend binding", "type": "backend", "owner_phase": 4},
+    {"id": "SEC-CTL-004", "name": "Session token authentication", "type": "backend", "owner_phase": 4},
+    {"id": "SEC-CTL-005", "name": "Tool workspace scope enforcement", "type": "tool", "owner_phase": 7},
+    {"id": "SEC-CTL-006", "name": "Permission class enforcement", "type": "tool", "owner_phase": 7},
+    {"id": "SEC-CTL-007", "name": "OS credential manager", "type": "data", "owner_phase": 4},
+    {"id": "SEC-CTL-008", "name": "Prompt injection defense", "type": "ai", "owner_phase": 9},
+    {"id": "SEC-CTL-009", "name": "Data exfiltration guard", "type": "ai", "owner_phase": 9},
+    {"id": "SEC-CTL-010", "name": "Emergency stop", "type": "platform", "owner_phase": 10},
+    {"id": "SEC-CTL-011", "name": "Local-only mode enforcement", "type": "policy", "owner_phase": 10}
+  ],
+  "quality_attributes": [
+    {"attribute": "Security", "approach": "Defense in depth — context isolation, loopback-only, secrets isolated, least-privilege tools"},
+    {"attribute": "Privacy", "approach": "Local-only mode, explicit external transfer, memory user-controlled, no telemetry"},
+    {"attribute": "Reliability", "approach": "Job system, isolated workers, recovery manager, idempotent cancellation"},
+    {"attribute": "Recoverability", "approach": "Rollback for tool actions, model version rollback, state checkpoints"},
+    {"attribute": "Modularity", "approach": "Interface contracts, replaceable adapters, dependency direction rules"},
+    {"attribute": "Testability", "approach": "All boundaries typed, adapter pattern enables mock injection"},
+    {"attribute": "Replaceability", "approach": "Model runtimes, vector stores, provider adapters independently replaceable"},
+    {"attribute": "Observability", "approach": "Structured logs, correlation IDs, audit store, no external analytics"},
+    {"attribute": "Accessibility", "approach": "React + design system, WCAG 2.2 AA target, Electron accessibility support"},
+    {"attribute": "Performance", "approach": "Streaming, isolated workers, background jobs, no UI blocking"},
+    {"attribute": "Offline operation", "approach": "Local-only mode blocks all external calls, local models by default"},
+    {"attribute": "Cross-platform", "approach": "Core logic in Python, platform adapters isolated"},
+    {"attribute": "Maintainability", "approach": "No circular dependencies, versioned schemas, ADR-documented decisions"},
+    {"attribute": "Compatibility", "approach": "ForgeMind adapter preserves all legacy formats, CLI preserved"}
+  ],
+  "adrs": [
+    {"id": "ADR-001", "title": "Desktop Framework: Electron + React + TypeScript + Vite", "status": "accepted"},
+    {"id": "ADR-002", "title": "Local Backend: Python + FastAPI-compatible + Uvicorn", "status": "accepted"},
+    {"id": "ADR-003", "title": "Desktop-Backend Communication: Authenticated loopback", "status": "accepted"},
+    {"id": "ADR-004", "title": "Local Database: SQLite with versioned migrations", "status": "accepted"},
+    {"id": "ADR-005", "title": "Model Runtime: Provider-neutral adapter interface", "status": "accepted"},
+    {"id": "ADR-006", "title": "Agent Orchestration: Sovereign Core as decomposed services", "status": "accepted"},
+    {"id": "ADR-007", "title": "Tool Sandbox: Per-permission-class isolated workers", "status": "accepted"},
+    {"id": "ADR-008", "title": "Memory and RAG: Local-first, replaceable vector adapter", "status": "accepted"},
+    {"id": "ADR-009", "title": "Secrets: OS credential manager, never in renderer", "status": "accepted"},
+    {"id": "ADR-010", "title": "Plugins and MCP: Capability manifests, controlled optional", "status": "accepted"},
+    {"id": "ADR-011", "title": "Legacy Integration: ForgeMind behind compatibility adapter", "status": "accepted"},
+    {"id": "ADR-012", "title": "Network Policy: Loopback-only backend, local-only mode", "status": "accepted"}
+  ],
+  "risks": [
+    {"id": "ARCH-RISK-001", "category": "electron_security", "severity": "high", "owner_phase": 3},
+    {"id": "ARCH-RISK-002", "category": "renderer_compromise", "severity": "high", "owner_phase": 3},
+    {"id": "ARCH-RISK-003", "category": "backend_exposure", "severity": "critical", "owner_phase": 4},
+    {"id": "ARCH-RISK-004", "category": "token_leakage", "severity": "critical", "owner_phase": 4},
+    {"id": "ARCH-RISK-007", "category": "terminal_injection", "severity": "critical", "owner_phase": 7},
+    {"id": "ARCH-RISK-011", "category": "checkpoint_deserialization", "severity": "high", "owner_phase": 14},
+    {"id": "ARCH-RISK-023", "category": "prompt_injection", "severity": "high", "owner_phase": 9},
+    {"id": "ARCH-RISK-025", "category": "high_risk_domain_autonomy", "severity": "critical", "owner_phase": 12}
+  ],
+  "requirements_mapping_summary": {
+    "total_p0_requirements": 126,
+    "requirements_with_architecture_owner": 126,
+    "orphaned_requirements": 0,
+    "coverage": "complete"
+  },
+  "open_questions": [
+    {"id": "OQ-001", "question": "Final Electron major version to target at Phase 3 start", "resolution_phase": 3},
+    {"id": "OQ-002", "question": "Specific llama.cpp wrapper library (llama-cpp-python or other)", "resolution_phase": 5},
+    {"id": "OQ-003", "question": "Vector index implementation: in-house SQLite extension, ChromaDB, or FAISS", "resolution_phase": 8},
+    {"id": "OQ-004", "question": "Embedding model selection for local-first retrieval", "resolution_phase": 8},
+    {"id": "OQ-005", "question": "Reranker implementation: local model or heuristic", "resolution_phase": 8},
+    {"id": "OQ-006", "question": "State management library for renderer: Redux, Zustand, Jotai, or other", "resolution_phase": 3},
+    {"id": "OQ-007", "question": "Migration between SQLite files if user has existing data from alpha", "resolution_phase": 4},
+    {"id": "OQ-008", "question": "Container isolation for terminal: feasibility on all three platforms without Docker requirement", "resolution_phase": 9},
+    {"id": "OQ-009", "question": "Auto-update mechanism: Squirrel, electron-updater, or Sparkle per platform", "resolution_phase": 18},
+    {"id": "OQ-010", "question": "Plugin signing strategy for v1.0", "resolution_phase": 13}
+  ],
+  "step_5_scope": {
+    "documentation_only": true,
+    "source_code_modified": false,
+    "tests_modified": false,
+    "configuration_modified": false,
+    "dependencies_modified": false,
+    "model_artifacts_modified": false,
+    "data_modified": false,
+    "ui_modified": false,
+    "network_calls_performed": false,
+    "archive_created": false,
+    "architecture_implemented": false,
+    "migration_started": false,
+    "monorepo_created": false,
+    "desktop_created": false,
+    "backend_created": false,
+    "database_created": false
+  }
+}

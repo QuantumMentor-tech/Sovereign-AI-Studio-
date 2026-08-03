@@ -64,7 +64,9 @@ state before migration work began.
 | Phase 1 Step 1 — ForgeMind repository audit | Complete |
 | Phase 1 Step 2 — Legacy baseline freeze and version tag | Complete |
 | Phase 1 Step 3 — Sovereign AI Studio vision rebaseline | Complete |
-| Phase 1 Step 4 — Product scope and success criteria | Not started |
+| Phase 1 Step 4 — Product scope and success criteria | Complete |
+| Phase 1 Step 5 — Master system architecture blueprint | Complete |
+| Phase 1 Step 6 — Migration roadmap and compatibility contract | Not started |
 | Sovereign AI Studio application implementation | **Not started** |
 | Desktop UI | **Not started** |
 | Agent framework | **Not started** |
@@ -128,3 +130,20 @@ repository structure, service boundaries, database architecture, model runtime, 
 IPC contracts, deployment topology, and detailed security boundaries.
 
 Phase 1 Step 4 is complete. Phase 1 Step 5 has not been started.
+
+**Phase 1, Step 6: Migration Roadmap and Compatibility Contract**
+
+Step 6 will define how ForgeMind Studio will be migrated into the Sovereign monorepo structure,
+including adapter strategy, source relocation order, CLI compatibility implementation, schema
+migration sequence, and rollback procedures.
+
+Phase 1 Step 5 is complete. Phase 1 Step 6 has not been started.
+
+## 5. Architecture Documents
+
+See [`architecture/README.md`](architecture/README.md) for the complete architecture index.
+
+Key documents:
+- [`architecture/MASTER_SYSTEM_ARCHITECTURE.md`](architecture/MASTER_SYSTEM_ARCHITECTURE.md)
+- [`architecture/adr/`](architecture/adr/) — 12 Architecture Decision Records
+- [`architecture/ARCHITECTURE_MANIFEST.json`](architecture/ARCHITECTURE_MANIFEST.json)

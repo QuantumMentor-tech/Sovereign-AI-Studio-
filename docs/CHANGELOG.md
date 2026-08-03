@@ -6,6 +6,19 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Master Architecture
+
+- Defined the desktop (Electron + React + TypeScript + Vite), backend (Python + FastAPI-compatible),
+  model runtime adapter, provider gateway, Sovereign Core orchestration, agent manifests, tool
+  sandbox, memory and RAG, storage, security, plugin/MCP, Model Lab integration, cross-platform,
+  and packaging architecture for Phase 1 Step 5.
+- Added 12 Architecture Decision Records (ADR-001 through ADR-012).
+- Added architecture diagrams, trust boundaries, component ownership, risk register (25 risks),
+  requirements mapping (126 P0 requirements), and a machine-readable architecture manifest.
+- Confirmed 18 new architecture decisions (SOV-DEC-033 through SOV-DEC-050).
+- Confirmed that no application code, desktop UI, backend service, database, agent, provider,
+  model runtime, tool, memory store, migration, package, or installer was implemented.
+
 ### Sovereign AI Studio Product Scope
 
 - Defined target users (seven personas), jobs to be done (18 jobs), and primary workflows
