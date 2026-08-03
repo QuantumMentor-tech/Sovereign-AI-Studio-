@@ -7,9 +7,9 @@
     "legacy_foundation": "ForgeMind Studio",
     "research_engine": "NanoText-Core",
     "current_phase": 2,
-    "current_step": 9,
-    "next_step": 10,
-    "next_step_name": "Configuration and Environment Management"
+    "current_step": 10,
+    "next_step": 11,
+    "next_step_name": "Dependency and Version Management Strategy"
   },
   "scope_status": {
     "vision_approved": true,
@@ -321,8 +321,8 @@
     {"domain": "Government and public services", "mode": "advisory_only", "autonomous_forbidden": true, "human_review_required": true}
   ],
   "requirements_summary": {
-    "total": 166,
-    "p0": 166,
+    "total": 190,
+    "p0": 190,
     "p1": 0,
     "p2": 0,
     "deferred": 0,
@@ -330,7 +330,7 @@
     "restricted": 0,
     "duplicate_ids": 0,
     "orphaned_requirements": 0,
-    "note": "20 AI agent governance requirements (SOV-AGI-001 through SOV-AGI-020) added in Phase 2 Step 9. 20 engineering standards requirements (SOV-ENG-001 through SOV-ENG-020) added in Phase 2 Step 8."
+    "note": "24 configuration management requirements (SOV-CFG-001 through SOV-CFG-024) added in Phase 2 Step 10."
   },
   "open_questions": [
     {"id": "OQ-001", "question": "Confirmed desktop application framework (Electron, Tauri, or other)", "resolution_step": 5},

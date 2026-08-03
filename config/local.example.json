@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "profile": "local-override-example",
+  "_comment": "This is an EXAMPLE of a machine-local configuration override. Copy to config/local.json (ignored by Git) only when bootstrap documentation instructs you to do so. This file must never contain secrets, real credentials, or personal absolute paths.",
+  "paths": {
+    "_comment": "Set these to absolute paths on your local machine. Leave as null to use platform defaults. These values must NOT be committed.",
+    "data_dir": null,
+    "cache_dir": null,
+    "log_dir": null,
+    "temp_dir": null
+  },
+  "logging": {
+    "_comment": "Override the log level for local development. Supported: DEBUG | INFO | WARNING | ERROR | CRITICAL",
+    "level": null
+  },
+  "testing": {
+    "_comment": "Set test_temp_root to an absolute path on your machine for isolated test runs.",
+    "test_temp_root": null
+  }
+}

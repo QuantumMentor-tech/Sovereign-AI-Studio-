@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "profile": "production",
+  "runtime": {
+    "local_only": true,
+    "network_enabled": false,
+    "telemetry_enabled": false,
+    "auto_download_models": false,
+    "auto_apply_migrations": false
+  },
+  "backend": {
+    "host": "127.0.0.1",
+    "port": 0,
+    "public_binding_allowed": false
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json",
+    "debug_tracebacks": false,
+    "include_sensitive_content": false
+  },
+  "paths": {
+    "data_dir": null,
+    "cache_dir": null,
+    "log_dir": null,
+    "temp_dir": null
+  },
+  "features": {
+    "external_providers_enabled": false,
+    "plugins_enabled": false,
+    "mcp_enabled": false,
+    "unsigned_plugins_allowed": false
+  },
+  "testing": {
+    "use_test_doubles": false,
+    "isolated_temp_storage": false,
+    "external_network_allowed": false
+  }
+}

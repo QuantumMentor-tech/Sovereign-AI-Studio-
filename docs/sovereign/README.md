@@ -71,7 +71,8 @@ state before migration work began.
 | Phase 2 Step 7 — Monorepo directory skeleton | Complete |
 | Phase 2 Step 8 — Coding standards and architecture conventions | **Complete** |
 | Phase 2 Step 9 — AI agent instruction files | **Complete** |
-| Phase 2 Step 10 — Configuration and environment management | Not started |
+| Phase 2 Step 10 — Configuration and environment management | **Complete** |
+| Phase 2 Step 11 — Dependency and version management | Not started |
 | Sovereign AI Studio application implementation | **Not started** |
 | Desktop UI | **Not started** |
 | Agent framework | **Not started** |
@@ -128,12 +129,12 @@ When a question arises about the Sovereign AI Studio direction, consult sources 
 
 ## 6. Next Planned Step
 
-**Phase 2, Step 10: Configuration and Environment Management**
+**Phase 2, Step 11: Dependency and Version Management Strategy**
 
-Step 10 will establish the development environment configuration, workspace tooling,
-and dependency management foundations required before source implementation begins.
+Step 11 will define dependency declarations, version constraints, lockfile strategy,
+and package-manager selection for Python and TypeScript/Node.
 
-Phase 2 Step 9 is complete. Phase 2 Step 10 has not been started.
+Phase 2 Step 10 is complete. Phase 2 Step 11 has not been started.
 
 ## 6. Migration Documents
 

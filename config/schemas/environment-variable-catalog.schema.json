@@ -1,0 +1,50 @@
+{
+  "schema_meta": "json-schema-draft-2020-12",
+  "id": "sovereign-ai-studio/environment-variable-catalog.schema",
+  "title": "Sovereign AI Studio Environment Variable Catalog",
+  "description": "Schema for config/environment-variables.json. Note: JSON Schema cannot enforce unique variable names by value — uniqueness must be verified by a separate validation procedure.",
+  "type": "object",
+  "required": ["schema_version", "prefix", "variables"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "prefix":         { "type": "string", "const": "SOVEREIGN_" },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "description", "default", "secret", "required", "environments", "security_critical", "implemented"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^SOVEREIGN_[A-Z][A-Z0-9_]*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["boolean", "string", "integer", "path", "enum", "port", "host"]
+          },
+          "description": { "type": "string", "minLength": 1 },
+          "default": {},
+          "allowed_values": { "type": "array" },
+          "secret": {
+            "type": "boolean",
+            "const": false,
+            "description": "Catalog variables must not be secret."
+          },
+          "required": { "type": "boolean" },
+          "environments": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["development", "test", "production", "all"] }
+          },
+          "security_critical": { "type": "boolean" },
+          "implemented": {
+            "type": "boolean",
+            "const": false,
+            "description": "Must be false at Step 10 — no runtime loader exists."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_meta": "json-schema-draft-2020-12",
+  "id": "sovereign-ai-studio/runtime-config.schema",
+  "title": "Sovereign AI Studio Runtime Configuration Profile",
+  "description": "Schema for Sovereign AI Studio tracked configuration profiles. Enforces structure and safe-default constraints. Unknown top-level and nested keys are rejected (additionalProperties: false).",
+  "type": "object",
+  "required": ["schema_version", "profile", "runtime", "backend", "logging", "paths", "features", "testing"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["development", "test", "production", "local-override-example"],
+      "description": "Must match the filename and SOVEREIGN_CONFIG_PROFILE value."
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["local_only", "network_enabled", "telemetry_enabled", "auto_download_models", "auto_apply_migrations"],
+      "additionalProperties": false,
+      "properties": {
+        "local_only":             { "type": "boolean", "const": true  },
+        "network_enabled":        { "type": "boolean", "const": false },
+        "telemetry_enabled":      { "type": "boolean", "const": false },
+        "auto_download_models":   { "type": "boolean", "const": false },
+        "auto_apply_migrations":  { "type": "boolean", "const": false }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "required": ["host", "port", "public_binding_allowed"],
+      "additionalProperties": false,
+      "properties": {
+        "host":                   { "type": "string",  "const": "127.0.0.1" },
+        "port":                   { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "public_binding_allowed": { "type": "boolean", "const": false }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "required": ["level", "format", "debug_tracebacks", "include_sensitive_content"],
+      "additionalProperties": false,
+      "properties": {
+        "level":                    { "type": "string",  "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] },
+        "format":                   { "type": "string",  "enum": ["json", "text"] },
+        "debug_tracebacks":         { "type": "boolean" },
+        "include_sensitive_content":{ "type": "boolean", "const": false }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "required": ["data_dir", "cache_dir", "log_dir", "temp_dir"],
+      "additionalProperties": false,
+      "properties": {
+        "data_dir":  { "type": ["string", "null"] },
+        "cache_dir": { "type": ["string", "null"] },
+        "log_dir":   { "type": ["string", "null"] },
+        "temp_dir":  { "type": ["string", "null"] }
+      }
+    },
+    "features": {
+      "type": "object",
+      "required": ["external_providers_enabled", "plugins_enabled", "mcp_enabled", "unsigned_plugins_allowed"],
+      "additionalProperties": false,
+      "properties": {
+        "external_providers_enabled": { "type": "boolean", "const": false },
+        "plugins_enabled":            { "type": "boolean", "const": false },
+        "mcp_enabled":                { "type": "boolean", "const": false },
+        "unsigned_plugins_allowed":   { "type": "boolean", "const": false }
+      }
+    },
+    "testing": {
+      "type": "object",
+      "required": ["use_test_doubles", "isolated_temp_storage", "external_network_allowed"],
+      "additionalProperties": false,
+      "properties": {
+        "use_test_doubles":        { "type": "boolean" },
+        "isolated_temp_storage":   { "type": "boolean" },
+        "external_network_allowed":{ "type": "boolean", "const": false }
+      }
+    }
+  }
+}

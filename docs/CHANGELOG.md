@@ -6,6 +6,23 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Configuration and Environment Management
+
+- Added safe development, test, and production configuration profiles (`config/profiles/`).
+- Added non-secret environment templates (`.env.example`, `.env.test.example`).
+- Added versioned environment-variable catalog (`config/environment-variables.json`) with 20 `SOVEREIGN_*` variables.
+- Added JSON schemas: `runtime-config.schema.json` and `environment-variable-catalog.schema.json`.
+- Added local override example (`config/local.example.json`).
+- Defined configuration precedence (6-level hierarchy), security invariants, and forbidden overrides.
+- Defined cross-platform path behavior, validation rules, error codes, and safe defaults.
+- Defined secrets policy: forbidden locations, future OS credential manager storage, renderer isolation.
+- Updated `.gitignore` to protect real environment files, local overrides, and Sovereign runtime state,
+  while keeping `.env.example` and `.env.test.example` trackable.
+- Updated `AGENTS.md` with configuration safety rules.
+- Confirmed 20 new decisions (SOV-DEC-119 through SOV-DEC-138).
+- Confirmed that no runtime configuration loader, dependency, package manager, desktop code,
+  backend code, database, provider integration, credential store, or real secret was added.
+
 ### Sovereign AI Studio AI Agent Instructions
 
 - Added the authoritative root `AGENTS.md` repository instructions — universal AI coding agent governance.

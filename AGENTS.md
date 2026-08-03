@@ -336,4 +336,24 @@ An agent **must stop immediately** when:
 
 ---
 
+## 16. Configuration Safety Rules (Phase 2 Step 10+)
+
+All AI coding agents must follow these configuration rules:
+
+- **Never commit a real `.env` file.** Real environment files are ignored by `.gitignore` and must never be staged.
+- **Never commit API keys, tokens, passwords, or credentials** in any file — documentation, configuration, tests, or source code.
+- **Read `config/environment-variables.json`** before adding new environment variables.
+- **Use the `SOVEREIGN_` prefix** for all Sovereign-owned environment variables.
+- **Update schemas and documentation** when adding new configuration keys or variables.
+- **Preserve configuration precedence** as documented in `CONFIGURATION_PRECEDENCE_AND_OVERRIDES.md`.
+- **Preserve local-only safe defaults** — `local_only: true`, `network_enabled: false`, `telemetry_enabled: false`.
+- **Do not add machine-specific absolute paths** to any tracked configuration file.
+- **Do not log or expose secret values** in any log message, test output, or diagnostic export.
+- **Obtain project-owner approval** before changing any security-critical default.
+- **Do not modify ForgeMind configuration files** (`config/data_config.json`, `config/model_config.json`, etc.) without explicit migration approval.
+
+Reference: [`docs/sovereign/engineering/CONFIGURATION_AND_ENVIRONMENT_MANAGEMENT.md`](docs/sovereign/engineering/CONFIGURATION_AND_ENVIRONMENT_MANAGEMENT.md)
+
+---
+
 *For detailed operating manuals, role protocols, templates, and the agent-instructions manifest, see [`docs/sovereign/engineering/ai-agents/`](docs/sovereign/engineering/ai-agents/)*

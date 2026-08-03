@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "legacy_project": "ForgeMind Studio",
+    "research_engine": "NanoText-Core",
+    "current_phase": 2,
+    "current_step": 10,
+    "next_step": 11,
+    "next_step_name": "Dependency and Version Management Strategy"
+  },
+  "configuration_status": {
+    "configuration_contract_defined": true,
+    "environment_templates_created": true,
+    "tracked_profiles_created": true,
+    "schemas_created": true,
+    "local_override_example_created": true,
+    "git_ignore_protection_added": true,
+    "runtime_loader_implemented": false,
+    "desktop_loader_implemented": false,
+    "backend_loader_implemented": false,
+    "secret_store_implemented": false
+  },
+  "environment_names": [
+    {
+      "name": "development",
+      "purpose": "Local engineering, debugging, and manual verification",
+      "profile_file": "config/profiles/development.json"
+    },
+    {
+      "name": "test",
+      "purpose": "Automated tests with isolation and test doubles",
+      "profile_file": "config/profiles/test.json"
+    },
+    {
+      "name": "production",
+      "purpose": "Packaged application safe defaults",
+      "profile_file": "config/profiles/production.json"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "development",
+      "file": "config/profiles/development.json",
+      "schema": "config/schemas/runtime-config.schema.json",
+      "schema_version": "1.0",
+      "tracked": true,
+      "contains_secrets": false
+    },
+    {
+      "name": "test",
+      "file": "config/profiles/test.json",
+      "schema": "config/schemas/runtime-config.schema.json",
+      "schema_version": "1.0",
+      "tracked": true,
+      "contains_secrets": false
+    },
+    {
+      "name": "production",
+      "file": "config/profiles/production.json",
+      "schema": "config/schemas/runtime-config.schema.json",
+      "schema_version": "1.0",
+      "tracked": true,
+      "contains_secrets": false
+    }
+  ],
+  "environment_catalog": {
+    "file": "config/environment-variables.json",
+    "schema": "config/schemas/environment-variable-catalog.schema.json",
+    "prefix": "SOVEREIGN_",
+    "total_variables": 20,
+    "secret_variables": 0,
+    "security_critical_variables": 7,
+    "implemented_at_runtime": 0
+  },
+  "precedence": [
+    {"priority": 1, "source": "Built-in immutable defaults"},
+    {"priority": 2, "source": "Tracked environment profile (config/profiles/<env>.json)"},
+    {"priority": 3, "source": "Machine-local override (config/local.json — ignored by Git)"},
+    {"priority": 4, "source": "Environment variables (SOVEREIGN_*)"},
+    {"priority": 5, "source": "Approved command-line flags"},
+    {"priority": 6, "source": "Ephemeral session overrides"}
+  ],
+  "security_invariants": [
+    {"setting": "runtime.local_only", "required_value": true, "cannot_be_weakened_by": "env vars or overrides"},
+    {"setting": "backend.host", "required_value": "127.0.0.1", "cannot_be_weakened_by": "any source in tracked profiles"},
+    {"setting": "backend.public_binding_allowed", "required_value": false, "cannot_be_weakened_by": "any source"},
+    {"setting": "logging.include_sensitive_content", "required_value": false, "cannot_be_weakened_by": "any source"},
+    {"setting": "features.unsigned_plugins_allowed", "required_value": false, "cannot_be_weakened_by": "any source"},
+    {"setting": "runtime.network_enabled", "required_value": false, "cannot_be_weakened_by": "lower-precedence overrides", "note": "User may explicitly enable via application settings panel"},
+    {"setting": "runtime.telemetry_enabled", "required_value": false, "cannot_be_weakened_by": "lower-precedence overrides", "note": "User may explicitly opt in via application settings"}
+  ],
+  "secret_policy": {
+    "forbidden_locations": [
+      "tracked JSON profiles",
+      ".env.example",
+      ".env.test.example",
+      "engineering documentation",
+      "test fixtures",
+      "log files",
+      "completion reports",
+      "review reports",
+      "git history",
+      "renderer-accessible configuration",
+      "sqlite configuration tables"
+    ],
+    "future_storage": ["OS credential manager (Windows Credential Manager, macOS Keychain, Linux Secret Service)"],
+    "development_injection": ["process environment", "ignored .env file", "OS credential store"],
+    "renderer_isolation": true,
+    "log_redaction_required": true,
+    "implementation_status": "not_implemented"
+  },
+  "tracked_files": [
+    ".env.example",
+    ".env.test.example",
+    "config/README.md",
+    "config/environment-variables.json",
+    "config/local.example.json",
+    "config/profiles/README.md",
+    "config/profiles/development.json",
+    "config/profiles/test.json",
+    "config/profiles/production.json",
+    "config/schemas/README.md",
+    "config/schemas/runtime-config.schema.json",
+    "config/schemas/environment-variable-catalog.schema.json",
+    "docs/sovereign/engineering/CONFIGURATION_AND_ENVIRONMENT_MANAGEMENT.md",
+    "docs/sovereign/engineering/CONFIGURATION_PRECEDENCE_AND_OVERRIDES.md",
+    "docs/sovereign/engineering/SECRETS_AND_CREDENTIALS_POLICY.md",
+    "docs/sovereign/engineering/CONFIGURATION_VALIDATION_AND_ERROR_POLICY.md",
+    "docs/sovereign/engineering/CONFIGURATION_MANIFEST.json"
+  ],
+  "ignored_local_files": [
+    ".env",
+    ".env.local",
+    ".env.development",
+    ".env.production",
+    ".env.test",
+    ".env.*.local",
+    "config/local.json",
+    "config/*.local.json",
+    "config/overrides/",
+    ".sovereign/"
+  ],
+  "validation": {
+    "forgemind_tests_must_pass_baseline": true,
+    "forgemind_source_unchanged": true,
+    "no_new_dependencies_added": true,
+    "no_runtime_loader_created": true,
+    "no_real_secrets_added": true,
+    "no_personal_paths_added": true,
+    "no_real_env_file_created": true,
+    "all_json_files_valid": true,
+    "all_profile_safety_checks_pass": true,
+    "gitignore_protections_verified": true
+  },
+  "open_questions": [
+    {"id": "CFG-OQ-001", "question": "Platform-specific default path conventions for data_dir, cache_dir, log_dir on Windows, macOS, and Linux", "resolution_phase": 3},
+    {"id": "CFG-OQ-002", "question": "Encrypted local credential fallback design for environments without an OS credential manager", "resolution_phase": 4},
+    {"id": "CFG-OQ-003", "question": "Feature flag mechanism for runtime feature enablement (env variable vs database record vs config file)", "resolution_phase": 4},
+    {"id": "CFG-OQ-004", "question": "Schema validation library selection for runtime profile validation (Python: pydantic or jsonschema; TypeScript: zod or ajv)", "resolution_phase": 3},
+    {"id": "CFG-OQ-005", "question": "Configuration diagnostic command integration: CLI subcommand vs. desktop settings panel vs. both", "resolution_phase": 4}
+  ],
+  "step_10_scope": {
+    "configuration_files_created": true,
+    "documentation_created": true,
+    "source_code_modified": false,
+    "existing_tests_modified": false,
+    "dependencies_modified": false,
+    "package_manager_configured": false,
+    "runtime_loader_created": false,
+    "real_env_file_created": false,
+    "real_secrets_added": false,
+    "legacy_configuration_modified": false,
+    "legacy_source_moved": false,
+    "imports_modified": false,
+    "ui_modified": false,
+    "backend_modified": false,
+    "database_created": false,
+    "network_calls_performed": false
+  }
+}

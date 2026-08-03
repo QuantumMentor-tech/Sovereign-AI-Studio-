@@ -40,6 +40,15 @@ logs/*
 .env
 .env.*
 
+# Sovereign local configuration, environment files, and private runtime state
+# IMPORTANT: Do NOT ignore .env.example or .env.test.example (they are tracked safe templates)
+!.env.example
+!.env.test.example
+config/local.json
+config/*.local.json
+config/overrides/
+.sovereign/
+
 # Egg / dist build artifacts
 *.egg-info/
 dist/

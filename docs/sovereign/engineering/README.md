@@ -1,9 +1,9 @@
 # Sovereign AI Studio Engineering Documentation
 
 > **Directory type:** Engineering foundation and repository governance
-> **Status:** Phase 2 Step 9 — AI agent instruction system defined
-> **Current Step:** Phase 2, Step 9: AI Agent Instruction Files
-> **Next Step:** Phase 2, Step 10: Configuration and Environment Management
+> **Status:** Phase 2 Step 10 — Configuration and environment contracts defined
+> **Current Step:** Phase 2, Step 10: Configuration and Environment Management
+> **Next Step:** Phase 2, Step 11: Dependency and Version Management Strategy
 
 ---
 
@@ -24,6 +24,7 @@ These documents govern all Phase 2 and later implementation work.
 | Monorepo directory skeleton | Complete (Phase 2 Step 7) |
 | Coding standards | Complete (Phase 2 Step 8) |
 | AI agent instruction system | Complete (Phase 2 Step 9) |
+| Configuration and environment contracts | Complete (Phase 2 Step 10) |
 | Workspace manager configured | Not started |
 | Package manager configured | Not started |
 | TypeScript build tooling | Not started |
@@ -101,11 +102,31 @@ These documents govern all Phase 2 and later implementation work.
 
 ---
 
+## 4.3 Configuration and Environment Management (Phase 2 Step 10)
+
+| Document | Contents |
+|---|---|
+| [`config/README.md`](../../../config/README.md) | Configuration directory index |
+| [`config/environment-variables.json`](../../../config/environment-variables.json) | Authoritative environment-variable catalog |
+| [`config/local.example.json`](../../../config/local.example.json) | Safe local override example |
+| [`config/profiles/development.json`](../../../config/profiles/development.json) | Development environment profile |
+| [`config/profiles/test.json`](../../../config/profiles/test.json) | Test environment profile |
+| [`config/profiles/production.json`](../../../config/profiles/production.json) | Production environment profile |
+| [`config/schemas/runtime-config.schema.json`](../../../config/schemas/runtime-config.schema.json) | JSON schema for tracked profiles |
+| [`config/schemas/environment-variable-catalog.schema.json`](../../../config/schemas/environment-variable-catalog.schema.json) | JSON schema for variable catalog |
+| [`CONFIGURATION_AND_ENVIRONMENT_MANAGEMENT.md`](CONFIGURATION_AND_ENVIRONMENT_MANAGEMENT.md) | Full configuration strategy |
+| [`CONFIGURATION_PRECEDENCE_AND_OVERRIDES.md`](CONFIGURATION_PRECEDENCE_AND_OVERRIDES.md) | Precedence rules and security invariants |
+| [`SECRETS_AND_CREDENTIALS_POLICY.md`](SECRETS_AND_CREDENTIALS_POLICY.md) | Secrets classification and storage policy |
+| [`CONFIGURATION_VALIDATION_AND_ERROR_POLICY.md`](CONFIGURATION_VALIDATION_AND_ERROR_POLICY.md) | Validation rules and error contracts |
+| [`CONFIGURATION_MANIFEST.json`](CONFIGURATION_MANIFEST.json) | Machine-readable configuration manifest |
+
+---
+
 ## 5. Next Planned Step
 
-**Phase 2, Step 10: Configuration and Environment Management**
+**Phase 2, Step 11: Dependency and Version Management Strategy**
 
-Step 10 will establish the development environment configuration, workspace tooling,
-and dependency management foundations required before source implementation begins.
+Step 11 will define dependency declarations, version constraints, lockfile strategy,
+and package-manager selection for Python and TypeScript/Node.
 
-Phase 2 Step 9 is complete. Phase 2 Step 10 has not been started.
+Phase 2 Step 10 is complete. Phase 2 Step 11 has not been started.

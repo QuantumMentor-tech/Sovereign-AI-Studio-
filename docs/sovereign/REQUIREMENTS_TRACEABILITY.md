@@ -198,6 +198,37 @@ CMP Compatibility
 
 ---
 
+## Phase 2 Step 10 — Configuration and Environment Management Requirements
+
+| Req ID | Requirement | Priority | Stage | Owner Phase | Owner Step | Verification | Status | Risk |
+|---|---|---|---|---|---|---|---|---|
+| SOV-CFG-001 | Supported environment names are development, test, and production | P0 | All | 2 | 10 | Profile file existence | Defined | Low |
+| SOV-CFG-002 | All Sovereign environment variables must use the SOVEREIGN_ prefix | P0 | All | 2 | 10 | Catalog prefix validation | Defined | Medium |
+| SOV-CFG-003 | Tracked configuration profiles must validate against runtime-config.schema.json | P0 | All | 2 | 10 | Schema validation | Defined | Medium |
+| SOV-CFG-004 | local_only must default to true in all tracked profiles | P0 | All | 2 | 10 | Profile safety check | Defined | Critical |
+| SOV-CFG-005 | network_enabled must default to false in all tracked profiles | P0 | All | 2 | 10 | Profile safety check | Defined | Critical |
+| SOV-CFG-006 | telemetry_enabled must default to false in all tracked profiles | P0 | All | 2 | 10 | Profile safety check | Defined | Critical |
+| SOV-CFG-007 | Backend host must default to 127.0.0.1 in all tracked profiles | P0 | All | 2 | 10 | Profile safety check | Defined | Critical |
+| SOV-CFG-008 | Backend port must default to 0 (ephemeral) in all tracked profiles | P0 | All | 2 | 10 | Profile safety check | Defined | Medium |
+| SOV-CFG-009 | auto_download_models must default to false in all tracked profiles | P0 | All | 2 | 10 | Profile safety check | Defined | High |
+| SOV-CFG-010 | auto_apply_migrations must default to false in all tracked profiles | P0 | All | 2 | 10 | Profile safety check | Defined | High |
+| SOV-CFG-011 | unsigned_plugins_allowed must default to false in all tracked profiles | P0 | All | 2 | 10 | Profile safety check | Defined | Critical |
+| SOV-CFG-012 | Real .env files must not be tracked in Git | P0 | All | 2 | 10 | .gitignore validation | Defined | Critical |
+| SOV-CFG-013 | .env.example must not contain provider API keys or credentials | P0 | All | 2 | 10 | Secret scan | Defined | Critical |
+| SOV-CFG-014 | config/local.json must be ignored by Git | P0 | All | 2 | 10 | .gitignore validation | Defined | High |
+| SOV-CFG-015 | Secrets must not appear in tracked configuration, documentation, or tests | P0 | All | 2 | 10 | Secret scan + review | Defined | Critical |
+| SOV-CFG-016 | Configuration validation must run before starting dependent services | P0 | Alpha | 3 | 15 | Startup validation test | Planned | High |
+| SOV-CFG-017 | Unknown configuration keys must be rejected or warned | P0 | Alpha | 3 | 15 | Validation test | Planned | Medium |
+| SOV-CFG-018 | Invalid explicit values must fail with an error, not silently fall back | P0 | Alpha | 3 | 15 | Validation test | Planned | High |
+| SOV-CFG-019 | Configuration error messages must include source, key, and remediation | P0 | Alpha | 3 | 15 | Error message review | Planned | Medium |
+| SOV-CFG-020 | Cross-platform path handling must use runtime platform utilities | P0 | Alpha | 3 | 15 | Cross-platform test | Planned | High |
+| SOV-CFG-021 | Test profile must use test doubles and isolated temp storage | P0 | All | 2 | 10 | Profile safety check | Defined | High |
+| SOV-CFG-022 | Production debug tracebacks must be disabled (false) | P0 | All | 2 | 10 | Profile safety check | Defined | Medium |
+| SOV-CFG-023 | Renderer process must never receive secret values | P0 | Alpha | 3 | 15 | Security architecture review | Planned | Critical |
+| SOV-CFG-024 | Security invariants must not be weakened through any override source | P0 | All | 2 | 10 | Security invariant test | Planned | Critical |
+
+---
+
 ## Requirement Summary
 
 | Category | P0 Count | P1 Count | P2 Count | Deferred | Research | Restricted | Total |
@@ -221,7 +252,8 @@ CMP Compatibility
 | CMP (Compatibility) | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
 | ENG (Engineering Standards) | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
 | AGI (AI Agent Governance) | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
-| **Total** | **166** | **0** | **0** | **0** | **0** | **0** | **166** |
+| CFG (Configuration Management) | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| **Total** | **190** | **0** | **0** | **0** | **0** | **0** | **190** |
 
 > **Note:** 20 AI agent governance requirements (SOV-AGI-001 through SOV-AGI-020) added in Phase 2 Step 9.
 

@@ -1624,3 +1624,263 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **Phase 2 Step 9 creates AI agent instructions but does not configure an AI coding platform.** No coding-agent service, Git hook, CI workflow, or automated enforcement mechanism was configured. Instructions are enforced through human review and agent protocol compliance. |
 | **Source** | Phase 2 Step 9 |
 | **Revisit condition** | This decision is historical — it records what Step 9 did. It cannot be retroactively changed. |
+
+---
+
+### SOV-DEC-119
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-119 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **All Sovereign-owned environment variables use the `SOVEREIGN_` prefix.** No Sovereign variable may be defined without this prefix. Provider SDK variables are isolated separately. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — the prefix is a permanent namespace convention. |
+
+---
+
+### SOV-DEC-120
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-120 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Supported environment profiles are `development`, `test`, and `production`.** No staging or CI profile is created in Step 10. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | New profiles may be proposed in later phases with project-owner approval. |
+
+---
+
+### SOV-DEC-121
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-121 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`local_only` defaults to `true`.** This is a security invariant that cannot be weakened through environment variables or local overrides. User may explicitly opt in through the application settings panel. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — local-only default is a permanent privacy requirement. |
+
+---
+
+### SOV-DEC-122
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-122 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`network_enabled` defaults to `false`.** External provider calls, model downloads, and outbound transfers are blocked until the user explicitly enables network access. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — network-disabled default is a permanent privacy requirement. |
+
+---
+
+### SOV-DEC-123
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-123 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`telemetry_enabled` defaults to `false`.** No telemetry collection in any configuration without explicit user opt-in. No telemetry infrastructure exists at Step 10. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — no-telemetry default is a permanent privacy principle. |
+
+---
+
+### SOV-DEC-124
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-124 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Backend binding defaults to `127.0.0.1` (loopback only).** Public binding (`0.0.0.0` or `::`) is a security invariant — never permitted in tracked profiles. Changing this requires a separately approved architecture decision. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never for the loopback default. See ADR-012. |
+
+---
+
+### SOV-DEC-125
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-125 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Backend port defaults to `0` (ephemeral).** The OS assigns the port at runtime. Fixed ports may be used in development only when explicitly configured. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | A specific fixed port may be adopted in later phases if justified. |
+
+---
+
+### SOV-DEC-126
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-126 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`auto_download_models` defaults to `false`.** Automatic model downloads require explicit user approval and `network_enabled: true`. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — automatic model downloads without approval are prohibited. |
+
+---
+
+### SOV-DEC-127
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-127 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`auto_apply_migrations` defaults to `false`.** Automatic destructive database migrations require explicit user approval. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — autonomous destructive actions are permanently prohibited. |
+
+---
+
+### SOV-DEC-128
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-128 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`unsigned_plugins_allowed` defaults to `false`.** Loading unsigned plugins is a security invariant that cannot be overridden through ordinary configuration. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — unsigned plugin loading is permanently disallowed in tracked profiles. |
+
+---
+
+### SOV-DEC-129
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-129 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Tracked profiles contain no secrets.** Secrets must never appear in any tracked configuration file, documentation, test, log, or Git history. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — this is a permanent security and privacy requirement. |
+
+---
+
+### SOV-DEC-130
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-130 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Real `.env` files remain local and ignored.** `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.test`, and `.env.*.local` are ignored by `.gitignore` and must never be committed. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — real environment files must never be tracked. |
+
+---
+
+### SOV-DEC-131
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-131 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`.env.example` and `.env.test.example` contain no provider credentials.** These tracked safe templates must never contain API keys, tokens, or passwords. Provider credential variable names will be defined when provider integrations are implemented. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — tracked example files must never contain secrets. |
+
+---
+
+### SOV-DEC-132
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-132 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Machine-local overrides use `config/local.json`, which is ignored by Git.** The tracked example is `config/local.example.json`. Real local overrides must not be committed. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Override file path may change in a later phase with documentation update. |
+
+---
+
+### SOV-DEC-133
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-133 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Configuration schemas reject unknown properties (`additionalProperties: false`).** Unknown keys in profiles are rejected, not silently ignored. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | May be relaxed to warning-only during early development if needed, with approval. |
+
+---
+
+### SOV-DEC-134
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-134 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Invalid explicit values fail rather than silently falling back.** When a user explicitly sets an environment variable to an invalid value, the runtime loader must report an error and abort. No silent default substitution. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never — silent fallback conceals misconfiguration. |
+
+---
+
+### SOV-DEC-135
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-135 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Security invariants cannot be weakened through any ordinary configuration override.** `local_only`, loopback binding, sensitive-content logging, and unsigned-plugin loading are permanent invariants. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | Never for these specific invariants. New invariants may be added; existing ones may not be removed without a formal architecture decision. |
+
+---
+
+### SOV-DEC-136
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-136 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Secrets use OS credential storage where available.** Windows Credential Manager, macOS Keychain, and Linux Secret Service are the target stores. An encrypted local fallback will be designed in a later phase. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | If a superior credential-management library emerges in later phases with project-owner approval. |
+
+---
+
+### SOV-DEC-137
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-137 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Runtime configuration loaders are deferred to later implementation phases.** Phase 3 (desktop), Phase 4 (backend). Step 10 defines contracts only. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | This decision is implementation-schedule-only. Loaders are confirmed as required for Phase 3 and Phase 4. |
+
+---
+
+### SOV-DEC-138
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-138 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Phase 2 Step 10 does not configure dependencies or bootstrap tooling.** This step creates configuration contracts only. Dependency management is Phase 2 Step 11. Bootstrap tooling is Phase 2 Step 12. |
+| **Source** | Phase 2 Step 10 |
+| **Revisit condition** | This decision is historical — it records what Step 10 did. |
