@@ -1,0 +1,47 @@
+{
+    "project_name": "ForgeMind Studio",
+    "engine_name": "NanoText-Core",
+
+    "batch_size": 8,
+    "gradient_accumulation_steps": 4,
+
+    "learning_rate": 0.0003,
+    "min_learning_rate": 0.00003,
+    "max_iters": 5000,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "warmup_iters": 200,
+    "lr_decay_iters": 5000,
+    "lr_scheduler": "cosine",
+
+    "eval_interval": 250,
+    "eval_iters": 50,
+    "log_interval": 10,
+    "grad_clip": 1.0,
+
+    "checkpoint_dir": "checkpoints",
+    "log_dir": "logs",
+    "train_log_path": "logs/train_log.jsonl",
+    "latest_checkpoint_path": "checkpoints/latest.pt",
+    "best_checkpoint_path": "checkpoints/best.pt",
+
+    "save_safetensors_if_available": true,
+    "latest_safetensors_path": "checkpoints/latest.safetensors",
+    "best_safetensors_path": "checkpoints/best.safetensors",
+
+    "resume_from_checkpoint": false,
+    "resume_checkpoint_path": "checkpoints/latest.pt",
+
+    "device_preference": "auto",
+    "use_amp": true,
+    "amp_dtype": "auto",
+    "compile_model": false,
+
+    "num_workers": 0,
+    "pin_memory": false,
+    "detect_anomaly": false,
+    "overfitting_warning_enabled": true,
+
+    "random_seed": 1337
+}

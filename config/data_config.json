@@ -1,0 +1,38 @@
+{
+    "project_name": "ForgeMind Studio",
+    "engine_name": "NanoText-Core",
+
+    "input_dir": "data/input",
+    "processed_dir": "data/processed",
+    "shard_dir": "data/shards",
+    "clean_corpus_path": "data/processed/corpus_clean.txt",
+    "tokenizer_path": "data/processed/tokenizer.json",
+    "metadata_path": "data/shards/meta.json",
+    "train_bin_path": "data/shards/train.bin",
+    "val_bin_path": "data/shards/val.bin",
+
+    "encoding": "utf-8",
+    "file_extensions": [".txt"],
+    "recursive_scan": true,
+    "min_text_chars": 20,
+    "normalize_line_endings": true,
+    "remove_null_bytes": true,
+    "collapse_excess_whitespace": true,
+    "preserve_paragraph_breaks": true,
+
+    "train_ratio": 0.9,
+
+    "vocab_size": 16000,
+    "tokenizer_type": "bpe",
+    "special_tokens": ["<pad>", "<unk>", "<bos>", "<eos>"],
+    "unknown_token": "<unk>",
+    "padding_token": "<pad>",
+    "beginning_of_sequence_token": "<bos>",
+    "end_of_sequence_token": "<eos>",
+
+    "token_dtype_auto": true,
+    "preferred_small_vocab_dtype": "uint16",
+    "preferred_large_vocab_dtype": "uint32",
+
+    "random_seed": 1337
+}

@@ -1,0 +1,91 @@
+# ForgeMind Studio Changelog
+
+All notable changes to this project will be documented in this file.
+
+---
+
+## 0.1.0 - Local Development Preview
+
+### Added
+
+**Phase 1 — Foundation**
+- Project workspace structure
+- JSON config files (data, model, train, sample)
+- Shared utility modules (console, errors, seed, paths, device)
+- CLI boot behavior and status display
+
+**Phase 2 — Data Pipeline**
+- Text discovery and cleaning (`src/data_prep.py`)
+- Custom BPE tokenizer training (`src/tokenizer_train.py`, `src/tokenizer_io.py`)
+- Binary token shard generation (`src/shard_writer.py`)
+- NumPy memmap batch loading (`src/dataset.py`)
+
+**Phase 3 — Model Architecture**
+- `LocalForgeConfig` — validated model configuration
+- `CausalSelfAttention` — SDPA and manual backends
+- `MLP` and `TransformerBlock` modules
+- `LocalForgeSLM` — full decoder-only Transformer
+- Forward pass, logits, and cross-entropy loss
+
+**Phase 4 — Training Engine**
+- Training setup validation (`src/train.py`)
+- Real local training loop with gradient accumulation
+- Cosine LR schedule with linear warmup
+- Validation loop with overfitting warnings
+- Latest and best checkpoint saving
+- Optional safetensors model export
+- Resume training from checkpoint
+- JSONL training and validation logs (`src/checkpoint.py`)
+
+**Phase 5 — Inference**
+- Inference setup and checkpoint loading (`src/inference.py`)
+- Greedy autoregressive generation
+- Temperature, top-k, top-p, repetition penalty sampling
+- Streaming output with typewriter delay
+- Local interactive prompt mode
+
+**Phase 6 — Diagnostics**
+- Unified control dashboard (`src/diagnostics.py`)
+- Deep health checks (config, tokenizer, shards, checkpoints, logs)
+- Safe repair suggestions with risk levels and manual steps
+- Optional local diagnostics export (JSON and Markdown)
+
+**Phase 7 — Testing and Hardening**
+- Pytest foundation with safe artifact skips (`tests/`)
+- Core smoke tests, model forward tests, CLI tests
+- Local test runner (`src/test_runner.py`)
+- `CliUsageError`, `MissingArtifactError`, `SafeModeError` error classes
+- CLI argument conflict validation (`src/cli_safety.py`)
+- Interactive mode terminal guard
+- Clean error display with optional `--debug` traceback
+- Release documentation and packaging preparation (`src/release_prep.py`)
+- `docs/COMMAND_MAP.md`, `docs/PACKAGING_GUIDE.md`, `docs/RELEASE_CHECKLIST.md`
+- `docs/OFFLINE_USAGE.md`, `docs/SAFETY_AND_PRIVACY.md`, `docs/CHANGELOG.md`
+
+### Changed
+
+- `format_exception_message()` now returns clean message without class prefix
+- All CLI commands use structured error handling with recovery hints
+- Main routing order reorganized for clarity
+
+### Safety
+
+- No telemetry added
+- No cloud API calls
+- No pretrained model downloads
+- All paths are project-relative
+- Raw tracebacks only shown with `--debug`
+
+### Not Included Yet
+
+- Python package build (`python -m build`)
+- Installer creation
+- Release zip archive
+- PyPI publishing
+- GitHub Release publishing
+- GUI or web dashboard
+- Benchmark suite
+- VRAM estimator
+- Automatic repair execution
+- Chat memory / conversation history
+- Training curve analysis

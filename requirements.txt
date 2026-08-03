@@ -1,0 +1,25 @@
+# ForgeMind Studio — Python Dependencies
+#
+# NOTE: PyTorch (torch) installation depends on your OS and hardware.
+# Visit https://pytorch.org/get-started/locally/ for the correct install
+# command for your system (CPU, CUDA 11.x, CUDA 12.x, or Apple MPS).
+# The version below is the minimum required. Install it manually first
+# if you need GPU support, then run: pip install -r requirements.txt
+
+# Core numeric computing
+numpy>=1.26.0
+
+# Deep learning framework (see note above for GPU-specific install)
+torch>=2.2.0
+
+# Fast BPE tokenizer library (used in Phase 2)
+tokenizers>=0.15.0
+
+# Terminal UI and rich text rendering
+rich>=13.7.0
+
+# Safe model checkpoint serialization
+safetensors>=0.4.0
+
+# Testing framework
+pytest>=8.0.0

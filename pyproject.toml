@@ -1,0 +1,22 @@
+[project]
+name = "forgemind-studio"
+version = "0.1.0"
+description = "Offline local Small Language Model training and inference toolkit."
+requires-python = ">=3.10"
+
+[[project.authors]]
+name = "ForgeMind Studio Contributors"
+
+[project.dependencies]
+# Note: Install these manually or via requirements.txt
+# torch is not listed here because it requires hardware-specific install
+# See requirements.txt and https://pytorch.org/get-started/locally/
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra"

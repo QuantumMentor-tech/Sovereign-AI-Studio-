@@ -1,0 +1,29 @@
+{
+    "project_name": "ForgeMind Studio",
+    "engine_name": "NanoText-Core",
+
+    "checkpoint_path": "checkpoints/latest.pt",
+    "tokenizer_path": "data/processed/tokenizer.json",
+
+    "prompt": "Once upon a time,",
+    "interactive_mode": true,
+
+    "max_new_tokens": 120,
+    "temperature": 0.8,
+    "top_k": 50,
+    "top_p": 0.9,
+    "repetition_penalty": 1.0,
+
+    "stream_output": true,
+    "typewriter_delay_seconds": 0.0,
+
+    "device_preference": "auto",
+    "use_amp_for_inference": false,
+
+    "context_window_crop": true,
+    "stop_on_eos": true,
+    "eos_token": "<eos>",
+    "bos_token": "<bos>",
+
+    "random_seed": 1337
+}

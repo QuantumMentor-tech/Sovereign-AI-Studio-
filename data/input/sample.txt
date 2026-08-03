@@ -1,0 +1,84 @@
+ForgeMind Studio is an offline toolkit for learning how small language models are built.
+
+A tiny model learns by reading text, predicting the next token, and improving its weights step by step.
+Over many iterations, the model adjusts itself to become slightly better at guessing what comes next.
+
+Language models do not truly understand meaning. They learn statistical patterns from the text they see.
+The more focused and clean the training data, the more coherent the model outputs will be.
+
+Training a small model from scratch teaches you how the entire pipeline works:
+how text becomes numbers, how numbers flow through layers, and how gradients update weights.
+
+This sample file exists only so the project has starter data for future pipeline testing.
+Replace it with your own text before running real training experiments.
+
+Do not add copyrighted books, scraped articles, private data, or any content you do not have permission to use.
+Keep your training data clean, legal, and clearly sourced.
+
+A transformer model is composed of layers that each apply self-attention followed by a feed-forward network.
+Self-attention allows the model to relate every position in the sequence to every other position.
+This is what gives transformers their ability to capture long-range dependencies in text.
+
+Each attention head learns to focus on different aspects of the input sequence.
+Multiple heads working together give the model a richer understanding of context and structure.
+The outputs of all heads are concatenated and projected back to the original embedding dimension.
+
+Position embeddings give the model information about the order of tokens in the sequence.
+Without position information, the self-attention mechanism treats all positions as identical.
+Learned position embeddings allow the model to discover useful positional patterns from data.
+
+The feed-forward sublayer in each transformer block applies two linear transformations with a nonlinearity.
+The intermediate hidden dimension is typically four times the embedding dimension.
+This expansion and contraction allows the model to perform complex nonlinear computations.
+
+Layer normalization is applied before each sublayer in the pre-norm formulation used by modern transformers.
+Residual connections allow gradients to flow directly through the network during backpropagation.
+Together, layer norm and residual connections make deep transformer models trainable.
+
+The vocabulary is a finite set of tokens that the model uses to represent all possible inputs and outputs.
+Byte-pair encoding builds the vocabulary by iteratively merging the most frequent pairs of symbols.
+This produces a compact vocabulary that balances coverage of common words and subword units.
+
+Special tokens like beginning-of-sequence and end-of-sequence mark the boundaries of text segments.
+The padding token is used to fill shorter sequences to match the length of longer ones in a batch.
+The unknown token represents any string that cannot be expressed using the vocabulary.
+
+During training, the model sees input sequences and learns to predict the next token at each position.
+The loss function measures how different the predicted token distribution is from the true next token.
+Backpropagation computes gradients of the loss with respect to all model parameters.
+
+Gradient descent updates the model parameters in the direction that reduces the training loss.
+The learning rate controls the size of each parameter update step.
+Too large a learning rate causes divergence while too small a rate causes slow convergence.
+
+Cosine learning rate scheduling starts with a warmup phase and then gradually reduces the rate.
+This helps the model converge more smoothly compared to a constant learning rate.
+The minimum learning rate is typically set to a small fraction of the peak learning rate.
+
+Gradient clipping prevents exploding gradients by scaling down large gradient values.
+This is particularly important for recurrent architectures and long sequence lengths.
+Even in transformers, gradient clipping provides a useful safety net during early training.
+
+Checkpointing saves the model parameters and optimizer state at regular intervals.
+This allows training to resume from a checkpoint if it is interrupted unexpectedly.
+The best checkpoint is typically the one with the lowest validation loss observed so far.
+
+Validation loss measures how well the model generalizes to text it has not seen during training.
+If the training loss keeps falling but the validation loss starts rising, overfitting may be occurring.
+Regularization techniques like dropout help prevent overfitting in neural language models.
+
+Dropout randomly disables a fraction of activations during each forward pass in training.
+This forces the model to learn more robust representations that do not rely on any single neuron.
+At inference time, dropout is disabled and all activations are used.
+
+Inference is the process of generating new text from a trained language model.
+The model receives a prompt and produces one token at a time using its learned probability distribution.
+This autoregressive generation continues until an end token is produced or a length limit is reached.
+
+Temperature controls how peaked or flat the token probability distribution is during sampling.
+Higher temperature produces more diverse and creative outputs but may reduce coherence.
+Lower temperature makes the model more conservative and repetitive.
+
+Top-k sampling restricts token selection to only the k most probable tokens at each step.
+Top-p sampling selects from the smallest set of tokens whose cumulative probability exceeds p.
+Both techniques help avoid sampling low-probability tokens that could derail generation quality.

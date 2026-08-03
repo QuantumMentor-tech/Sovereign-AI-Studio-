@@ -1,0 +1,33 @@
+{
+    "project_name": "ForgeMind Studio",
+    "engine_name": "NanoText-Core",
+
+    "architecture": "decoder_only_transformer",
+    "model_family": "small_language_model",
+
+    "vocab_size": 16000,
+    "block_size": 256,
+    "n_layer": 8,
+    "n_head": 8,
+    "n_embd": 512,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_weights": true,
+
+    "attention_backend": "auto",
+    "allow_flash_attention_if_installed": false,
+    "use_scaled_dot_product_attention": true,
+    "use_manual_attention_fallback": true,
+
+    "layer_norm_eps": 0.00001,
+    "initializer_range": 0.02,
+    "mlp_ratio": 4,
+    "activation": "gelu",
+
+    "max_parameter_count": 125000000,
+    "min_parameter_count": 15000000,
+    "enforce_parameter_range": true,
+    "shape_assertions_enabled": true,
+
+    "random_seed": 1337
+}
