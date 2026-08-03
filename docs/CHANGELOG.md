@@ -6,6 +6,19 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Legacy Baseline
+
+- Audited and preserved the ForgeMind Studio and NanoText-Core state before Sovereign AI Studio
+  migration work begins. Audit date: 2026-08-03. Source commit: `8ff79929`.
+- Added `docs/legacy/FORGEMIND_BASELINE_FREEZE.md` — baseline freeze record and restore guidance.
+- Added `docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md` — migration compatibility contract.
+- Added `docs/legacy/FORGEMIND_BASELINE_MANIFEST.json` — machine-readable baseline manifest.
+- Added `docs/legacy/FORGEMIND_BASELINE_CHECKSUMS.sha256` — SHA-256 checksums for 55 critical
+  tracked files.
+- Created local annotated Git tag `forgemind-legacy-v0.1.0` on branch `legacy/forgemind-v0.1.0`.
+- No source code, model behavior, tokenizer format, shard format, checkpoint format, CLI behavior,
+  tests, configuration behavior, or UI functionality was intentionally changed in this step.
+
 ### Added
 
 **Phase 1 — Foundation**
