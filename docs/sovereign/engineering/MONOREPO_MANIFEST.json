@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "legacy_project": "ForgeMind Studio",
+    "research_engine": "NanoText-Core",
+    "current_phase": 2,
+    "current_step": 7,
+    "next_step": 8,
+    "next_step_name": "Coding Standards and Architecture Conventions"
+  },
+  "repository_state": {
+    "structure_created": true,
+    "workspace_bootstrapped": false,
+    "package_manager_configured": false,
+    "desktop_created": false,
+    "backend_created": false,
+    "shared_packages_created_as_code": false,
+    "legacy_source_moved": false,
+    "legacy_source_copied": false,
+    "implementation_started": false
+  },
+  "top_level_directories": [
+    {
+      "path": "apps/",
+      "purpose": "User-facing applications (desktop and future mobile or companion apps)",
+      "status": "Reserved",
+      "owner_phase": "Phase 3",
+      "runtime_code_allowed_now": false,
+      "generated_content_allowed": false,
+      "private_user_data_allowed": false
+    },
+    {
+      "path": "services/",
+      "purpose": "Independently testable backend services and long-running local processes",
+      "status": "Reserved",
+      "owner_phase": "Phase 4",
+      "runtime_code_allowed_now": false,
+      "generated_content_allowed": false,
+      "private_user_data_allowed": false
+    },
+    {
+      "path": "packages/",
+      "purpose": "Reusable shared packages consumed by applications and services",
+      "status": "Reserved",
+      "owner_phase": "Phase 3",
+      "runtime_code_allowed_now": false,
+      "generated_content_allowed": false,
+      "private_user_data_allowed": false
+    },
+    {
+      "path": "legacy/",
+      "purpose": "Future home for preserved legacy systems during controlled migration",
+      "status": "Reserved",
+      "owner_phase": "Phase 15",
+      "runtime_code_allowed_now": false,
+      "generated_content_allowed": false,
+      "private_user_data_allowed": false
+    },
+    {
+      "path": "scripts/",
+      "purpose": "Project automation scripts for development and maintenance",
+      "status": "Reserved",
+      "owner_phase": "Phase 2 Step 8",
+      "runtime_code_allowed_now": false,
+      "generated_content_allowed": false,
+      "private_user_data_allowed": false
+    },
+    {
+      "path": "tooling/",
+      "purpose": "Development-only repository tooling (validators, checkers, generators)",
+      "status": "Reserved",
+      "owner_phase": "Phase 2 Step 8",
+      "runtime_code_allowed_now": false,
+      "generated_content_allowed": false,
+      "private_user_data_allowed": false
+    },
+    {
+      "path": "tests/",
+      "purpose": "Cross-system tests that span multiple components",
+      "status": "Test Boundary Reserved",
+      "owner_phase": "Phase 10",
+      "runtime_code_allowed_now": false,
+      "generated_content_allowed": false,
+      "private_user_data_allowed": false
+    }
+  ],
+  "packages": [
+    {
+      "path": "packages/contracts/",
+      "future_name": "@sovereign/contracts",
+      "purpose": "Typed IPC and API contracts (framework-neutral)",
+      "status": "Reserved",
+      "owner_phase": "Phase 3"
+    },
+    {
+      "path": "packages/design-system/",
+      "future_name": "@sovereign/design-system",
+      "purpose": "Accessible UI component library with design tokens",
+      "status": "Reserved",
+      "owner_phase": "Phase 3"
+    },
+    {
+      "path": "packages/agent-manifests/",
+      "future_name": "@sovereign/agent-manifests",
+      "purpose": "Versioned declarative agent manifest definitions",
+      "status": "Reserved",
+      "owner_phase": "Phase 6"
+    },
+    {
+      "path": "packages/tool-manifests/",
+      "future_name": "@sovereign/tool-manifests",
+      "purpose": "Versioned tool manifest definitions",
+      "status": "Reserved",
+      "owner_phase": "Phase 7"
+    },
+    {
+      "path": "packages/shared-config/",
+      "future_name": "@sovereign/shared-config",
+      "purpose": "Shared development configuration presets",
+      "status": "Reserved",
+      "owner_phase": "Phase 2 Step 8"
+    }
+  ],
+  "services": [
+    {
+      "path": "services/sovereign-backend/",
+      "future_python_namespace": "sovereign",
+      "purpose": "Python AI backend: orchestration, models, agents, tools, memory, storage",
+      "status": "Reserved",
+      "owner_phase": "Phase 4",
+      "binding_rule": "loopback_only_127_0_0_1"
+    }
+  ],
+  "applications": [
+    {
+      "path": "apps/desktop/",
+      "future_framework": "Electron + React + TypeScript + Vite",
+      "purpose": "Sovereign AI Studio cross-platform desktop application",
+      "status": "Reserved",
+      "owner_phase": "Phase 3",
+      "security_constraints": ["context_isolation_enabled", "node_integration_disabled", "csp_enforced"]
+    }
+  ],
+  "legacy_systems": [
+    {
+      "name": "ForgeMind Studio",
+      "engine": "NanoText-Core",
+      "active_location": "repository root",
+      "active_entry_point": "main.py",
+      "active_modules": "src/",
+      "active_tests": "tests/",
+      "reserved_future_location": "legacy/forgemind/",
+      "source_moved": false,
+      "source_copied": false,
+      "compatibility_adapter_created": false,
+      "baseline_tag": "forgemind-legacy-v0.1.0",
+      "baseline_commit": "d7bfc4b072f1a2d5315bb0cffbf49e12514cb5e8"
+    }
+  ],
+  "test_boundaries": [
+    {"path": "tests/integration/", "type": "Cross-component integration", "owner_phase": "Phase 10", "status": "Test Boundary Reserved"},
+    {"path": "tests/end-to-end/", "type": "Full workflow Playwright tests", "owner_phase": "Phase 10", "status": "Test Boundary Reserved"},
+    {"path": "tests/security/", "type": "Security and policy tests", "owner_phase": "Phase 16", "status": "Test Boundary Reserved"},
+    {"path": "tests/performance/", "type": "Performance benchmarks", "owner_phase": "Phase 15", "status": "Test Boundary Reserved"}
+  ],
+  "dependency_rules": [
+    {"rule": "Applications may depend on shared packages", "enforced": false, "enforcement_phase": "Phase 2 Step 8"},
+    {"rule": "Applications must not import service internals", "enforced": false, "enforcement_phase": "Phase 2 Step 8"},
+    {"rule": "Renderer must not access Node.js APIs directly", "enforced": false, "enforcement_phase": "Phase 3"},
+    {"rule": "Services must not depend on Electron internals", "enforced": false, "enforcement_phase": "Phase 4"},
+    {"rule": "Packages must not depend on applications", "enforced": false, "enforcement_phase": "Phase 2 Step 8"},
+    {"rule": "ForgeMind integration must use compatibility adapter boundary", "enforced": false, "enforcement_phase": "Phase 15"},
+    {"rule": "Circular dependencies are forbidden", "enforced": false, "enforcement_phase": "Phase 2 Step 8"},
+    {"rule": "Tooling must not be imported by production code", "enforced": false, "enforcement_phase": "Phase 2 Step 8"}
+  ],
+  "security_rules": [
+    {"rule": "Secrets never stored in source directories", "applies_to": "all"},
+    {"rule": "Provider API keys never in renderer process", "applies_to": "apps/desktop"},
+    {"rule": "Backend binds to loopback only", "applies_to": "services/sovereign-backend"},
+    {"rule": "No user datasets in source directories", "applies_to": "all"},
+    {"rule": "No model files committed to repository", "applies_to": "all"},
+    {"rule": "No checkpoint files committed to repository", "applies_to": "all"},
+    {"rule": "No private user workspace data committed", "applies_to": "all"},
+    {"rule": "Generated build output not committed", "applies_to": "all"}
+  ],
+  "future_tooling": {
+    "workspace_manager": "pnpm (planned Phase 2 Step 8 or later)",
+    "typescript_build": "tsc project references (planned Phase 3)",
+    "python_build": "pyproject.toml per service (planned Phase 4)",
+    "linter_typescript": "ESLint with TypeScript (planned Phase 2 Step 8)",
+    "linter_python": "ruff or pylint (planned Phase 2 Step 8)",
+    "formatter_typescript": "Prettier (planned Phase 2 Step 8)",
+    "formatter_python": "black or ruff (planned Phase 2 Step 8)",
+    "test_typescript": "Vitest (planned Phase 3)",
+    "test_python": "pytest (existing ForgeMind suite)",
+    "e2e_testing": "Playwright (planned Phase 10)",
+    "ci_pipeline": "GitHub Actions or equivalent (planned Phase 2 Step 8)"
+  },
+  "validation": {
+    "required_directories": [
+      "apps/", "apps/desktop/",
+      "services/", "services/sovereign-backend/",
+      "packages/", "packages/contracts/", "packages/design-system/",
+      "packages/agent-manifests/", "packages/tool-manifests/", "packages/shared-config/",
+      "legacy/", "legacy/forgemind/",
+      "scripts/", "tooling/",
+      "tests/", "tests/integration/", "tests/end-to-end/",
+      "tests/security/", "tests/performance/"
+    ],
+    "forbidden_files_in_reserved": [
+      "apps/desktop/package.json",
+      "apps/desktop/src/",
+      "services/sovereign-backend/pyproject.toml",
+      "services/sovereign-backend/requirements.txt",
+      "services/sovereign-backend/sovereign/",
+      "legacy/forgemind/main.py",
+      "legacy/forgemind/src/",
+      "pnpm-workspace.yaml"
+    ],
+    "forgemind_must_remain_at_root": true,
+    "no_symlinks_or_junctions": true,
+    "no_duplicate_source": true
+  },
+  "step_7_scope": {
+    "directory_skeleton_created": true,
+    "documentation_created": true,
+    "source_code_modified": false,
+    "tests_modified": false,
+    "configuration_modified": false,
+    "dependencies_modified": false,
+    "legacy_source_moved": false,
+    "legacy_source_copied": false,
+    "imports_modified": false,
+    "cli_modified": false,
+    "data_modified": false,
+    "tokenizers_modified": false,
+    "shards_modified": false,
+    "checkpoints_modified": false,
+    "ui_implemented": false,
+    "backend_implemented": false,
+    "database_created": false,
+    "network_calls_performed": false
+  }
+}

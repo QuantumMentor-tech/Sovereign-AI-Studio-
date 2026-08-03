@@ -948,3 +948,159 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Status** | Confirmed |
 | **Decision** | **Project-owner approval required for legacy removal** (C6). No legacy component may be marked as removed without explicit written project-owner approval after all prerequisites are met. |
 | **Source** | Phase 1 Step 6 |
+
+---
+
+### SOV-DEC-066
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-066 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Monorepo directory skeleton created before applications.** Directory and ownership boundaries are established first; applications, services, and packages are implemented in later phases. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-067
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-067 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **ForgeMind remains at the repository root during Phase 2 Step 7.** Moving ForgeMind requires compatibility harness, import protection, CLI validation, and a dedicated approved step. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-068
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-068 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`legacy/forgemind/` is reserved but contains no copied ForgeMind source.** A README placeholder documents the boundary and the requirements for a future controlled migration. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-069
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-069 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Empty directories are represented by meaningful README files**, not by `.gitkeep` files. Every reserved directory contains a document explaining its purpose, status, owner phase, allowed content, and forbidden content. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-070
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-070 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Workspace and dependency tooling are deferred to Phase 2 Step 8.** No `pnpm-workspace.yaml`, root `package.json`, TypeScript configurations, or Python workspace configurations are added in Step 7. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-071
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-071 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`apps/desktop/` is the approved future desktop application location** (Electron + React + TypeScript). Owner phase: Phase 3. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-072
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-072 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`services/sovereign-backend/` is the approved future Python backend location.** Python namespace `sovereign` is reserved. Owner phase: Phase 4. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-073
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-073 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Shared IPC and API contracts live under `packages/contracts/`** (`@sovereign/contracts`). Owner phase: Phase 3. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-074
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-074 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **UI design-system assets live under `packages/design-system/`** (`@sovereign/design-system`). Owner phase: Phase 3. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-075
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-075 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Agent definitions live under `packages/agent-manifests/`** (`@sovereign/agent-manifests`). Owner phase: Phase 6. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-076
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-076 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Cross-system tests live under root `tests/`.** Package-specific, application-specific, and service-specific tests remain co-located with their owners. ForgeMind tests remain at repository root `tests/`. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-077
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-077 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **New Sovereign code must not import ForgeMind internals directly without an approved adapter boundary.** This applies even while ForgeMind source is at the repository root. |
+| **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-078
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-078 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **No duplicate ForgeMind source is permitted at any time.** There must be only one active ForgeMind codebase. Copying, symlinking, or junctioning ForgeMind source is prohibited. |
+| **Source** | Phase 2 Step 7 |

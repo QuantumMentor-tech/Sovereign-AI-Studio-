@@ -68,7 +68,8 @@ state before migration work began.
 | Phase 1 Step 5 — Master system architecture blueprint | Complete |
 | Phase 1 Step 6 — Migration roadmap and compatibility contract | Complete |
 | **Phase 1** | **Complete** |
-| Phase 2 Step 7 — Monorepo structure | Not started |
+| Phase 2 Step 7 — Monorepo directory skeleton | Complete |
+| Phase 2 Step 8 — Coding standards and architecture conventions | Not started |
 | Sovereign AI Studio application implementation | **Not started** |
 | Desktop UI | **Not started** |
 | Agent framework | **Not started** |
@@ -157,3 +158,13 @@ Key documents:
 - [`architecture/MASTER_SYSTEM_ARCHITECTURE.md`](architecture/MASTER_SYSTEM_ARCHITECTURE.md)
 - [`architecture/adr/`](architecture/adr/) — 12 Architecture Decision Records
 - [`architecture/ARCHITECTURE_MANIFEST.json`](architecture/ARCHITECTURE_MANIFEST.json)
+
+## 7. Engineering Documents
+
+See [`engineering/README.md`](engineering/README.md) for the Phase 2 engineering documentation index.
+
+Key documents:
+- [`engineering/MONOREPO_STRUCTURE.md`](engineering/MONOREPO_STRUCTURE.md) — Repository structure
+- [`engineering/LEGACY_ROOT_TRANSITION_POLICY.md`](engineering/LEGACY_ROOT_TRANSITION_POLICY.md) — ForgeMind transition policy
+- [`engineering/DEPENDENCY_DIRECTION_RULES.md`](engineering/DEPENDENCY_DIRECTION_RULES.md) — Import rules
+- [`engineering/MONOREPO_MANIFEST.json`](engineering/MONOREPO_MANIFEST.json) — Machine-readable structure manifest

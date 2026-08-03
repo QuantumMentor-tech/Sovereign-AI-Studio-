@@ -25,8 +25,8 @@
   },
   "migration_status": {
     "migration_plan_defined": true,
-    "migration_started": false,
-    "monorepo_created": false,
+    "migration_started": true,
+    "monorepo_created": true,
     "legacy_source_moved": false,
     "adapters_created": false,
     "database_created": false,

@@ -14,7 +14,7 @@
   "architecture_status": {
     "blueprint_defined": true,
     "implementation_started": false,
-    "monorepo_created": false,
+    "monorepo_created": true,
     "desktop_created": false,
     "backend_created": false,
     "database_created": false,

@@ -6,6 +6,22 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Monorepo Structure
+
+- Created the approved Sovereign AI Studio monorepo directory skeleton (Phase 2 Step 7).
+- Added reserved boundaries for: `apps/desktop/` (Electron desktop), `services/sovereign-backend/`
+  (Python AI backend), `packages/contracts/`, `packages/design-system/`, `packages/agent-manifests/`,
+  `packages/tool-manifests/`, `packages/shared-config/`, `scripts/`, `tooling/`,
+  cross-system `tests/` (integration, end-to-end, security, performance), `legacy/`, and
+  `legacy/forgemind/` (ForgeMind future location — no source moved).
+- Added engineering documentation: directory ownership, package boundaries, dependency direction
+  rules, legacy root transition policy, and monorepo manifest.
+- ForgeMind Studio remains fully operational at the repository root. No source was moved or copied.
+- No source code, tests, configuration, dependencies, imports, CLI behavior, data, tokenizer
+  files, shards, checkpoints, models, UI, backend, database, package manager, or build tooling
+  was changed or implemented.
+- Confirmed 13 new decisions (SOV-DEC-066 through SOV-DEC-078).
+
 ### Sovereign AI Studio Migration Roadmap
 
 - Defined the incremental ForgeMind-to-Sovereign migration strategy for Phase 1 Step 6.

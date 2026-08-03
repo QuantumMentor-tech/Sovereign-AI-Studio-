@@ -166,3 +166,32 @@ Migration work begins in Phase 2, Step 7.
 Full Model Lab integration is the final major migration milestone, targeted at Phase 15 (Step 93).
 
 Legacy removal is permitted only after replacement is verified, adopted, and explicitly approved — which is not expected before Phase 15 or later.
+
+---
+
+## Wave 1 Partial Progress (Phase 2 Step 7)
+
+**Date:** 2026-08-03
+
+### Completed in Phase 2 Step 7
+
+- Initial Sovereign AI Studio directory skeleton created
+- Directory ownership documented
+- Legacy future-location reserved (`legacy/forgemind/` — no source moved)
+- Dependency-boundary documentation created
+- Engineering documentation index established
+
+### Still Required for Wave 1 Completion
+
+- Workspace manager configuration (Phase 2 Step 8+)
+- TypeScript build tooling
+- Python workspace configuration
+- Lint and formatter rules
+- CI workflow
+- Development environment documentation
+- Bootstrap scripts
+- Baseline CI test infrastructure
+
+### ForgeMind Status
+
+ForgeMind Studio remains at the repository root. No source moved or copied.
