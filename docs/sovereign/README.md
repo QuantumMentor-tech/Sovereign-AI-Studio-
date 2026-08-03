@@ -2,7 +2,7 @@
 
 > **Directory type:** Authoritative future-platform documentation
 > **Created:** Phase 1, Step 3 — Sovereign AI Studio Vision Rebaseline
-> **Status:** Vision rebaseline complete — Sovereign application implementation not started
+> **Status:** Phase 2 Step 8 complete — Engineering standards defined. Sovereign application implementation not started
 
 ---
 
@@ -69,7 +69,8 @@ state before migration work began.
 | Phase 1 Step 6 — Migration roadmap and compatibility contract | Complete |
 | **Phase 1** | **Complete** |
 | Phase 2 Step 7 — Monorepo directory skeleton | Complete |
-| Phase 2 Step 8 — Coding standards and architecture conventions | Not started |
+| Phase 2 Step 8 — Coding standards and architecture conventions | **Complete** |
+| Phase 2 Step 9 — AI Agent Instruction Files | Not started |
 | Sovereign AI Studio application implementation | **Not started** |
 | Desktop UI | **Not started** |
 | Agent framework | **Not started** |
@@ -126,20 +127,13 @@ When a question arises about the Sovereign AI Studio direction, consult sources 
 
 ## 6. Next Planned Step
 
-**Phase 1, Step 5: Master System Architecture Blueprint**
+**Phase 2, Step 9: AI Agent Instruction Files**
 
-Step 5 will define the master technical architecture — desktop framework, backend transport,
-repository structure, service boundaries, database architecture, model runtime, plugin system,
-IPC contracts, deployment topology, and detailed security boundaries.
+Step 9 will define the declarative agent instruction files and system prompt templates
+that govern specialist agent behavior, domain scope, permission boundaries, and
+evaluation criteria.
 
-Phase 1 Step 4 is complete. Phase 1 Step 5 has not been started.
-
-**Phase 2, Step 7: Sovereign AI Studio Monorepo Structure**
-
-Step 7 will create the approved monorepo directory structure. No ForgeMind source
-will be moved until migration gates pass.
-
-Phase 1 Step 6 is complete. **Phase 1 is complete.** Phase 2 Step 7 has not been started.
+Phase 2 Step 8 is complete. Phase 2 Step 9 has not been started.
 
 ## 6. Migration Documents
 
@@ -168,3 +162,7 @@ Key documents:
 - [`engineering/LEGACY_ROOT_TRANSITION_POLICY.md`](engineering/LEGACY_ROOT_TRANSITION_POLICY.md) — ForgeMind transition policy
 - [`engineering/DEPENDENCY_DIRECTION_RULES.md`](engineering/DEPENDENCY_DIRECTION_RULES.md) — Import rules
 - [`engineering/MONOREPO_MANIFEST.json`](engineering/MONOREPO_MANIFEST.json) — Machine-readable structure manifest
+- [`engineering/CODING_STANDARDS.md`](engineering/CODING_STANDARDS.md) — Universal coding standards (Phase 2 Step 8)
+- [`engineering/ARCHITECTURE_CONVENTIONS.md`](engineering/ARCHITECTURE_CONVENTIONS.md) — Architecture conventions (Phase 2 Step 8)
+- [`engineering/SECURITY_AND_PRIVACY_CODING_STANDARDS.md`](engineering/SECURITY_AND_PRIVACY_CODING_STANDARDS.md) — Security and privacy standards (Phase 2 Step 8)
+- [`engineering/ENGINEERING_STANDARDS_MANIFEST.json`](engineering/ENGINEERING_STANDARDS_MANIFEST.json) — Machine-readable standards manifest (Phase 2 Step 8)

@@ -1,6 +1,6 @@
 # Directory Ownership
 
-> **Status:** Phase 2 Step 7 — Ownership documented
+> **Status:** Phase 2 Step 8 — Ownership documented; engineering standards enforced
 
 ---
 

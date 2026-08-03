@@ -1,6 +1,6 @@
 # Package and Service Boundaries
 
-> **Status:** Phase 2 Step 7 — Boundaries documented, no code implemented
+> **Status:** Phase 2 Step 8 — Boundaries documented; engineering standards defined
 
 ---
 

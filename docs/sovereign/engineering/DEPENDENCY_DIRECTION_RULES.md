@@ -1,6 +1,6 @@
 # Dependency Direction Rules
 
-> **Status:** Phase 2 Step 7 — Rules documented, enforcement begins Phase 2 Step 8
+> **Status:** Phase 2 Step 8 — Rules documented, enforcement active from Phase 2 Step 8
 
 ---
 

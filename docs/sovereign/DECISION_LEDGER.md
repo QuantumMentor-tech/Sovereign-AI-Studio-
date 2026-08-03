@@ -1104,3 +1104,263 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Status** | Confirmed |
 | **Decision** | **No duplicate ForgeMind source is permitted at any time.** There must be only one active ForgeMind codebase. Copying, symlinking, or junctioning ForgeMind source is prohibited. |
 | **Source** | Phase 2 Step 7 |
+
+---
+
+### SOV-DEC-079
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-079 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Coding standards are defined before implementation.** All languages, layers, and subsystems must follow the standards in `CODING_STANDARDS.md` and the domain-specific standards documents from Phase 2 Step 8. |
+| **Source** | Phase 2 Step 8 |
+| **Revisit condition** | Standards documents may be updated via the documented change management process. |
+
+---
+
+### SOV-DEC-080
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-080 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Python minimum version is 3.10.** Type hints are required on all public functions and classes. `from __future__ import annotations` is used where needed for forward references. |
+| **Source** | Phase 2 Step 8 — `PYTHON_ENGINEERING_STANDARDS.md` |
+| **Revisit condition** | If Python 3.10 becomes unsupported or a required library drops support. |
+
+---
+
+### SOV-DEC-081
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-081 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Bare `except:` clauses are prohibited in all Python code.** All exception handling must catch specific exception types. Exceptions may not be silently swallowed with `pass`. |
+| **Source** | Phase 2 Step 8 — `PYTHON_ENGINEERING_STANDARDS.md` |
+| **Revisit condition** | Never — this is a permanent code quality requirement. |
+
+---
+
+### SOV-DEC-082
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-082 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`torch.load()` must always use `weights_only=True`.** Unsafe checkpoint deserialization is forbidden without explicit documented justification and project-owner approval. |
+| **Source** | Phase 2 Step 8 — `PYTHON_ENGINEERING_STANDARDS.md`, `SECURITY_AND_PRIVACY_CODING_STANDARDS.md` |
+| **Revisit condition** | Never — this is a permanent security requirement. |
+
+---
+
+### SOV-DEC-083
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-083 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **TypeScript strict mode is required** (`strict: true` in tsconfig). `any` is forbidden without documented justification. Exhaustive union handling via `never` is required. |
+| **Source** | Phase 2 Step 8 — `TYPESCRIPT_REACT_ELECTRON_STANDARDS.md` |
+| **Revisit condition** | Never for strict mode requirement. Individual rules may be refined. |
+
+---
+
+### SOV-DEC-084
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-084 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Electron renderer `nodeIntegration` must remain disabled** and `contextIsolation` must remain enabled at all times. These security settings may not be disabled even in development. |
+| **Source** | Phase 2 Step 8 — `TYPESCRIPT_REACT_ELECTRON_STANDARDS.md` |
+| **Revisit condition** | Never — this is a permanent security requirement (also confirmed in SOV-DEC-036). |
+
+---
+
+### SOV-DEC-085
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-085 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **IPC channel names must be static string literals.** Dynamic `ipcRenderer.send` calls with variable channel names are forbidden. All allowed channels must be declared in the preload bridge. |
+| **Source** | Phase 2 Step 8 — `TYPESCRIPT_REACT_ELECTRON_STANDARDS.md`, `API_IPC_AND_CONTRACT_STANDARDS.md` |
+| **Revisit condition** | Never — this is a permanent security requirement. |
+
+---
+
+### SOV-DEC-086
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-086 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **All API and IPC contracts are versioned.** Every contract includes a `schema_version` field. Breaking changes require a version bump, migration guide, and project-owner approval. |
+| **Source** | Phase 2 Step 8 — `API_IPC_AND_CONTRACT_STANDARDS.md` |
+| **Revisit condition** | Individual versioning schemes may be refined; the requirement for versioning is permanent. |
+
+---
+
+### SOV-DEC-087
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-087 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Structured logging is required.** Log entries must be structured (JSON-compatible) with severity, timestamp, correlation ID, and component. Secrets must never appear in log messages. |
+| **Source** | Phase 2 Step 8 — `ERROR_LOGGING_AND_OBSERVABILITY_STANDARDS.md` |
+| **Revisit condition** | Log format details may be refined; the no-secrets and structured-format requirements are permanent. |
+
+---
+
+### SOV-DEC-088
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-088 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Parameterized queries are required for all SQL.** String-concatenated or string-formatted SQL queries are forbidden throughout the codebase. |
+| **Source** | Phase 2 Step 8 — `DATABASE_AND_MIGRATION_STANDARDS.md`, `SECURITY_AND_PRIVACY_CODING_STANDARDS.md` |
+| **Revisit condition** | Never — this is a permanent security requirement. |
+
+---
+
+### SOV-DEC-089
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-089 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every database schema must have a tracked version.** Schema migrations must be wrapped in transactions. Destructive migrations require a pre-migration backup before execution. |
+| **Source** | Phase 2 Step 8 — `DATABASE_AND_MIGRATION_STANDARDS.md` |
+| **Revisit condition** | Never — versioned schemas and transactional migrations are permanent requirements. |
+
+---
+
+### SOV-DEC-090
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-090 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every agent must have a versioned manifest.** Agents may not expand their own tool permissions at runtime. Agent isolation means agents receive only the declared context, memory, and tools for their manifest. |
+| **Source** | Phase 2 Step 8 — `MODEL_AGENT_TOOL_AND_PROVIDER_STANDARDS.md` |
+| **Revisit condition** | Manifest format may be extended; the versioning and isolation requirements are permanent. |
+
+---
+
+### SOV-DEC-091
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-091 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every tool must have a versioned manifest with declared permissions.** Every tool execution must create an audit event. Workspace scope must be enforced before every filesystem operation. |
+| **Source** | Phase 2 Step 8 — `MODEL_AGENT_TOOL_AND_PROVIDER_STANDARDS.md` |
+| **Revisit condition** | Tool manifest format may be extended; audit and scope requirements are permanent. |
+
+---
+
+### SOV-DEC-092
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-092 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Provider SDK code must remain isolated inside adapters.** Provider credentials must never be logged. All provider calls must be blocked in local-only mode. |
+| **Source** | Phase 2 Step 8 — `MODEL_AGENT_TOOL_AND_PROVIDER_STANDARDS.md` |
+| **Revisit condition** | Never — adapter isolation and local-only enforcement are permanent requirements. |
+
+---
+
+### SOV-DEC-093
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-093 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Tests must not be deleted or weakened to make a change pass.** Every bug fix requires a regression test. Security boundary code requires comprehensive test coverage. |
+| **Source** | Phase 2 Step 8 — `TESTING_AND_QUALITY_STANDARDS.md` |
+| **Revisit condition** | Never — the no-deletion-of-tests rule is a permanent quality requirement. |
+
+---
+
+### SOV-DEC-094
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-094 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **WCAG 2.2 AA is the accessibility target for all primary workflows.** Focus indicators must always be visible. Keyboard navigation is required for all interactions. Dark mode completeness is required (dark theme is primary). |
+| **Source** | Phase 2 Step 8 — `UI_UX_IMPLEMENTATION_STANDARDS.md` |
+| **Revisit condition** | Specific accessibility targets may be elevated in later phases; the minimum target is permanent. |
+
+---
+
+### SOV-DEC-095
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-095 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Dependency approval is required before adding new packages.** License compatibility must be verified. Circular dependencies are forbidden at every level. Pinned versions are required. |
+| **Source** | Phase 2 Step 8 — `DEPENDENCY_AND_PACKAGE_STANDARDS.md` |
+| **Revisit condition** | Approval process details may be refined; the requirement for approval and license verification is permanent. |
+
+---
+
+### SOV-DEC-096
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-096 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every public function and class must have a docstring.** Comments explain WHY, not WHAT. Every TODO must include an owner, reason, risk level, and exit condition. |
+| **Source** | Phase 2 Step 8 — `DOCUMENTATION_AND_CHANGE_MANAGEMENT.md` |
+| **Revisit condition** | Documentation format details may be refined; the requirement for docstrings and structured TODOs is permanent. |
+
+---
+
+### SOV-DEC-097
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-097 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every implementation step requires a completion report.** AI agents may not self-approve their own work as production-ready. High-risk changes require an independent reviewer. |
+| **Source** | Phase 2 Step 8 — `CODE_REVIEW_AND_COMPLETION_REPORT_STANDARD.md` |
+| **Revisit condition** | Review process details may be refined; the requirement for completion reports and independent review is permanent. |
+
+---
+
+### SOV-DEC-098
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-098 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Phase 2 Step 8 is documentation-only.** No source code, tests, lint configuration, formatter configuration, type-checker configuration, test framework configuration, workspace manager, package manager, git hooks, or CI configuration was created or modified. |
+| **Source** | Phase 2 Step 8 |
+| **Revisit condition** | This decision is historical — it records what Step 8 did. It cannot be retroactively changed. |

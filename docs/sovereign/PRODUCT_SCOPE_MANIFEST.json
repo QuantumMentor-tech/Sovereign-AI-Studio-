@@ -7,9 +7,9 @@
     "legacy_foundation": "ForgeMind Studio",
     "research_engine": "NanoText-Core",
     "current_phase": 2,
-    "current_step": 7,
-    "next_step": 8,
-    "next_step_name": "Coding Standards and Architecture Conventions"
+    "current_step": 8,
+    "next_step": 9,
+    "next_step_name": "AI Agent Instruction Files"
   },
   "scope_status": {
     "vision_approved": true,
@@ -321,8 +321,8 @@
     {"domain": "Government and public services", "mode": "advisory_only", "autonomous_forbidden": true, "human_review_required": true}
   ],
   "requirements_summary": {
-    "total": 126,
-    "p0": 126,
+    "total": 146,
+    "p0": 146,
     "p1": 0,
     "p2": 0,
     "deferred": 0,
@@ -330,7 +330,7 @@
     "restricted": 0,
     "duplicate_ids": 0,
     "orphaned_requirements": 0,
-    "note": "P1, P2, Deferred, Research, and Restricted requirements will be added in Phase 1 Step 5 and implementation phases as architecture details are confirmed."
+    "note": "20 engineering standards requirements (SOV-ENG-001 through SOV-ENG-020) added in Phase 2 Step 8. P1, P2, Deferred, Research, and Restricted requirements will be added in implementation phases as details are confirmed."
   },
   "open_questions": [
     {"id": "OQ-001", "question": "Confirmed desktop application framework (Electron, Tauri, or other)", "resolution_step": 5},

@@ -25,6 +25,7 @@
   },
   "migration_status": {
     "migration_plan_defined": true,
+    "governance_standards_documented": true,
     "migration_started": true,
     "monorepo_created": true,
     "legacy_source_moved": false,

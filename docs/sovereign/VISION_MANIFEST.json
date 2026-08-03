@@ -232,10 +232,10 @@
     "total_phases": 18,
     "total_steps": 110,
     "current_phase": 2,
-    "current_step": 7,
-    "current_step_name": "Sovereign AI Studio Monorepo Structure",
-    "next_step": 8,
-    "next_step_name": "Coding Standards and Architecture Conventions",
+    "current_step": 8,
+    "current_step_name": "Coding Standards and Architecture Conventions",
+    "next_step": 9,
+    "next_step_name": "AI Agent Instruction Files",
     "next_step_status": "not_started"
   },
   "decisions": [

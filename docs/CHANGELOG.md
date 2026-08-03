@@ -6,6 +6,34 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Engineering Standards
+
+- Defined the complete Sovereign AI Studio coding standards and architecture conventions (Phase 2 Step 8).
+- Added 15 new engineering standard documents under `docs/sovereign/engineering/`:
+  - `CODING_STANDARDS.md` — Universal principles, naming conventions, commit format, Git workflow, AI agent behavior
+  - `PYTHON_ENGINEERING_STANDARDS.md` — Type hints, exceptions, async, file ops, PyTorch, structured logging
+  - `TYPESCRIPT_REACT_ELECTRON_STANDARDS.md` — Strict TypeScript, React components, hooks, Electron process rules
+  - `ARCHITECTURE_CONVENTIONS.md` — Layering rules, dependency direction, service and process boundaries
+  - `API_IPC_AND_CONTRACT_STANDARDS.md` — Contract fields, error results, versioning, IPC preload rules
+  - `ERROR_LOGGING_AND_OBSERVABILITY_STANDARDS.md` — Error categories, structured logging, correlation IDs
+  - `SECURITY_AND_PRIVACY_CODING_STANDARDS.md` — Least privilege, input validation, secrets, privacy, local-only
+  - `TESTING_AND_QUALITY_STANDARDS.md` — Test levels, regression rule, coverage expectations
+  - `UI_UX_IMPLEMENTATION_STANDARDS.md` — Design system, interaction states, accessibility, visual regressions
+  - `DATABASE_AND_MIGRATION_STANDARDS.md` — Schema versions, migrations, SQL parameterization, backup
+  - `MODEL_AGENT_TOOL_AND_PROVIDER_STANDARDS.md` — Adapter protocols, agent manifests, tool permissions
+  - `DEPENDENCY_AND_PACKAGE_STANDARDS.md` — Dependency approval, license compliance, security, circular deps
+  - `DOCUMENTATION_AND_CHANGE_MANAGEMENT.md` — Docstrings, TODOs, breaking changes, changelog, ADRs
+  - `CODE_REVIEW_AND_COMPLETION_REPORT_STANDARD.md` — Completion report template, reviewer checklist, AI agent rules
+  - `ENGINEERING_STANDARDS_MANIFEST.json` — Machine-readable standards manifest with all rule sets
+- Updated `MONOREPO_MANIFEST.json` — set `engineering_standards_defined: true`
+- Updated `ARCHITECTURE_MANIFEST.json` — set `architecture_conventions_defined: true`
+- Updated `MIGRATION_MANIFEST.json` — set `governance_standards_documented: true`
+- Updated `VISION_MANIFEST.json` — set current_step=8, next_step=9
+- Updated `PRODUCT_SCOPE_MANIFEST.json` — set current_step=8
+- Confirmed 20 new decisions (SOV-DEC-079 through SOV-DEC-098).
+- No source code, tests, configuration, dependencies, lint tools, formatters, build tooling,
+  workspace manager, package manager, or application code was created or modified.
+
 ### Sovereign AI Studio Monorepo Structure
 
 - Created the approved Sovereign AI Studio monorepo directory skeleton (Phase 2 Step 7).

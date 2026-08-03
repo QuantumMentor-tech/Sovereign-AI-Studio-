@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "legacy_project": "ForgeMind Studio",
+    "current_phase": 2,
+    "current_step": 8,
+    "next_step": 9,
+    "next_step_name": "AI Agent Instruction Files"
+  },
+  "standards_status": {
+    "coding_standards_defined": true,
+    "architecture_conventions_defined": true,
+    "python_standards_defined": true,
+    "typescript_standards_defined": true,
+    "react_standards_defined": true,
+    "electron_standards_defined": true,
+    "api_ipc_standards_defined": true,
+    "error_logging_standards_defined": true,
+    "security_standards_defined": true,
+    "privacy_standards_defined": true,
+    "database_standards_defined": true,
+    "model_adapter_standards_defined": true,
+    "agent_standards_defined": true,
+    "tool_standards_defined": true,
+    "provider_standards_defined": true,
+    "ui_ux_standards_defined": true,
+    "testing_standards_defined": true,
+    "dependency_standards_defined": true,
+    "documentation_standards_defined": true,
+    "git_conventions_defined": true,
+    "code_review_standards_defined": true,
+    "ai_agent_behavior_defined": true,
+    "lint_tools_configured": false,
+    "formatters_configured": false,
+    "type_checkers_configured": false,
+    "test_frameworks_configured": false,
+    "git_hooks_configured": false,
+    "ci_configured": false,
+    "application_code_created": false
+  },
+  "languages": {
+    "python": {
+      "minimum_version": "3.10",
+      "type_hints_required": true,
+      "strict_exceptions": true,
+      "pathlib_required": true,
+      "structured_logging": true,
+      "weights_only_for_torch_load": true
+    },
+    "typescript": {
+      "strict_mode": true,
+      "no_implicit_any": true,
+      "no_type_assertions_without_validation": true,
+      "exhaustive_union_handling": true,
+      "type_only_imports": true
+    }
+  },
+  "naming_conventions": {
+    "python_modules": "snake_case",
+    "python_packages": "snake_case",
+    "python_functions": "snake_case",
+    "python_classes": "PascalCase",
+    "python_exceptions": "PascalCase ending with Error",
+    "python_constants": "UPPER_SNAKE_CASE",
+    "typescript_variables": "camelCase",
+    "typescript_functions": "camelCase",
+    "typescript_classes": "PascalCase",
+    "typescript_types": "PascalCase",
+    "typescript_interfaces": "PascalCase (no I prefix)",
+    "react_components": "PascalCase",
+    "react_hooks": "useSomething",
+    "typescript_files": "kebab-case.ts or kebab-case.tsx",
+    "python_test_files": "test_<behavior>.py",
+    "typescript_test_files": "<module>.test.ts"
+  },
+  "architecture_rules": [
+    {"rule": "Domain logic must not depend on FastAPI, Electron, React, SQLite, or provider SDKs", "severity": "critical"},
+    {"rule": "Renderer must not have nodeIntegration enabled", "severity": "critical"},
+    {"rule": "Renderer must not hold provider API keys or session tokens", "severity": "critical"},
+    {"rule": "Backend must bind to loopback only (127.0.0.1)", "severity": "critical"},
+    {"rule": "New Sovereign code must not import legacy ForgeMind internals without an approved adapter", "severity": "high"},
+    {"rule": "Applications may not import service internals", "severity": "high"},
+    {"rule": "Circular dependencies are forbidden at every level", "severity": "high"},
+    {"rule": "Tooling code must not be imported by production runtime code", "severity": "medium"}
+  ],
+  "security_rules": [
+    {"rule": "weights_only=True required for all torch.load() calls", "severity": "critical"},
+    {"rule": "Parameterized queries required for all SQL", "severity": "critical"},
+    {"rule": "Argument arrays required for all subprocess calls (no shell=True by default)", "severity": "critical"},
+    {"rule": "Workspace scope validation required before any filesystem operation", "severity": "critical"},
+    {"rule": "Input validation required at every trust boundary", "severity": "critical"},
+    {"rule": "No secrets in source code", "severity": "critical"},
+    {"rule": "No secrets in logs", "severity": "critical"},
+    {"rule": "No secrets returned to renderer", "severity": "critical"},
+    {"rule": "Retrieved content treated as untrusted (prompt injection defense)", "severity": "high"},
+    {"rule": "Foreign keys enabled in SQLite", "severity": "medium"}
+  ],
+  "privacy_rules": [
+    {"rule": "Local-only mode must be architecturally enforceable in code, not just UI", "severity": "critical"},
+    {"rule": "External transfers must be visible before execution", "severity": "critical"},
+    {"rule": "Conversation data is not training data by default", "severity": "critical"},
+    {"rule": "Memory deletion must be hard delete (not soft delete)", "severity": "critical"},
+    {"rule": "No silent telemetry in any configuration", "severity": "critical"},
+    {"rule": "Audit logs stored locally only by default", "severity": "high"},
+    {"rule": "Private user content not logged by default", "severity": "high"}
+  ],
+  "testing_rules": [
+    {"rule": "Tests must not be deleted or weakened to make a change pass", "severity": "critical"},
+    {"rule": "Every bug fix requires a regression test", "severity": "high"},
+    {"rule": "Security boundary code requires comprehensive test coverage", "severity": "critical"},
+    {"rule": "Tests must not use private user data", "severity": "high"},
+    {"rule": "Tests must clean up temporary resources", "severity": "medium"},
+    {"rule": "Tests must not depend on real external cloud APIs by default", "severity": "high"},
+    {"rule": "Failure paths must be tested", "severity": "high"},
+    {"rule": "Cancellation must be tested for cancellable operations", "severity": "high"}
+  ],
+  "ui_ux_rules": [
+    {"rule": "All interactive elements must handle all mandatory interaction states", "severity": "critical"},
+    {"rule": "Focus indicators must always be visible", "severity": "critical"},
+    {"rule": "Dark mode completeness required (dark theme is primary)", "severity": "high"},
+    {"rule": "WCAG 2.2 AA target for all primary workflows", "severity": "high"},
+    {"rule": "Visual regression baselines required for major pages", "severity": "high"},
+    {"rule": "Keyboard navigation required for all interactions", "severity": "high"},
+    {"rule": "Loading state must appear within 100ms of triggering backend work", "severity": "medium"}
+  ],
+  "database_rules": [
+    {"rule": "Every schema must have a tracked version", "severity": "critical"},
+    {"rule": "Migrations must be wrapped in transactions", "severity": "critical"},
+    {"rule": "Destructive migrations require pre-migration backup", "severity": "critical"},
+    {"rule": "Parameterized queries required for all SQL", "severity": "critical"},
+    {"rule": "Foreign keys must be enabled", "severity": "high"},
+    {"rule": "Migrations must be idempotent where possible", "severity": "high"}
+  ],
+  "agent_rules": [
+    {"rule": "Every agent requires a versioned manifest", "severity": "critical"},
+    {"rule": "Agents cannot expand their own tool permissions at runtime", "severity": "critical"},
+    {"rule": "Agents must not silently send email, publish content, or delete files", "severity": "critical"},
+    {"rule": "Agents must not push Git changes without approval", "severity": "critical"},
+    {"rule": "Agent isolation: agents receive only declared context, memory, tools", "severity": "critical"}
+  ],
+  "tool_rules": [
+    {"rule": "Every tool requires a versioned manifest with declared permissions", "severity": "critical"},
+    {"rule": "Every tool execution creates an audit event", "severity": "critical"},
+    {"rule": "Workspace scope enforced before every filesystem operation", "severity": "critical"},
+    {"rule": "Tool timeouts must be enforced", "severity": "high"},
+    {"rule": "Rollback behavior must be documented for write operations", "severity": "high"}
+  ],
+  "provider_rules": [
+    {"rule": "Provider SDK code must remain isolated inside adapters", "severity": "critical"},
+    {"rule": "Credentials must never be logged", "severity": "critical"},
+    {"rule": "All provider calls blocked in local-only mode", "severity": "critical"},
+    {"rule": "Provider responses must be validated before returning to domain code", "severity": "high"},
+    {"rule": "Timeouts enforced on every provider request", "severity": "high"}
+  ],
+  "documentation_rules": [
+    {"rule": "Every public function and class must have a docstring", "severity": "high"},
+    {"rule": "Every TODO must have owner, reason, risk, and exit condition", "severity": "medium"},
+    {"rule": "Breaking changes require ADR, migration plan, and changelog entry", "severity": "critical"},
+    {"rule": "Comments explain WHY, not WHAT", "severity": "low"}
+  ],
+  "git_rules": [
+    {"rule": "Branch naming: phase-<N>/step-<N>-<description>", "severity": "medium"},
+    {"rule": "Commit subject format: <type>(<scope>): <description>", "severity": "medium"},
+    {"rule": "One logical purpose per commit", "severity": "medium"},
+    {"rule": "No secrets in commit messages", "severity": "critical"},
+    {"rule": "No force push without approval on shared branches", "severity": "critical"}
+  ],
+  "review_rules": [
+    {"rule": "High-risk changes require independent reviewer", "severity": "critical"},
+    {"rule": "AI agent may not self-approve its own work as production-ready", "severity": "critical"},
+    {"rule": "Every implementation step requires a completion report", "severity": "high"},
+    {"rule": "Reviewer must verify scope compliance, tests, security, and accessibility", "severity": "high"}
+  ],
+  "prohibited_patterns": [
+    "bare except: in Python",
+    "silently swallowing exceptions with pass",
+    "shell=True in subprocess without justification",
+    "string concatenation for filesystem paths",
+    "torch.load() without weights_only=True",
+    "string-built SQL queries",
+    "any in TypeScript without documented justification",
+    "ipcRenderer.send with dynamic channel names",
+    "nodeIntegration: true in Electron",
+    "secrets in source code or repository",
+    "secrets in log messages",
+    "hardcoded API keys or tokens",
+    "import * (wildcard imports) in Python",
+    "import-time side effects",
+    "God objects with 20+ unrelated methods",
+    "deleting tests to make a build pass",
+    "claiming feature is complete without tests",
+    "beginning next roadmap step without approval"
+  ],
+  "validation": {
+    "forgemind_tests_must_pass": true,
+    "forgemind_source_unchanged": true,
+    "no_new_dependencies_added": true,
+    "no_tooling_configured": true,
+    "no_source_code_created": true
+  },
+  "step_8_scope": {
+    "documentation_only": true,
+    "source_code_modified": false,
+    "tests_modified": false,
+    "configuration_modified": false,
+    "dependencies_modified": false,
+    "workspace_configuration_modified": false,
+    "legacy_source_moved": false,
+    "imports_modified": false,
+    "ui_modified": false,
+    "backend_modified": false,
+    "database_created": false,
+    "network_calls_performed": false
+  }
+}

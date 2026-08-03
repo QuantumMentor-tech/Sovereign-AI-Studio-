@@ -144,6 +144,33 @@ CMP Compatibility
 
 ---
 
+## Phase 2 Step 8 — Engineering Standards Requirements
+
+| Req ID | Requirement | Priority | Stage | Owner Phase | Owner Step | Verification | Status | Risk |
+|---|---|---|---|---|---|---|---|---|
+| SOV-ENG-001 | All Python code must use type hints on public functions and classes | P0 | Alpha | 2 | 8 | Static type-check (Phase 2 Step 9+) | Defined | Low |
+| SOV-ENG-002 | All Python code must avoid bare `except:` and silent exception swallowing | P0 | Alpha | 2 | 8 | Code review + lint enforcement | Defined | Low |
+| SOV-ENG-003 | All `torch.load()` calls must use `weights_only=True` | P0 | All | 2 | 8 | Code review + security scan | Defined | Critical |
+| SOV-ENG-004 | TypeScript strict mode must be enabled in all TypeScript projects | P0 | Alpha | 3 | 15 | tsconfig review + CI type-check | Defined | Low |
+| SOV-ENG-005 | Electron renderer `nodeIntegration` must remain disabled; `contextIsolation` must remain enabled | P0 | All | 3 | 15 | Security configuration audit | Defined | Critical |
+| SOV-ENG-006 | All IPC channel names must be static string literals declared in the preload bridge | P0 | All | 3 | 15 | Code review + IPC audit | Defined | Critical |
+| SOV-ENG-007 | All API and IPC contracts must include a `schema_version` field | P0 | Alpha | 3 | 15 | Contract validation tests | Defined | Medium |
+| SOV-ENG-008 | All log messages must be structured and must not include secrets | P0 | All | 2 | 8 | Code review + log inspection | Defined | Critical |
+| SOV-ENG-009 | All SQL queries must use parameterized queries | P0 | All | 4 | 22 | Code review + SAST | Defined | Critical |
+| SOV-ENG-010 | Every database schema must have a tracked version; migrations must be transactional | P0 | Alpha | 4 | 22 | Migration tests | Defined | High |
+| SOV-ENG-011 | Every agent must have a versioned manifest; agents may not expand tool permissions at runtime | P0 | Alpha | 6 | 37 | Agent manifest validation tests | Defined | Critical |
+| SOV-ENG-012 | Every tool must have a versioned manifest; every execution must create an audit event | P0 | Alpha | 7 | 44 | Tool audit verification tests | Defined | Critical |
+| SOV-ENG-013 | Provider SDK code must remain inside adapters; all provider calls blocked in local-only mode | P0 | Alpha | 5 | 30 | Provider isolation tests | Defined | Critical |
+| SOV-ENG-014 | Tests must not be deleted or weakened to make a change pass | P0 | All | 2 | 8 | Code review | Defined | Critical |
+| SOV-ENG-015 | Every bug fix must include a regression test | P0 | All | 2 | 8 | PR review checklist | Defined | High |
+| SOV-ENG-016 | New dependency additions require approval and license verification | P0 | All | 2 | 8 | Dependency review process | Defined | Medium |
+| SOV-ENG-017 | Circular dependencies are forbidden at every level | P0 | All | 2 | 8 | Dependency graph analysis | Defined | High |
+| SOV-ENG-018 | Every public function and class must have a docstring | P0 | Alpha | 2 | 8 | Docstring lint | Defined | Low |
+| SOV-ENG-019 | Every implementation step must produce a completion report; AI agents may not self-approve | P0 | All | 2 | 8 | Step completion review | Defined | High |
+| SOV-ENG-020 | WCAG 2.2 AA is the accessibility target; keyboard navigation required for all interactions | P0 | Beta | 17 | 104 | Accessibility audit | Defined | High |
+
+---
+
 ## Requirement Summary
 
 | Category | P0 Count | P1 Count | P2 Count | Deferred | Research | Restricted | Total |
@@ -165,7 +192,8 @@ CMP Compatibility
 | DOC (Documentation) | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
 | ACC (Accessibility) | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 | CMP (Compatibility) | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
-| **Total** | **126** | **0** | **0** | **0** | **0** | **0** | **126** |
+| ENG (Engineering Standards) | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
+| **Total** | **146** | **0** | **0** | **0** | **0** | **0** | **146** |
 
 > **Note:** P1, P2, Deferred, Research, and Restricted requirements will be added in
 > Phase 1 Step 5 and implementation phases as architecture and implementation details
