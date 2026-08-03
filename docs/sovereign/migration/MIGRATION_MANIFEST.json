@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "legacy_project": "ForgeMind Studio",
+    "legacy_engine": "NanoText-Core",
+    "current_phase": 1,
+    "current_step": 6,
+    "next_step": 7,
+    "next_step_name": "Sovereign AI Studio Monorepo Structure",
+    "next_phase": 2
+  },
+  "baseline": {
+    "tag": "forgemind-legacy-v0.1.0",
+    "commit": "d7bfc4b072f1a2d5315bb0cffbf49e12514cb5e8",
+    "source_audit_commit": "8ff79929a5247ed72961148d99013f4d9d61a47e",
+    "audit_date": "2026-08-03",
+    "test_baseline": {
+      "collected": 123,
+      "passed": 103,
+      "failed": 11,
+      "skipped": 9,
+      "pre_existing_failures": 11
+    }
+  },
+  "migration_status": {
+    "migration_plan_defined": true,
+    "migration_started": false,
+    "monorepo_created": false,
+    "legacy_source_moved": false,
+    "adapters_created": false,
+    "database_created": false,
+    "artifacts_converted": false,
+    "cli_changed": false,
+    "cutover_started": false
+  },
+  "principles": [
+    "Preserve before change",
+    "Adapter before rewrite",
+    "One subsystem at a time",
+    "Compatibility is tested not assumed",
+    "Data is more valuable than structure",
+    "No silent conversion",
+    "Dual operation before cutover",
+    "Legacy CLI remains available",
+    "Failure must be reversible",
+    "Removal is the final action"
+  ],
+  "compatibility_classes": [
+    {"class": "C0", "label": "Exact Compatibility", "description": "Behavior, format, command, or schema unchanged"},
+    {"class": "C1", "label": "Compatible Through Adapter", "description": "Exposed via adapter without changing legacy data"},
+    {"class": "C2", "label": "Compatible With Versioned Translation", "description": "Read and translate in memory via approved reversible process"},
+    {"class": "C3", "label": "Controlled Breaking Change", "description": "Breaking change with version bump, utility, backup, tests, approval, rollback"},
+    {"class": "C4", "label": "Legacy Read-Only Support", "description": "New system can read but does not create new artifacts in this format"},
+    {"class": "C5", "label": "Deprecated", "description": "Supported with warnings and removal plan"},
+    {"class": "C6", "label": "Removed", "description": "Only after formal approval and verified replacement"}
+  ],
+  "legacy_components": [
+    {"id": "LM-001", "name": "CLI entry point", "module": "main.py", "compat_class": "C0→C1", "owner_phase": 2},
+    {"id": "LM-004", "name": "Error hierarchy", "module": "src/errors.py", "compat_class": "C1", "owner_phase": 4},
+    {"id": "LM-006", "name": "Configuration loading", "module": "src/config_loader.py", "compat_class": "C1", "owner_phase": 4},
+    {"id": "LM-009", "name": "Data cleaning pipeline", "module": "src/data_prep.py", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-010", "name": "BPE tokenizer training", "module": "src/tokenizer_train.py", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-015", "name": "Binary shard generation", "module": "src/shard_writer.py", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-019", "name": "Model configuration", "module": "src/model.py:LocalForgeConfig", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-025", "name": "NanoText-Core model", "module": "src/model.py:LocalForgeSLM", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-026", "name": "Training loop", "module": "src/train.py:run_training_loop()", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-031", "name": "Checkpoint saving", "module": "src/checkpoint.py:save_training_checkpoint()", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-034", "name": "Inference setup", "module": "src/inference.py:run_inference_setup_check()", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-038", "name": "Status dashboard", "module": "src/diagnostics.py:run_unified_dashboard()", "compat_class": "C1", "owner_phase": 15},
+    {"id": "LM-049", "name": "Configuration schemas", "module": "config/*.json", "compat_class": "C0→C2", "owner_phase": 5}
+  ],
+  "migration_waves": [
+    {"wave": 0, "label": "Baseline Preservation", "owner_phases": [1], "status": "complete"},
+    {"wave": 1, "label": "Repository Governance Foundation", "owner_phases": [2], "status": "planned"},
+    {"wave": 2, "label": "Legacy Placement and Compatibility Harness", "owner_phases": [2], "status": "planned"},
+    {"wave": 3, "label": "Desktop Shell", "owner_phases": [3], "status": "planned"},
+    {"wave": 4, "label": "Local Backend Foundation", "owner_phases": [4], "status": "planned"},
+    {"wave": 5, "label": "Storage and Registry Foundation", "owner_phases": [5], "status": "planned"},
+    {"wave": 6, "label": "Local Model Runtime", "owner_phases": [6], "status": "planned"},
+    {"wave": 7, "label": "Provider Gateway", "owner_phases": [7], "status": "planned"},
+    {"wave": 8, "label": "Sovereign Core and Tools", "owner_phases": [8, 9], "status": "planned"},
+    {"wave": 9, "label": "Memory and Knowledge", "owner_phases": [10], "status": "planned"},
+    {"wave": 10, "label": "Specialist MVP", "owner_phases": [11], "status": "planned"},
+    {"wave": 11, "label": "Advanced Agents", "owner_phases": [12, 13], "status": "planned"},
+    {"wave": 12, "label": "Teacher-Student Improvement", "owner_phases": [14], "status": "planned"},
+    {"wave": 13, "label": "Full Model Lab Integration", "owner_phases": [15], "status": "planned"},
+    {"wave": 14, "label": "Security and Hardening", "owner_phases": [16, 17], "status": "planned"},
+    {"wave": 15, "label": "Packaging and Release", "owner_phases": [18], "status": "planned"}
+  ],
+  "migration_gates": [
+    {"gate": "A", "label": "Entry Gate", "required": ["approved source commit", "clean working tree", "approved scope", "baseline tests pass", "risk review", "rollback point"]},
+    {"gate": "B", "label": "Implementation Gate", "required": ["wave-scoped changes", "compatibility tests added", "no unrelated refactor", "artifact safety verified", "security review"]},
+    {"gate": "C", "label": "Validation Gate", "required": ["unit tests", "integration tests", "compatibility tests", "golden tests", "artifact round-trip tests"]},
+    {"gate": "D", "label": "Dual-Run Gate", "required": ["legacy path runs", "new path runs", "outputs compared", "differences classified", "unexplained differences resolved"]},
+    {"gate": "E", "label": "Cutover Gate", "required": ["replacement complete", "compatibility target met", "rollback tested", "documentation complete", "project owner approval"]},
+    {"gate": "F", "label": "Deprecation Gate", "required": ["adoption period passed", "no critical regressions", "migration guidance published", "warning period active", "removal decision"]}
+  ],
+  "artifact_types": [
+    {"type": "corpus_text", "format": "UTF-8 text", "immutable": true, "compat_class": "C0"},
+    {"type": "tokenizer", "format": "HuggingFace BPE JSON", "immutable": true, "compat_class": "C0"},
+    {"type": "token_shard", "format": "raw binary uint16/uint32", "immutable": true, "compat_class": "C0"},
+    {"type": "shard_metadata", "format": "JSON (meta.json)", "immutable": true, "compat_class": "C0"},
+    {"type": "checkpoint_pt", "format": "PyTorch .pt (checkpoint_version=1)", "immutable": true, "compat_class": "C0"},
+    {"type": "checkpoint_safetensors", "format": "SafeTensors (model weights only)", "immutable": true, "compat_class": "C0"},
+    {"type": "data_config", "format": "JSON", "immutable": false, "compat_class": "C0→C2"},
+    {"type": "model_config", "format": "JSON", "immutable": false, "compat_class": "C0→C2"},
+    {"type": "train_config", "format": "JSON", "immutable": false, "compat_class": "C0→C2"},
+    {"type": "sample_config", "format": "JSON", "immutable": false, "compat_class": "C0→C2"},
+    {"type": "training_log", "format": "JSONL", "immutable": true, "compat_class": "C0"}
+  ],
+  "versioned_contracts": [
+    {"contract": "Sovereign platform", "format": "semver", "current": "not_started"},
+    {"contract": "ForgeMind compatibility layer", "format": "compat-MAJOR.MINOR", "current": "compat-1.0"},
+    {"contract": "Checkpoint format", "format": "integer", "current": 1},
+    {"contract": "Configuration schema", "format": "schema_version string", "current": "legacy-0.1.0"},
+    {"contract": "Database schema", "format": "integer migration number", "current": "not_created"},
+    {"contract": "Migration manifest", "format": "schema_version string", "current": "1.0"}
+  ],
+  "feature_flags": [
+    {"flag": "SOVEREIGN_TRAINING_MODE", "values": ["legacy", "adapter", "native"], "default": "legacy", "owner": "Wave 13"},
+    {"flag": "SOVEREIGN_INFERENCE_MODE", "values": ["legacy", "adapter", "native"], "default": "legacy", "owner": "Wave 13"},
+    {"flag": "SOVEREIGN_DIAGNOSTICS_MODE", "values": ["legacy", "adapter", "native"], "default": "legacy", "owner": "Wave 13"},
+    {"flag": "SOVEREIGN_CONFIG_MODE", "values": ["legacy", "adapter", "native"], "default": "legacy", "owner": "Wave 4"},
+    {"flag": "SOVEREIGN_DATASET_MODE", "values": ["legacy", "adapter", "native"], "default": "legacy", "owner": "Wave 13"}
+  ],
+  "dual_run_strategy": {
+    "required_for": "every subsystem before Gate E cutover",
+    "comparison_categories": ["exact_match", "semantically_equivalent", "expected_difference", "performance_difference", "precision_difference", "error_difference", "unexplained_difference"],
+    "blocking_category": "unexplained_difference",
+    "shadow_mode_rule": "legacy path always produces user-visible result; new path runs for comparison only",
+    "privacy_rule": "no private data duplicated into shadow system without approval"
+  },
+  "cutover_strategy": {
+    "type": "per_subsystem",
+    "global_cutover": false,
+    "required_conditions": ["replacement_complete", "compatibility_tests_pass", "dual_run_clean", "security_review_pass", "privacy_review_pass", "rollback_tested", "documentation_complete", "project_owner_approval"]
+  },
+  "rollback_strategy": {
+    "method": "non_destructive_git_reference",
+    "artifacts": "original_preserved_immutable",
+    "database": "restore_from_pre_migration_backup",
+    "feature_flags": "revert_to_legacy_mode",
+    "testing": "rollback_must_be_tested_before_gate_e"
+  },
+  "test_strategy": {
+    "layers": ["baseline", "contract", "compatibility", "golden", "round_trip", "dual_run", "rollback", "security", "privacy", "performance", "cross_platform"],
+    "critical_rule": "baseline_tests_must_pass_through_all_waves",
+    "evidence_required": true
+  },
+  "risks": [
+    {"id": "MIG-RISK-001", "name": "Loss of Git history", "severity": "high"},
+    {"id": "MIG-RISK-002", "name": "Accidental source rewrite", "severity": "critical"},
+    {"id": "MIG-RISK-003", "name": "CLI incompatibility", "severity": "high"},
+    {"id": "MIG-RISK-007", "name": "Checkpoint corruption", "severity": "critical"},
+    {"id": "MIG-RISK-013", "name": "Secret exposure", "severity": "critical"},
+    {"id": "MIG-RISK-020", "name": "Legacy removal too early", "severity": "critical"},
+    {"id": "MIG-RISK-026", "name": "torch.load() unsafe deserialization", "severity": "critical"},
+    {"id": "MIG-RISK-027", "name": "Windows charmap encoding failure", "severity": "high"},
+    {"id": "MIG-RISK-028", "name": "Monorepo creation breaks ForgeMind imports", "severity": "critical"}
+  ],
+  "requirements_mapping_summary": {
+    "total_p0_compatibility_requirements": 19,
+    "requirements_with_wave_owner": 19,
+    "orphaned_requirements": 0
+  },
+  "open_questions": [
+    {"id": "OQ-MIG-001", "question": "Should ForgeMind source be placed at legacy/forgemind/ (monorepo) or referenced from original location during Wave 2?", "resolution_phase": 2},
+    {"id": "OQ-MIG-002", "question": "Git history preservation strategy when placing ForgeMind under legacy/: subtree, symlink, or reference?", "resolution_phase": 2},
+    {"id": "OQ-MIG-003", "question": "Exact minimum support period for ForgeMind CLI after Sovereign CLI reaches feature parity", "resolution_phase": 15},
+    {"id": "OQ-MIG-004", "question": "Artifact hash record storage format: SQLite registry or JSON sidecar files?", "resolution_phase": 5},
+    {"id": "OQ-MIG-005", "question": "Feature flag mechanism: environment variables, config file, or database records?", "resolution_phase": 4},
+    {"id": "OQ-MIG-006", "question": "Dual-run infrastructure: same process, separate processes, or CI pipeline?", "resolution_phase": 13},
+    {"id": "OQ-MIG-007", "question": "Stochastic output tolerance threshold for inference dual-run tests", "resolution_phase": 13},
+    {"id": "OQ-MIG-008", "question": "Shadow mode data isolation mechanism to prevent private data duplication", "resolution_phase": 13}
+  ],
+  "step_6_scope": {
+    "documentation_only": true,
+    "source_code_modified": false,
+    "tests_modified": false,
+    "configuration_modified": false,
+    "dependencies_modified": false,
+    "data_modified": false,
+    "tokenizers_modified": false,
+    "shards_modified": false,
+    "checkpoints_modified": false,
+    "ui_modified": false,
+    "repository_restructured": false,
+    "network_calls_performed": false,
+    "archive_created": false
+  }
+}

@@ -6,6 +6,21 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Migration Roadmap
+
+- Defined the incremental ForgeMind-to-Sovereign migration strategy for Phase 1 Step 6.
+- Added compatibility classes (C0–C6), 16 migration waves, 6 gate types, adapter boundary
+  definitions, dual-run validation rules, cutover criteria, rollback requirements (28 risks),
+  and deprecation policy.
+- Added detailed migration rules for CLI commands (30 commands), Python APIs, configuration
+  schemas, datasets, tokenizers, shards, model configurations, checkpoints, training,
+  inference, diagnostics, and test strategy.
+- Added 8 migration ADRs (ADR-MIG-001 through ADR-MIG-008).
+- Confirmed 15 new decisions (SOV-DEC-051 through SOV-DEC-065).
+- Confirmed that no source code, repository structure, application code, database, adapter,
+  artifact, model, data, UI, package, or installer was changed or created.
+- **Phase 1 is complete.** Next: Phase 2, Step 7 — Sovereign AI Studio Monorepo Structure.
+
 ### Sovereign AI Studio Master Architecture
 
 - Defined the desktop (Electron + React + TypeScript + Vite), backend (Python + FastAPI-compatible),

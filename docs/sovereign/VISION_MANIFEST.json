@@ -232,10 +232,10 @@
     "total_phases": 18,
     "total_steps": 110,
     "current_phase": 1,
-    "current_step": 5,
-    "current_step_name": "Master System Architecture Blueprint",
-    "next_step": 6,
-    "next_step_name": "Migration Roadmap and Compatibility Contract",
+    "current_step": 6,
+    "current_step_name": "Migration Roadmap and Compatibility Contract",
+    "next_step": 7,
+    "next_step_name": "Sovereign AI Studio Monorepo Structure",
     "next_step_status": "not_started"
   },
   "decisions": [

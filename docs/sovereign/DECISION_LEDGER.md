@@ -756,3 +756,195 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **No public plugin marketplace in version 1.0**. Plugins are local-install only. See ADR-010. |
 | **Source** | Phase 1 Step 5 |
 | **Revisit condition** | Marketplace becomes a product priority in a future phase with separate governance. |
+
+---
+
+### SOV-DEC-051
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-051 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | Migration uses **incremental wave-by-wave strategy** — not a big-bang rewrite. See ADR-MIG-001. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | Never — incremental migration is a permanent safety requirement. |
+
+---
+
+### SOV-DEC-052
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-052 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Adapter-first integration** — ForgeMind modules are wrapped before any rewrite. See ADR-MIG-002. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | If a specific module is technically incompatible with the adapter pattern, a targeted rewrite may be planned with separate approval. |
+
+---
+
+### SOV-DEC-053
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-053 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Legacy CLI coexistence** — ForgeMind CLI remains functional and semantically unchanged throughout migration. See ADR-MIG-006. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | Only after a verified Sovereign CLI covers all ForgeMind CLI commands and the support period elapses. |
+
+---
+
+### SOV-DEC-054
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-054 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Artifact immutability** — existing tokenizers, shards, checkpoints, and datasets are never overwritten during migration. See ADR-MIG-007. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | Never. If conversion is needed, it creates a new artifact at a new path. |
+
+---
+
+### SOV-DEC-055
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-055 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Registration before relocation** — artifact file paths are registered in the database without moving files. See ADR-MIG-008. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | If a specific artifact type benefits from database storage, a targeted migration may be planned with approval. |
+
+---
+
+### SOV-DEC-056
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-056 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Versioned schemas** — every subsystem maintains its own version number. A single platform version does not cover all subsystems. See ADR-MIG-004. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | If versioning creates confusion, a subset may be consolidated with project-owner approval. |
+
+---
+
+### SOV-DEC-057
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-057 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Dual-run before cutover** — both legacy and new paths must run on the same input and produce equivalent results before any subsystem retires the legacy path. See ADR-MIG-003. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | For stochastic outputs, tolerance thresholds replace exact-match requirement. |
+
+---
+
+### SOV-DEC-058
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-058 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Feature flags during migration** control mode selection (legacy / adapter / native). Default is `"legacy"` for all subsystems. Flags must have documented owners and expiration criteria. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | Flags that outlive their expiration criteria are architectural debt and must be resolved. |
+
+---
+
+### SOV-DEC-059
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-059 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Rollback required for every migration wave.** Every wave defines a Git reference rollback point, artifact preservation method, and a tested non-destructive restoration procedure. See ADR-MIG-005. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | Documentation-only waves with no rollback risk may document "not applicable" with justification. |
+
+---
+
+### SOV-DEC-060
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-060 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **No automatic artifact conversion** — no startup-time conversion, no silent migration, no background format upgrade without backup, version detection, validation, user approval, conversion report, and rollback path. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | Never. |
+
+---
+
+### SOV-DEC-061
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-061 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **No early legacy removal** — ForgeMind components may only be removed after: replacement verified, compatibility gates passed, adoption period complete, rollback period complete, project owner approves. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | Never — removal is the final action, requiring each prerequisite. |
+
+---
+
+### SOV-DEC-062
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-062 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Database introduction without immediate artifact relocation.** SQLite registers artifact paths; files remain on filesystem at original locations until explicitly migrated with approval. See ADR-MIG-008. |
+| **Source** | Phase 1 Step 6 |
+| **Revisit condition** | If database and filesystem diverge due to manual file moves, the registry rebuild procedure resolves them. |
+
+---
+
+### SOV-DEC-063
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-063 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Separate subsystem versions** — tokenizer format, checkpoint schema, shard format, config schema, API contracts, and database schema each have independent version numbers. |
+| **Source** | Phase 1 Step 6 |
+
+---
+
+### SOV-DEC-064
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-064 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Project-owner approval required for breaking changes** (C3) to any compatibility surface. Breaking changes require version bump, migration utility, backup, documentation, compatibility tests, and written approval. |
+| **Source** | Phase 1 Step 6 |
+
+---
+
+### SOV-DEC-065
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-065 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Project-owner approval required for legacy removal** (C6). No legacy component may be marked as removed without explicit written project-owner approval after all prerequisites are met. |
+| **Source** | Phase 1 Step 6 |

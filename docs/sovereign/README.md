@@ -66,7 +66,9 @@ state before migration work began.
 | Phase 1 Step 3 — Sovereign AI Studio vision rebaseline | Complete |
 | Phase 1 Step 4 — Product scope and success criteria | Complete |
 | Phase 1 Step 5 — Master system architecture blueprint | Complete |
-| Phase 1 Step 6 — Migration roadmap and compatibility contract | Not started |
+| Phase 1 Step 6 — Migration roadmap and compatibility contract | Complete |
+| **Phase 1** | **Complete** |
+| Phase 2 Step 7 — Monorepo structure | Not started |
 | Sovereign AI Studio application implementation | **Not started** |
 | Desktop UI | **Not started** |
 | Agent framework | **Not started** |
@@ -131,13 +133,21 @@ IPC contracts, deployment topology, and detailed security boundaries.
 
 Phase 1 Step 4 is complete. Phase 1 Step 5 has not been started.
 
-**Phase 1, Step 6: Migration Roadmap and Compatibility Contract**
+**Phase 2, Step 7: Sovereign AI Studio Monorepo Structure**
 
-Step 6 will define how ForgeMind Studio will be migrated into the Sovereign monorepo structure,
-including adapter strategy, source relocation order, CLI compatibility implementation, schema
-migration sequence, and rollback procedures.
+Step 7 will create the approved monorepo directory structure. No ForgeMind source
+will be moved until migration gates pass.
 
-Phase 1 Step 5 is complete. Phase 1 Step 6 has not been started.
+Phase 1 Step 6 is complete. **Phase 1 is complete.** Phase 2 Step 7 has not been started.
+
+## 6. Migration Documents
+
+See [`migration/README.md`](migration/README.md) for the complete migration plan index.
+
+Key documents:
+- [`migration/MASTER_MIGRATION_ROADMAP.md`](migration/MASTER_MIGRATION_ROADMAP.md)
+- [`migration/COMPATIBILITY_CONTRACT.md`](migration/COMPATIBILITY_CONTRACT.md)
+- [`migration/MIGRATION_MANIFEST.json`](migration/MIGRATION_MANIFEST.json)
 
 ## 5. Architecture Documents
 
