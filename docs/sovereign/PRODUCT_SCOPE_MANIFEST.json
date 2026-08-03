@@ -7,9 +7,9 @@
     "legacy_foundation": "ForgeMind Studio",
     "research_engine": "NanoText-Core",
     "current_phase": 2,
-    "current_step": 10,
-    "next_step": 11,
-    "next_step_name": "Dependency and Version Management Strategy"
+    "current_step": 11,
+    "next_step": 12,
+    "next_step_name": "Local Development Bootstrap and Baseline Tests"
   },
   "scope_status": {
     "vision_approved": true,
@@ -321,8 +321,8 @@
     {"domain": "Government and public services", "mode": "advisory_only", "autonomous_forbidden": true, "human_review_required": true}
   ],
   "requirements_summary": {
-    "total": 190,
-    "p0": 190,
+    "total": 214,
+    "p0": 214,
     "p1": 0,
     "p2": 0,
     "deferred": 0,
@@ -330,7 +330,7 @@
     "restricted": 0,
     "duplicate_ids": 0,
     "orphaned_requirements": 0,
-    "note": "24 configuration management requirements (SOV-CFG-001 through SOV-CFG-024) added in Phase 2 Step 10."
+    "note": "24 dependency management requirements (SOV-DEP-001 through SOV-DEP-024) added in Phase 2 Step 11."
   },
   "open_questions": [
     {"id": "OQ-001", "question": "Confirmed desktop application framework (Electron, Tauri, or other)", "resolution_step": 5},

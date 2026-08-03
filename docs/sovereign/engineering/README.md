@@ -1,9 +1,9 @@
 # Sovereign AI Studio Engineering Documentation
 
 > **Directory type:** Engineering foundation and repository governance
-> **Status:** Phase 2 Step 10 — Configuration and environment contracts defined
-> **Current Step:** Phase 2, Step 10: Configuration and Environment Management
-> **Next Step:** Phase 2, Step 11: Dependency and Version Management Strategy
+> **Status:** Phase 2 Step 11 — Dependency strategy defined
+> **Current Step:** Phase 2, Step 11: Dependency and Version Management Strategy
+> **Next Step:** Phase 2, Step 12: Local Development Bootstrap and Baseline Tests
 
 ---
 
@@ -25,7 +25,8 @@ These documents govern all Phase 2 and later implementation work.
 | Coding standards | Complete (Phase 2 Step 8) |
 | AI agent instruction system | Complete (Phase 2 Step 9) |
 | Configuration and environment contracts | Complete (Phase 2 Step 10) |
-| Workspace manager configured | Not started |
+| Dependency strategy defined | Complete (Phase 2 Step 11) |
+| Workspace manager configured | Not started (Phase 2 Step 12) |
 | Package manager configured | Not started |
 | TypeScript build tooling | Not started |
 | Python backend project | Not started |
@@ -102,7 +103,23 @@ These documents govern all Phase 2 and later implementation work.
 
 ---
 
-## 4.3 Configuration and Environment Management (Phase 2 Step 10)
+## 4.4 Dependency Governance (Phase 2 Step 11)
+
+| Document | Contents |
+|---|---|
+| [`dependencies/README.md`](dependencies/README.md) | Dependency governance directory index |
+| [`dependencies/DEPENDENCY_AND_VERSION_MANAGEMENT_STRATEGY.md`](dependencies/DEPENDENCY_AND_VERSION_MANAGEMENT_STRATEGY.md) | Full strategy document |
+| [`dependencies/NODE_AND_DESKTOP_DEPENDENCY_POLICY.md`](dependencies/NODE_AND_DESKTOP_DEPENDENCY_POLICY.md) | pnpm, version ranges, workspace protocol, renderer security |
+| [`dependencies/PYTHON_AND_AI_DEPENDENCY_POLICY.md`](dependencies/PYTHON_AND_AI_DEPENDENCY_POLICY.md) | uv, PEP 621, AI runtime isolation, provider SDKs |
+| [`dependencies/TOOLCHAIN_VERSION_POLICY.md`](dependencies/TOOLCHAIN_VERSION_POLICY.md) | Node LTS, Python, pnpm, uv version policy |
+| [`dependencies/LOCKFILE_REPRODUCIBILITY_AND_OFFLINE_POLICY.md`](dependencies/LOCKFILE_REPRODUCIBILITY_AND_OFFLINE_POLICY.md) | Lockfile rules, reproducibility levels, offline planning |
+| [`dependencies/DEPENDENCY_SECURITY_LICENSE_AND_PROVENANCE.md`](dependencies/DEPENDENCY_SECURITY_LICENSE_AND_PROVENANCE.md) | Security review, license policy, provenance, supply chain |
+| [`dependencies/OPTIONAL_PLATFORM_AND_HARDWARE_DEPENDENCIES.md`](dependencies/OPTIONAL_PLATFORM_AND_HARDWARE_DEPENDENCIES.md) | GPU, platform-specific, and optional runtime dependencies |
+| [`dependencies/DEPENDENCY_CHANGE_WORKFLOW.md`](dependencies/DEPENDENCY_CHANGE_WORKFLOW.md) | Step-by-step dependency change process |
+| [`dependencies/DEPENDENCY_CHANGE_PROPOSAL_TEMPLATE.md`](dependencies/DEPENDENCY_CHANGE_PROPOSAL_TEMPLATE.md) | Reusable change proposal template |
+| [`dependencies/FORGEMIND_DEPENDENCY_BASELINE.json`](dependencies/FORGEMIND_DEPENDENCY_BASELINE.json) | Recorded ForgeMind dependency baseline |
+| [`dependencies/DEPENDENCY_INVENTORY_TEMPLATE.json`](dependencies/DEPENDENCY_INVENTORY_TEMPLATE.json) | Template for future dependency inventories |
+| [`dependencies/DEPENDENCY_MANAGEMENT_MANIFEST.json`](dependencies/DEPENDENCY_MANAGEMENT_MANIFEST.json) | Machine-readable strategy manifest |
 
 | Document | Contents |
 |---|---|
@@ -124,9 +141,10 @@ These documents govern all Phase 2 and later implementation work.
 
 ## 5. Next Planned Step
 
-**Phase 2, Step 11: Dependency and Version Management Strategy**
+**Phase 2, Step 12: Local Development Bootstrap and Baseline Tests**
 
-Step 11 will define dependency declarations, version constraints, lockfile strategy,
-and package-manager selection for Python and TypeScript/Node.
+Step 12 will implement the approved development bootstrap — configuring the Node workspace
+with pnpm, the Python backend with uv, toolchain version declarations, lockfiles,
+developer setup documentation, and baseline Sovereign test infrastructure.
 
-Phase 2 Step 10 is complete. Phase 2 Step 11 has not been started.
+Phase 2 Step 11 is complete. Phase 2 Step 12 has not been started.

@@ -6,6 +6,25 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Dependency and Version Management
+
+- Selected pnpm (via Corepack) as the future Node workspace package manager.
+- Selected uv with PEP 621 (`pyproject.toml`) as the future Python dependency manager.
+- Defined Node version-specifier policy, pnpm workspace strategy, and renderer security rules.
+- Defined Python version-specifier policy, optional dependency groups for AI runtimes, and provider SDK isolation.
+- Defined toolchain-version policy for Node.js, pnpm, Python, and uv.
+- Defined lockfile policy: committed, frozen-install CI, never manually edited, generated with approved tool version.
+- Defined reproducibility levels R0–R5 and offline installation planning.
+- Defined security review, license review, and provenance requirements for all new dependencies.
+- Defined supply-chain incident response process.
+- Defined dependency change workflow and proposal template.
+- Defined optional, platform-specific, and hardware-accelerator dependency policy.
+- Recorded the existing ForgeMind dependency baseline without modifying legacy dependency files.
+- Confirmed 20 new decisions (SOV-DEC-139 through SOV-DEC-158).
+- Confirmed that no package manager, dependency manifest, lockfile, dependency, update bot,
+  vulnerability scanner, source code, desktop code, backend code, database, or provider SDK
+  was configured or installed.
+
 ### Sovereign AI Studio Configuration and Environment Management
 
 - Added safe development, test, and production configuration profiles (`config/profiles/`).

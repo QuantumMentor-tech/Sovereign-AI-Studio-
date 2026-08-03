@@ -72,7 +72,8 @@ state before migration work began.
 | Phase 2 Step 8 — Coding standards and architecture conventions | **Complete** |
 | Phase 2 Step 9 — AI agent instruction files | **Complete** |
 | Phase 2 Step 10 — Configuration and environment management | **Complete** |
-| Phase 2 Step 11 — Dependency and version management | Not started |
+| Phase 2 Step 11 — Dependency strategy defined | **Complete** |
+| Phase 2 Step 12 — Local development bootstrap | Not started |
 | Sovereign AI Studio application implementation | **Not started** |
 | Desktop UI | **Not started** |
 | Agent framework | **Not started** |
@@ -129,12 +130,13 @@ When a question arises about the Sovereign AI Studio direction, consult sources 
 
 ## 6. Next Planned Step
 
-**Phase 2, Step 11: Dependency and Version Management Strategy**
+**Phase 2, Step 12: Local Development Bootstrap and Baseline Tests**
 
-Step 11 will define dependency declarations, version constraints, lockfile strategy,
-and package-manager selection for Python and TypeScript/Node.
+Step 12 will implement the approved development bootstrap — configuring the Node workspace
+with pnpm, the Python backend with uv, toolchain version declarations, lockfiles,
+developer setup documentation, and baseline Sovereign test infrastructure.
 
-Phase 2 Step 10 is complete. Phase 2 Step 11 has not been started.
+Phase 2 Step 11 is complete. Phase 2 Step 12 has not been started.
 
 ## 6. Migration Documents
 

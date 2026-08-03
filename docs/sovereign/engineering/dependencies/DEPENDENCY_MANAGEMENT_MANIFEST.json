@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "legacy_project": "ForgeMind Studio",
+    "research_engine": "NanoText-Core",
+    "current_phase": 2,
+    "current_step": 11,
+    "next_step": 12,
+    "next_step_name": "Local Development Bootstrap and Baseline Tests"
+  },
+  "dependency_status": {
+    "strategy_defined": true,
+    "legacy_baseline_recorded": true,
+    "node_package_manager_selected": true,
+    "python_dependency_tool_selected": true,
+    "node_workspace_configured": false,
+    "python_project_configured": false,
+    "lockfiles_generated": false,
+    "dependencies_installed": false,
+    "registries_contacted": false,
+    "dependency_scanner_configured": false,
+    "update_bot_configured": false
+  },
+  "approved_tools": {
+    "node_runtime_policy": "Supported active LTS release line with one exact approved patch version for reproducible development and CI",
+    "node_package_manager": "pnpm",
+    "node_package_manager_activation": "Corepack",
+    "python_runtime_policy": "Supported CPython range with one exact preferred patch version for reproducible development and CI",
+    "python_dependency_manager": "uv",
+    "python_metadata_standard": "PEP 621",
+    "node_lockfile": "pnpm-lock.yaml",
+    "python_lockfile": "uv.lock"
+  },
+  "future_manifest_locations": [
+    {
+      "path": "package.json",
+      "ecosystem": "node",
+      "purpose": "Root Node workspace — workspace ownership, shared scripts, Corepack declaration",
+      "owner_phase": 2,
+      "owner_step": 12,
+      "status": "not_created"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "ecosystem": "node",
+      "purpose": "pnpm workspace membership declaration",
+      "owner_phase": 2,
+      "owner_step": 12,
+      "status": "not_created"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "ecosystem": "node",
+      "purpose": "Committed root Node dependency lockfile",
+      "owner_phase": 2,
+      "owner_step": 12,
+      "status": "not_created"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "ecosystem": "node",
+      "purpose": "Desktop application — Electron, React, TypeScript, Vite, packaging dependencies",
+      "owner_phase": 3,
+      "owner_step": 15,
+      "status": "not_created"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "ecosystem": "node",
+      "purpose": "Shared IPC/API contract types",
+      "owner_phase": 3,
+      "owner_step": 15,
+      "status": "not_created"
+    },
+    {
+      "path": "packages/design-system/package.json",
+      "ecosystem": "node",
+      "purpose": "UI component library",
+      "owner_phase": 3,
+      "owner_step": 15,
+      "status": "not_created"
+    },
+    {
+      "path": "packages/agent-manifests/package.json",
+      "ecosystem": "node",
+      "purpose": "Agent manifest types",
+      "owner_phase": 6,
+      "owner_step": 37,
+      "status": "not_created"
+    },
+    {
+      "path": "packages/tool-manifests/package.json",
+      "ecosystem": "node",
+      "purpose": "Tool manifest types",
+      "owner_phase": 7,
+      "owner_step": 44,
+      "status": "not_created"
+    },
+    {
+      "path": "packages/shared-config/package.json",
+      "ecosystem": "node",
+      "purpose": "Shared development configuration presets",
+      "owner_phase": 2,
+      "owner_step": 12,
+      "status": "not_created"
+    },
+    {
+      "path": "services/sovereign-backend/pyproject.toml",
+      "ecosystem": "python",
+      "purpose": "Python AI backend — FastAPI-compatible, Pydantic, SQLite, model runtimes, agents, tools",
+      "owner_phase": 2,
+      "owner_step": 12,
+      "status": "not_created"
+    },
+    {
+      "path": "services/sovereign-backend/uv.lock",
+      "ecosystem": "python",
+      "purpose": "Committed Python backend dependency lockfile",
+      "owner_phase": 2,
+      "owner_step": 12,
+      "status": "not_created",
+      "note": "Exact placement confirmed during Step 12 against final uv workspace strategy"
+    }
+  ],
+  "dependency_classes": [
+    {"class": "production", "description": "Required for the packaged application or backend to operate"},
+    {"class": "development", "description": "Required only for local development — not shipped in releases"},
+    {"class": "optional-feature", "description": "Required only for an optional feature — not installed by default"},
+    {"class": "platform-specific", "description": "Installed only on supported operating systems or architectures"},
+    {"class": "peer", "description": "Declares compatibility with a host package; used sparingly"},
+    {"class": "build-packaging", "description": "Used to produce packages, installers, signed binaries, or release artifacts"},
+    {"class": "test-only", "description": "Used only by tests; never shipped"},
+    {"class": "legacy", "description": "Belongs to ForgeMind; governed by the legacy compatibility contract"}
+  ],
+  "version_policies": {
+    "node_application": {
+      "ranges": "Reviewed compatible ranges in manifests; exact graph in lockfile",
+      "forbidden": ["*", "latest", "undocumented tags", "unbounded broad major ranges"],
+      "workspace_protocol": "workspace:* or approved stricter form — confirmed in Step 12",
+      "pre_release": "Prohibited in production manifests without explicit approval"
+    },
+    "python_application": {
+      "specifiers": "PEP 440 — reviewed ranges; avoid unnecessarily broad; set upper bounds for historically unstable APIs",
+      "exact_pins": "Avoid in project metadata; record resolution in lockfile",
+      "markers": "Use environment markers for OS, Python version, CPU architecture",
+      "pre_release": "Prohibited without explicit approval"
+    },
+    "toolchain": {
+      "node": "One exact approved LTS patch version; no developer-system version dependency",
+      "python": "One exact preferred CPython patch version; no developer-system version dependency",
+      "pnpm": "One exact version declared via Corepack",
+      "uv": "One approved version for lockfile generation"
+    }
+  },
+  "lockfile_policy": {
+    "committed": true,
+    "generated_with_approved_tool_version": true,
+    "manual_editing_prohibited": true,
+    "must_accompany_manifest_change": true,
+    "frozen_install_for_ci_and_release": true,
+    "merge_conflicts_must_regenerate": true,
+    "credentials_prohibited_in_lockfile": true
+  },
+  "security_policy": {
+    "review_before_adding": true,
+    "high_risk_categories": [
+      "authentication", "cryptography", "secret-storage", "auto-update",
+      "code-signing", "installers", "shell-execution", "browser-automation",
+      "native-bindings", "model-deserialization", "archive-extraction",
+      "document-conversion", "plugin-loading", "mcp-server-execution"
+    ],
+    "critical_high_require_mitigation_before_release": true,
+    "install_script_review_required": true,
+    "typosquatting_review_required": true,
+    "vulnerability_severity_levels": ["critical", "high", "medium", "low", "informational"]
+  },
+  "license_policy": {
+    "preferred_categories": ["MIT", "Apache-2.0", "BSD variants", "ISC"],
+    "additional_review_required": ["GPL family", "AGPL", "LGPL", "SSPL", "source-available", "non-commercial", "research-only", "custom", "no-declared-license", "proprietary-SDK-terms"],
+    "legal_review_not_replaced_by_package_metadata": true,
+    "every_direct_dep_must_have_recorded_license": true
+  },
+  "registry_policy": {
+    "approved_default_node": "Official npm registry (registry.npmjs.org)",
+    "approved_default_python": "Official Python Package Index (pypi.org)",
+    "unofficial_mirrors_require_approval": true,
+    "private_registries_require_documented_ownership": true,
+    "credentials_not_committed": true,
+    "tokens_not_in_dependency_urls": true
+  },
+  "optional_dependency_policy": {
+    "ai_runtimes_not_in_default_install": true,
+    "gpu_dependencies_are_optional": true,
+    "provider_sdks_are_optional": true,
+    "core_install_minimal": true,
+    "unsupported_combinations_fail_with_guidance": true,
+    "cpu_fallback_tested_where_promised": true
+  },
+  "update_policy": {
+    "patch": "May be grouped when low-risk, lockfile impact understood, tests pass",
+    "minor": "Requires changelog review, compatibility check, targeted and regression tests",
+    "major": "Requires dedicated change proposal, migration analysis, security review, project-owner approval",
+    "security": "Urgency does not remove testing and compatibility requirements",
+    "toolchain": "Separate from application dependency updates where practical",
+    "model_runtime": "Treated as high risk — torch, inference engines, tokenizers, checkpoint loaders"
+  },
+  "removal_policy": {
+    "confirm_all_imports_before_removing": true,
+    "remove_code_and_config_and_docs": true,
+    "update_tests_and_manifests_and_lockfile": true,
+    "verify_clean_install_and_packaging": true,
+    "do_not_remove_forgemind_deps_without_migration_approval": true
+  },
+  "legacy_policy": {
+    "forgemind_dependency_files_unchanged": true,
+    "forgemind_deps_governed_by_compatibility_contract": true,
+    "migration_requires_dedicated_approval": true,
+    "no_automated_bot_for_forgemind_deps": true
+  },
+  "validation": {
+    "forgemind_source_unchanged": true,
+    "forgemind_dep_files_unchanged": true,
+    "no_new_manifests_created": true,
+    "no_lockfiles_created": true,
+    "no_packages_installed": true,
+    "no_registries_contacted": true,
+    "all_json_valid": true
+  },
+  "open_questions": [
+    {"id": "DEP-OQ-001", "question": "Exact Node.js LTS patch version to approve for Step 12", "resolution_step": 12},
+    {"id": "DEP-OQ-002", "question": "Exact Python CPython patch version to approve for Step 12", "resolution_step": 12},
+    {"id": "DEP-OQ-003", "question": "Exact pnpm version to declare via Corepack in Step 12", "resolution_step": 12},
+    {"id": "DEP-OQ-004", "question": "Exact uv version to use for lockfile generation in Step 12", "resolution_step": 12},
+    {"id": "DEP-OQ-005", "question": "Workspace protocol format for internal packages: workspace:* vs workspace:^", "resolution_step": 12},
+    {"id": "DEP-OQ-006", "question": "uv workspace vs per-project lockfile strategy for the Python backend", "resolution_step": 12},
+    {"id": "DEP-OQ-007", "question": "Whether ForgeMind pyproject.toml should be updated during a future migration step to add explicit dependency groups", "resolution_step": "future_migration"},
+    {"id": "DEP-OQ-008", "question": "Automated update bot selection: Dependabot vs Renovate vs other — deferred until CI/hosting strategy is confirmed", "resolution_step": "future_ci_phase"}
+  ],
+  "step_11_scope": {
+    "documentation_created": true,
+    "dependency_strategy_defined": true,
+    "legacy_dependency_files_modified": false,
+    "new_dependency_manifests_created": false,
+    "package_manager_configured": false,
+    "dependencies_installed": false,
+    "dependencies_upgraded": false,
+    "dependencies_removed": false,
+    "lockfiles_created": false,
+    "network_calls_performed": false,
+    "source_code_modified": false,
+    "existing_tests_modified": false,
+    "configuration_runtime_modified": false,
+    "legacy_source_moved": false,
+    "imports_modified": false,
+    "ui_modified": false,
+    "backend_modified": false,
+    "database_created": false
+  }
+}

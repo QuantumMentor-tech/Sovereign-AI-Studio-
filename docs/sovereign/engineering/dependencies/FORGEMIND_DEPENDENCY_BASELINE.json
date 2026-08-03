@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "ForgeMind Studio",
+    "engine": "NanoText-Core",
+    "description": "Offline local Small Language Model training and inference toolkit"
+  },
+  "source_commit": "e5538beb9933377f7387dd64d41e9ead44e71276",
+  "recorded_at": "Phase 2 Step 11",
+  "dependency_sources": [
+    {
+      "path": "requirements.txt",
+      "type": "pip-requirements",
+      "sha256": "eef51105988a41cf87aa36237d8e2d419d08d3097df820490afa5845ee44c232",
+      "tracked": true,
+      "modified": false
+    },
+    {
+      "path": "pyproject.toml",
+      "type": "pep621-project-metadata",
+      "sha256": "8442236d6fb1bc805afd8fc8e0ee3591ada4cf9d5bdce0103cecd64ca36f7c6d",
+      "tracked": true,
+      "modified": false
+    }
+  ],
+  "direct_dependencies": [
+    {
+      "name": "numpy",
+      "declared_specifier": ">=1.26.0",
+      "source_file": "requirements.txt",
+      "purpose": "Core numeric computing — array operations for token shards, model weights, memmap batch loading",
+      "runtime_or_development": "runtime",
+      "platform_marker": null,
+      "optional": false,
+      "locally_verified": false,
+      "notes": "No upper bound declared. Minimum pin only."
+    },
+    {
+      "name": "torch",
+      "declared_specifier": ">=2.2.0",
+      "source_file": "requirements.txt",
+      "purpose": "Deep learning framework — Transformer model, training loop, inference, SDPA, safetensors loading",
+      "runtime_or_development": "runtime",
+      "platform_marker": null,
+      "optional": false,
+      "locally_verified": false,
+      "notes": "Hardware-specific install required. requirements.txt documents that GPU/CUDA/MPS variants must be installed manually via https://pytorch.org/get-started/locally/ before running pip install. pyproject.toml [project.dependencies] is intentionally empty for torch due to hardware-specific install requirement."
+    },
+    {
+      "name": "tokenizers",
+      "declared_specifier": ">=0.15.0",
+      "source_file": "requirements.txt",
+      "purpose": "Fast BPE tokenizer library — custom tokenizer training and serialization in HuggingFace JSON format",
+      "runtime_or_development": "runtime",
+      "platform_marker": null,
+      "optional": false,
+      "locally_verified": false,
+      "notes": "No upper bound declared. Native Rust extension."
+    },
+    {
+      "name": "rich",
+      "declared_specifier": ">=13.7.0",
+      "source_file": "requirements.txt",
+      "purpose": "Terminal UI and rich text rendering — dashboard, panels, tables, progress display",
+      "runtime_or_development": "runtime",
+      "platform_marker": null,
+      "optional": false,
+      "locally_verified": false,
+      "notes": "No upper bound declared."
+    },
+    {
+      "name": "safetensors",
+      "declared_specifier": ">=0.4.0",
+      "source_file": "requirements.txt",
+      "purpose": "Safe model checkpoint serialization — model-weight-only export as alternative to .pt checkpoints",
+      "runtime_or_development": "runtime",
+      "platform_marker": null,
+      "optional": false,
+      "locally_verified": false,
+      "notes": "No upper bound declared. Native Rust extension."
+    },
+    {
+      "name": "pytest",
+      "declared_specifier": ">=8.0.0",
+      "source_file": "requirements.txt",
+      "purpose": "Testing framework — ForgeMind test suite runner",
+      "runtime_or_development": "development",
+      "platform_marker": null,
+      "optional": false,
+      "locally_verified": false,
+      "notes": "Declared in requirements.txt alongside runtime dependencies. No separate dev requirements file exists. Also referenced in pyproject.toml [tool.pytest.ini_options]."
+    }
+  ],
+  "development_dependencies": [],
+  "optional_dependencies": [],
+  "pyproject_tool_configuration": {
+    "pytest_ini_options": {
+      "minversion": "8.0",
+      "testpaths": ["tests"],
+      "pythonpath": ["."],
+      "python_files": ["test_*.py"],
+      "python_classes": ["Test*"],
+      "python_functions": ["test_*"],
+      "addopts": "-ra"
+    },
+    "note": "pyproject.toml project.dependencies is intentionally empty. All runtime dependencies are declared in requirements.txt. pyproject.toml is used primarily for pytest configuration and PEP 621 project metadata."
+  },
+  "toolchain_assumptions": {
+    "python_minimum": ">=3.10",
+    "python_source": "pyproject.toml requires-python",
+    "pytorch_note": "Platform-specific install. Minimum >=2.2.0. Hardware backend (CUDA, MPS, CPU) determined at install time.",
+    "no_node_manifest": true,
+    "no_lockfile": true,
+    "no_conda_environment_file": true
+  },
+  "unresolved_items": [
+    {
+      "id": "UNRES-001",
+      "description": "pytest is declared in requirements.txt without a separate dev-only file. It is recorded here as development but is co-located with runtime dependencies. No separation mechanism exists in the current ForgeMind layout.",
+      "resolution": "Preserve as-is. A future migration step may restructure this if the ForgeMind project transitions to pyproject.toml dependency groups."
+    },
+    {
+      "id": "UNRES-002",
+      "description": "pyproject.toml project.dependencies is empty by design — torch cannot be expressed in PEP 621 metadata without hardware-specific extras. This is an intentional limitation documented in the file comments.",
+      "resolution": "Preserve as-is. Future Sovereign backend will use a separate pyproject.toml. ForgeMind's approach remains unchanged."
+    },
+    {
+      "id": "UNRES-003",
+      "description": "No upper bounds are declared for any dependency. This means future pip installs may resolve newer major versions not tested with ForgeMind.",
+      "resolution": "Documented. Adding upper bounds to ForgeMind dependencies requires a dedicated migration approval per the compatibility contract."
+    },
+    {
+      "id": "UNRES-004",
+      "description": "No lockfile exists for ForgeMind. Exact transitive dependency versions are not recorded.",
+      "resolution": "Documented. ForgeMind's lockfile strategy is deferred to a future migration step."
+    }
+  ],
+  "baseline_status": {
+    "dependency_files_modified": false,
+    "dependencies_installed": false,
+    "registries_contacted": false,
+    "lockfiles_generated": false,
+    "baseline_recorded": true
+  }
+}

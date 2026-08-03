@@ -229,6 +229,37 @@ CMP Compatibility
 
 ---
 
+## Phase 2 Step 11 — Dependency and Version Management Requirements
+
+| Req ID | Requirement | Priority | Stage | Owner Phase | Owner Step | Verification | Status | Risk |
+|---|---|---|---|---|---|---|---|---|
+| SOV-DEP-001 | pnpm must be used as the Node package manager | P0 | All | 2 | 12 | Workspace configuration review | Planned | Medium |
+| SOV-DEP-002 | pnpm workspaces must be used for Node workspace management | P0 | All | 2 | 12 | Workspace configuration review | Planned | Medium |
+| SOV-DEP-003 | Corepack must activate the exact pnpm version | P0 | All | 2 | 12 | packageManager field verification | Planned | Medium |
+| SOV-DEP-004 | uv must be used as the Python dependency management tool | P0 | All | 2 | 12 | Python project configuration review | Planned | Medium |
+| SOV-DEP-005 | Python backend must use PEP 621 metadata in pyproject.toml | P0 | All | 2 | 12 | pyproject.toml structure review | Planned | Low |
+| SOV-DEP-006 | Node.js must use a supported active LTS release line | P0 | All | 2 | 12 | Toolchain version declaration review | Planned | Medium |
+| SOV-DEP-007 | One exact Node.js patch version must be recorded for CI reproducibility | P0 | All | 2 | 12 | Version declaration file review | Planned | Medium |
+| SOV-DEP-008 | Python CPython version range must include >=3.10 | P0 | All | 2 | 12 | pyproject.toml requires-python review | Planned | Low |
+| SOV-DEP-009 | One exact Python patch version must be recorded for CI reproducibility | P0 | All | 2 | 12 | Version declaration file review | Planned | Medium |
+| SOV-DEP-010 | Exact pnpm version must be declared via Corepack | P0 | All | 2 | 12 | packageManager field review | Planned | Medium |
+| SOV-DEP-011 | Exact uv version must be documented for lockfile generation | P0 | All | 2 | 12 | Tool documentation review | Planned | Medium |
+| SOV-DEP-012 | pnpm-lock.yaml must be committed to the repository | P0 | All | 2 | 12 | Git repository check | Planned | High |
+| SOV-DEP-013 | uv.lock must be committed to the repository | P0 | All | 2 | 12 | Git repository check | Planned | High |
+| SOV-DEP-014 | CI and release builds must use frozen install mode | P0 | Alpha | 2 | 12 | CI configuration review | Planned | Critical |
+| SOV-DEP-015 | Every dependency must have an identified owner manifest | P0 | All | 2 | 11 | Dependency inventory review | Defined | Medium |
+| SOV-DEP-016 | No dependency may use * or latest as version specifier | P0 | All | 2 | 12 | Manifest review | Planned | High |
+| SOV-DEP-017 | Optional AI runtimes must not be in the default installation group | P0 | All | 3 | 15 | Installation test | Planned | High |
+| SOV-DEP-018 | Provider SDKs must be optional and isolated from domain code | P0 | All | 5 | 30 | Architecture review | Planned | High |
+| SOV-DEP-019 | Git URL and direct-URL dependencies prohibited by default | P0 | All | 2 | 11 | Manifest review | Defined | High |
+| SOV-DEP-020 | License review required before adopting any new dependency | P0 | All | 2 | 11 | Change proposal review | Defined | High |
+| SOV-DEP-021 | Provenance review required before adopting any new dependency | P0 | All | 2 | 11 | Change proposal review | Defined | High |
+| SOV-DEP-022 | Security review required before adopting any new dependency | P0 | All | 2 | 11 | Change proposal review | Defined | Critical |
+| SOV-DEP-023 | ForgeMind dependency files must not be modified without migration approval | P0 | All | 2 | 11 | Git diff review | Defined | Critical |
+| SOV-DEP-024 | Dependency change proposals required for all additions and major upgrades | P0 | All | 2 | 11 | Change proposal existence | Defined | High |
+
+---
+
 ## Requirement Summary
 
 | Category | P0 Count | P1 Count | P2 Count | Deferred | Research | Restricted | Total |
@@ -253,7 +284,8 @@ CMP Compatibility
 | ENG (Engineering Standards) | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
 | AGI (AI Agent Governance) | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
 | CFG (Configuration Management) | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
-| **Total** | **190** | **0** | **0** | **0** | **0** | **0** | **190** |
+| DEP (Dependency Management) | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| **Total** | **214** | **0** | **0** | **0** | **0** | **0** | **214** |
 
 > **Note:** 20 AI agent governance requirements (SOV-AGI-001 through SOV-AGI-020) added in Phase 2 Step 9.
 

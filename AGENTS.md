@@ -356,4 +356,28 @@ Reference: [`docs/sovereign/engineering/CONFIGURATION_AND_ENVIRONMENT_MANAGEMENT
 
 ---
 
+## 17. Dependency Safety Rules (Phase 2 Step 11+)
+
+All AI coding agents must follow these dependency rules:
+
+- **Read the dependency strategy** before adding any package: [`docs/sovereign/engineering/dependencies/`](docs/sovereign/engineering/dependencies/)
+- **Use only the approved package manager** for the owning ecosystem (pnpm for Node, uv for Python).
+- **Modify only the owning manifest** — do not add the same dependency to multiple manifests.
+- **Update the appropriate lockfile** every time you change a manifest.
+- **Never use `*` or `latest`** as version specifiers.
+- **Never add a dependency** without purpose, ownership, and approval.
+- **Review license and provenance** before adopting any new package.
+- **Review security and transitive impact** before adopting any new package.
+- **Avoid Git and direct-URL dependencies** — prohibited by default.
+- **Avoid unapproved install scripts** — review all `preinstall`/`postinstall`/`install` scripts.
+- **Do not add dependency changes during unrelated feature work** — dependency changes get their own focused commit.
+- **Preserve ForgeMind dependency files** (`requirements.txt`, `pyproject.toml`) unless a migration is explicitly approved.
+- **Report every dependency and version change** in the completion report.
+- **Never contact registries when network access is not approved.**
+- **Never add or execute remote installation scripts casually.**
+
+Reference: [`docs/sovereign/engineering/dependencies/DEPENDENCY_CHANGE_WORKFLOW.md`](docs/sovereign/engineering/dependencies/DEPENDENCY_CHANGE_WORKFLOW.md)
+
+---
+
 *For detailed operating manuals, role protocols, templates, and the agent-instructions manifest, see [`docs/sovereign/engineering/ai-agents/`](docs/sovereign/engineering/ai-agents/)*

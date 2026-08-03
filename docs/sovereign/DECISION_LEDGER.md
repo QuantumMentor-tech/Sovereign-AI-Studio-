@@ -1884,3 +1884,263 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **Phase 2 Step 10 does not configure dependencies or bootstrap tooling.** This step creates configuration contracts only. Dependency management is Phase 2 Step 11. Bootstrap tooling is Phase 2 Step 12. |
 | **Source** | Phase 2 Step 10 |
 | **Revisit condition** | This decision is historical — it records what Step 10 did. |
+
+---
+
+### SOV-DEC-139
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-139 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **pnpm is the approved future Node package manager.** All Sovereign Node workspace dependency management uses pnpm. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | If pnpm is abandoned or becomes unsupported; requires project-owner approval to change. |
+
+---
+
+### SOV-DEC-140
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-140 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **pnpm workspaces are the approved Node workspace strategy.** Each package owns its own manifest; root workspace declares membership. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | If workspace structure fundamentally changes in a future phase with project-owner approval. |
+
+---
+
+### SOV-DEC-141
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-141 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Corepack is the approved package-manager activation direction.** The exact pnpm version is declared in the root `package.json` `packageManager` field and activated by Corepack. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | If Corepack is removed from Node.js core; alternative mechanism requires approval. |
+
+---
+
+### SOV-DEC-142
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-142 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **uv is the approved future Python dependency-management tool.** All Sovereign Python backend dependency management uses uv. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | If uv becomes unsupported or incompatible; requires project-owner approval to change. |
+
+---
+
+### SOV-DEC-143
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-143 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **PEP 621 is the approved Python metadata standard.** The future Sovereign backend uses `pyproject.toml` with PEP 621-format project metadata. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | If a superseding PEP replaces PEP 621; migration requires documentation update. |
+
+---
+
+### SOV-DEC-144
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-144 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`pnpm-lock.yaml` is the approved Node lockfile.** It must be committed, generated only with the approved pnpm version, and never manually edited. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Never — changing lockfile format requires a full workspace regeneration. |
+
+---
+
+### SOV-DEC-145
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-145 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`uv.lock` is the approved Python lockfile direction.** Exact placement confirmed during Step 12. It must be committed and generated only with the approved uv version. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Placement may be adjusted in Step 12 if uv workspace strategy requires it. |
+
+---
+
+### SOV-DEC-146
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-146 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Node development uses a supported LTS release line with one exact approved patch version.** Developers and CI must not use unrecorded system Node versions. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Updated when the approved patch version is changed through the toolchain update process. |
+
+---
+
+### SOV-DEC-147
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-147 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Python uses a supported CPython range with one exact preferred patch version for development and CI.** Minimum `>=3.10` (aligned with ForgeMind). |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Updated when the preferred patch version is changed through the toolchain update process. |
+
+---
+
+### SOV-DEC-148
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-148 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Package-manager versions (pnpm, uv) must be recorded exactly.** No developer-selected arbitrary version is permitted for lockfile generation. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Updated when tool versions are changed through the toolchain update process. |
+
+---
+
+### SOV-DEC-149
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-149 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Lockfiles are committed.** Lockfiles are part of the approved codebase. Generated only with approved tool versions. Never manually edited except in documented emergency recovery. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Never — committed lockfiles are a permanent policy. |
+
+---
+
+### SOV-DEC-150
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-150 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Frozen installs are required for CI and release builds.** A build that resolves new versions outside the lockfile must fail, not silently accept them. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Never — frozen install is a permanent reproducibility requirement. |
+
+---
+
+### SOV-DEC-151
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-151 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **ForgeMind dependency files remain unchanged until a dedicated migration step approves their conversion.** No automated bot or Sovereign workspace tooling may modify `requirements.txt` or `pyproject.toml`. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Only when a formal migration step is approved. |
+
+---
+
+### SOV-DEC-152
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-152 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every direct dependency must have an identified owner and a stated purpose.** Ownerless or purposeless dependencies are not approved. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Never — dependency ownership is a permanent governance requirement. |
+
+---
+
+### SOV-DEC-153
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-153 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Optional AI runtimes are not installed by default.** PyTorch, local inference engines, embedding libraries, and accelerator packages live in optional dependency groups. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Never for the default-excluded principle. Optional groups may be expanded as features are implemented. |
+
+---
+
+### SOV-DEC-154
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-154 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Provider SDKs remain isolated and optional where practical.** Preferred approach: minimal HTTP abstraction. Provider SDK types must not leak into domain interfaces. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Individual provider SDK adoption requires a dependency change proposal. |
+
+---
+
+### SOV-DEC-155
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-155 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Git URL and direct-URL dependencies are prohibited by default.** A Git dependency requires written justification, immutable commit reference, provenance, license review, security review, and a removal plan. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Individual exceptions require a dependency change proposal with project-owner approval. |
+
+---
+
+### SOV-DEC-156
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-156 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **License and provenance reviews are mandatory before adopting any new dependency.** No dependency is accepted solely because its package metadata lists a permissive license. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Never — license and provenance review are permanent governance requirements. |
+
+---
+
+### SOV-DEC-157
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-157 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **High-risk dependency updates require a dedicated change proposal and project-owner approval.** High-risk packages include Electron, authentication, cryptography, secret storage, auto-update, code signing, and model deserialization libraries. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | Risk classification criteria may be refined. The requirement for dedicated review is permanent. |
+
+---
+
+### SOV-DEC-158
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-158 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Phase 2 Step 11 defines the dependency strategy but does not configure package managers, install dependencies, or generate lockfiles.** All implementation actions belong to Phase 2 Step 12 or later. |
+| **Source** | Phase 2 Step 11 |
+| **Revisit condition** | This decision is historical — it records what Step 11 did. |

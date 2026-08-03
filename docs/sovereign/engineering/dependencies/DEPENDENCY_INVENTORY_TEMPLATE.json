@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "_comment": "Template for recording the Sovereign AI Studio dependency inventory. This file contains only the structure definition — no real package data. Fill out one inventory per release or major review cycle.",
+  "generated_at": null,
+  "source_commit": null,
+  "toolchains": [
+    {
+      "name": "Node.js",
+      "approved_line": null,
+      "preferred_exact_version": null,
+      "declaration_file": null,
+      "notes": "Fill in when toolchain version is selected in Step 12"
+    },
+    {
+      "name": "pnpm",
+      "approved_version": null,
+      "activation": "Corepack",
+      "declaration_field": "packageManager in root package.json",
+      "notes": "Fill in when configured in Step 12"
+    },
+    {
+      "name": "Python",
+      "approved_range": null,
+      "preferred_exact_version": null,
+      "declaration_file": null,
+      "notes": "Fill in when toolchain version is selected in Step 12"
+    },
+    {
+      "name": "uv",
+      "approved_version": null,
+      "notes": "Fill in when configured in Step 12"
+    }
+  ],
+  "projects": [
+    {
+      "path": "apps/desktop",
+      "ecosystem": "node",
+      "manifest": "apps/desktop/package.json",
+      "lockfile": "pnpm-lock.yaml (root)",
+      "status": "not_created"
+    },
+    {
+      "path": "services/sovereign-backend",
+      "ecosystem": "python",
+      "manifest": "services/sovereign-backend/pyproject.toml",
+      "lockfile": "services/sovereign-backend/uv.lock",
+      "status": "not_created"
+    },
+    {
+      "path": ".",
+      "ecosystem": "python",
+      "manifest": "requirements.txt + pyproject.toml",
+      "lockfile": "none",
+      "status": "legacy_forgemind_unchanged"
+    }
+  ],
+  "direct_dependencies": [
+    {
+      "ecosystem": "node",
+      "owner_path": "apps/desktop",
+      "name": "EXAMPLE_PACKAGE",
+      "declared_specifier": "^0.0.0",
+      "resolved_version": null,
+      "class": "production",
+      "purpose": "Description of what this dependency does",
+      "optional": false,
+      "platforms": ["windows", "macos", "linux"],
+      "license": null,
+      "source": "npm",
+      "security_review": "not-reviewed",
+      "approval_reference": null
+    }
+  ],
+  "optional_dependencies": [
+    {
+      "ecosystem": "python",
+      "owner_path": "services/sovereign-backend",
+      "group": "local-inference",
+      "name": "EXAMPLE_OPTIONAL_PACKAGE",
+      "declared_specifier": ">=0.0.0",
+      "resolved_version": null,
+      "class": "optional-feature",
+      "purpose": "Description of what this optional dependency enables",
+      "optional": true,
+      "platforms": ["windows", "macos", "linux"],
+      "license": null,
+      "source": "pypi",
+      "security_review": "not-reviewed",
+      "approval_reference": null
+    }
+  ],
+  "development_dependencies": [
+    {
+      "ecosystem": "node",
+      "owner_path": ".",
+      "group": "dev",
+      "name": "EXAMPLE_DEV_PACKAGE",
+      "declared_specifier": "^0.0.0",
+      "resolved_version": null,
+      "class": "development",
+      "purpose": "Description of what this dev dependency does",
+      "optional": false,
+      "platforms": ["windows", "macos", "linux"],
+      "license": null,
+      "source": "npm",
+      "security_review": "not-reviewed",
+      "approval_reference": null
+    }
+  ],
+  "licenses": [
+    {
+      "package": "EXAMPLE_PACKAGE",
+      "version": "0.0.0",
+      "license_id": "MIT",
+      "license_source": "package.json or PyPI metadata",
+      "notice_required": false,
+      "redistribution_restrictions": "none",
+      "review_status": "not-reviewed"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "package": null,
+      "version": null,
+      "cve_or_id": null,
+      "severity": null,
+      "description": null,
+      "status": "no_known_vulnerabilities_recorded",
+      "mitigation": null,
+      "reviewed_at": null
+    }
+  ],
+  "exceptions": [
+    {
+      "package": null,
+      "reason": null,
+      "approved_by": null,
+      "review_date": null,
+      "expiry": null
+    }
+  ],
+  "validation": {
+    "all_direct_deps_have_owners": false,
+    "all_licenses_reviewed": false,
+    "no_unbounded_ranges": false,
+    "no_git_dependencies": false,
+    "no_direct_url_dependencies": false,
+    "lockfile_matches_manifests": false,
+    "clean_install_verified": false,
+    "regression_tests_pass": false
+  }
+}
