@@ -12,6 +12,11 @@
   "repository_state": {
     "structure_created": true,
     "engineering_standards_defined": true,
+    "ai_agent_instructions_created": true,
+    "provider_compatibility_instructions_created": true,
+    "ai_agent_documentation_directory_active": true,
+    "no_source_implementation_started": true,
+    "no_agent_platform_configured": true,
     "workspace_bootstrapped": false,
     "package_manager_configured": false,
     "desktop_created": false,

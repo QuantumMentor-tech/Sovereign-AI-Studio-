@@ -1,8 +1,13 @@
 # Sovereign AI Studio Coding Standards
 
-> **Status:** Defined — Phase 2 Step 8
+> **Status:** Defined — Phase 2 Step 8 | AI agent governance added Phase 2 Step 9
 > **Enforcement:** Documented but not yet enforced by tooling (tooling configured in later steps)
 > **Applies to:** All future Sovereign AI Studio implementation
+
+> **AI Coding Agents:** All AI coding agents working in this repository must read and follow
+> [`AGENTS.md`](../../AGENTS.md) before any repository work. Role-specific protocols are in
+> [`docs/sovereign/engineering/ai-agents/`](ai-agents/). These standards are enforced through
+> code review and agent protocols, not yet through automated tooling.
 
 ---
 

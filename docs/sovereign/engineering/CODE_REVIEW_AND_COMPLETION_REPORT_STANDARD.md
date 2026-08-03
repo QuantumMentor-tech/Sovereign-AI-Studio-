@@ -1,6 +1,23 @@
 # Code Review and Completion Report Standard
 
-> **Status:** Defined — Phase 2 Step 8
+> **Status:** Defined — Phase 2 Step 8 | AI agent protocols linked Phase 2 Step 9
+
+---
+
+## 0. AI Agent Protocols (Phase 2 Step 9)
+
+AI coding agents must use the role-specific protocols and templates in
+[`docs/sovereign/engineering/ai-agents/`](ai-agents/):
+
+| Resource | Link |
+|---|---|
+| Implementer protocol | [`IMPLEMENTER_AGENT_PROTOCOL.md`](ai-agents/IMPLEMENTER_AGENT_PROTOCOL.md) |
+| Independent reviewer protocol | [`INDEPENDENT_REVIEWER_PROTOCOL.md`](ai-agents/INDEPENDENT_REVIEWER_PROTOCOL.md) |
+| Completion report template | [`COMPLETION_REPORT_TEMPLATE.md`](ai-agents/COMPLETION_REPORT_TEMPLATE.md) |
+| Review report template | [`REVIEW_REPORT_TEMPLATE.md`](ai-agents/REVIEW_REPORT_TEMPLATE.md) |
+| Multi-agent collaboration rules | [`MULTI_AGENT_COLLABORATION_RULES.md`](ai-agents/MULTI_AGENT_COLLABORATION_RULES.md) |
+
+The sections below remain the authoritative standard. The templates above implement them.
 
 ---
 

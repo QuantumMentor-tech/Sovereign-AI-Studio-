@@ -714,7 +714,7 @@ eventually be built around this ForgeMind foundation. Key confirmed decisions:
 - No private datacenter is required for the initial project
 - External LLM providers are optional teachers and fallbacks — never mandatory
 - The approved roadmap contains **18 phases and 110 steps**
-- Current progress: **Phase 2, Step 8** — Engineering standards defined
+- Current progress: **Phase 2, Step 9** — AI agent instruction system defined
 - Internal alpha target: **Phase 10, Step 63**
 - Practical MVP target: **Phase 11, Step 70**
 - Production beta target: **Phase 17, Step 105**
@@ -723,9 +723,12 @@ eventually be built around this ForgeMind foundation. Key confirmed decisions:
 - Technology stack: Electron + React + TypeScript (desktop), Python + FastAPI-compatible (backend), SQLite (storage)
 
 **Phase 1 planning is complete. Phase 2 engineering foundation is in progress.** The monorepo
-directory skeleton and engineering standards are now established. ForgeMind remains at the root
-and fully preserved. No ForgeMind source was moved or copied. No Sovereign application code
-exists yet. The next step defines AI agent instruction files.
+directory skeleton, engineering standards, and root AI-agent instructions are now established.
+ForgeMind remains at the root and fully preserved. No Sovereign application code exists yet.
+The next step establishes configuration and environment management.
+
+For AI coding agent instructions, see [`AGENTS.md`](AGENTS.md) and
+[`docs/sovereign/engineering/ai-agents/`](docs/sovereign/engineering/ai-agents/).
 
 **The Sovereign application is not yet implemented.** No Sovereign desktop UI, agent
 framework, model runtime, provider integration, or orchestration layer exists in this

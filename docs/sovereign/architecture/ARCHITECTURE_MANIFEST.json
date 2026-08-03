@@ -14,6 +14,7 @@
   "architecture_status": {
     "blueprint_defined": true,
     "architecture_conventions_defined": true,
+    "ai_agent_architecture_governance_defined": true,
     "implementation_started": false,
     "monorepo_created": true,
     "desktop_created": false,

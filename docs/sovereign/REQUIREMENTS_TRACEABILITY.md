@@ -171,6 +171,33 @@ CMP Compatibility
 
 ---
 
+## Phase 2 Step 9 — AI Agent Governance Requirements
+
+| Req ID | Requirement | Priority | Stage | Owner Phase | Owner Step | Verification | Status | Risk |
+|---|---|---|---|---|---|---|---|---|
+| SOV-AGI-001 | AGENTS.md must exist at the repository root as the universal agent authority | P0 | All | 2 | 9 | File existence check | Defined | Medium |
+| SOV-AGI-002 | All AI coding agents must read AGENTS.md before any repository work | P0 | All | 2 | 9 | Code review + agent protocol | Defined | High |
+| SOV-AGI-003 | Provider compatibility files must not override AGENTS.md | P0 | All | 2 | 9 | Instruction precedence review | Defined | High |
+| SOV-AGI-004 | Instruction precedence must be documented and followed | P0 | All | 2 | 9 | Protocol audit | Defined | High |
+| SOV-AGI-005 | Every agent must read the repository before editing (inspect-before-edit) | P0 | All | 2 | 9 | Protocol enforcement | Defined | High |
+| SOV-AGI-006 | Every implementation agent must run baseline tests before changes | P0 | All | 2 | 9 | Completion report review | Defined | Critical |
+| SOV-AGI-007 | Every agent must identify protected systems before editing | P0 | All | 2 | 9 | Protocol enforcement | Defined | Critical |
+| SOV-AGI-008 | Every agent must produce a completion report | P0 | All | 2 | 9 | Completion report existence | Defined | High |
+| SOV-AGI-009 | Implementers and reviewers must be separate agents for high-risk changes | P0 | All | 2 | 9 | Review process audit | Defined | Critical |
+| SOV-AGI-010 | Review agents must begin in read-only mode | P0 | All | 2 | 9 | Protocol enforcement | Defined | High |
+| SOV-AGI-011 | Multiple agents must not edit the same branch simultaneously | P0 | All | 2 | 9 | Branch isolation enforcement | Defined | Critical |
+| SOV-AGI-012 | UI changes must include screenshots and visual verification | P0 | Alpha | 3 | 15 | Review report check | Defined | High |
+| SOV-AGI-013 | High-risk changes must have independent review | P0 | All | 2 | 9 | Review process audit | Defined | Critical |
+| SOV-AGI-014 | Remote push requires explicit project-owner approval | P0 | All | 2 | 9 | Git policy enforcement | Defined | Critical |
+| SOV-AGI-015 | External AI calls from repository work require explicit approval | P0 | All | 2 | 9 | Protocol enforcement | Defined | High |
+| SOV-AGI-016 | Agents must not begin the next roadmap step automatically | P0 | All | 2 | 9 | Step boundary enforcement | Defined | High |
+| SOV-AGI-017 | Repository documentation is authoritative — not chat memory | P0 | All | 2 | 9 | Protocol enforcement | Defined | Medium |
+| SOV-AGI-018 | Existing repository evidence overrides agent assumptions | P0 | All | 2 | 9 | Protocol enforcement | Defined | Medium |
+| SOV-AGI-019 | ForgeMind protection rules must be explicit in agent instructions | P0 | All | 2 | 9 | AGENTS.md review | Defined | Critical |
+| SOV-AGI-020 | Secret redaction is required — no credentials in code, logs, or documentation | P0 | All | 2 | 9 | Secret scan + review | Defined | Critical |
+
+---
+
 ## Requirement Summary
 
 | Category | P0 Count | P1 Count | P2 Count | Deferred | Research | Restricted | Total |
@@ -193,7 +220,10 @@ CMP Compatibility
 | ACC (Accessibility) | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 | CMP (Compatibility) | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
 | ENG (Engineering Standards) | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
-| **Total** | **146** | **0** | **0** | **0** | **0** | **0** | **146** |
+| AGI (AI Agent Governance) | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
+| **Total** | **166** | **0** | **0** | **0** | **0** | **0** | **166** |
+
+> **Note:** 20 AI agent governance requirements (SOV-AGI-001 through SOV-AGI-020) added in Phase 2 Step 9.
 
 > **Note:** P1, P2, Deferred, Research, and Restricted requirements will be added in
 > Phase 1 Step 5 and implementation phases as architecture and implementation details

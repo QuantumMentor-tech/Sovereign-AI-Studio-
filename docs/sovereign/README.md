@@ -70,7 +70,8 @@ state before migration work began.
 | **Phase 1** | **Complete** |
 | Phase 2 Step 7 — Monorepo directory skeleton | Complete |
 | Phase 2 Step 8 — Coding standards and architecture conventions | **Complete** |
-| Phase 2 Step 9 — AI Agent Instruction Files | Not started |
+| Phase 2 Step 9 — AI agent instruction files | **Complete** |
+| Phase 2 Step 10 — Configuration and environment management | Not started |
 | Sovereign AI Studio application implementation | **Not started** |
 | Desktop UI | **Not started** |
 | Agent framework | **Not started** |
@@ -127,13 +128,12 @@ When a question arises about the Sovereign AI Studio direction, consult sources 
 
 ## 6. Next Planned Step
 
-**Phase 2, Step 9: AI Agent Instruction Files**
+**Phase 2, Step 10: Configuration and Environment Management**
 
-Step 9 will define the declarative agent instruction files and system prompt templates
-that govern specialist agent behavior, domain scope, permission boundaries, and
-evaluation criteria.
+Step 10 will establish the development environment configuration, workspace tooling,
+and dependency management foundations required before source implementation begins.
 
-Phase 2 Step 8 is complete. Phase 2 Step 9 has not been started.
+Phase 2 Step 9 is complete. Phase 2 Step 10 has not been started.
 
 ## 6. Migration Documents
 

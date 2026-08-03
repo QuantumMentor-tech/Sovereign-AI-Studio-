@@ -6,6 +6,30 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio AI Agent Instructions
+
+- Added the authoritative root `AGENTS.md` repository instructions — universal AI coding agent governance.
+- Added concise `CLAUDE.md`, `CODEX.md`, and `GEMINI.md` provider compatibility entry point files.
+- Added detailed AI agent operating manual (`AI_AGENT_OPERATING_MANUAL.md`) covering all roles,
+  procedures, and operating rules.
+- Added role-specific protocols: implementer, independent reviewer, UI/UX reviewer, security reviewer,
+  testing agent, documentation agent, migration agent, and release agent.
+- Added `MULTI_AGENT_COLLABORATION_RULES.md` — branch isolation, role separation, handoff protocol.
+- Added `SCOPE_AND_STOP_CONDITIONS.md` — mandatory stop conditions and stop report format.
+- Added reusable `STEP_EXECUTION_TEMPLATE.md`, `COMPLETION_REPORT_TEMPLATE.md`, and
+  `REVIEW_REPORT_TEMPLATE.md` templates.
+- Added `AI_AGENT_INSTRUCTIONS_MANIFEST.json` — machine-readable instruction system manifest.
+- Defined instruction precedence: AGENTS.md > provider files > existing patterns.
+- Defined required repository reading order for all agent types.
+- Defined scope control, protected systems, baseline testing, inspect-before-edit, and
+  prohibition against automatic next-step work.
+- Confirmed 20 new decisions (SOV-DEC-099 through SOV-DEC-118).
+- Added 20 AI agent governance requirements (SOV-AGI-001 through SOV-AGI-020).
+- Updated all project manifests to current_step=9, next_step=10.
+- Confirmed that no source code, dependencies, configuration tooling, coding-agent platform,
+  UI, backend, database, model, agent, tool, memory, provider, migration, or external AI call
+  was added or performed.
+
 ### Sovereign AI Studio Engineering Standards
 
 - Defined the complete Sovereign AI Studio coding standards and architecture conventions (Phase 2 Step 8).

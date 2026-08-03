@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "legacy_project": "ForgeMind Studio",
+    "research_engine": "NanoText-Core",
+    "current_phase": 2,
+    "current_step": 9,
+    "next_step": 10,
+    "next_step_name": "Configuration and Environment Management"
+  },
+  "instruction_system": {
+    "universal_authority": "AGENTS.md",
+    "directory_specific_instructions_allowed_later": true,
+    "directory_specific_rules_may_weaken_root_rules": false,
+    "provider_files_authoritative_over_agents_md": false,
+    "current_step_required": true,
+    "next_step_automation_allowed": false,
+    "chat_memory_authoritative": false,
+    "repository_evidence_overrides_assumptions": true
+  },
+  "root_instruction_files": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Universal root AI-agent instructions for all coding agents and all providers",
+      "authority_level": "primary",
+      "provider_scope": "all",
+      "status": "active"
+    },
+    {
+      "path": "CLAUDE.md",
+      "purpose": "Concise entry point for Claude-based coding agents",
+      "authority_level": "subordinate_to_agents_md",
+      "provider_scope": "claude",
+      "status": "active"
+    },
+    {
+      "path": "CODEX.md",
+      "purpose": "Concise entry point for OpenAI Codex-based coding agents",
+      "authority_level": "subordinate_to_agents_md",
+      "provider_scope": "codex",
+      "status": "active"
+    },
+    {
+      "path": "GEMINI.md",
+      "purpose": "Concise entry point for Gemini-based coding agents",
+      "authority_level": "subordinate_to_agents_md",
+      "provider_scope": "gemini",
+      "status": "active"
+    }
+  ],
+  "detailed_documentation": {
+    "directory": "docs/sovereign/engineering/ai-agents/",
+    "files": [
+      {
+        "path": "docs/sovereign/engineering/ai-agents/README.md",
+        "purpose": "Directory index for AI-agent governance documentation"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/AI_AGENT_OPERATING_MANUAL.md",
+        "purpose": "Full operating procedures for all AI coding agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/IMPLEMENTER_AGENT_PROTOCOL.md",
+        "purpose": "Protocol for primary implementation agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/INDEPENDENT_REVIEWER_PROTOCOL.md",
+        "purpose": "Protocol for independent code review agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/UI_UX_REVIEW_AGENT_PROTOCOL.md",
+        "purpose": "Protocol for UI/UX review agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/SECURITY_REVIEW_AGENT_PROTOCOL.md",
+        "purpose": "Protocol for security review agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/TEST_AND_VALIDATION_AGENT_PROTOCOL.md",
+        "purpose": "Protocol for testing and validation agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/DOCUMENTATION_AGENT_PROTOCOL.md",
+        "purpose": "Protocol for documentation agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/MIGRATION_AGENT_PROTOCOL.md",
+        "purpose": "Protocol for ForgeMind-to-Sovereign migration agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/RELEASE_AGENT_PROTOCOL.md",
+        "purpose": "Protocol for release preparation agents"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/MULTI_AGENT_COLLABORATION_RULES.md",
+        "purpose": "Branch isolation and role separation rules for multi-agent work"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/SCOPE_AND_STOP_CONDITIONS.md",
+        "purpose": "Mandatory stop conditions and stop report format"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/STEP_EXECUTION_TEMPLATE.md",
+        "purpose": "Reusable template for step execution planning"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/COMPLETION_REPORT_TEMPLATE.md",
+        "purpose": "Reusable template for step completion reports"
+      },
+      {
+        "path": "docs/sovereign/engineering/ai-agents/REVIEW_REPORT_TEMPLATE.md",
+        "purpose": "Reusable template for independent review reports"
+      }
+    ]
+  },
+  "roles": [
+    {
+      "id": "ROLE-IMP",
+      "name": "Implementer",
+      "protocol": "docs/sovereign/engineering/ai-agents/IMPLEMENTER_AGENT_PROTOCOL.md",
+      "description": "Creates and modifies code, tests, and documentation within approved step scope",
+      "may_self_approve": false,
+      "starts_read_only": false
+    },
+    {
+      "id": "ROLE-REV",
+      "name": "Independent Reviewer",
+      "protocol": "docs/sovereign/engineering/ai-agents/INDEPENDENT_REVIEWER_PROTOCOL.md",
+      "description": "Reviews implementer work independently; begins read-only",
+      "may_self_approve": false,
+      "starts_read_only": true
+    },
+    {
+      "id": "ROLE-UXR",
+      "name": "UI/UX Reviewer",
+      "protocol": "docs/sovereign/engineering/ai-agents/UI_UX_REVIEW_AGENT_PROTOCOL.md",
+      "description": "Verifies visual quality, accessibility, and interaction fidelity",
+      "may_self_approve": false,
+      "starts_read_only": true
+    },
+    {
+      "id": "ROLE-SEC",
+      "name": "Security Reviewer",
+      "protocol": "docs/sovereign/engineering/ai-agents/SECURITY_REVIEW_AGENT_PROTOCOL.md",
+      "description": "Audits security and privacy controls; findings may block release",
+      "may_self_approve": false,
+      "starts_read_only": true
+    },
+    {
+      "id": "ROLE-TST",
+      "name": "Testing Agent",
+      "protocol": "docs/sovereign/engineering/ai-agents/TEST_AND_VALIDATION_AGENT_PROTOCOL.md",
+      "description": "Plans, executes, and validates tests; records exact results",
+      "may_self_approve": false,
+      "starts_read_only": false
+    },
+    {
+      "id": "ROLE-DOC",
+      "name": "Documentation Agent",
+      "protocol": "docs/sovereign/engineering/ai-agents/DOCUMENTATION_AGENT_PROTOCOL.md",
+      "description": "Creates and maintains accurate technical documentation",
+      "may_self_approve": false,
+      "starts_read_only": false
+    },
+    {
+      "id": "ROLE-MIG",
+      "name": "Migration Agent",
+      "protocol": "docs/sovereign/engineering/ai-agents/MIGRATION_AGENT_PROTOCOL.md",
+      "description": "Manages controlled incremental ForgeMind-to-Sovereign migration",
+      "may_self_approve": false,
+      "starts_read_only": false
+    },
+    {
+      "id": "ROLE-REL",
+      "name": "Release Agent",
+      "protocol": "docs/sovereign/engineering/ai-agents/RELEASE_AGENT_PROTOCOL.md",
+      "description": "Verifies release candidate readiness; does not authorize releases",
+      "may_self_approve": false,
+      "starts_read_only": true
+    }
+  ],
+  "precedence": [
+    {"level": 1, "authority": "Safety, security, privacy, and legal restrictions"},
+    {"level": 2, "authority": "Explicit current project-owner instructions"},
+    {"level": 3, "authority": "Approved current phase-and-step prompt"},
+    {"level": 4, "authority": "AGENTS.md — universal root instruction file"},
+    {"level": 5, "authority": "Directory-specific AGENTS.md (when introduced in later phases; may only strengthen root rules)"},
+    {"level": 6, "authority": "Approved architecture and engineering documents"},
+    {"level": 7, "authority": "Provider compatibility files (CLAUDE.md, CODEX.md, GEMINI.md)"},
+    {"level": 8, "authority": "Existing code patterns"},
+    {"level": 9, "authority": "Agent assumptions"}
+  ],
+  "required_reading": {
+    "universal_minimum": [
+      "Current project-owner request",
+      "Current approved phase-and-step prompt",
+      "AGENTS.md",
+      "Relevant provider compatibility file",
+      "README.md",
+      "docs/sovereign/engineering/README.md",
+      "docs/sovereign/engineering/CODING_STANDARDS.md",
+      "docs/sovereign/engineering/ARCHITECTURE_CONVENTIONS.md",
+      "docs/sovereign/engineering/SECURITY_AND_PRIVACY_CODING_STANDARDS.md",
+      "docs/sovereign/engineering/TESTING_AND_QUALITY_STANDARDS.md",
+      "Relevant subsystem documentation",
+      "Existing code and tests in the target area",
+      "Recent relevant Git history"
+    ],
+    "ui_work_additional": [
+      "docs/sovereign/engineering/UI_UX_IMPLEMENTATION_STANDARDS.md",
+      "Design-system documentation",
+      "Existing visual baselines",
+      "Screenshots",
+      "Accessibility requirements"
+    ],
+    "migration_work_additional": [
+      "docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md",
+      "docs/sovereign/migration/ (roadmap, test strategy, rollback plan)",
+      "Legacy baseline tag and manifest"
+    ],
+    "security_work_additional": [
+      "docs/sovereign/architecture/ (security architecture, trust boundaries)",
+      "Permission model",
+      "Secrets policy",
+      "Audit policy"
+    ]
+  },
+  "mandatory_workflow": [
+    {"step": 1, "action": "Read", "description": "Read AGENTS.md and all required documents"},
+    {"step": 2, "action": "Inspect", "description": "Inspect repository state — git status, branch, recent history"},
+    {"step": 3, "action": "Baseline", "description": "Run baseline tests and record all results"},
+    {"step": 4, "action": "Plan", "description": "Present implementation plan before multi-file changes"},
+    {"step": 5, "action": "Implement", "description": "Implement only approved scope"},
+    {"step": 6, "action": "Test", "description": "Run tests and compare with baseline"},
+    {"step": 7, "action": "Review", "description": "Inspect complete diff before committing"},
+    {"step": 8, "action": "Report", "description": "Produce completion report"},
+    {"step": 9, "action": "Stop", "description": "Stop — do not begin next step"}
+  ],
+  "protected_systems": [
+    {"system": "ForgeMind CLI", "path": "main.py", "protection": "critical"},
+    {"system": "ForgeMind source modules", "path": "src/", "protection": "critical"},
+    {"system": "ForgeMind tests", "path": "tests/", "protection": "critical"},
+    {"system": "ForgeMind configuration", "path": "config/", "protection": "critical"},
+    {"system": "ForgeMind data", "path": "data/", "protection": "critical"},
+    {"system": "Legacy baseline documents", "path": "docs/legacy/", "protection": "critical"},
+    {"system": "Compatibility contract", "path": "docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md", "protection": "critical"},
+    {"system": "Dependency files", "path": "requirements.txt, pyproject.toml", "protection": "high"},
+    {"system": "Monorepo reserved directories", "path": "apps/, services/, packages/, legacy/", "protection": "high"}
+  ],
+  "stop_conditions": [
+    "Required prerequisite is missing",
+    "Working tree contains unexplained changes",
+    "Current branch is wrong",
+    "Target files contain unrelated work",
+    "Instructions conflict at the same precedence level",
+    "Dependency must be added without approval",
+    "Schema must change without migration approval",
+    "Secret or credential found in staged files",
+    "Private data may be exposed",
+    "Baseline tests fail in a new unexplained way",
+    "UI regressions appear",
+    "Legacy artifact would be overwritten",
+    "Migration cannot be rolled back",
+    "Remote access required but not approved",
+    "Cloud provider call required but not approved",
+    "Requested work belongs to a later roadmap step",
+    "Task cannot be completed without guessing"
+  ],
+  "report_templates": [
+    {
+      "template": "docs/sovereign/engineering/ai-agents/STEP_EXECUTION_TEMPLATE.md",
+      "purpose": "Planning template — fill out at step start"
+    },
+    {
+      "template": "docs/sovereign/engineering/ai-agents/COMPLETION_REPORT_TEMPLATE.md",
+      "purpose": "Completion report — fill out at step end"
+    },
+    {
+      "template": "docs/sovereign/engineering/ai-agents/REVIEW_REPORT_TEMPLATE.md",
+      "purpose": "Review report — fill out by reviewer agents"
+    }
+  ],
+  "provider_compatibility_files": [
+    {
+      "file": "CLAUDE.md",
+      "provider": "Anthropic Claude",
+      "overrides_agents_md": false
+    },
+    {
+      "file": "CODEX.md",
+      "provider": "OpenAI Codex",
+      "overrides_agents_md": false
+    },
+    {
+      "file": "GEMINI.md",
+      "provider": "Google Gemini",
+      "overrides_agents_md": false
+    }
+  ],
+  "validation": {
+    "forgemind_tests_must_pass_baseline": true,
+    "forgemind_source_unchanged": true,
+    "no_new_dependencies_added": true,
+    "no_tooling_configured": true,
+    "no_source_code_created": true,
+    "no_coding_agent_platform_configured": true,
+    "no_external_ai_calls": true,
+    "all_json_files_valid": true,
+    "all_links_verified": true
+  },
+  "step_9_scope": {
+    "documentation_only": true,
+    "root_agent_instructions_created": true,
+    "provider_compatibility_files_created": true,
+    "source_code_modified": false,
+    "tests_modified": false,
+    "configuration_modified": false,
+    "dependencies_modified": false,
+    "coding_agent_platform_configured": false,
+    "external_ai_calls_performed": false,
+    "legacy_source_moved": false,
+    "imports_modified": false,
+    "ui_modified": false,
+    "backend_modified": false,
+    "database_created": false,
+    "network_calls_performed": false
+  }
+}

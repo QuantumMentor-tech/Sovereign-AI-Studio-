@@ -1364,3 +1364,263 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **Phase 2 Step 8 is documentation-only.** No source code, tests, lint configuration, formatter configuration, type-checker configuration, test framework configuration, workspace manager, package manager, git hooks, or CI configuration was created or modified. |
 | **Source** | Phase 2 Step 8 |
 | **Revisit condition** | This decision is historical — it records what Step 8 did. It cannot be retroactively changed. |
+
+---
+
+### SOV-DEC-099
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-099 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`AGENTS.md` at the repository root is the universal AI coding agent authority.** All coding agents must read it before any repository work. It supersedes all provider compatibility files. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | If the instruction file is renamed, all references must be updated simultaneously. |
+
+---
+
+### SOV-DEC-100
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-100 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Provider compatibility files (`CLAUDE.md`, `CODEX.md`, `GEMINI.md`) may not override `AGENTS.md`.** They are concise entry points that direct agents to the root instructions. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — provider files are permanently subordinate to AGENTS.md. |
+
+---
+
+### SOV-DEC-101
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-101 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Claude, Codex, and Gemini compatibility files are concise.** They must not duplicate the complete engineering manual. They must link to detailed documents and state that AGENTS.md remains authoritative. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Files may be updated as new provider families are added. |
+
+---
+
+### SOV-DEC-102
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-102 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Detailed agent procedures live under `docs/sovereign/engineering/ai-agents/`.** Root instruction files remain concise. Detailed protocols, templates, and manifests are in the subdirectory. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Structure may be reorganized only if all links are updated. |
+
+---
+
+### SOV-DEC-103
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-103 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Future directory-specific agent instruction files may only strengthen root rules.** They may not weaken security, privacy, architecture, testing, or compatibility requirements. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never for the strengthening-only rule. |
+
+---
+
+### SOV-DEC-104
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-104 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Implementers and reviewers have separate roles.** The same agent that implemented a change must not serve as its independent reviewer for high-risk changes. Self-review does not satisfy the independent review requirement. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — role separation is a permanent quality requirement. |
+
+---
+
+### SOV-DEC-105
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-105 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Review agents begin in read-only mode.** A reviewer must produce findings first. Only after the project owner explicitly requests it may the reviewer implement fixes. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — read-only start is a permanent review protocol rule. |
+
+---
+
+### SOV-DEC-106
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-106 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Multiple agents may not edit the same branch simultaneously.** Concurrent work requires separate branches or worktrees. Conflicts must be resolved by the project owner. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — simultaneous branch editing creates unresolvable conflicts. |
+
+---
+
+### SOV-DEC-107
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-107 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every coding agent must inspect the repository before editing.** Reading Git state, branch, target files, and running baseline tests before any change is mandatory. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — inspect-before-edit is a permanent safety requirement. |
+
+---
+
+### SOV-DEC-108
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-108 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every implementation agent must run baseline tests before making changes.** The baseline result, including all pre-existing failures by name, must be recorded in the completion report. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — baseline recording is a permanent quality gate. |
+
+---
+
+### SOV-DEC-109
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-109 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every coding agent must identify protected systems before editing.** ForgeMind source, tests, configuration, data, and legacy documents are protected and must not be modified without explicit approval. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Protected systems list may be extended. Removing a system from protection requires project-owner approval. |
+
+---
+
+### SOV-DEC-110
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-110 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Every implementation agent must produce a completion report.** An undocumented step is not a complete step. The report template is at `docs/sovereign/engineering/ai-agents/COMPLETION_REPORT_TEMPLATE.md`. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Template content may be refined. The requirement for a report is permanent. |
+
+---
+
+### SOV-DEC-111
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-111 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **UI changes require screenshots and visual verification.** Before-and-after screenshots at standard viewport sizes are required for any visible UI change. A UI review without screenshots is incomplete. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Viewport size requirements may be updated. The screenshot requirement is permanent. |
+
+---
+
+### SOV-DEC-112
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-112 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **High-risk changes require independent review.** Security controls, trust boundaries, API contracts, migration changes, and release candidates require an independent reviewer who was not the primary implementer. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Risk classification criteria may be refined. The independent review requirement for high-risk changes is permanent. |
+
+---
+
+### SOV-DEC-113
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-113 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Remote pushes require explicit project-owner approval.** No agent may push to a remote branch or tag without a clear written authorization in the current session. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — remote push authorization is a permanent governance requirement. |
+
+---
+
+### SOV-DEC-114
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-114 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **External AI calls from repository work require explicit approval.** No agent may call Claude, Codex, Gemini, or another external model API from within a repository task without explicit project-owner authorization. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — external AI call authorization is a permanent governance requirement. |
+
+---
+
+### SOV-DEC-115
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-115 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Agents may not begin the next roadmap step automatically.** Step transitions require an explicit project-owner instruction. Preparing scaffolding for the next step counts as beginning it. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — step-boundary enforcement is a permanent governance requirement. |
+
+---
+
+### SOV-DEC-116
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-116 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Repository documentation, not chat-session memory, is authoritative.** Agents must derive project context from committed files, not from prior conversational history. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — repository evidence as authority is a fundamental operating rule. |
+
+---
+
+### SOV-DEC-117
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-117 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Existing repository evidence overrides agent assumptions.** When repository state contradicts an agent's assumption, the repository state is correct. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | Never — this is a fundamental operating rule. |
+
+---
+
+### SOV-DEC-118
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-118 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Phase 2 Step 9 creates AI agent instructions but does not configure an AI coding platform.** No coding-agent service, Git hook, CI workflow, or automated enforcement mechanism was configured. Instructions are enforced through human review and agent protocol compliance. |
+| **Source** | Phase 2 Step 9 |
+| **Revisit condition** | This decision is historical — it records what Step 9 did. It cannot be retroactively changed. |

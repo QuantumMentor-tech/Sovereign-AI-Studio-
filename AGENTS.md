@@ -1,0 +1,339 @@
+# Sovereign AI Studio Repository Instructions
+
+> **Authority:** This file is the universal root AI-agent instruction file for this repository.
+> **Status:** Phase 2 Step 9 — Active. All coding agents must read this file before any repository work.
+> **Supersedes:** All provider-specific files, assumed defaults, and cached session knowledge.
+
+---
+
+## 1. Project Identity
+
+### Future Platform
+
+| Field | Value |
+|---|---|
+| **Project Name** | Sovereign AI Studio |
+| **Short Name** | Sovereign |
+| **Type** | Local-First Desktop AI Platform / Multi-Agent AI Workforce / SLM Development Environment |
+| **Primary Form** | Cross-platform desktop application (Windows, macOS, Linux) |
+| **Advanced Interface** | Local CLI and Model Lab CLI |
+| **Status** | Planning and engineering foundation phase — no application code exists yet |
+
+### Existing Foundation
+
+| Field | Value |
+|---|---|
+| **Legacy Project** | ForgeMind Studio |
+| **Research Engine** | NanoText-Core |
+| **Active Location** | Repository root (`main.py`, `src/`, `tests/`, `config/`) |
+| **Future Role** | Sovereign Model Lab and scratch-model research foundation |
+| **Protection Status** | **Protected — see Section 7** |
+
+### Current Engineering State
+
+| Milestone | Status |
+|---|---|
+| Phase 1 Steps 1–6 (planning, architecture, migration roadmap) | ✅ Complete |
+| Phase 2 Step 7 — Monorepo directory skeleton | ✅ Complete |
+| Phase 2 Step 8 — Coding standards and architecture conventions | ✅ Complete |
+| Phase 2 Step 9 — AI agent instruction files | ✅ Complete |
+| Phase 2 Step 10+ — Configuration, tooling, implementation | ❌ Not started |
+| Sovereign desktop application | ❌ Not started |
+| Sovereign backend | ❌ Not started |
+| Database, agents, tools, memory, providers | ❌ Not started |
+
+---
+
+## 2. Instruction Precedence
+
+Apply instructions in this order. Higher items override lower items when they conflict.
+
+1. Safety, security, privacy, and legal restrictions
+2. Explicit current project-owner instructions
+3. The approved current phase-and-step prompt
+4. **This file — `AGENTS.md`**
+5. Directory-specific `AGENTS.md` files (when introduced in later phases)
+6. Approved architecture and engineering documents
+7. Provider-specific compatibility files (`CLAUDE.md`, `CODEX.md`, `GEMINI.md`)
+8. Existing code patterns
+9. Agent assumptions
+
+**Conflict rule:** When instructions conflict, follow the higher-priority source, report the conflict, and stop before performing irreversible work. Do not guess. Request project-owner direction when the conflict materially affects scope, security, data, architecture, or UI/UX.
+
+**Provider files never override this file.**
+
+---
+
+## 3. Required Reading
+
+Before editing anything, read in this order:
+
+**Universal minimum (all agents, all tasks):**
+1. Current project-owner request
+2. Current approved phase-and-step prompt
+3. This file — `AGENTS.md`
+4. Relevant provider compatibility file (`CLAUDE.md`, `CODEX.md`, `GEMINI.md`)
+5. [`README.md`](README.md)
+6. [`docs/sovereign/engineering/README.md`](docs/sovereign/engineering/README.md)
+7. [`docs/sovereign/engineering/CODING_STANDARDS.md`](docs/sovereign/engineering/CODING_STANDARDS.md)
+8. [`docs/sovereign/engineering/ARCHITECTURE_CONVENTIONS.md`](docs/sovereign/engineering/ARCHITECTURE_CONVENTIONS.md)
+9. [`docs/sovereign/engineering/SECURITY_AND_PRIVACY_CODING_STANDARDS.md`](docs/sovereign/engineering/SECURITY_AND_PRIVACY_CODING_STANDARDS.md)
+10. [`docs/sovereign/engineering/TESTING_AND_QUALITY_STANDARDS.md`](docs/sovereign/engineering/TESTING_AND_QUALITY_STANDARDS.md)
+11. Relevant subsystem documentation
+12. Existing code and tests in the target area
+13. Recent relevant Git history
+
+**UI work — additionally read:**
+- [`docs/sovereign/engineering/UI_UX_IMPLEMENTATION_STANDARDS.md`](docs/sovereign/engineering/UI_UX_IMPLEMENTATION_STANDARDS.md)
+- Design-system documentation, existing visual baselines, screenshots, accessibility requirements
+
+**Migration work — additionally read:**
+- [`docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md`](docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md)
+- [`docs/sovereign/migration/`](docs/sovereign/migration/) — migration roadmap, test strategy, rollback plan
+- Legacy baseline tag and manifest
+
+**Security work — additionally read:**
+- [`docs/sovereign/architecture/`](docs/sovereign/architecture/) — security architecture, trust boundaries
+- Permission model, secrets policy, audit policy
+
+**Agents must report which documents were read in their completion report.**
+
+For the detailed operating manual and all role protocols, see:
+[`docs/sovereign/engineering/ai-agents/`](docs/sovereign/engineering/ai-agents/)
+
+---
+
+## 4. Before Editing — Mandatory Inspection
+
+Before modifying any file, every agent must:
+
+1. Run `git status --short` — confirm the working tree is clean.
+2. Run `git rev-parse --abbrev-ref HEAD` — confirm the correct branch.
+3. Read the current step prompt — confirm scope.
+4. Identify all protected files and systems (see Section 8).
+5. Read the target source files and related tests.
+6. Run `python -m pytest --tb=no -q` — record the baseline result.
+7. Record every pre-existing failure by name.
+8. Present an implementation plan before making changes.
+
+**Do not modify files before completing steps 1–8.**
+
+---
+
+## 5. Scope Control
+
+Every agent must work only within the current approved step.
+
+**Required:**
+- Only create or modify files explicitly listed in the current step prompt.
+- Only implement work described in the current step.
+
+**Prohibited:**
+- Unrelated cleanup or style changes.
+- Opportunistic refactoring not in scope.
+- Implementing any part of the next roadmap step.
+- Hidden dependency changes.
+- Modifying files not listed in the approved scope.
+- Preparing scaffolding for future steps unless explicitly requested.
+
+**If the requested work belongs to a later step, stop and report it.**
+
+---
+
+## 6. Architecture Protection
+
+All agents must comply with these architecture rules at all times:
+
+| Rule | Severity |
+|---|---|
+| Domain logic must not depend on FastAPI, Electron, React, SQLite, or provider SDKs | Critical |
+| Renderer must not have `nodeIntegration` enabled | Critical |
+| Renderer must not hold provider API keys or session tokens | Critical |
+| Backend must bind to loopback only (127.0.0.1) | Critical |
+| All renderer-to-backend communication goes through a typed preload bridge | Critical |
+| Applications may not import service internals | High |
+| Circular dependencies are forbidden at every level | High |
+| Tooling code must not be imported by production runtime code | Medium |
+
+Reference: [`docs/sovereign/engineering/ARCHITECTURE_CONVENTIONS.md`](docs/sovereign/engineering/ARCHITECTURE_CONVENTIONS.md)
+
+---
+
+## 7. ForgeMind Protection
+
+ForgeMind Studio is the active legacy foundation. It must never be broken.
+
+**Rules:**
+- ForgeMind Studio remains at the repository root. **Do not move or copy it.**
+- Do not change `main.py`, `src/`, `tests/`, `config/`, `data/`, or `docs/` ForgeMind content without explicit approval.
+- Do not change CLI command names or behavior without approval.
+- Do not change tokenizer format, shard format, checkpoint schema, config schemas, or model architecture silently.
+- Do not change ForgeMind Python imports or module structure.
+- **New Sovereign code may not import ForgeMind internals directly without an approved adapter boundary.**
+- The compatibility contract is binding: [`docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md`](docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md)
+
+**Baseline tag:** `forgemind-legacy-v0.1.0` on commit `d7bfc4b`
+
+---
+
+## 8. Protected Systems
+
+The following systems are protected. Changes require explicit approval, a migration plan, or an approved architecture decision record.
+
+| System | Location | Protection Level |
+|---|---|---|
+| ForgeMind CLI entry point | `main.py` | Critical |
+| ForgeMind source modules | `src/` | Critical |
+| ForgeMind tests | `tests/` | Critical |
+| ForgeMind configuration schemas | `config/` | Critical |
+| ForgeMind data | `data/` | Critical |
+| Legacy baseline documents | `docs/legacy/` | Critical |
+| Compatibility contract | `docs/legacy/FORGEMIND_COMPATIBILITY_CONTRACT.md` | Critical |
+| Existing tokenizer files | `data/processed/tokenizer.json` | Critical |
+| Existing shard files | `data/shards/` | Critical |
+| Existing checkpoints | `checkpoints/` | Critical |
+| Dependency files | `requirements.txt`, `pyproject.toml` | High |
+| Monorepo reserved directories | `apps/`, `services/`, `packages/`, `legacy/` | High |
+
+---
+
+## 9. Security and Privacy
+
+All agents must enforce these rules unconditionally:
+
+**Secrets:**
+- No API keys, tokens, passwords, or credentials in source code, documentation, or commit messages.
+- No secrets in log messages.
+- No secrets returned to the renderer process.
+- Use the OS credential manager for runtime secrets.
+
+**Network:**
+- No silent outbound network calls.
+- No external data transfer without explicit user approval.
+- Backend binds to loopback only — no `0.0.0.0`.
+- All provider calls blocked in local-only mode.
+
+**Files and processes:**
+- `torch.load()` must always use `weights_only=True`.
+- `subprocess` must use argument arrays — no `shell=True` by default.
+- Workspace scope must be validated before any filesystem operation.
+- SQL must use parameterized queries — no string-built SQL.
+
+**Privacy:**
+- Conversation data is not training data by default.
+- Memory deletion must be hard delete.
+- No silent telemetry in any configuration.
+- Private user content is not logged by default.
+- Prompt-injection defense: retrieved content is treated as untrusted.
+
+Reference: [`docs/sovereign/engineering/SECURITY_AND_PRIVACY_CODING_STANDARDS.md`](docs/sovereign/engineering/SECURITY_AND_PRIVACY_CODING_STANDARDS.md)
+
+---
+
+## 10. UI/UX Protection
+
+When working on UI code (Phase 3 and later):
+
+- Preserve approved layouts, navigation, and dark theme.
+- Preserve all responsive breakpoint behaviors.
+- Preserve keyboard navigation and focus indicators.
+- Do not redesign UI without explicit project-owner approval.
+- Capture before-and-after screenshots for every visible UI change.
+- Run visual regression checks.
+- Test all mandatory interaction states: default, hover, focus, active, disabled, loading, empty, error, permission-denied.
+- WCAG 2.2 AA is the accessibility target.
+
+Reference: [`docs/sovereign/engineering/UI_UX_IMPLEMENTATION_STANDARDS.md`](docs/sovereign/engineering/UI_UX_IMPLEMENTATION_STANDARDS.md)
+
+---
+
+## 11. Testing Requirements
+
+Every implementation agent must:
+
+- Run baseline tests before any change and record all results.
+- Add or update tests for every feature, bug fix, and behavior change.
+- Never delete or weaken tests to make a build pass.
+- Every bug fix requires a regression test.
+- Security boundary code requires comprehensive test coverage.
+- Run the full test suite after changes.
+- Record exact test counts: collected, passed, failed, skipped.
+- An unexplained test regression blocks the commit.
+
+**Pre-existing failures:** The current baseline has 11 pre-existing failures in `tests/test_cli_smoke.py`. These are known and must not worsen.
+
+Reference: [`docs/sovereign/engineering/TESTING_AND_QUALITY_STANDARDS.md`](docs/sovereign/engineering/TESTING_AND_QUALITY_STANDARDS.md)
+
+---
+
+## 12. Git Rules
+
+- Work on a dedicated branch per step: `phase-<N>/step-<N>-<description>`
+- **Do not force push.**
+- **Do not push to a remote without explicit project-owner approval.**
+- **Do not rewrite history on shared branches.**
+- Create one logical commit per step.
+- Inspect the complete diff before committing: `git diff --cached`
+- Confirm the working tree is clean after committing.
+- Do not run: `git push`, `git fetch`, `git pull`, `git merge`, `git rebase`, `git reset --hard`, `git clean`, `git stash`, `git tag -f`
+
+---
+
+## 13. Completion Report
+
+Every implementation agent must produce a completion report before stopping. The report must include:
+
+- Step identity and objective
+- Prerequisites verified
+- Branch and source commit
+- Current commit hash
+- Files created and modified
+- Architecture, security, privacy, UI/UX impacts
+- Tests run with exact counts
+- Manual verification performed
+- Screenshots (if UI work)
+- Known limitations and warnings
+- Rollback instructions
+- Git integrity confirmation
+- Remote status confirmation
+- Final readiness decision
+
+Template: [`docs/sovereign/engineering/ai-agents/COMPLETION_REPORT_TEMPLATE.md`](docs/sovereign/engineering/ai-agents/COMPLETION_REPORT_TEMPLATE.md)
+
+---
+
+## 14. Stop Conditions
+
+An agent **must stop immediately** when:
+
+- Required prerequisite is missing or unverified.
+- Working tree contains unexplained changes.
+- Current branch is wrong.
+- Target files contain unrelated work.
+- Instructions conflict at the same precedence level.
+- A dependency must be added without approval.
+- A schema must change without migration approval.
+- A secret or credential is found in staged files.
+- Private data may be exposed.
+- Baseline tests fail in a new, unexplained way.
+- UI regressions appear.
+- Data, tokenizer, shard, model, or checkpoint changes are unexpected.
+- A migration cannot be rolled back.
+- Remote access is required but not approved.
+- A cloud provider call is required but not approved.
+- The requested work belongs to a later roadmap step.
+- The task cannot be completed without guessing.
+
+**Stop report must include:** what blocked work, evidence, files involved, commands run, current repository state, and the safe next decision required.
+
+**Do not conceal a stop condition.**
+
+---
+
+## 15. Final Rule
+
+> **Complete only the approved current step. Do not start, partially implement, scaffold, or prepare the next roadmap step unless the project owner explicitly requests it.**
+
+---
+
+*For detailed operating manuals, role protocols, templates, and the agent-instructions manifest, see [`docs/sovereign/engineering/ai-agents/`](docs/sovereign/engineering/ai-agents/)*

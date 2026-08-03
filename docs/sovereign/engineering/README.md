@@ -1,9 +1,9 @@
 # Sovereign AI Studio Engineering Documentation
 
 > **Directory type:** Engineering foundation and repository governance
-> **Status:** Phase 2 Step 8 — Coding standards and architecture conventions defined
-> **Current Step:** Phase 2, Step 8: Coding Standards and Architecture Conventions
-> **Next Step:** Phase 2, Step 9: AI Agent Instruction Files
+> **Status:** Phase 2 Step 9 — AI agent instruction system defined
+> **Current Step:** Phase 2, Step 9: AI Agent Instruction Files
+> **Next Step:** Phase 2, Step 10: Configuration and Environment Management
 
 ---
 
@@ -23,12 +23,13 @@ These documents govern all Phase 2 and later implementation work.
 |---|---|
 | Monorepo directory skeleton | Complete (Phase 2 Step 7) |
 | Coding standards | Complete (Phase 2 Step 8) |
+| AI agent instruction system | Complete (Phase 2 Step 9) |
 | Workspace manager configured | Not started |
 | Package manager configured | Not started |
 | TypeScript build tooling | Not started |
 | Python backend project | Not started |
 | Desktop application | Not started |
-| AI agent instruction files | Not started (Phase 2 Step 9) |
+| AI agent instruction files | Complete (Phase 2 Step 9) |
 
 ---
 
@@ -67,7 +68,29 @@ These documents govern all Phase 2 and later implementation work.
 
 ---
 
-## 4. Key Engineering Rules
+## 4.2 AI Agent Governance (Phase 2 Step 9)
+
+| Document | Contents |
+|---|---|
+| [`AGENTS.md`](../../../AGENTS.md) | **Universal root AI-agent instructions** — all agents read this first |
+| [`CLAUDE.md`](../../../CLAUDE.md) | Concise entry point for Claude-based coding agents |
+| [`CODEX.md`](../../../CODEX.md) | Concise entry point for Codex-based coding agents |
+| [`GEMINI.md`](../../../GEMINI.md) | Concise entry point for Gemini-based coding agents |
+| [`ai-agents/AI_AGENT_OPERATING_MANUAL.md`](ai-agents/AI_AGENT_OPERATING_MANUAL.md) | Full operating manual for all AI coding agents |
+| [`ai-agents/IMPLEMENTER_AGENT_PROTOCOL.md`](ai-agents/IMPLEMENTER_AGENT_PROTOCOL.md) | Primary implementer agent responsibilities |
+| [`ai-agents/INDEPENDENT_REVIEWER_PROTOCOL.md`](ai-agents/INDEPENDENT_REVIEWER_PROTOCOL.md) | Independent reviewer — read-only start, findings first |
+| [`ai-agents/UI_UX_REVIEW_AGENT_PROTOCOL.md`](ai-agents/UI_UX_REVIEW_AGENT_PROTOCOL.md) | Visual, accessibility, and interaction review |
+| [`ai-agents/SECURITY_REVIEW_AGENT_PROTOCOL.md`](ai-agents/SECURITY_REVIEW_AGENT_PROTOCOL.md) | Security and privacy audit protocol |
+| [`ai-agents/TEST_AND_VALIDATION_AGENT_PROTOCOL.md`](ai-agents/TEST_AND_VALIDATION_AGENT_PROTOCOL.md) | Test planning, execution, and recording |
+| [`ai-agents/DOCUMENTATION_AGENT_PROTOCOL.md`](ai-agents/DOCUMENTATION_AGENT_PROTOCOL.md) | Accurate documentation requirements |
+| [`ai-agents/MIGRATION_AGENT_PROTOCOL.md`](ai-agents/MIGRATION_AGENT_PROTOCOL.md) | ForgeMind-to-Sovereign migration protocol |
+| [`ai-agents/RELEASE_AGENT_PROTOCOL.md`](ai-agents/RELEASE_AGENT_PROTOCOL.md) | Release readiness verification |
+| [`ai-agents/MULTI_AGENT_COLLABORATION_RULES.md`](ai-agents/MULTI_AGENT_COLLABORATION_RULES.md) | Branch isolation and role separation |
+| [`ai-agents/SCOPE_AND_STOP_CONDITIONS.md`](ai-agents/SCOPE_AND_STOP_CONDITIONS.md) | Mandatory stop conditions |
+| [`ai-agents/STEP_EXECUTION_TEMPLATE.md`](ai-agents/STEP_EXECUTION_TEMPLATE.md) | Step planning template |
+| [`ai-agents/COMPLETION_REPORT_TEMPLATE.md`](ai-agents/COMPLETION_REPORT_TEMPLATE.md) | Step completion report template |
+| [`ai-agents/REVIEW_REPORT_TEMPLATE.md`](ai-agents/REVIEW_REPORT_TEMPLATE.md) | Review report template |
+| [`ai-agents/AI_AGENT_INSTRUCTIONS_MANIFEST.json`](ai-agents/AI_AGENT_INSTRUCTIONS_MANIFEST.json) | Machine-readable instruction system manifest |
 
 1. ForgeMind Studio remains at the repository root — do not move it
 2. No code is added to reserved directories until their owner phase begins
@@ -80,10 +103,9 @@ These documents govern all Phase 2 and later implementation work.
 
 ## 5. Next Planned Step
 
-**Phase 2, Step 9: AI Agent Instruction Files**
+**Phase 2, Step 10: Configuration and Environment Management**
 
-Step 9 will define the declarative agent instruction files and system prompt templates
-that govern specialist agent behavior, domain scope, permission boundaries, and
-evaluation criteria for the Sovereign AI Studio agents.
+Step 10 will establish the development environment configuration, workspace tooling,
+and dependency management foundations required before source implementation begins.
 
-Phase 2 Step 8 is complete. Phase 2 Step 9 has not been started.
+Phase 2 Step 9 is complete. Phase 2 Step 10 has not been started.
