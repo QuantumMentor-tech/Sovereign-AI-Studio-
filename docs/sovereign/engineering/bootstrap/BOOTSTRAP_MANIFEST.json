@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "legacy_project": "ForgeMind Studio",
+    "current_phase": 2,
+    "current_step": 12,
+    "next_step": 13,
+    "next_step_name": "Electron, React, and TypeScript Desktop Foundation"
+  },
+  "bootstrap_status": {
+    "toolchain_versions_pinned": true,
+    "root_node_manifest_created": true,
+    "pnpm_workspace_created": true,
+    "pnpm_lockfile_created": true,
+    "python_project_manifest_created": true,
+    "uv_lockfile_created": true,
+    "bootstrap_utility_created": true,
+    "foundation_tests_created": true,
+    "desktop_implementation_started": false,
+    "backend_implementation_started": false
+  },
+  "toolchains": [
+    {
+      "name": "Node.js",
+      "required_version": "26.6.0",
+      "observed_version": "26.6.0",
+      "match": true,
+      "purpose": "Future desktop application and pnpm workspace",
+      "lockfile_authority": "pnpm-lock.yaml",
+      "installation_performed": false,
+      "network_used": false
+    },
+    {
+      "name": "pnpm",
+      "required_version": "11.20.0",
+      "observed_version": "11.20.0",
+      "match": true,
+      "purpose": "Node workspace package management and lockfile generation",
+      "lockfile_authority": "pnpm-lock.yaml",
+      "installation_performed": true,
+      "network_used": true,
+      "installation_method": "npm install -g pnpm@latest (Step 12 workstation setup)"
+    },
+    {
+      "name": "Python",
+      "required_version": "3.14.6",
+      "observed_version": "3.14.6",
+      "match": true,
+      "purpose": "Foundation tests and future Sovereign backend",
+      "lockfile_authority": "services/sovereign-backend/uv.lock",
+      "installation_performed": false,
+      "network_used": false
+    },
+    {
+      "name": "uv",
+      "required_version": "0.12.1",
+      "observed_version": "0.12.1",
+      "match": true,
+      "purpose": "Python project management and uv.lock generation",
+      "lockfile_authority": "services/sovereign-backend/uv.lock",
+      "installation_performed": false,
+      "network_used": true,
+      "note": "uv contacted PyPI to resolve pytest and its transitive dependencies"
+    },
+    {
+      "name": "pytest",
+      "required_version": ">=9.1,<10",
+      "observed_version": "9.1.1",
+      "match": true,
+      "purpose": "Foundation test suite execution",
+      "lockfile_authority": "services/sovereign-backend/uv.lock",
+      "installation_performed": false,
+      "network_used": false
+    },
+    {
+      "name": "git",
+      "required_version": "any",
+      "observed_version": "2.55.0.windows.2",
+      "match": true,
+      "purpose": "Version control",
+      "lockfile_authority": null,
+      "installation_performed": false,
+      "network_used": false
+    }
+  ],
+  "workspace": {
+    "root_package_path": "package.json",
+    "private": true,
+    "package_manager": "pnpm@11.20.0",
+    "workspace_definition": "pnpm-workspace.yaml",
+    "active_child_node_packages": 0,
+    "reserved_child_node_packages": ["apps/desktop", "packages/contracts", "packages/design-system", "packages/agent-manifests", "packages/tool-manifests", "packages/shared-config"],
+    "runtime_dependencies": 0,
+    "development_dependencies": 0
+  },
+  "python_project": {
+    "path": "services/sovereign-backend/pyproject.toml",
+    "name": "sovereign-backend",
+    "version": "0.0.0",
+    "python_range": ">=3.14,<3.16",
+    "package_mode": false,
+    "runtime_dependency_count": 0,
+    "development_dependency_count": 1,
+    "approved_dev_dependency": "pytest>=9.1,<10",
+    "source_package_exists": false
+  },
+  "lockfiles": [
+    {
+      "path": "pnpm-lock.yaml",
+      "generator": "pnpm@11.20.0",
+      "package_count": 0,
+      "registry_sources": ["npm (no packages to resolve)"],
+      "network_used": false,
+      "reproducible": true
+    },
+    {
+      "path": "services/sovereign-backend/uv.lock",
+      "generator": "uv@0.12.1",
+      "package_count": 7,
+      "resolved_packages": ["pytest", "colorama", "iniconfig", "packaging", "pluggy", "exceptiongroup", "tomli"],
+      "registry_sources": ["https://pypi.org/simple"],
+      "network_used": true,
+      "reproducible": true
+    }
+  ],
+  "bootstrap_utility": {
+    "path": "scripts/bootstrap.py",
+    "language": "Python",
+    "stdlib_only": true,
+    "default_command": "check",
+    "default_mode": "read-only",
+    "network_default": "offline",
+    "network_override": "--allow-network",
+    "installs_global_tools": false,
+    "exit_codes": {
+      "0": "Success",
+      "1": "Invalid arguments",
+      "2": "Tool missing",
+      "3": "Tool version mismatch",
+      "4": "Repository state failure",
+      "5": "Configuration validation failure",
+      "6": "Lockfile failure",
+      "7": "Dependency sync failure",
+      "8": "Test failure",
+      "9": "Security policy failure",
+      "10": "Unexpected internal error"
+    }
+  },
+  "test_groups": [
+    {
+      "id": "A",
+      "name": "Legacy ForgeMind Baseline",
+      "path": "tests/ (excluding tests/foundation/)",
+      "command": "python -m pytest -p no:cacheprovider",
+      "pre_step_12_collected": 123,
+      "pre_step_12_passed": 103,
+      "pre_step_12_failed": 11,
+      "pre_step_12_skipped": 9,
+      "post_step_12_collected": 123,
+      "post_step_12_passed": 103,
+      "post_step_12_failed": 11,
+      "post_step_12_skipped": 9,
+      "regression": false
+    },
+    {
+      "id": "B",
+      "name": "Sovereign Foundation Tests",
+      "path": "tests/foundation/",
+      "command": "uv run --project services/sovereign-backend pytest -p no:cacheprovider tests/foundation",
+      "collected": 78,
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "C",
+      "name": "Combined Repository Suite",
+      "path": "all",
+      "command": "python -m pytest -p no:cacheprovider",
+      "collected": 201,
+      "passed": 181,
+      "failed": 11,
+      "skipped": 9,
+      "pre_existing_failures": 11
+    }
+  ],
+  "network_policy": {
+    "default": "offline",
+    "pnpm_sync_default": "frozen-lockfile",
+    "uv_sync_default": "locked",
+    "network_allowed_by": "--allow-network flag",
+    "approved_registries_for_step_12": ["https://registry.npmjs.org", "https://pypi.org/simple"],
+    "network_used_during_lockfile_generation": true,
+    "note": "PyPI was contacted during uv lock to resolve pytest and transitive deps"
+  },
+  "security_controls": [
+    "No secrets in any tracked file",
+    "No real .env files created",
+    "No private registry configured",
+    "No credential-bearing URLs in lockfiles",
+    "Bootstrap utility uses subprocess arrays (shell=False)",
+    "Bootstrap utility does not install global tools",
+    "Bootstrap utility does not modify shell profiles"
+  ],
+  "validation": {
+    "all_json_manifests_valid": true,
+    "pyproject_toml_valid": true,
+    "foundation_tests_pass": true,
+    "legacy_tests_unchanged": true,
+    "lockfiles_reproducible": true,
+    "bootstrap_check_passes": true,
+    "no_secrets_detected": true,
+    "forgemind_source_unchanged": true
+  },
+  "known_limitations": [
+    "No desktop package exists",
+    "No TypeScript source exists",
+    "No Electron or React dependency exists",
+    "No backend runtime dependency exists",
+    "No database exists",
+    "No model runtime exists",
+    "No provider integration exists",
+    "No CI exists",
+    "No Git hooks exist",
+    "Cross-platform bootstrap verification performed on Windows only",
+    "Offline sync depends on previously populated package caches",
+    "ForgeMind pyproject.toml has non-standard [project.dependencies] table that prevents uv workspace discovery from root; addressed via [tool.uv.workspace] in backend pyproject.toml"
+  ],
+  "next_step": {
+    "phase": 3,
+    "step": 13,
+    "name": "Electron, React, and TypeScript Desktop Foundation",
+    "status": "not_started"
+  },
+  "step_12_scope": {
+    "bootstrap_files_created": true,
+    "toolchain_files_created": true,
+    "package_manager_configured": true,
+    "lockfiles_created": true,
+    "foundation_tests_created": true,
+    "source_code_modified": false,
+    "legacy_source_modified": false,
+    "legacy_tests_modified": false,
+    "legacy_dependency_files_modified": false,
+    "desktop_source_created": false,
+    "backend_source_created": false,
+    "database_created": false,
+    "runtime_dependencies_added": false,
+    "provider_dependencies_added": false,
+    "model_dependencies_added": false,
+    "real_secrets_added": false,
+    "real_env_files_created": false,
+    "legacy_source_moved": false,
+    "imports_modified": false,
+    "ui_modified": false
+  }
+}

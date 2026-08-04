@@ -714,7 +714,7 @@ eventually be built around this ForgeMind foundation. Key confirmed decisions:
 - No private datacenter is required for the initial project
 - External LLM providers are optional teachers and fallbacks — never mandatory
 - The approved roadmap contains **18 phases and 110 steps**
-- Current progress: **Phase 2, Step 11** — Dependency strategy defined (pnpm + uv)
+- Current progress: **Phase 2 Complete — Step 12** — Bootstrap and baseline tests established
 - Internal alpha target: **Phase 10, Step 63**
 - Practical MVP target: **Phase 11, Step 70**
 - Production beta target: **Phase 17, Step 105**
@@ -722,14 +722,10 @@ eventually be built around this ForgeMind foundation. Key confirmed decisions:
 - Six MVP specialists defined: Sovereign Assistant, Sovereign Coder, Sovereign Writer, Sovereign Business, Sovereign Research, Sovereign Market
 - Technology stack: Electron + React + TypeScript (desktop), Python + FastAPI-compatible (backend), SQLite (storage)
 
-**Phase 1 planning is complete. Phase 2 engineering foundation is in progress.** The monorepo
-structure, engineering standards, AI-agent instructions, configuration contracts, and dependency
-strategy are now established. pnpm is selected for the future Node workspace; uv is selected for
-the future Python backend. No package manager or dependency has been configured or installed.
-ForgeMind remains preserved and unchanged. Step 12 will implement the development bootstrap.
+**Phase 2 engineering foundation is complete.** The monorepo structure, engineering standards, AI-agent instructions, configuration contracts, dependency strategy, and bootstrap foundation are all established. Node.js 26.6.0, pnpm 11.20.0, Python 3.14.6, and uv 0.12.1 are the approved toolchain. The pnpm workspace and uv-managed Python backend project are bootstrapped with committed lockfiles. 78 foundation tests pass. ForgeMind remains preserved and operational.
 
 For AI coding agent instructions, see [`AGENTS.md`](AGENTS.md).
-For dependency governance, see [`docs/sovereign/engineering/dependencies/README.md`](docs/sovereign/engineering/dependencies/README.md).
+For bootstrap documentation, see [`docs/sovereign/engineering/bootstrap/README.md`](docs/sovereign/engineering/bootstrap/README.md).
 
 **The Sovereign application is not yet implemented.** No Sovereign desktop UI, agent
 framework, model runtime, provider integration, or orchestration layer exists in this

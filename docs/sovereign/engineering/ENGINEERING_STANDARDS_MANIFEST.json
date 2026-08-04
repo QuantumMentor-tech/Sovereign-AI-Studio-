@@ -49,7 +49,7 @@
     "lockfile_policy_defined": true,
     "dependency_security_policy_defined": true,
     "dependency_license_policy_defined": true,
-    "dependency_tooling_configured": false,
+    "dependency_tooling_configured": true,
     "lint_tools_configured": false,
     "formatters_configured": false,
     "type_checkers_configured": false,

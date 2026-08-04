@@ -260,6 +260,31 @@ CMP Compatibility
 
 ---
 
+## Phase 2 Step 12 — Bootstrap and Baseline Test Requirements
+
+| Req ID | Requirement | Priority | Stage | Owner Phase | Owner Step | Verification | Status | Risk |
+|---|---|---|---|---|---|---|---|---|
+| SOV-BOO-001 | Node.js 26.6.0 must be declared in .node-version | P0 | All | 2 | 12 | File content check | Implemented | Low |
+| SOV-BOO-002 | Python 3.14.6 must be declared in .python-version | P0 | All | 2 | 12 | File content check | Implemented | Low |
+| SOV-BOO-003 | Root package.json must be private with pnpm@11.20.0 | P0 | All | 2 | 12 | Workspace contract test | Implemented | Medium |
+| SOV-BOO-004 | pnpm-workspace.yaml must include apps/* and packages/* | P0 | All | 2 | 12 | Workspace contract test | Implemented | Low |
+| SOV-BOO-005 | pnpm-lock.yaml must be committed | P0 | All | 2 | 12 | Lockfile existence test | Implemented | High |
+| SOV-BOO-006 | Backend pyproject.toml must exist in non-package mode | P0 | All | 2 | 12 | Toolchain contract test | Implemented | Medium |
+| SOV-BOO-007 | Backend Python range must be >=3.14,<3.16 | P0 | All | 2 | 12 | Toolchain contract test | Implemented | Medium |
+| SOV-BOO-008 | uv.lock must be committed | P0 | All | 2 | 12 | Lockfile existence test | Implemented | High |
+| SOV-BOO-009 | Bootstrap utility must use stdlib only | P0 | All | 2 | 12 | Code review | Implemented | Medium |
+| SOV-BOO-010 | Bootstrap default mode must be read-only with no network | P0 | All | 2 | 12 | Bootstrap CLI test | Implemented | High |
+| SOV-BOO-011 | Foundation tests must pass with 0 failures | P0 | All | 2 | 12 | Foundation test run | Implemented | Critical |
+| SOV-BOO-012 | Legacy ForgeMind tests must show no regression | P0 | All | 2 | 12 | Legacy test run | Implemented | Critical |
+| SOV-BOO-013 | No runtime application dependency added in Step 12 | P0 | All | 2 | 12 | Toolchain contract test | Implemented | Critical |
+| SOV-BOO-014 | No real secrets added in Step 12 | P0 | All | 2 | 12 | Secret protection test | Implemented | Critical |
+| SOV-BOO-015 | No desktop source created in Step 12 | P0 | All | 2 | 12 | Workspace contract test | Implemented | High |
+| SOV-BOO-016 | No ForgeMind dependency files modified | P0 | All | 2 | 12 | Legacy preservation test | Implemented | Critical |
+| SOV-BOO-017 | Lockfiles must be reproducible | P0 | All | 2 | 12 | Lockfile reproducibility check | Implemented | High |
+| SOV-BOO-018 | Bootstrap sync must refuse to run with dirty tree | P0 | All | 2 | 12 | Bootstrap CLI test | Implemented | High |
+
+---
+
 ## Requirement Summary
 
 | Category | P0 Count | P1 Count | P2 Count | Deferred | Research | Restricted | Total |
@@ -285,7 +310,8 @@ CMP Compatibility
 | AGI (AI Agent Governance) | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
 | CFG (Configuration Management) | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
 | DEP (Dependency Management) | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
-| **Total** | **214** | **0** | **0** | **0** | **0** | **0** | **214** |
+| BOO (Bootstrap and Baseline) | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| **Total** | **232** | **0** | **0** | **0** | **0** | **0** | **232** |
 
 > **Note:** 20 AI agent governance requirements (SOV-AGI-001 through SOV-AGI-020) added in Phase 2 Step 9.
 

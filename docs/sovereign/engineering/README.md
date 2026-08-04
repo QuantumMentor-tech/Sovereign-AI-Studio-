@@ -1,9 +1,9 @@
 # Sovereign AI Studio Engineering Documentation
 
 > **Directory type:** Engineering foundation and repository governance
-> **Status:** Phase 2 Step 11 — Dependency strategy defined
-> **Current Step:** Phase 2, Step 11: Dependency and Version Management Strategy
-> **Next Step:** Phase 2, Step 12: Local Development Bootstrap and Baseline Tests
+> **Status:** Phase 2 Step 12 — Bootstrap complete; Phase 2 engineering foundation complete
+> **Current Step:** Phase 2, Step 12: Local Development Bootstrap and Baseline Tests
+> **Next Step:** Phase 3, Step 13: Electron, React, and TypeScript Desktop Foundation
 
 ---
 
@@ -26,7 +26,9 @@ These documents govern all Phase 2 and later implementation work.
 | AI agent instruction system | Complete (Phase 2 Step 9) |
 | Configuration and environment contracts | Complete (Phase 2 Step 10) |
 | Dependency strategy defined | Complete (Phase 2 Step 11) |
-| Workspace manager configured | Not started (Phase 2 Step 12) |
+| Local bootstrap and baseline tests | Complete (Phase 2 Step 12) |
+| **Phase 2** | **Complete** |
+| Workspace manager configured | Complete (Phase 2 Step 12) |
 | Package manager configured | Not started |
 | TypeScript build tooling | Not started |
 | Python backend project | Not started |
@@ -103,7 +105,18 @@ These documents govern all Phase 2 and later implementation work.
 
 ---
 
-## 4.4 Dependency Governance (Phase 2 Step 11)
+## 4.5 Bootstrap and Baseline Tests (Phase 2 Step 12)
+
+| Document | Contents |
+|---|---|
+| [`bootstrap/README.md`](bootstrap/README.md) | Bootstrap documentation index |
+| [`bootstrap/LOCAL_DEVELOPMENT_BOOTSTRAP.md`](bootstrap/LOCAL_DEVELOPMENT_BOOTSTRAP.md) | Developer setup guide |
+| [`bootstrap/TOOLCHAIN_VERSION_MATRIX.md`](bootstrap/TOOLCHAIN_VERSION_MATRIX.md) | Exact approved tool versions |
+| [`bootstrap/BASELINE_TEST_STRATEGY.md`](bootstrap/BASELINE_TEST_STRATEGY.md) | Test group separation and regression rules |
+| [`bootstrap/CLEAN_ENVIRONMENT_REPRODUCTION.md`](bootstrap/CLEAN_ENVIRONMENT_REPRODUCTION.md) | Reproduction procedure |
+| [`bootstrap/BOOTSTRAP_TROUBLESHOOTING.md`](bootstrap/BOOTSTRAP_TROUBLESHOOTING.md) | Common failure states |
+| [`bootstrap/BASELINE_TEST_RESULTS_TEMPLATE.md`](bootstrap/BASELINE_TEST_RESULTS_TEMPLATE.md) | Test result recording template |
+| [`bootstrap/BOOTSTRAP_MANIFEST.json`](bootstrap/BOOTSTRAP_MANIFEST.json) | Machine-readable bootstrap manifest |
 
 | Document | Contents |
 |---|---|
@@ -141,10 +154,8 @@ These documents govern all Phase 2 and later implementation work.
 
 ## 5. Next Planned Step
 
-**Phase 2, Step 12: Local Development Bootstrap and Baseline Tests**
+**Phase 3, Step 13: Electron, React, and TypeScript Desktop Foundation**
 
-Step 12 will implement the approved development bootstrap — configuring the Node workspace
-with pnpm, the Python backend with uv, toolchain version declarations, lockfiles,
-developer setup documentation, and baseline Sovereign test infrastructure.
+Step 13 will create the Electron main process, React renderer, TypeScript foundation, and Vite build configuration for the Sovereign AI Studio desktop application.
 
-Phase 2 Step 11 is complete. Phase 2 Step 12 has not been started.
+Phase 2 is complete. Phase 3 Step 13 has not been started.

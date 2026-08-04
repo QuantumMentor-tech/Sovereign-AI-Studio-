@@ -6,6 +6,24 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Local Development Bootstrap
+
+- Pinned Node.js 26.6.0, pnpm 11.20.0, Python 3.14.6, uv 0.12.1, and pytest 9.1.1 as the Step 12 approved toolchain.
+- Added `.node-version` (26.6.0) and `.python-version` (3.14.6) version declaration files.
+- Added the private root Node workspace `package.json` with Corepack pnpm declaration and engine constraints.
+- Added `pnpm-workspace.yaml` defining `apps/*` and `packages/*` workspace paths.
+- Generated and committed `pnpm-lock.yaml` using pnpm 11.20.0.
+- Added reserved non-package Python backend `services/sovereign-backend/pyproject.toml` with pytest dev dependency.
+- Generated and committed `services/sovereign-backend/uv.lock` using uv 0.12.1 (7 packages: pytest + transitive deps).
+- Added cross-platform bootstrap utility `scripts/bootstrap.py` (stdlib-only, read-only default, offline default).
+- Added 78-test foundation test suite in `tests/foundation/` covering toolchain, workspace, configuration, manifests, secrets, legacy preservation, and bootstrap CLI.
+- Foundation tests: 78 passed, 0 failed.
+- Legacy ForgeMind tests: unchanged — 103 passed, 11 pre-existing failures, 9 skipped.
+- Combined suite: 181 passed, 11 pre-existing failures (ForgeMind), 9 skipped.
+- Confirmed 10 new decisions (SOV-DEC-159 through SOV-DEC-168).
+- **Phase 2 engineering foundation is complete.**
+- Confirmed that no Electron, React, TypeScript, FastAPI, Pydantic, SQLite, PyTorch, model runtime, provider, agent, tool, memory, plugin, MCP, packaging, or installer was implemented.
+
 ### Sovereign AI Studio Dependency and Version Management
 
 - Selected pnpm (via Corepack) as the future Node workspace package manager.

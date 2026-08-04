@@ -358,8 +358,6 @@ Reference: [`docs/sovereign/engineering/CONFIGURATION_AND_ENVIRONMENT_MANAGEMENT
 
 ## 17. Dependency Safety Rules (Phase 2 Step 11+)
 
-All AI coding agents must follow these dependency rules:
-
 - **Read the dependency strategy** before adding any package: [`docs/sovereign/engineering/dependencies/`](docs/sovereign/engineering/dependencies/)
 - **Use only the approved package manager** for the owning ecosystem (pnpm for Node, uv for Python).
 - **Modify only the owning manifest** — do not add the same dependency to multiple manifests.
@@ -377,6 +375,26 @@ All AI coding agents must follow these dependency rules:
 - **Never add or execute remote installation scripts casually.**
 
 Reference: [`docs/sovereign/engineering/dependencies/DEPENDENCY_CHANGE_WORKFLOW.md`](docs/sovereign/engineering/dependencies/DEPENDENCY_CHANGE_WORKFLOW.md)
+
+---
+
+## 18. Bootstrap Rules (Phase 2 Step 12+)
+
+All AI coding agents must follow these bootstrap rules:
+
+- **Run `python scripts/bootstrap.py check`** before beginning implementation work.
+- **Verify exact tool versions** match: Node 26.6.0, pnpm 11.20.0, Python 3.14.6, uv 0.12.1.
+- **Use pnpm only through the pinned workspace version** — do not use npm or yarn for Node packages.
+- **Use uv for Python dependency management** — do not use pip directly for Sovereign backend packages.
+- **Use frozen lockfile modes** — `pnpm install --frozen-lockfile` and `uv sync --frozen` after Step 12.
+- **Never regenerate lockfiles during unrelated work** — lockfile changes need their own focused change.
+- **Never change `.node-version` or `.python-version` casually** — toolchain version changes require a toolchain update process.
+- **Run foundation tests after changing governance files** — `uv run --project services/sovereign-backend pytest -p no:cacheprovider tests/foundation`
+- **Run legacy tests after changing shared repository behavior** — `python -m pytest -p no:cacheprovider`
+- **Report all network-backed dependency operations** in the completion report.
+- **Never execute remote installation scripts automatically.**
+
+Reference: [`docs/sovereign/engineering/bootstrap/LOCAL_DEVELOPMENT_BOOTSTRAP.md`](docs/sovereign/engineering/bootstrap/LOCAL_DEVELOPMENT_BOOTSTRAP.md)
 
 ---
 

@@ -49,6 +49,12 @@ config/*.local.json
 config/overrides/
 .sovereign/
 
+# Sovereign package-manager and bootstrap local state
+node_modules/
+.pnpm-store/
+services/sovereign-backend/.venv/
+.uv-cache/
+
 # Egg / dist build artifacts
 *.egg-info/
 dist/
