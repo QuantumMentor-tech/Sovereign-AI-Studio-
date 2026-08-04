@@ -1,0 +1,29 @@
+/**
+ * App shell layout CSS — Phase 3 Step 14
+ */
+
+/* Sidebar scrollbar */
+nav[aria-label="Primary navigation"] ::-webkit-scrollbar {
+  width: 4px;
+}
+nav[aria-label="Primary navigation"] ::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+/* Focus ring for nav buttons */
+nav[aria-label="Primary navigation"] button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-focus-ring);
+}
+
+/* Hover state for nav items */
+nav[aria-label="Primary navigation"] li button:hover:not([aria-current="page"]) {
+  background: var(--color-surface-elevated) !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* Main content focus outline suppression (tab focus target only) */
+#main-content:focus {
+  outline: none;
+}

@@ -1,0 +1,20 @@
+/**
+ * Navigation-specific styles — Phase 3 Step 14
+ */
+
+/* Active route indicator using left border instead of only color */
+[aria-current="page"] {
+  font-weight: 600 !important;
+}
+
+/* Ensure collapsed nav items preserve text-only accessible name */
+[aria-label]:not([aria-label=""]) {
+  /* attribute-based label confirmed by the sidebar-item component */
+}
+
+/* Reduce motion in sidebar transitions */
+@media (prefers-reduced-motion: reduce) {
+  nav[aria-label="Primary navigation"] {
+    transition: none !important;
+  }
+}

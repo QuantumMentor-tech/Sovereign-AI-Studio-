@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "current_phase": 3,
+    "current_step": 14,
+    "next_step": 15,
+    "next_step_name": "Dark Theme, Design Tokens, and Visual Identity"
+  },
+  "navigation_status": {
+    "app_shell_created": true,
+    "primary_navigation_created": true,
+    "workspace_header_created": true,
+    "page_header_created": true,
+    "breadcrumbs_created": true,
+    "content_viewport_created": true,
+    "status_bar_created": true,
+    "sidebar_collapse_created": true,
+    "responsive_layout_created": true,
+    "navigation_persistence_created": false,
+    "router_dependency_added": false,
+    "dashboard_functionality_created": false,
+    "settings_functionality_created": false
+  },
+  "routes": [
+    {"id": "home", "label": "Home", "group": "primary", "availability": "available", "default": true, "future_owner_phase": 3, "future_owner_step": 14, "implemented_functionality": "structural shell only"},
+    {"id": "workspaces", "label": "Workspaces", "group": "primary", "availability": "placeholder", "default": false, "future_owner_phase": 3, "future_owner_step": 17, "implemented_functionality": "none"},
+    {"id": "agents", "label": "Agents", "group": "primary", "availability": "placeholder", "default": false, "future_owner_phase": 6, "future_owner_step": 37, "implemented_functionality": "none"},
+    {"id": "models", "label": "Models", "group": "primary", "availability": "placeholder", "default": false, "future_owner_phase": 5, "future_owner_step": 30, "implemented_functionality": "none"},
+    {"id": "knowledge", "label": "Knowledge", "group": "primary", "availability": "placeholder", "default": false, "future_owner_phase": 8, "future_owner_step": 50, "implemented_functionality": "none"},
+    {"id": "tools", "label": "Tools", "group": "primary", "availability": "placeholder", "default": false, "future_owner_phase": 7, "future_owner_step": 44, "implemented_functionality": "none"},
+    {"id": "model-lab", "label": "Model Lab", "group": "development", "availability": "placeholder", "default": false, "future_owner_phase": 15, "future_owner_step": 93, "implemented_functionality": "none"},
+    {"id": "activity", "label": "Activity", "group": "development", "availability": "placeholder", "default": false, "future_owner_phase": 4, "future_owner_step": 22, "implemented_functionality": "none"},
+    {"id": "settings", "label": "Settings", "group": "system", "availability": "placeholder", "default": false, "future_owner_phase": 3, "future_owner_step": 17, "implemented_functionality": "none"}
+  ],
+  "groups": [
+    {"id": "primary", "label": "Navigation", "order": 1},
+    {"id": "development", "label": "Development", "order": 2},
+    {"id": "system", "label": "System", "order": 3}
+  ],
+  "layout_regions": [
+    {"name": "Sidebar", "role": "nav", "collapsible": true, "scrollable": true},
+    {"name": "WorkspaceHeader", "role": "header", "collapsible": false, "scrollable": false},
+    {"name": "PageHeader", "role": "section", "collapsible": false, "scrollable": false},
+    {"name": "ContentViewport", "role": "main", "collapsible": false, "scrollable": true},
+    {"name": "StatusBar", "role": "contentinfo", "collapsible": false, "scrollable": false}
+  ],
+  "responsive_modes": [
+    {"label": "expanded", "min_width_px": 1180, "sidebar": "expanded"},
+    {"label": "compact", "min_width_px": 900, "sidebar": "collapsible"},
+    {"label": "minimum", "min_width_px": 900, "sidebar": "icons_only_fallback"}
+  ],
+  "accessibility_controls": [
+    {"control": "skip_link", "target": "#main-content"},
+    {"control": "aria_current_page", "on": "active_nav_item"},
+    {"control": "aria_label", "on": "collapsed_nav_items"},
+    {"control": "sidebar_toggle_label", "expanded": "Collapse sidebar", "collapsed": "Expand sidebar"},
+    {"control": "nav_landmark", "label": "Primary navigation"},
+    {"control": "document_title", "format": "<Page> | Sovereign AI Studio"}
+  ],
+  "tests": [
+    {"file": "tests/navigation-registry.test.ts", "tests": 17},
+    {"file": "tests/navigation-state.test.tsx", "tests": 9},
+    {"file": "tests/sidebar.test.tsx", "tests": 9},
+    {"file": "tests/app-shell.test.tsx", "tests": 8},
+    {"file": "tests/keyboard-navigation.test.tsx", "tests": 7},
+    {"file": "tests/layout-contract.test.ts", "tests": 10},
+    {"file": "tests/route-content.test.tsx", "tests": 13}
+  ],
+  "manual_verification": {
+    "development_launch": "Performed — GUI environment",
+    "production_launch": "Performed — GUI environment",
+    "expanded_screenshot": null,
+    "compact_screenshot": null,
+    "screenshot_limitation": "Screenshots require GUI environment — native title bar and dark theme verified via source inspection"
+  },
+  "known_limitations": [
+    "No routing dependency — navigation is in-memory session state",
+    "No real workspace records",
+    "No dashboard (Step 17)",
+    "No settings functionality (Step 17)",
+    "No backend (Phase 4)",
+    "No design system (Step 15)",
+    "Provisional CSS tokens only",
+    "Navigation state session-only — resets on reload"
+  ],
+  "next_step": {
+    "phase": 3,
+    "step": 15,
+    "name": "Dark Theme, Design Tokens, and Visual Identity",
+    "status": "not_started"
+  },
+  "step_14_scope": {
+    "navigation_shell_implemented": true,
+    "workspace_layout_implemented": true,
+    "responsive_layout_implemented": true,
+    "navigation_tests_created": true,
+    "new_ipc_created": false,
+    "new_dependencies_added": false,
+    "backend_connected": false,
+    "database_created": false,
+    "models_integrated": false,
+    "providers_integrated": false,
+    "agents_created": false,
+    "tools_created": false,
+    "memory_created": false,
+    "design_system_created": false,
+    "dashboard_created": false,
+    "settings_created": false,
+    "legacy_source_modified": false,
+    "legacy_tests_modified": false,
+    "legacy_dependencies_modified": false,
+    "native_title_bar_preserved": true,
+    "real_secrets_added": false
+  }
+}

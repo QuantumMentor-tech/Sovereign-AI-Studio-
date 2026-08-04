@@ -2399,3 +2399,100 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **Main navigation, design system, backend lifecycle, and packaging are all deferred to their respective later steps.** Step 13 creates only the foundation layer. |
 | **Source** | Phase 3 Step 13 |
 | **Revisit condition** | This is historical — records what Step 13 did. |
+
+---
+
+### SOV-DEC-179
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-179 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Step 14 uses an in-memory typed navigation registry.** No routing dependency is added. The registry is the single source of route metadata. |
+| **Source** | Phase 3 Step 14 |
+
+---
+
+### SOV-DEC-180
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-180 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Home is the default route.** Nine initial navigation destinations are defined. Non-Home destinations remain honest placeholders identifying future phase and step ownership. |
+| **Source** | Phase 3 Step 14 |
+
+---
+
+### SOV-DEC-181
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-181 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Navigation state is session-only.** Sidebar state and active route are held in React state only — no persistence, no localStorage, no cookies, no IndexedDB. |
+| **Source** | Phase 3 Step 14 |
+| **Revisit condition** | Persistence may be added in a later step with explicit approval. |
+
+---
+
+### SOV-DEC-182
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-182 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Local inline SVG icons are used.** No external icon dependency. Icons use `currentColor` for consistent dark-theme visibility. |
+| **Source** | Phase 3 Step 14 |
+
+---
+
+### SOV-DEC-183
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-183 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Placeholder pages identify future phase and step ownership.** No fake feature data is permitted. No buttons that do nothing. No fake counts, data, or status. |
+| **Source** | Phase 3 Step 14 |
+
+---
+
+### SOV-DEC-184
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-184 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Standard Tab navigation is the Step 14 keyboard baseline.** Skip link targets main content. Active route uses `aria-current="page"`. Collapsed items use `aria-label`. |
+| **Source** | Phase 3 Step 14 |
+
+---
+
+### SOV-DEC-185
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-185 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Final design-system implementation remains deferred to Step 15.** Provisional local tokens extend the Step 13 baseline for layout dimensions and navigation colors only. |
+| **Source** | Phase 3 Step 14 |
+
+---
+
+### SOV-DEC-186
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-186 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Dashboard and settings functionality remain deferred to Step 17.** These are placeholder navigation destinations in Step 14. |
+| **Source** | Phase 3 Step 14 |

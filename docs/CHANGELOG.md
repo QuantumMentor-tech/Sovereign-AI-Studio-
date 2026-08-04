@@ -6,6 +6,16 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Navigation and Workspace Layout
+
+- Added the main desktop application shell with primary sidebar navigation, workspace header, page header with breadcrumbs, scrollable content viewport, status bar, and skip-to-content link.
+- Added a typed navigation registry (single source of truth) with nine destinations: Home, Workspaces, Agents, Models, Knowledge, Tools, Model Lab, Activity, and Settings — organized into primary, development, and system groups.
+- Added expanded (248px) and collapsed (72px) sidebar modes, session-only in-memory navigation state, active route indicators (`aria-current="page"`), accessible collapsed-item labels, document-title updates, and honest placeholder pages with future phase ownership.
+- Added local inline SVG icons using `currentColor` — no icon dependency added.
+- Added navigation-registry, navigation-state, sidebar, app-shell, keyboard-navigation, route-content, and layout-contract tests. Total: 180 desktop tests passing across 13 files.
+- Preserved native OS title bar, renderer sandbox, context isolation, disabled Node integration, single approved IPC contract, and ForgeMind Studio unchanged.
+- Confirmed no new dependencies, no backend, no database, no models, no providers, no agents, no design-system package, no dashboard functionality, no settings functionality, no packaging, and no installer were implemented.
+
 ### Sovereign AI Studio Desktop Foundation
 
 - Added the first runnable Electron 43.1.0, React 19.2.7, TypeScript 6.0.3, and Vite 8.1.4 desktop application.

@@ -76,7 +76,8 @@ state before migration work began.
 | Phase 2 Step 12 — Local bootstrap and foundation tests | **Complete** |
 | **Phase 2** | **Complete** |
 | Phase 3 Step 13 — Electron, React, TypeScript desktop foundation | **Complete** |
-| Phase 3 Step 14 — Main navigation and workspace layout | Not started |
+| Phase 3 Step 14 — Main navigation and workspace layout | **Complete** |
+| Phase 3 Step 15 — Dark theme, design tokens, visual identity | Not started |
 | Sovereign AI Studio application implementation | **Not started** |
 | Desktop UI | **Not started** |
 | Agent framework | **Not started** |

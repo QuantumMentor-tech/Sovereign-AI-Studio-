@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rendererSrc = resolve(__dirname, '..', 'src', 'renderer');
 
+// Also scan navigation, layout, pages, branding, icons
+
 /** Patterns that must not appear in renderer production source */
 const FORBIDDEN_IMPORTS = [
   /from\s+['"]electron['"]/,

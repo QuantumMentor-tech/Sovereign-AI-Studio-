@@ -1,0 +1,192 @@
+/**
+ * Navigation registry — single source of truth for all route metadata.
+ * Immutable. No backend required. No runtime generation.
+ */
+
+import type {
+  NavigationGroup,
+  NavigationGroupId,
+  NavigationItem,
+  NavigationRouteId,
+} from './navigation-types.js';
+
+// ---------------------------------------------------------------------------
+// Groups
+// ---------------------------------------------------------------------------
+
+export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
+  { id: 'primary',     label: 'Navigation',   order: 1 },
+  { id: 'development', label: 'Development',  order: 2 },
+  { id: 'system',      label: 'System',       order: 3 },
+] as const;
+
+// ---------------------------------------------------------------------------
+// Routes
+// ---------------------------------------------------------------------------
+
+export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
+  // ── Primary ───────────────────────────────────────────────────────────────
+  {
+    id: 'home',
+    label: 'Home',
+    shortLabel: 'Home',
+    description: 'Desktop foundation overview and project status.',
+    group: 'primary',
+    iconId: 'home',
+    availability: 'available',
+    futureOwnerPhase: 3,
+    futureOwnerStep: 14,
+    breadcrumbLabel: 'Home',
+    pageHeading: 'Home',
+    pageSummary: 'Sovereign AI Studio foundation status.',
+  },
+  {
+    id: 'workspaces',
+    label: 'Workspaces',
+    shortLabel: 'Workspaces',
+    description: 'Manage project workspaces and contexts.',
+    group: 'primary',
+    iconId: 'workspaces',
+    availability: 'placeholder',
+    futureOwnerPhase: 3,
+    futureOwnerStep: 17,
+    breadcrumbLabel: 'Workspaces',
+    pageHeading: 'Workspaces',
+    pageSummary: 'Workspace management — not yet implemented.',
+  },
+  {
+    id: 'agents',
+    label: 'Agents',
+    shortLabel: 'Agents',
+    description: 'Configure and run specialist AI agents.',
+    group: 'primary',
+    iconId: 'agents',
+    availability: 'placeholder',
+    futureOwnerPhase: 6,
+    futureOwnerStep: 37,
+    breadcrumbLabel: 'Agents',
+    pageHeading: 'Agents',
+    pageSummary: 'Specialist agents — not yet implemented.',
+  },
+  {
+    id: 'models',
+    label: 'Models',
+    shortLabel: 'Models',
+    description: 'Manage local and external language models.',
+    group: 'primary',
+    iconId: 'models',
+    availability: 'placeholder',
+    futureOwnerPhase: 5,
+    futureOwnerStep: 30,
+    breadcrumbLabel: 'Models',
+    pageHeading: 'Models',
+    pageSummary: 'Model management — not yet implemented.',
+  },
+  {
+    id: 'knowledge',
+    label: 'Knowledge',
+    shortLabel: 'Knowledge',
+    description: 'Manage local knowledge collections and memory.',
+    group: 'primary',
+    iconId: 'knowledge',
+    availability: 'placeholder',
+    futureOwnerPhase: 8,
+    futureOwnerStep: 50,
+    breadcrumbLabel: 'Knowledge',
+    pageHeading: 'Knowledge',
+    pageSummary: 'Knowledge and memory — not yet implemented.',
+  },
+  {
+    id: 'tools',
+    label: 'Tools',
+    shortLabel: 'Tools',
+    description: 'Configure and audit agent tools.',
+    group: 'primary',
+    iconId: 'tools',
+    availability: 'placeholder',
+    futureOwnerPhase: 7,
+    futureOwnerStep: 44,
+    breadcrumbLabel: 'Tools',
+    pageHeading: 'Tools',
+    pageSummary: 'Tool runtime — not yet implemented.',
+  },
+  // ── Development ───────────────────────────────────────────────────────────
+  {
+    id: 'model-lab',
+    label: 'Model Lab',
+    shortLabel: 'Model Lab',
+    description: 'ForgeMind Studio model development and training.',
+    group: 'development',
+    iconId: 'model-lab',
+    availability: 'placeholder',
+    futureOwnerPhase: 15,
+    futureOwnerStep: 93,
+    breadcrumbLabel: 'Model Lab',
+    pageHeading: 'Model Lab',
+    pageSummary: 'Model Lab integration — not yet implemented.',
+  },
+  {
+    id: 'activity',
+    label: 'Activity',
+    shortLabel: 'Activity',
+    description: 'Audit log and operation history.',
+    group: 'development',
+    iconId: 'activity',
+    availability: 'placeholder',
+    futureOwnerPhase: 4,
+    futureOwnerStep: 22,
+    breadcrumbLabel: 'Activity',
+    pageHeading: 'Activity',
+    pageSummary: 'Activity log — not yet implemented.',
+  },
+  // ── System ────────────────────────────────────────────────────────────────
+  {
+    id: 'settings',
+    label: 'Settings',
+    shortLabel: 'Settings',
+    description: 'Application preferences and configuration.',
+    group: 'system',
+    iconId: 'settings',
+    availability: 'placeholder',
+    futureOwnerPhase: 3,
+    futureOwnerStep: 17,
+    breadcrumbLabel: 'Settings',
+    pageHeading: 'Settings',
+    pageSummary: 'Application settings — not yet implemented.',
+  },
+] as const;
+
+// ---------------------------------------------------------------------------
+// Lookup helpers
+// ---------------------------------------------------------------------------
+
+/** All route IDs as a Set for fast membership testing */
+export const ROUTE_ID_SET = new Set<NavigationRouteId>(
+  NAVIGATION_ITEMS.map((item) => item.id)
+);
+
+/** Group lookup map */
+export const GROUP_MAP = new Map<NavigationGroupId, NavigationGroup>(
+  NAVIGATION_GROUPS.map((g) => [g.id, g])
+);
+
+/** Route lookup map */
+export const ROUTE_MAP = new Map<NavigationRouteId, NavigationItem>(
+  NAVIGATION_ITEMS.map((item) => [item.id, item])
+);
+
+/** Items filtered by group, in registry order */
+export function getItemsByGroup(groupId: NavigationGroupId): readonly NavigationItem[] {
+  return NAVIGATION_ITEMS.filter((item) => item.group === groupId);
+}
+
+/** Default route */
+export const DEFAULT_ROUTE_ID: NavigationRouteId = 'home';
+
+/** Safe route resolver — returns default when route is unknown */
+export function resolveRoute(id: unknown): NavigationRouteId {
+  if (typeof id === 'string' && ROUTE_ID_SET.has(id as NavigationRouteId)) {
+    return id as NavigationRouteId;
+  }
+  return DEFAULT_ROUTE_ID;
+}

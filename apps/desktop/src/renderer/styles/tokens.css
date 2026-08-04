@@ -58,6 +58,19 @@
   --motion-fast:   100ms ease;
   --motion-normal: 200ms ease;
   --motion-slow:   350ms ease;
+
+  /* Layout dimensions */
+  --sidebar-expanded:  248px;
+  --sidebar-collapsed: 72px;
+  --header-height:     52px;
+  --status-bar-height: 28px;
+
+  /* Navigation */
+  --color-sidebar-bg:      #0d1117;
+  --color-nav-text:        var(--color-text-secondary);
+  --color-nav-active-bg:   rgba(61, 142, 240, 0.12);
+  --color-nav-active-text: var(--color-text-primary);
+  --color-status-bar-bg:   #0a0d12;
 }
 
 @media (prefers-reduced-motion: reduce) {

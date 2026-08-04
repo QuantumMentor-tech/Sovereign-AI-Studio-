@@ -7,9 +7,9 @@
     "legacy_foundation": "ForgeMind Studio",
     "research_engine": "NanoText-Core",
     "current_phase": 3,
-    "current_step": 13,
-    "next_step": 14,
-    "next_step_name": "Main Navigation and Workspace Layout"
+    "current_step": 14,
+    "next_step": 15,
+    "next_step_name": "Dark Theme, Design Tokens, and Visual Identity"
   },
   "scope_status": {
     "vision_approved": true,
