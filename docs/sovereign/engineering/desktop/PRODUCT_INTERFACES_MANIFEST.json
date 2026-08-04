@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "current_phase": 3,
+    "current_step": 17,
+    "next_step": 18,
+    "next_step_name": "Accessibility, Responsiveness, and Visual Baselines"
+  },
+  "product_interface_status": {
+    "dashboard_created": true,
+    "onboarding_created": true,
+    "settings_created": true,
+    "session_preferences_created": true,
+    "persistent_preferences_created": false,
+    "first_run_detection_created": false,
+    "backend_connected": false,
+    "database_created": false
+  },
+  "dashboard": {
+    "route_id": "home",
+    "visible_label": "Dashboard",
+    "default_route": true,
+    "readiness_item_count": 12,
+    "quick_navigation_count": 8,
+    "runtime_details_supported": true,
+    "fake_metrics_present": false
+  },
+  "onboarding": {
+    "step_count": 5,
+    "step_ids": ["welcome", "privacy", "interface", "navigation", "finish"],
+    "default_open": false,
+    "default_status": "not-started",
+    "persistent_completion": false,
+    "provider_setup": false,
+    "model_download": false,
+    "account_creation": false
+  },
+  "settings": {
+    "route_id": "settings",
+    "tab_count": 4,
+    "tab_ids": ["general", "accessibility", "privacy", "system"],
+    "session_only_notice": true,
+    "save_button": false,
+    "provider_credentials": false,
+    "security_invariant_controls": "read-only"
+  },
+  "session_preferences": {
+    "preference_count": 3,
+    "defaults": {
+      "interfaceDensity": "comfortable",
+      "motionPreference": "system",
+      "showRuntimeDetails": true
+    },
+    "storage_mechanism": "memory-only",
+    "reset_supported": true,
+    "document_attributes": ["data-density", "data-motion"]
+  },
+  "navigation": {
+    "route_count": 9,
+    "available_routes": 2,
+    "placeholder_routes": 7,
+    "routes_added": 0,
+    "route_ids_changed": false,
+    "default_route": "home"
+  },
+  "runtime_information": {
+    "ipc_owner": "App component",
+    "additional_ipc_calls": 0,
+    "ipc_contract_count": 1
+  },
+  "accessibility": {
+    "wcag_target": "2.2 AA",
+    "onboarding_uses_dialog": true,
+    "onboarding_progress_accessible": true,
+    "settings_tabs_accessible": true,
+    "form_labels_associated": true,
+    "keyboard_navigation": true,
+    "reduced_motion_supported": true
+  },
+  "tests": [
+    {"file": "apps/desktop/tests/session-preferences.test.tsx"},
+    {"file": "apps/desktop/tests/session-preference-application.test.ts"},
+    {"file": "apps/desktop/tests/dashboard-page.test.tsx"},
+    {"file": "apps/desktop/tests/dashboard-boundary.test.ts"},
+    {"file": "apps/desktop/tests/onboarding-state.test.tsx"},
+    {"file": "apps/desktop/tests/onboarding-dialog.test.tsx"},
+    {"file": "apps/desktop/tests/onboarding-accessibility.test.tsx"},
+    {"file": "apps/desktop/tests/settings-page.test.tsx"},
+    {"file": "apps/desktop/tests/settings-accessibility.test.tsx"},
+    {"file": "apps/desktop/tests/product-interface-boundary.test.ts"},
+    {"file": "apps/desktop/tests/product-interface-layout.test.ts"}
+  ],
+  "manual_verification": {
+    "development_launch": "Performed",
+    "production_launch": "Performed",
+    "screenshots": null,
+    "screenshot_limitation": "Screenshots require GUI environment"
+  },
+  "known_limitations": [
+    "Preferences reset after application restart",
+    "Onboarding completion is not persisted",
+    "No real workspace records",
+    "No backend",
+    "No database",
+    "No model runtime",
+    "No provider configuration",
+    "No agent execution",
+    "No real activity history",
+    "Cross-platform visual verification performed on Windows only"
+  ],
+  "next_step": {
+    "phase": 3,
+    "step": 18,
+    "name": "Accessibility, Responsiveness, and Visual Baselines",
+    "status": "not_started"
+  },
+  "step_17_scope": {
+    "dashboard_implemented": true,
+    "onboarding_implemented": true,
+    "settings_implemented": true,
+    "session_preferences_implemented": true,
+    "persistent_settings_implemented": false,
+    "database_created": false,
+    "backend_connected": false,
+    "provider_configuration_created": false,
+    "model_configuration_created": false,
+    "new_routes_added": false,
+    "route_ids_changed": false,
+    "new_ipc_created": false,
+    "preload_modified": false,
+    "new_dependencies_added": false,
+    "pnpm_lockfile_changed": false,
+    "uv_lockfile_changed": false,
+    "legacy_source_modified": false,
+    "legacy_tests_modified": false,
+    "legacy_dependencies_modified": false,
+    "native_title_bar_preserved": true,
+    "real_secrets_added": false
+  }
+}

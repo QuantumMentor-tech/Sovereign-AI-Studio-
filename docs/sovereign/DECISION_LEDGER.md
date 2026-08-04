@@ -2606,3 +2606,77 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **Dashboard, onboarding, and settings remain deferred to Step 17. Advanced overlay components (tooltip, popover, dropdown, toast) remain deferred.** |
 | **Source** | Phase 3 Step 16 |
 | **Revisit condition** | Historical — records what Step 16 did. |
+
+---
+
+### SOV-DEC-196
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-196 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Home route ID remains `home`. The visible label becomes `Dashboard`.** This preserves route compatibility while presenting the correct product concept. |
+| **Source** | Phase 3 Step 17 |
+
+---
+
+### SOV-DEC-197
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-197 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Settings becomes an available Step 17 route.** Dashboard and Settings are the two available routes; seven others remain placeholders. Route count remains nine. |
+| **Source** | Phase 3 Step 17 |
+
+---
+
+### SOV-DEC-198
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-198 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Session preferences are memory-only.** Three preferences exist: interface density, motion preference, runtime-detail visibility. No browser storage is used. All reset on application restart. |
+| **Source** | Phase 3 Step 17 |
+| **Revisit condition** | Persistent settings are deferred to a later data/preference implementation phase. |
+
+---
+
+### SOV-DEC-199
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-199 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Onboarding is manually launched from the Dashboard.** It does not auto-open. State is memory-only. Completion is not persisted. Five steps: welcome, privacy, interface, navigation, finish. |
+| **Source** | Phase 3 Step 17 |
+
+---
+
+### SOV-DEC-200
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-200 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Dashboard readiness data is static and truthful. No fake metrics, charts, or live-polling data exists.** The existing runtime IPC remains single-owner. No additional IPC channel was added. |
+| **Source** | Phase 3 Step 17 |
+
+---
+
+### SOV-DEC-201
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-201 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Settings has no Save button and no persistent storage.** Privacy invariants are read-only controls. No API-key field, credential form, or provider configuration exists in Step 17. Step 18 owns accessibility and visual-baseline hardening. |
+| **Source** | Phase 3 Step 17 |
+| **Revisit condition** | Historical — records what Step 17 did. |

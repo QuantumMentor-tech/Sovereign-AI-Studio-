@@ -69,9 +69,10 @@ describe('Keyboard navigation', () => {
 
   it('active route is announced via aria-current', async () => {
     render(<App />);
-    await waitFor(() => screen.getByRole('menuitem', { name: /^home$/i }));
-    const home = screen.getByRole('menuitem', { name: /^home$/i });
-    expect(home).toHaveAttribute('aria-current', 'page');
+    // Home route is now labelled "Dashboard"
+    await waitFor(() => screen.getByRole('menuitem', { name: /dashboard/i }));
+    const homeBtn = screen.getByRole('menuitem', { name: /dashboard/i });
+    expect(homeBtn).toHaveAttribute('aria-current', 'page');
   });
 
   it('navigation buttons are reachable', async () => {

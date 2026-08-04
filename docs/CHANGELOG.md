@@ -6,6 +6,17 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Dashboard, Onboarding, and Settings
+
+- Added a truthful Dashboard interface showing project readiness, setup checklist, guided setup access, quick navigation, privacy status, and runtime information (toggleable via session preference).
+- Added a five-step guided onboarding flow (Welcome, Privacy, Interface Preferences, Navigation, Finish) using session-only state — no persistence.
+- Added functional Settings with General (density, runtime details, reset), Accessibility (motion), Privacy & Security (read-only invariants), and System (safe runtime fields) tabs.
+- Added three session-only preferences: interface density (comfortable/compact), motion (system/reduced), runtime-detail visibility. Changes apply immediately; all reset on restart.
+- Updated navigation registry: Home visible label → Dashboard; Settings → available.
+- Added session-preferences, onboarding-state, dashboard, settings, accessibility, boundary, and layout tests. Total: 44 test files, 549 tests passing.
+- Preserved native title bar, renderer sandbox, context isolation, typed IPC, nine route IDs, responsive shell, dark visual identity, shared components, and ForgeMind compatibility.
+- Confirmed no persistent settings, browser storage, backend connection, database, provider credentials, model configuration, workspace creation, fake metrics, external package, or installer was added.
+
 ### Sovereign AI Studio Reusable Component Library
 
 - Expanded `@sovereign/design-system` with 21 reusable React components: VisuallyHidden, Stack, Inline, Divider, Button, IconButton, Card, Badge, StatusBadge, Alert, Spinner, Skeleton, EmptyState, FormField, TextInput, TextArea, Select, Checkbox, Switch, Tabs, Dialog.

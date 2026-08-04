@@ -60,9 +60,14 @@ describe('Navigation registry', () => {
     expect(home?.availability).toBe('available');
   });
 
-  it('all other routes are placeholders', () => {
+  it('settings route is available', () => {
+    const settings = ROUTE_MAP.get('settings');
+    expect(settings?.availability).toBe('available');
+  });
+
+  it('all non-home non-settings routes are placeholders', () => {
     for (const item of NAVIGATION_ITEMS) {
-      if (item.id !== 'home') {
+      if (item.id !== 'home' && item.id !== 'settings') {
         expect(item.availability, `Expected placeholder for ${item.id}`).toBe('placeholder');
       }
     }

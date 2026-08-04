@@ -65,6 +65,8 @@ export function AppShell({ runtimeInfo }: AppShellProps): ReactElement {
           <RouteContent
             activeRouteId={state.activeRouteId}
             onNavigateHome={resetToHome}
+            runtimeInfo={runtimeInfo}
+            onNavigate={(id) => navigateTo(id, 'click')}
           />
         </ContentViewport>
 

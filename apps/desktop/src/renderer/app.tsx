@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { AppShell } from './layout/app-shell.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
+import { SessionPreferencesProvider } from './experience/session-preferences-context.js';
+import { OnboardingProvider } from './onboarding/onboarding-context.js';
 
 /**
  * Root application component.
  * Owns the single runtime-info IPC call.
- * Passes data to AppShell — no duplicate IPC calls.
+ * Wraps with session preference and onboarding providers.
  */
 export function App(): React.ReactElement {
   const [runtimeInfo, setRuntimeInfo] = useState<AppRuntimeInfo | null>(null);
@@ -32,11 +34,11 @@ export function App(): React.ReactElement {
           alignItems: 'center',
           justifyContent: 'center',
           height: '100vh',
-          color: 'var(--color-error)',
+          color: 'var(--sov-color-danger-text)',
           fontFamily: 'system-ui, sans-serif',
-          padding: 'var(--space-8)',
+          padding: 'var(--sov-space-8)',
           textAlign: 'center',
-          background: 'var(--color-bg)',
+          background: 'var(--sov-color-canvas)',
         }}
       >
         Failed to initialise runtime: {ipcError}
@@ -44,5 +46,11 @@ export function App(): React.ReactElement {
     );
   }
 
-  return <AppShell runtimeInfo={runtimeInfo} />;
+  return (
+    <SessionPreferencesProvider>
+      <OnboardingProvider>
+        <AppShell runtimeInfo={runtimeInfo} />
+      </OnboardingProvider>
+    </SessionPreferencesProvider>
+  );
 }

@@ -7,9 +7,9 @@
     "legacy_foundation": "ForgeMind Studio",
     "research_engine": "NanoText-Core",
     "current_phase": 3,
-    "current_step": 16,
-    "next_step": 17,
-    "next_step_name": "Dashboard, Onboarding, and Settings Interfaces"
+    "current_step": 17,
+    "next_step": 18,
+    "next_step_name": "Accessibility, Responsiveness, and Visual Baselines"
   },
   "scope_status": {
     "vision_approved": true,

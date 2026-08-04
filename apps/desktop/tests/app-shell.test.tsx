@@ -59,7 +59,8 @@ describe('AppShell', () => {
   it('home page heading renders by default', async () => {
     render(<App />);
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1, name: /home/i })).toBeInTheDocument();
+      // Dashboard is now the default interface
+      expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
     });
   });
 

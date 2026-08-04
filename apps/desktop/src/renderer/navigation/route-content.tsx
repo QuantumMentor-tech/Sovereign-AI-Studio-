@@ -1,13 +1,19 @@
 import type { ReactElement } from 'react';
 import type { NavigationRouteId } from './navigation-types.js';
 import { ROUTE_MAP } from './navigation-registry.js';
-import { HomePage } from '../pages/home-page.js';
 import { UnavailableFeaturePage } from '../pages/unavailable-feature-page.js';
 import { NotFoundPage } from '../pages/not-found-page.js';
+import type { AppRuntimeInfo } from '../../shared/contracts/app-runtime-info.js';
+
+// Lazy-load product pages to keep the import graph clean
+import { DashboardPage } from '../dashboard/dashboard-page.js';
+import { SettingsPage } from '../settings/settings-page.js';
 
 interface RouteContentProps {
   readonly activeRouteId: NavigationRouteId;
   readonly onNavigateHome: () => void;
+  readonly runtimeInfo?: AppRuntimeInfo | null;
+  readonly onNavigate?: (id: NavigationRouteId) => void;
 }
 
 /**
@@ -17,6 +23,8 @@ interface RouteContentProps {
 export function RouteContent({
   activeRouteId,
   onNavigateHome,
+  runtimeInfo = null,
+  onNavigate,
 }: RouteContentProps): ReactElement {
   const item = ROUTE_MAP.get(activeRouteId);
 
@@ -26,7 +34,15 @@ export function RouteContent({
 
   switch (activeRouteId) {
     case 'home':
-      return <HomePage />;
+      return (
+        <DashboardPage
+          runtimeInfo={runtimeInfo}
+          onNavigate={onNavigate ?? (() => {})}
+        />
+      );
+
+    case 'settings':
+      return <SettingsPage runtimeInfo={runtimeInfo} />;
 
     case 'workspaces':
     case 'agents':
@@ -35,7 +51,6 @@ export function RouteContent({
     case 'tools':
     case 'model-lab':
     case 'activity':
-    case 'settings':
       return (
         <UnavailableFeaturePage
           heading={item.pageHeading}
@@ -46,7 +61,6 @@ export function RouteContent({
       );
 
     default: {
-      // exhaustive check — TypeScript ensures every route is handled
       const _exhaustive: never = activeRouteId;
       return <NotFoundPage routeId={String(_exhaustive)} onNavigateHome={onNavigateHome} />;
     }

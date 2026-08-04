@@ -1,0 +1,58 @@
+/* Onboarding styles */
+.sov-onboarding-progress__list {
+  display: flex;
+  gap: var(--sov-space-2);
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sov-onboarding-progress__step {
+  display: flex;
+  align-items: center;
+  gap: var(--sov-space-2);
+  font-size: var(--sov-font-size-200);
+  color: var(--sov-color-text-tertiary);
+  white-space: nowrap;
+}
+
+.sov-onboarding-progress__step--current {
+  color: var(--sov-color-accent-primary);
+  font-weight: var(--sov-font-weight-semibold);
+}
+
+.sov-onboarding-progress__step--completed {
+  color: var(--sov-color-success-text);
+}
+
+.sov-onboarding-progress__number {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--sov-radius-round);
+  background: var(--sov-color-surface-overlay);
+  border: 1px solid var(--sov-color-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--sov-font-size-100);
+  font-weight: var(--sov-font-weight-semibold);
+  flex-shrink: 0;
+}
+
+.sov-onboarding-progress__step--current .sov-onboarding-progress__number {
+  background: var(--sov-color-accent-soft);
+  border-color: var(--sov-color-accent-primary);
+  color: var(--sov-color-accent-primary);
+}
+
+.sov-onboarding-progress__step--completed .sov-onboarding-progress__number {
+  background: var(--sov-color-success-bg);
+  border-color: var(--sov-color-success-border);
+  color: var(--sov-color-success-text);
+}
+
+.sov-onboarding-step-body {
+  min-height: 200px;
+  overflow-y: auto;
+}

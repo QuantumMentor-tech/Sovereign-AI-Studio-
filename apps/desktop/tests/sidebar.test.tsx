@@ -39,8 +39,9 @@ describe('Sidebar', () => {
 
   it('active item has aria-current=page', () => {
     renderSidebar(true);
-    const homeBtn = screen.getByRole('menuitem', { name: /^home$/i });
-    expect(homeBtn).toHaveAttribute('aria-current', 'page');
+    // Home route is now labelled "Dashboard"
+    const activeBtn = screen.getByRole('menuitem', { name: /dashboard/i });
+    expect(activeBtn).toHaveAttribute('aria-current', 'page');
   });
 
   it('non-active items do not have aria-current', () => {

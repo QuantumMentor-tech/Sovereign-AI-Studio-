@@ -8,6 +8,10 @@ import './styles/navigation.css';
 import './styles/workspace.css';
 import './styles/app-shell.css';
 import './styles/status-patterns.css';
+import './styles/session-preferences.css';
+import './styles/dashboard.css';
+import './styles/onboarding.css';
+import './styles/settings.css';
 import { App } from './app.js';
 import { ErrorBoundary } from './error-boundary.js';
 
