@@ -1,0 +1,19 @@
+/**
+ * Sovereign AI Studio — Elevation and Shadow Tokens
+ * Dark-theme shadows use transparency to suggest depth.
+ */
+
+:root {
+  --sov-shadow-none:        none;
+  --sov-shadow-low:         0 1px 3px rgba(0, 0, 0, 0.32),
+                            0 1px 2px rgba(0, 0, 0, 0.24);
+  --sov-shadow-medium:      0 4px 8px rgba(0, 0, 0, 0.40),
+                            0 2px 4px rgba(0, 0, 0, 0.28);
+  --sov-shadow-high:        0 8px 24px rgba(0, 0, 0, 0.52),
+                            0 4px 8px rgba(0, 0, 0, 0.36);
+  --sov-shadow-focus:       0 0 0 var(--sov-size-focus-ring)
+                            var(--sov-color-focus-ring),
+                            0 0 0 calc(var(--sov-size-focus-ring) + var(--sov-size-focus-offset))
+                            var(--sov-color-focus-ring-offset);
+  --sov-shadow-accent-soft: 0 0 16px rgba(77, 141, 255, 0.20);
+}

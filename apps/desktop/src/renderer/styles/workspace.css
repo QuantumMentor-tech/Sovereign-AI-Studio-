@@ -1,20 +1,23 @@
 /**
- * Workspace layout styles — Phase 3 Step 14
+ * Workspace layout styles — uses @sovereign/design-system tokens
  */
 
-/* Page header */
-.page-header-container {
-  border-bottom: 1px solid var(--color-border);
-}
-
-/* Content viewport — independent scroll */
+/* Content viewport independent scroll */
 #main-content {
   overflow-y: auto;
   overflow-x: hidden;
+  background-color: var(--sov-color-page-bg);
 }
 
-/* Prevent content overflow in page sections */
+/* Prevent content overflow */
 section {
   min-width: 0;
   overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Workspace header */
+header[aria-label*="workspace"],
+header[style*="border-bottom"] {
+  background-color: var(--sov-color-workspace-header);
 }

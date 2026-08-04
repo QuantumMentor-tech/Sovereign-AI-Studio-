@@ -1,0 +1,11 @@
+/**
+ * Sovereign AI Studio — Opacity Tokens
+ */
+
+:root {
+  --sov-opacity-disabled: 0.48;
+  --sov-opacity-muted:    0.72;
+  --sov-opacity-overlay:  0.80;
+  --sov-opacity-hover:    0.92;
+  --sov-opacity-full:     1;
+}

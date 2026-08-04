@@ -1,0 +1,76 @@
+/**
+ * Status pattern CSS — uses @sovereign/design-system tokens.
+ * Provides non-component status patterns communicating via text + shape + color.
+ */
+
+/* ── Available / Ready ────────────────────────────────────────────── */
+.sov-status-available {
+  color: var(--sov-color-success-text);
+  background: var(--sov-color-success-bg);
+  border: 1px solid var(--sov-color-success-border);
+}
+
+/* ── Placeholder / Not yet implemented ───────────────────────────── */
+.sov-status-placeholder {
+  color: var(--sov-color-placeholder-text);
+  background: var(--sov-color-placeholder-bg);
+  border: 1px solid var(--sov-color-placeholder-border);
+}
+
+/* ── Offline / Local only ────────────────────────────────────────── */
+.sov-status-offline {
+  color: var(--sov-color-offline-text);
+  background: var(--sov-color-offline-bg);
+  border: 1px solid var(--sov-color-offline-border);
+}
+
+/* ── Not configured ──────────────────────────────────────────────── */
+.sov-status-not-configured {
+  color: var(--sov-color-text-tertiary);
+  background: transparent;
+}
+
+/* ── Success ─────────────────────────────────────────────────────── */
+.sov-status-success {
+  color: var(--sov-color-success-text);
+  background: var(--sov-color-success-bg);
+  border: 1px solid var(--sov-color-success-border);
+}
+
+/* ── Warning ─────────────────────────────────────────────────────── */
+.sov-status-warning {
+  color: var(--sov-color-warning-text);
+  background: var(--sov-color-warning-bg);
+  border: 1px solid var(--sov-color-warning-border);
+}
+
+/* ── Error / Danger ──────────────────────────────────────────────── */
+.sov-status-danger {
+  color: var(--sov-color-danger-text);
+  background: var(--sov-color-danger-bg);
+  border: 1px solid var(--sov-color-danger-border);
+}
+
+/* ── Informational ───────────────────────────────────────────────── */
+.sov-status-info {
+  color: var(--sov-color-info-text);
+  background: var(--sov-color-info-bg);
+  border: 1px solid var(--sov-color-info-border);
+}
+
+/* ── Disabled ────────────────────────────────────────────────────── */
+.sov-status-disabled {
+  color: var(--sov-color-text-disabled);
+  opacity: var(--sov-opacity-disabled);
+  pointer-events: none;
+}
+
+/* Status dot indicator — used with text label, not alone */
+.sov-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--sov-radius-round);
+  background: currentColor;
+  flex-shrink: 0;
+}

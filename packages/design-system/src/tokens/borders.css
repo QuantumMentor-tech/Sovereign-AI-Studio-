@@ -1,0 +1,17 @@
+/**
+ * Sovereign AI Studio — Border Tokens
+ */
+
+:root {
+  --sov-border-width-none:      0;
+  --sov-border-width-hairline:  1px;
+  --sov-border-width-emphasis:  2px;
+
+  /* Semantic border styles */
+  --sov-border-subtle:   var(--sov-border-width-hairline) solid var(--sov-color-border-subtle);
+  --sov-border-default:  var(--sov-border-width-hairline) solid var(--sov-color-border-default);
+  --sov-border-strong:   var(--sov-border-width-hairline) solid var(--sov-color-border-strong);
+  --sov-border-accent:   var(--sov-border-width-hairline) solid var(--sov-color-border-accent);
+  --sov-border-danger:   var(--sov-border-width-hairline) solid var(--sov-color-border-danger);
+  --sov-border-focus:    var(--sov-size-focus-ring) solid var(--sov-color-focus-ring);
+}

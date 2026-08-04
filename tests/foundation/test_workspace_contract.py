@@ -70,10 +70,19 @@ def test_no_reserved_package_manifests():
     packages_dir = REPO_ROOT / "packages"
     if packages_dir.exists():
         for pkg_json in packages_dir.rglob("package.json"):
-            assert False, (
-                f"No package manifests under packages/ should exist at Step 12, "
-                f"found: {pkg_json.relative_to(REPO_ROOT)}"
-            )
+            # @sovereign/design-system was activated in Step 15 — this is expected
+            relative = pkg_json.relative_to(REPO_ROOT)
+            if "design-system" in str(relative):
+                # Verify it is the expected design-system package
+                import json
+                data = json.loads(pkg_json.read_text(encoding="utf-8"))
+                assert data.get("name") == "@sovereign/design-system", (
+                    f"Unexpected package.json in packages/: {relative}"
+                )
+            else:
+                assert False, (
+                    f"Unexpected package manifest in packages/: {relative}"
+                )
 
 
 def test_no_electron_source():

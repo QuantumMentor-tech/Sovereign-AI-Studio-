@@ -1,0 +1,72 @@
+/**
+ * Sovereign AI Studio — Dark Theme
+ * Applied via data-theme="dark" on the document root.
+ * This is the only supported theme in Step 15.
+ *
+ * The dark theme values here override semantic defaults.
+ * In practice the semantic defaults are already dark,
+ * but this file makes the theme explicit and separable.
+ */
+
+[data-theme="dark"],
+:root {
+  color-scheme: dark;
+
+  /* All semantic values are set in semantic.css and are already dark.
+     This selector makes the theme application explicit and supports
+     future light-theme override without changes to application CSS. */
+
+  /* Reconfirm canvas values under the theme selector */
+  --sov-color-canvas:          #050A12;
+  --sov-color-surface-base:    #080E19;
+  --sov-color-surface-raised:  #0C1422;
+  --sov-color-text-primary:    #F7F9FC;
+  --sov-color-text-secondary:  #C2CBD9;
+  --sov-color-accent-primary:  #4D8DFF;
+  --sov-color-focus-ring:      #8AB8FF;
+}
+
+/* Startup color — applied to html element before JS loads */
+html {
+  background-color: #050A12;
+  color-scheme: dark;
+}
+
+/* Consistent dark scrollbars across all surfaces */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sov-color-scrollbar-thumb) var(--sov-color-scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--sov-color-scrollbar-track);
+  border-radius: var(--sov-radius-sm);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--sov-color-scrollbar-thumb);
+  border-radius: var(--sov-radius-sm);
+  border: 1px solid var(--sov-color-scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--sov-color-scrollbar-thumb-hover);
+}
+
+/* Text selection */
+::selection {
+  background-color: var(--sov-color-selection-bg);
+  color: var(--sov-color-selection-text);
+}
+
+/* Focus visible — centralized */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--sov-shadow-focus);
+  border-radius: var(--sov-radius-sm);
+}

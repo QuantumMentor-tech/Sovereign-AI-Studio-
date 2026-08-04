@@ -1,0 +1,15 @@
+/**
+ * Sovereign AI Studio — Z-Index (Layer) Tokens
+ * Do not use arbitrary z-index values. Use these tokens.
+ */
+
+:root {
+  --sov-z-base:        0;
+  --sov-z-sticky:      100;
+  --sov-z-navigation:  200;
+  --sov-z-dropdown:    400;
+  --sov-z-overlay:     600;
+  --sov-z-dialog:      800;
+  --sov-z-toast:       1000;
+  --sov-z-tooltip:     1200;
+}

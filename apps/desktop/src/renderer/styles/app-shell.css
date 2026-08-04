@@ -1,29 +1,34 @@
 /**
- * App shell layout CSS — Phase 3 Step 14
+ * App shell layout CSS — uses @sovereign/design-system tokens
  */
 
-/* Sidebar scrollbar */
+/* Sidebar independent scrollbar */
+nav[aria-label="Primary navigation"] {
+  z-index: var(--sov-z-navigation);
+}
+
 nav[aria-label="Primary navigation"] ::-webkit-scrollbar {
   width: 4px;
 }
 nav[aria-label="Primary navigation"] ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 2px;
+  background: var(--sov-color-scrollbar-thumb);
+  border-radius: var(--sov-radius-sm);
 }
 
 /* Focus ring for nav buttons */
 nav[aria-label="Primary navigation"] button:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-focus-ring);
+  box-shadow: 0 0 0 var(--sov-size-focus-ring) var(--sov-color-focus-ring);
+  border-radius: var(--sov-radius-sm);
 }
 
 /* Hover state for nav items */
 nav[aria-label="Primary navigation"] li button:hover:not([aria-current="page"]) {
-  background: var(--color-surface-elevated) !important;
-  color: var(--color-text-primary) !important;
+  background: var(--sov-color-nav-item-active-bg) !important;
+  color: var(--sov-color-nav-item-hover) !important;
 }
 
-/* Main content focus outline suppression (tab focus target only) */
+/* Main content focus outline suppression */
 #main-content:focus {
   outline: none;
 }

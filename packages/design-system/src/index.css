@@ -1,0 +1,44 @@
+/**
+ * @sovereign/design-system — Entry point
+ * Imports all token layers in the required order.
+ * Do NOT reorder these imports.
+ */
+
+/* 1. Primitive palette (internal use only — do not reference in application code) */
+@import './tokens/primitives.css';
+
+/* 2. Typography scale */
+@import './tokens/typography.css';
+
+/* 3. Spacing scale */
+@import './tokens/spacing.css';
+
+/* 4. Sizing scale */
+@import './tokens/sizing.css';
+
+/* 5. Radius scale */
+@import './tokens/radius.css';
+
+/* 6. Border scale */
+@import './tokens/borders.css';
+
+/* 7. Elevation and shadow scale */
+@import './tokens/elevation.css';
+
+/* 8. Motion scale */
+@import './tokens/motion.css';
+
+/* 9. Layer (z-index) scale */
+@import './tokens/layers.css';
+
+/* 10. Opacity scale */
+@import './tokens/opacity.css';
+
+/* 11. Semantic tokens (reference primitives above) */
+@import './tokens/semantic.css';
+
+/* 12. Dark theme overrides */
+@import './themes/dark.css';
+
+/* 13. Brand rules */
+@import './brand/brand.css';

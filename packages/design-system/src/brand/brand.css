@@ -1,0 +1,53 @@
+/**
+ * Sovereign AI Studio — Brand Rules
+ * Defines brand-specific CSS for product identity usage.
+ * Product name usage: "Sovereign AI Studio" (full) or "Sovereign" (short in constrained areas).
+ */
+
+:root {
+  /* Brand color roles */
+  --sov-brand-accent:       var(--sov-color-accent-primary);
+  --sov-brand-accent-hover: var(--sov-color-accent-hover);
+
+  /* Product mark */
+  --sov-brand-mark-size:    2rem;
+  --sov-brand-mark-radius:  var(--sov-radius-sm);
+  --sov-brand-mark-bg:      linear-gradient(135deg, #4D8DFF 0%, #7256CC 100%);
+  --sov-brand-mark-text:    #FFFFFF;
+
+  /* Brand identity weight */
+  --sov-brand-name-weight:  var(--sov-font-weight-bold);
+  --sov-brand-name-color:   var(--sov-color-text-primary);
+  --sov-brand-tag-color:    var(--sov-color-text-muted);
+}
+
+/* Product mark container */
+.sov-product-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sov-brand-mark-size);
+  height: var(--sov-brand-mark-size);
+  min-width: var(--sov-brand-mark-size);
+  border-radius: var(--sov-brand-mark-radius);
+  background: var(--sov-brand-mark-bg);
+  color: var(--sov-brand-mark-text);
+  font-weight: var(--sov-font-weight-bold);
+  font-size: var(--sov-font-size-300);
+  user-select: none;
+}
+
+/* Product name treatment */
+.sov-product-name {
+  font-size: var(--sov-font-size-300);
+  font-weight: var(--sov-brand-name-weight);
+  color: var(--sov-brand-name-color);
+  line-height: var(--sov-line-height-tight);
+  letter-spacing: var(--sov-letter-spacing-tight);
+}
+
+.sov-product-tagline {
+  font-size: var(--sov-font-size-100);
+  color: var(--sov-brand-tag-color);
+  line-height: var(--sov-line-height-tight);
+}

@@ -1,0 +1,33 @@
+/**
+ * Sovereign AI Studio — Motion Tokens
+ * Reduced-motion override is mandatory.
+ */
+
+:root {
+  /* Durations */
+  --sov-duration-instant:  0ms;
+  --sov-duration-fast:     100ms;
+  --sov-duration-normal:   160ms;
+  --sov-duration-moderate: 220ms;
+  --sov-duration-slow:     320ms;
+
+  /* Easing */
+  --sov-ease-standard:   cubic-bezier(0.4, 0, 0.2, 1);
+  --sov-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.0);
+  --sov-ease-enter:      cubic-bezier(0, 0, 0.2, 1);
+  --sov-ease-exit:       cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Reduced motion: strip all nonessential transitions */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sov-duration-fast:     0ms;
+    --sov-duration-normal:   0ms;
+    --sov-duration-moderate: 0ms;
+    --sov-duration-slow:     0ms;
+    --sov-ease-standard:     step-end;
+    --sov-ease-emphasized:   step-end;
+    --sov-ease-enter:        step-end;
+    --sov-ease-exit:         step-end;
+  }
+}

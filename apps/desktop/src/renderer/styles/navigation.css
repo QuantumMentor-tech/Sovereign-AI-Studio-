@@ -1,18 +1,23 @@
 /**
- * Navigation-specific styles — Phase 3 Step 14
+ * Navigation styles — uses @sovereign/design-system tokens
  */
 
-/* Active route indicator using left border instead of only color */
+/* Active route marker */
 [aria-current="page"] {
-  font-weight: 600 !important;
+  font-weight: var(--sov-font-weight-semibold) !important;
+  color: var(--sov-color-nav-item-active) !important;
 }
 
-/* Ensure collapsed nav items preserve text-only accessible name */
-[aria-label]:not([aria-label=""]) {
-  /* attribute-based label confirmed by the sidebar-item component */
+/* Group labels */
+.nav-group-label {
+  font-size: var(--sov-font-size-100);
+  font-weight: var(--sov-font-weight-semibold);
+  color: var(--sov-color-nav-group-label);
+  text-transform: uppercase;
+  letter-spacing: var(--sov-letter-spacing-label);
 }
 
-/* Reduce motion in sidebar transitions */
+/* Reduced motion — sidebar transition */
 @media (prefers-reduced-motion: reduce) {
   nav[aria-label="Primary navigation"] {
     transition: none !important;

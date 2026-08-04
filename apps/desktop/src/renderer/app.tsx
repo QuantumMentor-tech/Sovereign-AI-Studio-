@@ -26,6 +26,7 @@ export function App(): React.ReactElement {
     return (
       <div
         role="alert"
+        data-theme="dark"
         style={{
           display: 'flex',
           alignItems: 'center',

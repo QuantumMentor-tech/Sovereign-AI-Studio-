@@ -1,0 +1,33 @@
+/**
+ * Brand application CSS — desktop-specific brand usage
+ * Uses @sovereign/design-system brand tokens.
+ */
+
+/* Product mark container */
+.sov-product-mark,
+[class*="product-mark"] {
+  width: var(--sov-brand-mark-size, 2rem);
+  height: var(--sov-brand-mark-size, 2rem);
+  min-width: var(--sov-brand-mark-size, 2rem);
+  border-radius: var(--sov-brand-mark-radius, var(--sov-radius-sm));
+  background: var(--sov-brand-mark-bg);
+  color: var(--sov-brand-mark-text);
+  font-weight: var(--sov-font-weight-bold);
+  font-size: var(--sov-font-size-300);
+}
+
+/* Sidebar brand region */
+.sov-sidebar-brand {
+  padding: var(--sov-space-4);
+  border-bottom: 1px solid var(--sov-color-border-subtle);
+}
+
+/* Home page identity */
+.sov-home-identity {
+  margin-bottom: var(--sov-space-6);
+}
+
+/* Navigation accent line treatment — active selected state */
+nav[aria-label="Primary navigation"] [aria-current="page"]::before {
+  background-color: var(--sov-color-nav-active-bar);
+}

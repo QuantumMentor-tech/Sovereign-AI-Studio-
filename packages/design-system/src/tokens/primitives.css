@@ -1,0 +1,57 @@
+/**
+ * Sovereign AI Studio — Primitive Color Tokens
+ * INTERNAL USE ONLY. Application code must use semantic tokens.
+ * Primitive names must not appear in component or layout CSS.
+ */
+
+:root {
+  /* Neutrals */
+  --sov-prim-neutral-000: #FFFFFF;
+  --sov-prim-neutral-025: #F7F9FC;
+  --sov-prim-neutral-050: #EEF2F7;
+  --sov-prim-neutral-100: #DCE3EC;
+  --sov-prim-neutral-200: #C2CBD9;
+  --sov-prim-neutral-300: #A4B0C1;
+  --sov-prim-neutral-400: #8996A8;
+  --sov-prim-neutral-500: #6D7A8C;
+  --sov-prim-neutral-600: #536174;
+  --sov-prim-neutral-700: #39475B;
+  --sov-prim-neutral-800: #253247;
+  --sov-prim-neutral-850: #1B2739;
+  --sov-prim-neutral-900: #111A2B;
+  --sov-prim-neutral-925: #0C1422;
+  --sov-prim-neutral-950: #080E19;
+  --sov-prim-neutral-975: #050A12;
+
+  /* Sovereign Blue */
+  --sov-prim-blue-300: #8AB8FF;
+  --sov-prim-blue-400: #69A2FF;
+  --sov-prim-blue-500: #4D8DFF;
+  --sov-prim-blue-600: #3475E6;
+  --sov-prim-blue-700: #285CBD;
+
+  /* Cyan Support */
+  --sov-prim-cyan-400: #52D3F2;
+  --sov-prim-cyan-500: #25B9DD;
+  --sov-prim-cyan-600: #1693B2;
+
+  /* Green / Success */
+  --sov-prim-green-400: #57D6A4;
+  --sov-prim-green-500: #35C48D;
+  --sov-prim-green-600: #24966C;
+
+  /* Amber / Warning */
+  --sov-prim-amber-400: #FFD27A;
+  --sov-prim-amber-500: #F3B94E;
+  --sov-prim-amber-600: #C88D24;
+
+  /* Red / Danger */
+  --sov-prim-red-400: #FF8A97;
+  --sov-prim-red-500: #F36B7A;
+  --sov-prim-red-600: #C94959;
+
+  /* Violet / Accent support */
+  --sov-prim-violet-400: #B69AFF;
+  --sov-prim-violet-500: #9274F4;
+  --sov-prim-violet-600: #7256CC;
+}

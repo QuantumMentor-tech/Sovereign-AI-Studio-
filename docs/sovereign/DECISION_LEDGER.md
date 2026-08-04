@@ -2496,3 +2496,64 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Status** | Confirmed |
 | **Decision** | **Dashboard and settings functionality remain deferred to Step 17.** These are placeholder navigation destinations in Step 14. |
 | **Source** | Phase 3 Step 14 |
+
+---
+
+### SOV-DEC-187
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-187 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **`@sovereign/design-system` is activated in Step 15 as a private workspace package.** It contains CSS and token metadata only. No React component exists in Step 15. |
+| **Source** | Phase 3 Step 15 |
+
+---
+
+### SOV-DEC-188
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-188 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **CSS custom properties use the `--sov-` prefix.** Primitive and semantic token layers remain separate. Application CSS must not own authoritative color values. |
+| **Source** | Phase 3 Step 15 |
+
+---
+
+### SOV-DEC-189
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-189 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Dark is the only supported Step 15 theme.** Theme switching and theme persistence are deferred. System fonts are used — no external font is downloaded. |
+| **Source** | Phase 3 Step 15 |
+
+---
+
+### SOV-DEC-190
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-190 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **WCAG 2.2 AA contrast is the applicable target. Contrast is tested without a new dependency.** White startup flash prevention is mandatory. Reduced-motion support is mandatory. |
+| **Source** | Phase 3 Step 15 |
+
+---
+
+### SOV-DEC-191
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-191 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Reusable React components remain deferred to Step 16.** Dashboard and settings remain deferred to Step 17. Native title-bar styling remains untouched. |
+| **Source** | Phase 3 Step 15 |
+| **Revisit condition** | Historical — records what Step 15 did. |

@@ -232,10 +232,10 @@
     "total_phases": 18,
     "total_steps": 110,
     "current_phase": 3,
-    "current_step": 14,
-    "current_step_name": "Main Navigation and Workspace Layout",
-    "next_step": 15,
-    "next_step_name": "Dark Theme, Design Tokens, and Visual Identity",
+    "current_step": 15,
+    "current_step_name": "Dark Theme, Design Tokens, and Visual Identity",
+    "next_step": 16,
+    "next_step_name": "Reusable UI Component Library",
     "next_step_status": "not_started"
   },
   "decisions": [

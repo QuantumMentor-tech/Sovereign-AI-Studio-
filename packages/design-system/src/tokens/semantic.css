@@ -1,0 +1,110 @@
+/**
+ * Sovereign AI Studio — Semantic Design Tokens
+ * Application CSS must use these tokens. Never reference primitives directly.
+ * These are the default values; the dark theme file may override them.
+ */
+
+:root {
+  /* ─── Canvas and surfaces ─────────────────────────────────────── */
+  --sov-color-canvas:             #050A12;
+  --sov-color-surface-base:       #080E19;
+  --sov-color-surface-raised:     #0C1422;
+  --sov-color-surface-overlay:    #111A2B;
+  --sov-color-surface-hover:      #172238;
+  --sov-color-surface-active:     #1B2A42;
+  --sov-color-surface-selected:   #19345E;
+  --sov-color-surface-disabled:   #101824;
+
+  /* ─── Text ────────────────────────────────────────────────────── */
+  --sov-color-text-primary:       #F7F9FC;
+  --sov-color-text-secondary:     #C2CBD9;
+  --sov-color-text-tertiary:      #8996A8;
+  --sov-color-text-disabled:      #6D7A8C;
+  --sov-color-text-inverse:       #050A12;
+  --sov-color-text-link:          #8AB8FF;
+  --sov-color-text-link-hover:    #B3D0FF;
+
+  /* ─── Borders ─────────────────────────────────────────────────── */
+  --sov-color-border-subtle:      rgba(194, 203, 217, 0.12);
+  --sov-color-border-default:     rgba(194, 203, 217, 0.20);
+  --sov-color-border-strong:      rgba(194, 203, 217, 0.34);
+  --sov-color-border-accent:      rgba(77, 141, 255, 0.62);
+  --sov-color-border-danger:      rgba(243, 107, 122, 0.62);
+
+  /* ─── Accent ──────────────────────────────────────────────────── */
+  --sov-color-accent-primary:     #4D8DFF;
+  --sov-color-accent-hover:       #69A2FF;
+  --sov-color-accent-active:      #3475E6;
+  --sov-color-accent-soft:        rgba(77, 141, 255, 0.14);
+  --sov-color-accent-softer:      rgba(77, 141, 255, 0.08);
+
+  /* ─── Focus ───────────────────────────────────────────────────── */
+  --sov-color-focus-ring:         #8AB8FF;
+  --sov-color-focus-ring-offset:  #050A12;
+
+  /* ─── Status — Success ────────────────────────────────────────── */
+  --sov-color-success-bg:         rgba(53, 196, 141, 0.12);
+  --sov-color-success-border:     rgba(53, 196, 141, 0.40);
+  --sov-color-success-text:       #57D6A4;
+  --sov-color-success-icon:       #35C48D;
+
+  /* ─── Status — Warning ────────────────────────────────────────── */
+  --sov-color-warning-bg:         rgba(243, 185, 78, 0.12);
+  --sov-color-warning-border:     rgba(243, 185, 78, 0.40);
+  --sov-color-warning-text:       #FFD27A;
+  --sov-color-warning-icon:       #F3B94E;
+
+  /* ─── Status — Danger ─────────────────────────────────────────── */
+  --sov-color-danger-bg:          rgba(243, 107, 122, 0.12);
+  --sov-color-danger-border:      rgba(243, 107, 122, 0.40);
+  --sov-color-danger-text:        #FF8A97;
+  --sov-color-danger-icon:        #F36B7A;
+
+  /* ─── Status — Info ───────────────────────────────────────────── */
+  --sov-color-info-bg:            rgba(82, 211, 242, 0.10);
+  --sov-color-info-border:        rgba(82, 211, 242, 0.36);
+  --sov-color-info-text:          #52D3F2;
+  --sov-color-info-icon:          #25B9DD;
+
+  /* ─── Status — Offline / Placeholder ─────────────────────────── */
+  --sov-color-offline-bg:         rgba(109, 122, 140, 0.10);
+  --sov-color-offline-border:     rgba(109, 122, 140, 0.28);
+  --sov-color-offline-text:       #8996A8;
+  --sov-color-offline-icon:       #6D7A8C;
+
+  --sov-color-placeholder-bg:     rgba(57, 71, 91, 0.18);
+  --sov-color-placeholder-border: rgba(164, 176, 193, 0.18);
+  --sov-color-placeholder-text:   #8996A8;
+
+  /* ─── Icon roles ──────────────────────────────────────────────── */
+  --sov-color-icon-default:       #8996A8;
+  --sov-color-icon-muted:         #6D7A8C;
+  --sov-color-icon-active:        #F7F9FC;
+  --sov-color-icon-success:       #35C48D;
+  --sov-color-icon-warning:       #F3B94E;
+  --sov-color-icon-danger:        #F36B7A;
+  --sov-color-icon-disabled:      #536174;
+
+  /* ─── Navigation semantic roles ──────────────────────────────── */
+  --sov-color-nav-bg:             #080E19;
+  --sov-color-nav-item:           #C2CBD9;
+  --sov-color-nav-item-hover:     #F7F9FC;
+  --sov-color-nav-item-active:    #F7F9FC;
+  --sov-color-nav-item-active-bg: rgba(77, 141, 255, 0.14);
+  --sov-color-nav-group-label:    #536174;
+  --sov-color-nav-active-bar:     #4D8DFF;
+
+  /* ─── Workspace semantic roles ───────────────────────────────── */
+  --sov-color-workspace-header:   #0C1422;
+  --sov-color-status-bar:         #050A12;
+  --sov-color-page-bg:            #080E19;
+
+  /* ─── Scrollbar ───────────────────────────────────────────────── */
+  --sov-color-scrollbar-track:    rgba(8, 14, 25, 0.60);
+  --sov-color-scrollbar-thumb:    rgba(83, 97, 116, 0.50);
+  --sov-color-scrollbar-thumb-hover: rgba(109, 122, 140, 0.70);
+
+  /* ─── Text selection ─────────────────────────────────────────── */
+  --sov-color-selection-bg:       rgba(77, 141, 255, 0.32);
+  --sov-color-selection-text:     #F7F9FC;
+}

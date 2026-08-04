@@ -1,10 +1,9 @@
 /**
- * Global CSS reset and base styles for Sovereign AI Studio desktop.
- * Imports design tokens. Establishes dark color scheme, accessible focus,
- * reduced-motion support, and minimum-viewport stability.
+ * Sovereign AI Studio — Renderer Global Reset
+ * Uses @sovereign/design-system tokens.
+ * This file provides the application-level reset only.
+ * Token definitions live in the design-system package.
  */
-
-@import './tokens.css';
 
 /* Box model */
 *,
@@ -13,31 +12,34 @@
   box-sizing: border-box;
 }
 
-/* Document baseline */
+/* Document baseline — dark mode from the start */
 html {
   height: 100%;
-  color-scheme: dark;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Dark background before any CSS or JS loads */
+  background-color: var(--sov-color-canvas, #050A12);
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   height: 100%;
-  background-color: var(--color-bg);
-  color: var(--color-text-primary);
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    system-ui,
-    sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
+  background-color: var(--sov-color-canvas);
+  color: var(--sov-color-text-primary);
+  font-family: var(--sov-font-sans);
+  font-size: var(--sov-font-size-400);
+  line-height: var(--sov-line-height-body);
   overflow-x: hidden;
   overflow-y: auto;
   min-width: 900px;
+  /* Apply data-theme so the dark.css theme selector activates */
+}
+
+/* Theme attribute — applied by application */
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 /* Root mount point */
@@ -47,7 +49,7 @@ body {
   flex-direction: column;
 }
 
-/* Remove default list styles */
+/* Reset default list styles */
 ul, ol {
   list-style: none;
   margin: 0;
@@ -57,9 +59,10 @@ ul, ol {
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--color-text-primary);
+  font-weight: var(--sov-font-weight-semibold);
+  line-height: var(--sov-line-height-heading);
+  color: var(--sov-color-text-primary);
+  letter-spacing: var(--sov-letter-spacing-tight);
 }
 
 /* Paragraphs */
@@ -67,31 +70,20 @@ p {
   margin: 0;
 }
 
-/* Visible focus indicators — always visible, never hidden */
-:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: var(--radius-sm);
+/* Buttons reset */
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
-/* Selection color */
-::selection {
-  background-color: var(--color-accent);
-  color: #fff;
-}
-
-/* Scrollbar styling (Chromium) */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-surface);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: var(--radius-sm);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
+/* Reduced motion — disable nonessential animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

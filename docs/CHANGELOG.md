@@ -6,6 +6,18 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Dark Theme and Visual Identity
+
+- Activated the private `@sovereign/design-system` workspace package (no external dependencies).
+- Added centralized primitive, semantic, typography, spacing, sizing, radius, border, elevation, motion, layer, opacity, brand, and dark-theme CSS tokens using the `--sov-` prefix.
+- Migrated desktop application styles from provisional hardcoded values to semantic design tokens.
+- Applied `data-theme="dark"` at document root; added dark startup-background protection to prevent white flash.
+- Added centralized dark scrollbars, text selection, focus ring, and reduced-motion behavior.
+- Added brand rules, temporary monogram mark, and brand asset policy document.
+- Added 8 new desktop test files (261 total): design-system package, token contract, dark-theme contract, WCAG contrast, hardcoded-value prevention, brand identity, motion contract, visual asset policy.
+- Preserved native title bar, renderer sandbox, context isolation, typed IPC, navigation structure, responsive layout, and ForgeMind compatibility.
+- Confirmed no external dependency, light theme, theme switcher, reusable component library, dashboard, settings, backend, database, model, provider, agent, tool, memory, packaging, or installer was added.
+
 ### Sovereign AI Studio Navigation and Workspace Layout
 
 - Added the main desktop application shell with primary sidebar navigation, workspace header, page header with breadcrumbs, scrollable content viewport, status bar, and skip-to-content link.
