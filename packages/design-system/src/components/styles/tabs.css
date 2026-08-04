@@ -31,3 +31,54 @@
 @media (prefers-reduced-motion: reduce) {
   .sov-tabs__tab { transition: none; }
 }
+
+/* ─── Focus visibility for tabs ──────────────────────────────────────────── */
+.sov-tabs__tab:focus-visible {
+  outline: none;
+  box-shadow: var(--sov-shadow-focus);
+  border-radius: var(--sov-radius-sm);
+}
+
+/* ─── Forced-colors support ──────────────────────────────────────────────── */
+@media (forced-colors: active) {
+  .sov-tabs__list {
+    border-bottom: 2px solid ButtonText;
+  }
+  .sov-tabs__tab {
+    border-bottom: 3px solid transparent;
+    color: ButtonText;
+    background: ButtonFace;
+    forced-color-adjust: none;
+  }
+  .sov-tabs__tab--active {
+    border-bottom-color: Highlight;
+    color: HighlightText;
+    background: Highlight;
+  }
+  .sov-tabs__tab:hover:not(:disabled) {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .sov-tabs__tab:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+  .sov-tabs__tab:disabled {
+    color: GrayText;
+  }
+}
+
+/* ─── Prefers-contrast: more ─────────────────────────────────────────────── */
+@media (prefers-contrast: more) {
+  .sov-tabs__list {
+    border-bottom-width: 2px;
+    border-bottom-color: var(--sov-color-text-primary);
+  }
+  .sov-tabs__tab--active {
+    border-bottom-width: 3px;
+    border-bottom-color: var(--sov-color-accent-primary);
+  }
+  .sov-tabs__tab:focus-visible {
+    box-shadow: 0 0 0 3px var(--sov-color-focus-ring);
+  }
+}

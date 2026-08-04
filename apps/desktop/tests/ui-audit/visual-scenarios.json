@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "description": "Approved visual baseline scenarios for Sovereign AI Studio desktop application.",
+  "scenarios": [
+    {
+      "id": "dashboard-expanded",
+      "viewport": { "width": 1280, "height": 800 },
+      "route": "home",
+      "density": "comfortable",
+      "motion": "reduced",
+      "show_runtime_details": true,
+      "onboarding_open": false,
+      "description": "Dashboard at comfortable density with runtime details visible."
+    },
+    {
+      "id": "dashboard-compact",
+      "viewport": { "width": 900, "height": 600 },
+      "route": "home",
+      "density": "compact",
+      "motion": "reduced",
+      "show_runtime_details": true,
+      "onboarding_open": false,
+      "description": "Dashboard at compact density, minimum supported viewport."
+    },
+    {
+      "id": "settings-general",
+      "viewport": { "width": 1280, "height": 800 },
+      "route": "settings",
+      "settings_tab": "general",
+      "density": "comfortable",
+      "motion": "reduced",
+      "onboarding_open": false,
+      "description": "Settings page on General tab, comfortable density."
+    },
+    {
+      "id": "onboarding-preferences",
+      "viewport": { "width": 1024, "height": 720 },
+      "route": "home",
+      "density": "comfortable",
+      "motion": "reduced",
+      "onboarding_open": true,
+      "onboarding_step": "interface",
+      "description": "Dashboard with onboarding dialog open at the Interface preferences step."
+    },
+    {
+      "id": "models-placeholder",
+      "viewport": { "width": 1024, "height": 640 },
+      "route": "models",
+      "density": "comfortable",
+      "motion": "reduced",
+      "onboarding_open": false,
+      "description": "Models placeholder page at 1024x640."
+    }
+  ]
+}

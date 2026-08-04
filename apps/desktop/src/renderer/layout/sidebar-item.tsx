@@ -51,6 +51,7 @@ export function SidebarItem({
         aria-current={isActive ? 'page' : undefined}
         aria-label={isExpanded ? undefined : item.shortLabel}
         title={isExpanded ? undefined : item.shortLabel}
+        data-sov-nav-item={item.id}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         style={{

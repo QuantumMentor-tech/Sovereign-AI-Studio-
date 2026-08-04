@@ -42,3 +42,34 @@
 .sov-status-badge--warning      { color: var(--sov-color-warning-text); }
 .sov-status-badge--danger       { color: var(--sov-color-danger-text); }
 .sov-status-badge--compact .sov-status-badge__label { font-size: var(--sov-font-size-100); }
+
+/* ─── Forced-colors support ──────────────────────────────────────────────── */
+@media (forced-colors: active) {
+  .sov-card {
+    border: 2px solid ButtonText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+  .sov-badge {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+    forced-color-adjust: none;
+  }
+  /* StatusBadge: retain non-color indicator via text and border */
+  .sov-status-badge {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+  .sov-status-badge__dot {
+    border: 2px solid CanvasText;
+    background: transparent;
+    /* Shape alone identifies the indicator — no color reliance */
+    width: 8px;
+    height: 8px;
+  }
+  .sov-status-badge--available .sov-status-badge__dot    { border-color: LinkText; }
+  .sov-status-badge--danger .sov-status-badge__dot       { border-color: Mark; }
+  .sov-status-badge--warning .sov-status-badge__dot      { border-color: MarkText; }
+  .sov-status-badge--placeholder .sov-status-badge__dot  { border-color: GrayText; }
+}

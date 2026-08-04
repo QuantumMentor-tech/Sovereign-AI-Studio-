@@ -23,3 +23,37 @@
 @media (prefers-reduced-motion: reduce) {
   .sov-dialog { transition: none; }
 }
+
+/* ─── Forced-colors support ──────────────────────────────────────────────── */
+@media (forced-colors: active) {
+  .sov-dialog {
+    border: 2px solid ButtonText;
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+  .sov-dialog__close {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+    forced-color-adjust: none;
+  }
+  .sov-dialog__close:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .sov-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .sov-dialog__footer {
+    border-top: 1px solid ButtonText;
+  }
+}
+
+/* ─── Prefers-contrast: more ─────────────────────────────────────────────── */
+@media (prefers-contrast: more) {
+  .sov-dialog {
+    border-color: var(--sov-color-text-primary);
+    border-width: 2px;
+  }
+}

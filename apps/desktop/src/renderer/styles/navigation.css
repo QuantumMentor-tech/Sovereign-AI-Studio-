@@ -23,3 +23,24 @@
     transition: none !important;
   }
 }
+
+/* ── Sidebar nav item data attributes ───────────────────────────────────── */
+nav[aria-label="Primary navigation"] [data-sov-nav-item] {
+  /* Items receive this attribute for auditing */
+}
+
+/* ── Focus visibility for sidebar items ─────────────────────────────────── */
+nav[aria-label="Primary navigation"] button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--sov-size-focus-ring, 2px) var(--sov-color-focus-ring);
+  border-radius: var(--sov-radius-sm);
+}
+
+/* ── Forced-colors navigation active ────────────────────────────────────── */
+@media (forced-colors: active) {
+  [aria-current="page"] {
+    color: HighlightText !important;
+    background: Highlight !important;
+    forced-color-adjust: none;
+  }
+}

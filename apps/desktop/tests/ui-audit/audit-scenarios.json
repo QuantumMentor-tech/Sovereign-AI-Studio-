@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "description": "Combined audit scenario inventory for Sovereign AI Studio desktop application.",
+  "accessibility_routes": [
+    { "id": "home-a11y",     "route": "home",     "label": "Dashboard" },
+    { "id": "settings-a11y", "route": "settings", "label": "Settings" },
+    { "id": "models-a11y",   "route": "models",   "label": "Models (placeholder)" }
+  ],
+  "responsive_viewports": [
+    { "id": "vp-900x600",   "width": 900,  "height": 600  },
+    { "id": "vp-1024x640",  "width": 1024, "height": 640  },
+    { "id": "vp-1180x720",  "width": 1180, "height": 720  },
+    { "id": "vp-1280x800",  "width": 1280, "height": 800  },
+    { "id": "vp-1366x768",  "width": 1366, "height": 768  },
+    { "id": "vp-1440x900",  "width": 1440, "height": 900  }
+  ],
+  "zoom_scenarios": [
+    { "id": "zoom-100",  "factor": 1.0, "label": "100%",  "assessment_only": false },
+    { "id": "zoom-125",  "factor": 1.25,"label": "125%",  "assessment_only": false },
+    { "id": "zoom-150",  "factor": 1.5, "label": "150%",  "assessment_only": false },
+    { "id": "zoom-200",  "factor": 2.0, "label": "200%",  "assessment_only": false },
+    { "id": "zoom-400",  "factor": 4.0, "label": "400%",  "assessment_only": true  }
+  ],
+  "visual_scenarios": [
+    "dashboard-expanded",
+    "dashboard-compact",
+    "settings-general",
+    "onboarding-preferences",
+    "models-placeholder"
+  ]
+}

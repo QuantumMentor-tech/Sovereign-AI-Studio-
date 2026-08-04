@@ -2680,3 +2680,243 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **Settings has no Save button and no persistent storage.** Privacy invariants are read-only controls. No API-key field, credential form, or provider configuration exists in Step 17. Step 18 owns accessibility and visual-baseline hardening. |
 | **Source** | Phase 3 Step 17 |
 | **Revisit condition** | Historical — records what Step 17 did. |
+
+---
+
+### SOV-DEC-202
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-202 |
+| **Decision** | Step 18 adds no external audit package |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Electron provides all required capabilities for screenshot capture (capturePage), image decoding (nativeImage), and pixel comparison (getBitmap). Zero new external dependencies maintains lockfile stability and avoids supply-chain risk. |
+
+---
+
+### SOV-DEC-203
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-203 |
+| **Decision** | Electron nativeImage provides PNG decoding and bitmap access for visual comparison |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | nativeImage.createFromPath decodes PNGs; getBitmap returns raw RGBA buffers for channel-by-channel comparison; createFromBitmap produces difference images. No pixelmatch, pngjs, or Sharp required. |
+
+---
+
+### SOV-DEC-204
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-204 |
+| **Decision** | Visual baselines are platform-specific |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Font rendering, anti-aliasing, and system UI chrome differ between platforms. Copying baselines between platforms would hide real rendering differences and produce false passes or failures. |
+
+---
+
+### SOV-DEC-205
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-205 |
+| **Decision** | Exactly five visual scenarios are approved |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | dashboard-expanded, dashboard-compact, settings-general, onboarding-preferences, models-placeholder cover the primary routes, density modes, and dialog states without creating an unmanageable combinatorial matrix. Additional scenarios require approval. |
+
+---
+
+### SOV-DEC-206
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-206 |
+| **Decision** | Baseline updates require an explicit --update-baselines flag |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Silent baseline rewriting would allow visual regressions to pass unnoticed. Explicit approval prevents accidental acceptance of broken screenshots. |
+
+---
+
+### SOV-DEC-207
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-207 |
+| **Decision** | Default visual operation is comparison-only |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | The visual runner must never silently create or replace baselines during normal test runs or production builds. Missing baselines are failures that require explicit update and approval. |
+
+---
+
+### SOV-DEC-208
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-208 |
+| **Decision** | Visual failures create local difference artifacts |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | actual.png, expected.png, difference.png, and result.json in test-results/visual/<scenario-id>/ enable developers to inspect what changed. These files are gitignored. |
+
+---
+
+### SOV-DEC-209
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-209 |
+| **Decision** | Audit reports remain local |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Accessibility, responsive, and visual reports are written to local test-results/ directories. No report upload or telemetry exists. Privacy is preserved. |
+
+---
+
+### SOV-DEC-210
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-210 |
+| **Decision** | Route changes use polite live announcements |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | aria-live="polite" allows the current content to finish before announcing. The announcement uses the visible page heading label, not the internal route ID. Visual focus is not moved. |
+
+---
+
+### SOV-DEC-211
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-211 |
+| **Decision** | Visual focus is kept separate from route announcements |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Moving visual focus on every route change would be disorienting. Announcements use a hidden live region. Only intentional actions (dialog open, step change) move focus. |
+
+---
+
+### SOV-DEC-212
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-212 |
+| **Decision** | Accessibility target is WCAG 2.2 AA where applicable |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | WCAG 2.2 AA is the current standard for professional software. "Where applicable" acknowledges that a desktop Electron app may not be subject to all success criteria designed for web content. |
+
+---
+
+### SOV-DEC-213
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-213 |
+| **Decision** | Step 18 is not a formal accessibility certification |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Automated checks and one-engineer manual review are insufficient for formal WCAG certification. Certification requires user testing with disabilities and qualified professional review. |
+
+---
+
+### SOV-DEC-214
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-214 |
+| **Decision** | Keyboard-only verification is mandatory |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Keyboard-only usability is a core accessibility requirement. Physical keyboard navigation through the complete workflow must be verified for every desktop shell release. |
+
+---
+
+### SOV-DEC-215
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-215 |
+| **Decision** | One available screen-reader smoke test is mandatory |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | At least one screen reader on the implementation platform must be tested. Cross-platform coverage is a future requirement; the current limitation must be documented. |
+
+---
+
+### SOV-DEC-216
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-216 |
+| **Decision** | Forced-colors support is mandatory |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Windows High Contrast Mode and forced-colors media query affect a significant population of users with low vision. All meaningful UI indicators must remain visible without relying on color alone. |
+
+---
+
+### SOV-DEC-217
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-217 |
+| **Decision** | Two-hundred-percent zoom usability is mandatory |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | WCAG SC 1.4.4 requires text to be resizable to 200% without loss of content or functionality. All essential controls must remain reachable at this zoom level. |
+
+---
+
+### SOV-DEC-218
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-218 |
+| **Decision** | Four-hundred-percent zoom requires an honest assessment |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | WCAG SC 1.4.10 (Reflow) targets 320px effective width at 400% zoom. A desktop application with a 900px minimum viewport cannot fully comply. The limitation is documented honestly; no keyboard trap exists. |
+
+---
+
+### SOV-DEC-219
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-219 |
+| **Decision** | No positive tabindex is permitted |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Positive tabindex values disrupt the natural DOM focus order and create unpredictable keyboard navigation. tabIndex={-1} is permitted only for programmatic focus management. |
+
+---
+
+### SOV-DEC-220
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-220 |
+| **Decision** | Phase 3 completes only after all Step 18 gates pass |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | The desktop shell quality foundation must be complete before Phase 4 backend work begins. All accessibility, responsive, visual, security, regression, and preservation criteria must pass. |
+
+---
+
+### SOV-DEC-221
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-221 |
+| **Decision** | Phase 4 backend work remains deferred to Step 19 |
+| **Date** | 2026-08-04 |
+| **Status** | Confirmed |
+| **Rationale** | Step 18 is scope-bounded to accessibility, responsiveness, and visual baseline work. Python backend, database, models, agents, tools, and memory are Phase 4+ work. |

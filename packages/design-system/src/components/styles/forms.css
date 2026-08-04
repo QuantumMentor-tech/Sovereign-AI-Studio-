@@ -100,3 +100,59 @@
 @media (prefers-reduced-motion: reduce) {
   .sov-switch, .sov-switch::after { transition: none; }
 }
+
+/* ─── Forced-colors support ──────────────────────────────────────────────── */
+@media (forced-colors: active) {
+  .sov-text-input,
+  .sov-text-area,
+  .sov-select {
+    border: 2px solid ButtonText;
+    background: Field;
+    color: FieldText;
+    forced-color-adjust: none;
+  }
+  .sov-text-input:focus-visible,
+  .sov-text-area:focus-visible,
+  .sov-select:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+    border-color: Highlight;
+  }
+  .sov-text-input:disabled,
+  .sov-text-area:disabled,
+  .sov-select:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .sov-checkbox {
+    accent-color: Highlight;
+  }
+  .sov-switch {
+    border: 2px solid ButtonText;
+    background: ButtonFace;
+    forced-color-adjust: none;
+  }
+  .sov-switch:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .sov-switch::after {
+    background: ButtonText;
+  }
+  .sov-switch:checked::after {
+    background: HighlightText;
+  }
+}
+
+/* ─── Prefers-contrast: more ─────────────────────────────────────────────── */
+@media (prefers-contrast: more) {
+  .sov-text-input,
+  .sov-text-area,
+  .sov-select {
+    border-color: var(--sov-color-text-primary);
+    border-width: 2px;
+  }
+  .sov-switch {
+    border-color: var(--sov-color-text-primary);
+  }
+}

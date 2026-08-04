@@ -27,7 +27,7 @@ export function DashboardPage({ runtimeInfo, onNavigate }: DashboardPageProps): 
                                 'Reopen guided setup';
 
   return (
-    <section aria-labelledby="dashboard-heading" className="sov-dashboard">
+    <section aria-labelledby="dashboard-heading" className="sov-dashboard" data-sov-page="dashboard" data-sov-page-heading="dashboard-heading">
       {/* Onboarding dialog is mounted here and controlled by context */}
       <OnboardingDialog />
 
@@ -65,6 +65,7 @@ export function DashboardPage({ runtimeInfo, onNavigate }: DashboardPageProps): 
                 <Button
                   variant="primary"
                   onClick={status === 'not-started' ? startOnboarding : openOnboarding}
+                  data-sov-action="start-onboarding"
                 >
                   {onboardingLabel}
                 </Button>

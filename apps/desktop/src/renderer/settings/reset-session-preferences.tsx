@@ -1,15 +1,21 @@
+/**
+ * ResetSessionPreferences — resets session preferences to defaults.
+ * Reset confirmation is announced through a polite live region (not just visually).
+ */
 import { useState, type ReactElement } from 'react';
-import { Button, Alert, Stack } from '@sovereign/design-system';
+import { Button, Stack } from '@sovereign/design-system';
 import { useSessionPreferences } from '../experience/session-preferences-context.js';
+import { AccessibilityLiveRegion } from '../accessibility/accessibility-live-region.js';
 
 export function ResetSessionPreferences(): ReactElement {
   const { resetSessionPreferences } = useSessionPreferences();
-  const [confirmed, setConfirmed] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
 
   const handleReset = (): void => {
     resetSessionPreferences();
-    setConfirmed(true);
-    setTimeout(() => setConfirmed(false), 3000);
+    setStatusMessage('Session preferences have been reset to defaults.');
+    // Clear after 5 s so screen readers don't re-announce on revisit
+    setTimeout(() => setStatusMessage(''), 5000);
   };
 
   return (
@@ -23,14 +29,38 @@ export function ResetSessionPreferences(): ReactElement {
             Restore density, motion, and runtime-detail visibility to defaults.
           </div>
         </div>
-        <Button variant="secondary" size="sm" onClick={handleReset}>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={handleReset}
+          aria-describedby="reset-prefs-status"
+        >
           Reset to defaults
         </Button>
       </div>
-      {confirmed && (
-        <Alert intent="success">
-          Session preferences have been reset to defaults.
-        </Alert>
+
+      {/* Polite live region for screen-reader confirmation */}
+      <AccessibilityLiveRegion
+        id="reset-prefs-status"
+        message={statusMessage}
+      />
+
+      {/* Visual confirmation */}
+      {statusMessage !== '' && (
+        <p
+          role="status"
+          style={{
+            fontSize: 'var(--sov-font-size-200)',
+            color: 'var(--sov-color-success-text)',
+            margin: 0,
+            padding: 'var(--sov-space-2) var(--sov-space-3)',
+            background: 'var(--sov-color-success-bg)',
+            border: '1px solid var(--sov-color-success-border)',
+            borderRadius: 'var(--sov-radius-sm)',
+          }}
+        >
+          {statusMessage}
+        </p>
       )}
     </Stack>
   );

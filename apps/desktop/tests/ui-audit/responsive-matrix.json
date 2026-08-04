@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "description": "Responsive audit matrix for Sovereign AI Studio desktop application.",
+  "minimum_supported_viewport": { "width": 900, "height": 600 },
+  "scenarios": [
+    {
+      "id": "home-900x600-100",
+      "route": "home",
+      "viewport": { "width": 900, "height": 600 },
+      "zoom_factor": 1.0,
+      "description": "Dashboard at minimum supported viewport, 100% zoom."
+    },
+    {
+      "id": "home-1024x640-125",
+      "route": "home",
+      "viewport": { "width": 1024, "height": 640 },
+      "zoom_factor": 1.25,
+      "description": "Dashboard at 1024x640, 125% zoom."
+    },
+    {
+      "id": "home-1180x720-150",
+      "route": "home",
+      "viewport": { "width": 1180, "height": 720 },
+      "zoom_factor": 1.5,
+      "description": "Dashboard at 1180x720, 150% zoom."
+    },
+    {
+      "id": "home-1280x800-100",
+      "route": "home",
+      "viewport": { "width": 1280, "height": 800 },
+      "zoom_factor": 1.0,
+      "description": "Dashboard at 1280x800, 100% zoom."
+    },
+    {
+      "id": "home-1280x800-200",
+      "route": "home",
+      "viewport": { "width": 1280, "height": 800 },
+      "zoom_factor": 2.0,
+      "description": "Dashboard at 1280x800, 200% zoom — essential content must remain reachable."
+    },
+    {
+      "id": "home-1280x800-400-assess",
+      "route": "home",
+      "viewport": { "width": 1280, "height": 800 },
+      "zoom_factor": 4.0,
+      "assessment_only": true,
+      "description": "Dashboard at 400% zoom — assessment mode. Trapped content is prohibited. Limitations documented."
+    },
+    {
+      "id": "home-1366x768-100",
+      "route": "home",
+      "viewport": { "width": 1366, "height": 768 },
+      "zoom_factor": 1.0,
+      "description": "Dashboard at 1366x768, 100% zoom."
+    },
+    {
+      "id": "home-1440x900-100",
+      "route": "home",
+      "viewport": { "width": 1440, "height": 900 },
+      "zoom_factor": 1.0,
+      "description": "Dashboard at 1440x900, 100% zoom."
+    },
+    {
+      "id": "settings-1280x800-100",
+      "route": "settings",
+      "viewport": { "width": 1280, "height": 800 },
+      "zoom_factor": 1.0,
+      "description": "Settings General tab at 1280x800."
+    },
+    {
+      "id": "settings-privacy-1280x800-100",
+      "route": "settings",
+      "viewport": { "width": 1280, "height": 800 },
+      "zoom_factor": 1.0,
+      "description": "Settings Privacy tab at 1280x800."
+    },
+    {
+      "id": "home-compact-900x600-100",
+      "route": "home",
+      "viewport": { "width": 900, "height": 600 },
+      "zoom_factor": 1.0,
+      "density": "compact",
+      "description": "Dashboard at compact density, minimum viewport."
+    },
+    {
+      "id": "models-1024x640-100",
+      "route": "models",
+      "viewport": { "width": 1024, "height": 640 },
+      "zoom_factor": 1.0,
+      "description": "Models placeholder at 1024x640."
+    }
+  ]
+}

@@ -87,3 +87,76 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Skip link ─────────────────────────────────────────────────────────── */
+.sov-skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--sov-space-4, 1rem);
+  z-index: 9999;
+  padding: var(--sov-space-2, 0.5rem) var(--sov-space-4, 1rem);
+  background: var(--sov-color-accent-primary);
+  color: var(--sov-color-text-inverse);
+  font-weight: 600;
+  border-radius: var(--sov-radius-sm);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: top 0.1s;
+}
+.sov-skip-link[data-focused] {
+  top: var(--sov-space-2, 0.5rem);
+}
+
+/* ── Forced-colors — global focus and navigation ──────────────────────── */
+@media (forced-colors: active) {
+  /* Ensure focus outlines are always visible */
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px !important;
+    box-shadow: none !important;
+  }
+
+  /* Skip link */
+  .sov-skip-link {
+    background: Highlight;
+    color: HighlightText;
+    border: 2px solid HighlightText;
+    forced-color-adjust: none;
+  }
+
+  /* Scrollbars should not be hidden in forced colors */
+  * {
+    scrollbar-width: auto;
+  }
+
+  /* Active navigation item — must not rely only on background */
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    forced-color-adjust: none;
+  }
+
+  /* Disable decorative shadows that add no meaning */
+  *:not(:focus-visible) {
+    box-shadow: none !important;
+  }
+}
+
+/* ── Zoom resilience ───────────────────────────────────────────────────── */
+/* Prevent viewport-wide fixed widths from blocking 200%+ zoom reflow */
+@media (max-width: 600px) {
+  body {
+    min-width: unset;
+  }
+}
+
+/* ── Prefers-contrast: more ────────────────────────────────────────────── */
+@media (prefers-contrast: more) {
+  :focus-visible {
+    box-shadow: 0 0 0 3px var(--sov-color-focus-ring) !important;
+  }
+  [aria-current="page"] {
+    outline: 2px solid var(--sov-color-accent-primary);
+    outline-offset: -2px;
+  }
+}

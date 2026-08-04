@@ -72,3 +72,6 @@ reports/diagnostics/*.md
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Sovereign desktop UI audit output
+apps/desktop/test-results/

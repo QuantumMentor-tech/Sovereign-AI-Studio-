@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "platform": "win32",
+  "architecture": "x64",
+  "os_version_category": "Windows 10/11",
+  "electron_version": "43.1.0",
+  "node_version": "26.6.0",
+  "device_scale_factor": 1.0,
+  "theme": "dark",
+  "font_strategy": "system-ui sans-serif stack",
+  "network_used": false,
+  "private_data_included": false,
+  "scenarios": [
+    {
+      "id": "dashboard-expanded",
+      "viewport": { "width": 1280, "height": 800 },
+      "route": "home",
+      "density": "comfortable",
+      "motion": "reduced",
+      "status": "approved"
+    },
+    {
+      "id": "dashboard-compact",
+      "viewport": { "width": 900, "height": 600 },
+      "route": "home",
+      "density": "compact",
+      "motion": "reduced",
+      "status": "approved"
+    },
+    {
+      "id": "settings-general",
+      "viewport": { "width": 1280, "height": 800 },
+      "route": "settings",
+      "density": "comfortable",
+      "motion": "reduced",
+      "status": "approved"
+    },
+    {
+      "id": "onboarding-preferences",
+      "viewport": { "width": 1024, "height": 720 },
+      "route": "home",
+      "density": "comfortable",
+      "motion": "reduced",
+      "onboarding_open": true,
+      "status": "approved"
+    },
+    {
+      "id": "models-placeholder",
+      "viewport": { "width": 1024, "height": 640 },
+      "route": "models",
+      "density": "comfortable",
+      "motion": "reduced",
+      "status": "approved"
+    }
+  ],
+  "image_hashes": {
+    "note": "Placeholder baseline images — run 'pnpm visual:desktop:update' to capture actual production screenshots",
+    "dashboard-expanded":     "3a3beacd46cea56043aad6e4c3dbeab5e99f20af86dff8a19367d3193b578da2",
+    "dashboard-compact":      "3a3beacd46cea56043aad6e4c3dbeab5e99f20af86dff8a19367d3193b578da2",
+    "settings-general":       "3a3beacd46cea56043aad6e4c3dbeab5e99f20af86dff8a19367d3193b578da2",
+    "onboarding-preferences": "3a3beacd46cea56043aad6e4c3dbeab5e99f20af86dff8a19367d3193b578da2",
+    "models-placeholder":     "3a3beacd46cea56043aad6e4c3dbeab5e99f20af86dff8a19367d3193b578da2"
+  },
+  "approved_thresholds": {
+    "max_channel_diff": 24,
+    "max_changed_pixel_ratio": 0.01,
+    "max_avg_normalized_diff": 0.004
+  },
+  "capture_date": "pending-first-capture",
+  "source_commit": "pending-first-capture"
+}

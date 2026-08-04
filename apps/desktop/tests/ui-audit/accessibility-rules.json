@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "description": "Accessibility audit rules for Sovereign AI Studio. Target: WCAG 2.2 AA.",
+  "disclaimer": "These automated checks establish a baseline. They are not a substitute for manual testing with assistive technology or qualified accessibility review.",
+  "rules": [
+    { "id": "main-landmark-missing",      "severity": "error",       "category": "landmark",   "description": "Exactly one main landmark is required." },
+    { "id": "main-landmark-duplicate",    "severity": "error",       "category": "landmark",   "description": "More than one main landmark is prohibited." },
+    { "id": "nav-landmark-missing",       "severity": "error",       "category": "landmark",   "description": "At least one navigation landmark is required." },
+    { "id": "nav-landmark-no-label",      "severity": "warning",     "category": "landmark",   "description": "Navigation landmarks should have accessible names." },
+    { "id": "duplicate-id",               "severity": "error",       "category": "structure",  "description": "Element IDs must be unique." },
+    { "id": "button-no-name",             "severity": "error",       "category": "accessible-name", "description": "Every button requires an accessible name." },
+    { "id": "input-no-label",             "severity": "error",       "category": "forms",      "description": "Every form control requires an associated label." },
+    { "id": "dialog-no-label",            "severity": "error",       "category": "dialog",     "description": "Every dialog requires an accessible name." },
+    { "id": "dialog-labelledby-missing",  "severity": "error",       "category": "dialog",     "description": "Dialog aria-labelledby must reference an existing element." },
+    { "id": "dialog-describedby-missing", "severity": "warning",     "category": "dialog",     "description": "Dialog aria-describedby should reference an existing element." },
+    { "id": "tab-controls-missing",       "severity": "error",       "category": "tabs",       "description": "Tab aria-controls must reference an existing panel." },
+    { "id": "tabpanel-labelledby-missing","severity": "warning",     "category": "tabs",       "description": "Tab panel aria-labelledby should reference an existing tab." },
+    { "id": "positive-tabindex",          "severity": "error",       "category": "focus",      "description": "Positive tabindex disrupts natural focus order." },
+    { "id": "aria-describedby-missing",   "severity": "error",       "category": "aria",       "description": "aria-describedby must reference existing elements." },
+    { "id": "aria-labelledby-missing",    "severity": "error",       "category": "aria",       "description": "aria-labelledby must reference existing elements." },
+    { "id": "aria-controls-missing",      "severity": "error",       "category": "aria",       "description": "aria-controls must reference existing elements." },
+    { "id": "empty-aria-label",           "severity": "error",       "category": "aria",       "description": "aria-label must not be empty." },
+    { "id": "aria-current-invalid",       "severity": "warning",     "category": "aria",       "description": "aria-current must use a valid token value." },
+    { "id": "doc-lang-missing",           "severity": "error",       "category": "document",   "description": "Document lang attribute is required." },
+    { "id": "doc-title-missing",          "severity": "error",       "category": "document",   "description": "Document title is required." },
+    { "id": "no-live-region",             "severity": "warning",     "category": "announcements", "description": "Live regions are required for status messages." },
+    { "id": "route-announcer-missing",    "severity": "warning",     "category": "announcements", "description": "Route-change live region should be present." },
+    { "id": "skip-link-missing",          "severity": "warning",     "category": "keyboard",   "description": "Skip link is recommended for keyboard navigation." },
+    { "id": "skip-link-target-missing",   "severity": "error",       "category": "keyboard",   "description": "Skip link target element must exist." },
+    { "id": "img-no-alt",                 "severity": "error",       "category": "images",     "description": "Images must have alt attributes." }
+  ]
+}

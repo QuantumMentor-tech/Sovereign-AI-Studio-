@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "baseline_policy": {
+    "explicit_update_required": true,
+    "update_flag": "--update-baselines",
+    "default_mode": "comparison-only",
+    "silent_rewrite_prohibited": true,
+    "auto_accept_prohibited": true,
+    "update_requirements": [
+      "Clean working tree",
+      "Exact approved tool versions verified",
+      "Desktop type checking passes",
+      "Desktop tests pass",
+      "Production build succeeds",
+      "Platform and architecture confirmed",
+      "Explicit --update-baselines flag provided",
+      "Every captured image manually reviewed before staging"
+    ]
+  },
+  "thresholds": {
+    "max_channel_diff": 24,
+    "max_changed_pixel_ratio": 0.01,
+    "max_avg_normalized_diff": 0.004,
+    "notes": "A pixel is changed when any RGBA channel exceeds max_channel_diff. Dimension mismatch is an immediate failure."
+  },
+  "supported_scenarios": [
+    "dashboard-expanded",
+    "dashboard-compact",
+    "settings-general",
+    "onboarding-preferences",
+    "models-placeholder"
+  ],
+  "available_platforms": ["win32-x64"],
+  "missing_platforms": [
+    "darwin-arm64",
+    "darwin-x64",
+    "linux-x64"
+  ],
+  "update_policy": {
+    "command": "pnpm visual:update",
+    "requires_clean_tree": true,
+    "requires_manual_review": true,
+    "network_access": false,
+    "private_data_allowed": false
+  },
+  "validation": {
+    "network_used": false,
+    "private_data_included": false,
+    "baseline_directory_convention": "tests/visual/baselines/<platform>-<architecture>/",
+    "diff_artifacts_directory": "test-results/visual/<scenario-id>/",
+    "diff_artifacts_git_tracked": false
+  }
+}

@@ -19,6 +19,11 @@
     "start:desktop": "pnpm --filter @sovereign/desktop start",
     "typecheck:desktop": "pnpm --filter @sovereign/desktop typecheck",
     "test:desktop": "pnpm --filter @sovereign/desktop test",
-    "verify:desktop": "pnpm --filter @sovereign/desktop verify"
+    "verify:desktop": "pnpm --filter @sovereign/desktop verify",
+    "audit:desktop:accessibility": "pnpm --filter @sovereign/desktop audit:accessibility",
+    "audit:desktop:responsive": "pnpm --filter @sovereign/desktop audit:responsive",
+    "visual:desktop:verify": "pnpm --filter @sovereign/desktop visual:verify",
+    "visual:desktop:update": "pnpm --filter @sovereign/desktop visual:update",
+    "verify:phase3": "pnpm --filter @sovereign/desktop verify:phase3"
   }
 }

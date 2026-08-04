@@ -12,7 +12,7 @@ interface SettingsPageProps {
 
 export function SettingsPage({ runtimeInfo }: SettingsPageProps): ReactElement {
   return (
-    <section aria-labelledby="settings-heading" className="sov-settings">
+    <section aria-labelledby="settings-heading" className="sov-settings" data-sov-page="settings">
       <h2 id="settings-heading" style={{ margin: '0 0 var(--sov-space-6)', fontSize: 'var(--sov-font-size-600)', fontWeight: 'var(--sov-font-weight-bold)', color: 'var(--sov-color-text-primary)' }}>
         Settings
       </h2>

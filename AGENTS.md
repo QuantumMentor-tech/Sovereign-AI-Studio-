@@ -399,3 +399,26 @@ Reference: [`docs/sovereign/engineering/bootstrap/LOCAL_DEVELOPMENT_BOOTSTRAP.md
 ---
 
 *For detailed operating manuals, role protocols, templates, and the agent-instructions manifest, see [`docs/sovereign/engineering/ai-agents/`](docs/sovereign/engineering/ai-agents/)*
+
+---
+
+## 19. Phase 3 Quality Rules (Step 18+)
+
+All agents must follow these quality rules after Phase 3 Step 18:
+
+- **Run accessibility audit after changing visible interfaces:** `pnpm audit:desktop:accessibility`
+- **Run responsive audit after changing layout:** `pnpm audit:desktop:responsive`
+- **Run visual verification after changing styling:** `pnpm visual:desktop:verify`
+- **Never update visual baselines silently.** Always use `pnpm visual:desktop:update` with explicit flag.
+- **Baseline updates require explicit approval** — manual review of every image before staging.
+- **Do not raise visual thresholds to hide regressions.** Threshold changes require documentation.
+- **Preserve route announcements.** The `RouteAnnouncer` must remain in the app shell.
+- **Preserve keyboard focus.** No positive tabindex. Focus rings must remain visible.
+- **Preserve forced-colors support.** CSS `@media (forced-colors: active)` blocks must not be removed.
+- **Preserve 200% zoom usability.** Main content must scroll. Essential controls must be reachable.
+- **Do not add positive tabindex.** `tabIndex={-1}` is allowed for programmatic focus targets only.
+- **Do not remove accessible names.** Every button, form control, and dialog must remain labelled.
+- **Do not weaken contrast.** Dark theme contrast ratios must not decrease.
+- **Do not hide scrollbars globally.** Scrollbars may be styled but must not be removed globally.
+- **Visual reports must remain local.** Do not upload screenshots or reports.
+- **Do not begin Phase 4 Step 19 automatically.** Phase 4 requires explicit project-owner instruction.

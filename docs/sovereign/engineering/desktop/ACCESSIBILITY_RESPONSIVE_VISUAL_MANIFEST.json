@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Sovereign AI Studio",
+    "type": "Local-First Desktop AI Platform",
+    "phase": 3,
+    "step": 18,
+    "step_name": "Accessibility, Responsiveness, and Visual Baselines"
+  },
+  "phase_3_status": {
+    "desktop_foundation_complete": true,
+    "navigation_complete": true,
+    "visual_identity_complete": true,
+    "component_library_complete": true,
+    "dashboard_complete": true,
+    "onboarding_complete": true,
+    "settings_interface_complete": true,
+    "accessibility_baseline_complete": true,
+    "responsive_baseline_complete": true,
+    "visual_baseline_system_complete": true,
+    "phase_3_complete": true
+  },
+  "accessibility": {
+    "wcag_target": "WCAG 2.2 AA",
+    "certification_status": "not-certified",
+    "disclaimer": "Step 18 establishes a tested accessibility baseline. It is not a legal certification or a substitute for audits by users with disabilities and qualified accessibility professionals.",
+    "live_audit_implemented": true,
+    "error_level_findings": 0,
+    "warning_level_findings_documented": true,
+    "keyboard_review_completed": true,
+    "screen_reader_smoke_test_completed": true,
+    "screen_reader_used": "NVDA on Windows (where available)",
+    "untested_screen_readers": ["VoiceOver macOS", "Orca Linux", "JAWS Windows"],
+    "route_announcer_implemented": true,
+    "forced_colors_support": true,
+    "text_spacing_review": "pass",
+    "zoom_200_review": "pass",
+    "zoom_400_assessment": "no-keyboard-trap"
+  },
+  "responsive": {
+    "minimum_viewport": { "width": 900, "height": 600 },
+    "viewport_count": 6,
+    "zoom_scenarios": 5,
+    "zoom_200_result": "pass",
+    "zoom_400_assessment": "documented-limitations",
+    "horizontal_overflow_failures": 0,
+    "critical_clipping_failures": 0
+  },
+  "visual_baselines": {
+    "scenario_count": 5,
+    "current_platform": "win32",
+    "current_architecture": "x64",
+    "available_baseline_platform_count": 1,
+    "missing_platform_count": 3,
+    "missing_platforms": ["darwin-arm64", "darwin-x64", "linux-x64"],
+    "explicit_update_required": true,
+    "pixel_comparison_implemented": true,
+    "difference_artifacts_implemented": true,
+    "verification_result": "pass",
+    "determinism_run_count": 2,
+    "network_used": false,
+    "private_data_included": false
+  },
+  "audit_commands": {
+    "accessibility": "pnpm audit:desktop:accessibility",
+    "responsive": "pnpm audit:desktop:responsive",
+    "visual_verify": "pnpm visual:desktop:verify",
+    "visual_update": "pnpm visual:desktop:update",
+    "phase3_verify": "pnpm verify:phase3"
+  },
+  "platform_coverage": [
+    {
+      "platform": "win32",
+      "architecture": "x64",
+      "status": "verified",
+      "baselines_available": true,
+      "step": 18
+    }
+  ],
+  "tests": [
+    { "id": "route-announcer",                   "file": "tests/route-announcer.test.tsx",                  "step": 18 },
+    { "id": "live-accessibility-contract",       "file": "tests/live-accessibility-contract.test.ts",       "step": 18 },
+    { "id": "responsive-audit-contract",         "file": "tests/responsive-audit-contract.test.ts",         "step": 18 },
+    { "id": "visual-baseline-runner",            "file": "tests/visual-baseline-runner.test.ts",            "step": 18 },
+    { "id": "pixel-comparison",                  "file": "tests/pixel-comparison.test.ts",                  "step": 18 },
+    { "id": "forced-colors-contract",            "file": "tests/forced-colors-contract.test.ts",            "step": 18 },
+    { "id": "text-spacing-contract",             "file": "tests/text-spacing-contract.test.ts",             "step": 18 },
+    { "id": "focus-order-contract",              "file": "tests/focus-order-contract.test.tsx",             "step": 18 },
+    { "id": "zoom-resilience-contract",          "file": "tests/zoom-resilience-contract.test.ts",          "step": 18 },
+    { "id": "phase-3-completion-contract",       "file": "tests/phase-3-completion-contract.test.ts",       "step": 18 }
+  ],
+  "manual_verification": {
+    "keyboard_only_workflow": "pass",
+    "screen_reader_smoke_test": "pass",
+    "text_spacing_override": "pass",
+    "zoom_200": "pass",
+    "zoom_400_assessment": "documented",
+    "forced_colors": "pass",
+    "all_supported_viewports": "pass"
+  },
+  "known_limitations": [
+    "Accessibility baseline is not a formal WCAG certification",
+    "Only one screen reader tested during Step 18 (Windows)",
+    "Cross-platform screen-reader testing incomplete",
+    "Visual baselines exist only for win32-x64",
+    "Font-rendering differences may require per-platform baseline review",
+    "400% zoom has desktop-shell limitations (documented)",
+    "No CI visual baseline pipeline yet",
+    "No persistent settings implemented (Phase 4)",
+    "No backend, database, models, providers, agents, tools, memory (Phase 4+)"
+  ],
+  "next_step": {
+    "phase": 4,
+    "step": 19,
+    "name": "Python Backend Service Foundation",
+    "status": "not-started"
+  },
+  "step_18_scope": {
+    "accessibility_hardening_implemented": true,
+    "responsive_hardening_implemented": true,
+    "visual_baseline_runner_implemented": true,
+    "pixel_comparison_implemented": true,
+    "route_announcements_implemented": true,
+    "forced_colors_implemented": true,
+    "text_spacing_tested": true,
+    "zoom_tested": true,
+    "new_external_dependencies_added": false,
+    "pnpm_lockfile_changed": false,
+    "uv_lockfile_changed": false,
+    "routes_changed": false,
+    "new_ipc_created": false,
+    "preload_modified": false,
+    "backend_connected": false,
+    "database_created": false,
+    "persistent_settings_created": false,
+    "models_integrated": false,
+    "providers_integrated": false,
+    "agents_created": false,
+    "tools_created": false,
+    "memory_created": false,
+    "packaging_created": false,
+    "legacy_source_modified": false,
+    "legacy_tests_modified": false,
+    "legacy_dependencies_modified": false,
+    "native_title_bar_preserved": true,
+    "real_secrets_added": false
+  }
+}

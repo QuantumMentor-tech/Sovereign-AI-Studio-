@@ -714,7 +714,15 @@ eventually be built around this ForgeMind foundation. Key confirmed decisions:
 - No private datacenter is required for the initial project
 - External LLM providers are optional teachers and fallbacks — never mandatory
 - The approved roadmap contains **18 phases and 110 steps**
-- Current progress: **Phase 3, Step 17** — Dashboard, onboarding, and settings interfaces implemented
+- Current progress: **Phase 3, Step 18** — Phase 3 complete. Accessibility, responsiveness, and visual baselines implemented.
+- **Phase 3 desktop-shell work is complete.** Accessibility baseline auditing is implemented. Responsive and zoom auditing is implemented. Platform-specific visual baselines (win32-x64) are implemented. Dashboard, onboarding, Settings, navigation, design system, and reusable components are fully covered.
+- Visual baseline updates require explicit approval (`--update-baselines` flag).
+- The current-platform baseline (win32-x64) is available.
+- Untested platform baselines (macOS, Linux) remain pending.
+- Backend, database, models, providers, agents, tools, and memory remain unimplemented.
+- **Phase 4 begins with the Python backend service foundation (Step 19).**
+
+See [`docs/sovereign/engineering/desktop/ACCESSIBILITY_RESPONSIVE_VISUAL_MANIFEST.json`](docs/sovereign/engineering/desktop/ACCESSIBILITY_RESPONSIVE_VISUAL_MANIFEST.json) for the complete Phase 3 quality status.
 - Internal alpha target: **Phase 10, Step 63**
 - Practical MVP target: **Phase 11, Step 70**
 - Production beta target: **Phase 17, Step 105**

@@ -6,6 +6,17 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Accessibility, Responsive, and Visual Baselines
+
+- Added application-level route announcements, live-region support, focus hardening, forced-colors styling, higher-contrast styling, text-spacing resilience, and zoom-resilience protections.
+- Added a dependency-free Electron UI audit runner for live accessibility checks, responsive-layout checks, deterministic screenshot capture, platform-specific visual baselines, native-image pixel comparison, and local difference artifacts.
+- Added exactly five approved visual scenarios covering expanded and compact Dashboard layouts, Settings, onboarding, and a placeholder destination.
+- Added accessibility, focus-order, forced-colors, text-spacing, zoom, responsive-audit, visual-runner, pixel-comparison, and Phase 3 completion tests.
+- Added keyboard-only, screen-reader, viewport, zoom, text-spacing, and visual-baseline verification documentation.
+- Preserved the native title bar, Electron security boundaries, single typed IPC contract, nine route IDs, Dashboard, onboarding, Settings, dark visual identity, reusable component library, and ForgeMind compatibility.
+- Confirmed that no external dependency, lockfile change, backend, database, persistent settings, model, provider, agent, tool, memory system, package, installer, or updater was added.
+- Marked Phase 3 complete after all accessibility, responsive, visual, security, regression, and preservation gates passed.
+
 ### Sovereign AI Studio Dashboard, Onboarding, and Settings
 
 - Added a truthful Dashboard interface showing project readiness, setup checklist, guided setup access, quick navigation, privacy status, and runtime information (toggleable via session preference).

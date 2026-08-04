@@ -35,3 +35,17 @@
 .sov-empty-state--compact { padding: var(--sov-space-4) 0; gap: var(--sov-space-3); }
 .sov-empty-state__title { font-size: var(--sov-font-size-500); font-weight: var(--sov-font-weight-semibold); color: var(--sov-color-text-primary); margin: 0; }
 .sov-empty-state__description { color: var(--sov-color-text-tertiary); font-size: var(--sov-font-size-300); margin: 0; }
+
+/* ─── Forced-colors support ──────────────────────────────────────────────── */
+@media (forced-colors: active) {
+  .sov-alert {
+    border: 2px solid ButtonText;
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+  .sov-alert--info    { border-left: 4px solid LinkText; }
+  .sov-alert--success { border-left: 4px solid LinkText; }
+  .sov-alert--warning { border-left: 4px solid Mark; }
+  .sov-alert--danger  { border-left: 4px solid Mark; }
+}

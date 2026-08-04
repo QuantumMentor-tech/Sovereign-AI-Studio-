@@ -32,3 +32,42 @@ nav[aria-label="Primary navigation"] li button:hover:not([aria-current="page"]) 
 #main-content:focus {
   outline: none;
 }
+
+/* ── Region data attributes ─────────────────────────────────────────────── */
+[data-sov-region="main-content"] {
+  /* Ensure main content is scrollable at zoom */
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* ── Navigation forced-colors ───────────────────────────────────────────── */
+@media (forced-colors: active) {
+  nav[aria-label="Primary navigation"] {
+    border-right: 2px solid ButtonText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+  nav[aria-label="Primary navigation"] button {
+    color: ButtonText;
+    background: ButtonFace;
+    border: 1px solid transparent;
+  }
+  nav[aria-label="Primary navigation"] button[aria-current="page"] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: HighlightText;
+  }
+  nav[aria-label="Primary navigation"] button:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
+
+/* ── Responsive: sidebar bounded at minimum viewport ───────────────────── */
+@media (max-width: 900px) {
+  nav[aria-label="Primary navigation"] {
+    min-width: 52px !important;
+  }
+}
