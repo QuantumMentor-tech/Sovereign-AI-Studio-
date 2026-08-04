@@ -1,0 +1,35 @@
+/**
+ * Component-specific semantic tokens.
+ * These derive from foundational tokens.
+ * Do not use primitive color names here.
+ */
+
+:root {
+  /* ─── Button ─────────────────────────────────────────── */
+  --sov-component-button-height-sm: var(--sov-size-control-sm);
+  --sov-component-button-height-md: var(--sov-size-control-md);
+  --sov-component-button-height-lg: var(--sov-size-control-lg);
+  --sov-component-button-padding-inline-sm: var(--sov-space-3);
+  --sov-component-button-padding-inline-md: var(--sov-space-4);
+  --sov-component-button-padding-inline-lg: var(--sov-space-6);
+  --sov-component-button-radius: var(--sov-radius-md);
+
+  /* ─── Field ──────────────────────────────────────────── */
+  --sov-component-field-height-sm: var(--sov-size-control-sm);
+  --sov-component-field-height-md: var(--sov-size-control-md);
+  --sov-component-field-height-lg: var(--sov-size-control-lg);
+  --sov-component-field-radius: var(--sov-radius-md);
+
+  /* ─── Card ───────────────────────────────────────────── */
+  --sov-component-card-padding-sm: var(--sov-space-3);
+  --sov-component-card-padding-md: var(--sov-space-4);
+  --sov-component-card-padding-lg: var(--sov-space-6);
+  --sov-component-card-radius: var(--sov-radius-lg);
+
+  /* ─── Dialog ─────────────────────────────────────────── */
+  --sov-component-dialog-width-sm: 24rem;
+  --sov-component-dialog-width-md: 36rem;
+  --sov-component-dialog-width-lg: 52rem;
+  --sov-component-dialog-radius: var(--sov-radius-xl);
+  --sov-component-dialog-padding: var(--sov-space-6);
+}

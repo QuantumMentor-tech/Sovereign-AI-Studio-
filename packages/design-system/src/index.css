@@ -42,3 +42,16 @@
 
 /* 13. Brand rules */
 @import './brand/brand.css';
+
+/* 14. Component tokens */
+@import './tokens/components.css';
+
+/* 15. Component styles */
+@import './components/styles/utilities.css';
+@import './components/styles/layout.css';
+@import './components/styles/actions.css';
+@import './components/styles/surfaces.css';
+@import './components/styles/feedback.css';
+@import './components/styles/forms.css';
+@import './components/styles/tabs.css';
+@import './components/styles/dialog.css';

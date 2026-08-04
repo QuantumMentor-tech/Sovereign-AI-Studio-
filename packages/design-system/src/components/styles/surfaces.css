@@ -1,0 +1,44 @@
+/* ─── Card ────────────────────────────────────────────────────────────────── */
+.sov-card {
+  border-radius: var(--sov-component-card-radius);
+  overflow: hidden;
+}
+.sov-card--base     { background: var(--sov-color-surface-base);    border: var(--sov-border-subtle); }
+.sov-card--raised   { background: var(--sov-color-surface-raised);  border: var(--sov-border-subtle); box-shadow: var(--sov-shadow-low); }
+.sov-card--outlined { background: transparent;                       border: var(--sov-border-default); }
+.sov-card--pad-sm   { padding: var(--sov-component-card-padding-sm); }
+.sov-card--pad-md   { padding: var(--sov-component-card-padding-md); }
+.sov-card--pad-lg   { padding: var(--sov-component-card-padding-lg); }
+.sov-card__header   { padding-bottom: var(--sov-space-3); border-bottom: var(--sov-border-subtle); margin-bottom: var(--sov-space-3); }
+.sov-card__footer   { padding-top: var(--sov-space-3); border-top: var(--sov-border-subtle); margin-top: var(--sov-space-3); }
+
+/* ─── Badge ───────────────────────────────────────────────────────────────── */
+.sov-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sov-space-1);
+  font-weight: var(--sov-font-weight-semibold);
+  border-radius: var(--sov-radius-round);
+  white-space: nowrap;
+}
+.sov-badge--sm  { font-size: var(--sov-font-size-100); padding: 2px var(--sov-space-2); }
+.sov-badge--md  { font-size: var(--sov-font-size-200); padding: var(--sov-space-1) var(--sov-space-3); }
+.sov-badge--neutral     { color: var(--sov-color-text-tertiary); background: var(--sov-color-surface-overlay); }
+.sov-badge--accent      { color: var(--sov-color-accent-primary); background: var(--sov-color-accent-soft); }
+.sov-badge--success     { color: var(--sov-color-success-text); background: var(--sov-color-success-bg); }
+.sov-badge--warning     { color: var(--sov-color-warning-text); background: var(--sov-color-warning-bg); }
+.sov-badge--danger      { color: var(--sov-color-danger-text);  background: var(--sov-color-danger-bg); }
+.sov-badge--info        { color: var(--sov-color-info-text);    background: var(--sov-color-info-bg); }
+.sov-badge--placeholder { color: var(--sov-color-placeholder-text); background: var(--sov-color-placeholder-bg); }
+
+/* ─── StatusBadge ─────────────────────────────────────────────────────────── */
+.sov-status-badge { display: inline-flex; align-items: center; gap: var(--sov-space-2); font-size: var(--sov-font-size-200); font-weight: var(--sov-font-weight-medium); }
+.sov-status-badge__dot { width: 6px; height: 6px; border-radius: var(--sov-radius-round); background: currentColor; flex-shrink: 0; }
+.sov-status-badge--available    { color: var(--sov-color-success-text); }
+.sov-status-badge--offline      { color: var(--sov-color-offline-text); }
+.sov-status-badge--not-configured { color: var(--sov-color-text-tertiary); }
+.sov-status-badge--placeholder  { color: var(--sov-color-placeholder-text); }
+.sov-status-badge--success      { color: var(--sov-color-success-text); }
+.sov-status-badge--warning      { color: var(--sov-color-warning-text); }
+.sov-status-badge--danger       { color: var(--sov-color-danger-text); }
+.sov-status-badge--compact .sov-status-badge__label { font-size: var(--sov-font-size-100); }

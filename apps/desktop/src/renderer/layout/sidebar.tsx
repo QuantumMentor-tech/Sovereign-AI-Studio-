@@ -3,7 +3,8 @@ import type { NavigationRouteId } from '../navigation/navigation-types.js';
 import { NAVIGATION_GROUPS, getItemsByGroup } from '../navigation/navigation-registry.js';
 import { SidebarSection } from './sidebar-section.js';
 import { ProductMark } from '../branding/product-mark.js';
-import { CollapseIcon, ExpandIcon, SettingsIcon } from '../icons/navigation-icons.js';
+import { CollapseIcon, ExpandIcon } from '../icons/navigation-icons.js';
+import { IconButton } from '@sovereign/design-system';
 
 interface SidebarProps {
   readonly activeRouteId: NavigationRouteId;
@@ -95,28 +96,16 @@ export function Sidebar({
         )}
 
         {/* Collapse/expand control */}
-        <div style={{ padding: '0 var(--space-2)', marginTop: 'var(--space-1)' }}>
-          <button
+        <div style={{ padding: '0 var(--sov-space-2)', marginTop: 'var(--sov-space-1)' }}>
+          <IconButton
             aria-label={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
+            variant="ghost"
+            size="md"
             onClick={onToggle}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: isExpanded ? 'flex-start' : 'center',
-              gap: isExpanded ? 'var(--space-3)' : '0',
-              width: '100%',
-              padding: 'var(--space-2) var(--space-3)',
-              background: 'transparent',
-              border: 'none',
-              borderRadius: 'var(--radius-sm)',
-              color: 'var(--color-text-muted)',
-              cursor: 'pointer',
-              fontSize: '0.875rem',
-            }}
+            style={{ width: '100%', borderRadius: 'var(--sov-radius-sm)' }}
           >
             {isExpanded ? <CollapseIcon /> : <ExpandIcon />}
-            {isExpanded && <span>Collapse</span>}
-          </button>
+          </IconButton>
         </div>
       </div>
     </nav>

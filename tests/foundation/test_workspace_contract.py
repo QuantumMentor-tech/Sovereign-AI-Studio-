@@ -70,10 +70,13 @@ def test_no_reserved_package_manifests():
     packages_dir = REPO_ROOT / "packages"
     if packages_dir.exists():
         for pkg_json in packages_dir.rglob("package.json"):
-            # @sovereign/design-system was activated in Step 15 — this is expected
             relative = pkg_json.relative_to(REPO_ROOT)
-            if "design-system" in str(relative):
-                # Verify it is the expected design-system package
+            parts = relative.parts
+            # Skip node_modules
+            if "node_modules" in parts:
+                continue
+            # @sovereign/design-system was activated in Step 15/16 — this is expected
+            if len(parts) >= 2 and parts[1] == "design-system":
                 import json
                 data = json.loads(pkg_json.read_text(encoding="utf-8"))
                 assert data.get("name") == "@sovereign/design-system", (

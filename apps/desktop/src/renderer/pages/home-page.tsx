@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { Card, StatusBadge, Stack } from '@sovereign/design-system';
 
 export function HomePage(): ReactElement {
   return (
@@ -6,10 +7,10 @@ export function HomePage(): ReactElement {
       <h2
         id="home-heading"
         style={{
-          fontSize: '1rem',
-          fontWeight: 600,
-          color: 'var(--color-text-secondary)',
-          marginBottom: 'var(--space-5)',
+          fontSize: 'var(--sov-font-size-400)',
+          fontWeight: 'var(--sov-font-weight-semibold)',
+          color: 'var(--sov-color-text-secondary)',
+          marginBottom: 'var(--sov-space-5)',
         }}
       >
         Desktop Foundation
@@ -18,92 +19,102 @@ export function HomePage(): ReactElement {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-          gap: 'var(--space-4)',
-          marginBottom: 'var(--space-6)',
+          gap: 'var(--sov-space-4)',
+          marginBottom: 'var(--sov-space-6)',
         }}
       >
-        <StatusCard label="Navigation shell" status="ready" detail="Phase 3 Step 14" />
-        <StatusCard label="Desktop renderer" status="ready" detail="Electron · React · TypeScript" />
-        <StatusCard label="Python backend" status="unavailable" detail="Phase 4" />
-        <StatusCard label="Local models" status="unavailable" detail="Phase 5" />
-        <StatusCard label="Specialist agents" status="unavailable" detail="Phase 6" />
-        <StatusCard label="Tool runtime" status="unavailable" detail="Phase 7" />
+        <Card variant="raised" padding="md">
+          <Card.Body>
+            <Stack gap={2}>
+              <span style={{ fontSize: 'var(--sov-font-size-300)', fontWeight: 'var(--sov-font-weight-medium)', color: 'var(--sov-color-text-secondary)' }}>
+                Navigation shell
+              </span>
+              <StatusBadge intent="available" label="Ready" compact />
+              <span style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-tertiary)' }}>Phase 3 Step 14</span>
+            </Stack>
+          </Card.Body>
+        </Card>
+
+        <Card variant="raised" padding="md">
+          <Card.Body>
+            <Stack gap={2}>
+              <span style={{ fontSize: 'var(--sov-font-size-300)', fontWeight: 'var(--sov-font-weight-medium)', color: 'var(--sov-color-text-secondary)' }}>
+                Desktop renderer
+              </span>
+              <StatusBadge intent="available" label="Ready" compact />
+              <span style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-tertiary)' }}>Electron · React · TypeScript</span>
+            </Stack>
+          </Card.Body>
+        </Card>
+
+        <Card variant="raised" padding="md">
+          <Card.Body>
+            <Stack gap={2}>
+              <span style={{ fontSize: 'var(--sov-font-size-300)', fontWeight: 'var(--sov-font-weight-medium)', color: 'var(--sov-color-text-secondary)' }}>
+                Python backend
+              </span>
+              <StatusBadge intent="not-configured" label="Not configured" compact />
+              <span style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-tertiary)' }}>Phase 4</span>
+            </Stack>
+          </Card.Body>
+        </Card>
+
+        <Card variant="raised" padding="md">
+          <Card.Body>
+            <Stack gap={2}>
+              <span style={{ fontSize: 'var(--sov-font-size-300)', fontWeight: 'var(--sov-font-weight-medium)', color: 'var(--sov-color-text-secondary)' }}>
+                Local models
+              </span>
+              <StatusBadge intent="not-configured" label="Not configured" compact />
+              <span style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-tertiary)' }}>Phase 5</span>
+            </Stack>
+          </Card.Body>
+        </Card>
+
+        <Card variant="raised" padding="md">
+          <Card.Body>
+            <Stack gap={2}>
+              <span style={{ fontSize: 'var(--sov-font-size-300)', fontWeight: 'var(--sov-font-weight-medium)', color: 'var(--sov-color-text-secondary)' }}>
+                Specialist agents
+              </span>
+              <StatusBadge intent="not-configured" label="Not configured" compact />
+              <span style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-tertiary)' }}>Phase 6</span>
+            </Stack>
+          </Card.Body>
+        </Card>
+
+        <Card variant="raised" padding="md">
+          <Card.Body>
+            <Stack gap={2}>
+              <span style={{ fontSize: 'var(--sov-font-size-300)', fontWeight: 'var(--sov-font-weight-medium)', color: 'var(--sov-color-text-secondary)' }}>
+                Tool runtime
+              </span>
+              <StatusBadge intent="not-configured" label="Not configured" compact />
+              <span style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-tertiary)' }}>Phase 7</span>
+            </Stack>
+          </Card.Body>
+        </Card>
       </div>
 
-      <div
-        style={{
-          background: 'var(--color-surface)',
-          border: '1px solid var(--color-border)',
-          borderRadius: 'var(--radius-md)',
-          padding: 'var(--space-5)',
-          maxWidth: '560px',
-        }}
-      >
-        <h3
-          style={{
-            fontSize: '0.875rem',
-            fontWeight: 600,
-            color: 'var(--color-text-primary)',
-            marginBottom: 'var(--space-2)',
-          }}
-        >
-          What's implemented
-        </h3>
-        <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', margin: 0 }}>
-          The navigation shell, sidebar, workspace header, page header, breadcrumbs, content
-          viewport, and status bar are structural foundations. All navigation destinations are
-          listed — most are honest placeholders pending their respective implementation phases.
-          The Python backend, models, agents, tools, knowledge, and memory systems are not yet
-          implemented.
-        </p>
-      </div>
+      <Card variant="raised" padding="md" style={{ maxWidth: '560px' }}>
+        <Card.Body>
+          <Stack gap={3}>
+            <h3
+              style={{
+                fontSize: 'var(--sov-font-size-300)',
+                fontWeight: 'var(--sov-font-weight-semibold)',
+                color: 'var(--sov-color-text-primary)',
+                margin: 0,
+              }}
+            >
+              What&apos;s implemented
+            </h3>
+            <p style={{ fontSize: 'var(--sov-font-size-300)', color: 'var(--sov-color-text-muted, var(--sov-color-text-tertiary))', margin: 0 }}>
+              The navigation shell, design tokens, and reusable component library are established. All navigation destinations are listed — most are honest placeholders pending their respective implementation phases. The Python backend, models, agents, tools, knowledge, and memory systems are not yet implemented.
+            </p>
+          </Stack>
+        </Card.Body>
+      </Card>
     </section>
-  );
-}
-
-function StatusCard({
-  label,
-  status,
-  detail,
-}: {
-  label: string;
-  status: 'ready' | 'unavailable';
-  detail: string;
-}): ReactElement {
-  const statusColor = status === 'ready' ? 'var(--color-success)' : 'var(--color-text-muted)';
-  const statusLabel = status === 'ready' ? 'Ready' : 'Not configured';
-
-  return (
-    <div
-      style={{
-        background: 'var(--color-surface)',
-        border: '1px solid var(--color-border)',
-        borderRadius: 'var(--radius-md)',
-        padding: 'var(--space-4)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 'var(--space-2)',
-      }}
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-secondary)' }}>
-          {label}
-        </span>
-        <span
-          style={{
-            fontSize: '0.7rem',
-            fontWeight: 600,
-            color: statusColor,
-            background: `${statusColor}18`,
-            padding: '2px 7px',
-            borderRadius: '999px',
-          }}
-          aria-label={`Status: ${statusLabel}`}
-        >
-          {statusLabel}
-        </span>
-      </div>
-      <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>{detail}</p>
-    </div>
   );
 }

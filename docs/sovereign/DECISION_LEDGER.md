@@ -2557,3 +2557,52 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **Reusable React components remain deferred to Step 16.** Dashboard and settings remain deferred to Step 17. Native title-bar styling remains untouched. |
 | **Source** | Phase 3 Step 15 |
 | **Revisit condition** | Historical — records what Step 15 did. |
+
+---
+
+### SOV-DEC-192
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-192 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Step 16 adds 21 approved reusable React components.** React is declared as a peer dependency only — not bundled. No new resolved external package was added. |
+| **Source** | Phase 3 Step 16 |
+
+---
+
+### SOV-DEC-193
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-193 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Component classes use the `sov-` prefix. Variants use semantic names. Sizes use sm, md, lg. Native HTML controls (select, checkbox, input) are preferred.** |
+| **Source** | Phase 3 Step 16 |
+
+---
+
+### SOV-DEC-194
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-194 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Dialog uses the native `<dialog>` element. No portal library is required. Focus is restored on close. Tabs use roving focus and arrow keys. IconButton requires an accessible label.** |
+| **Source** | Phase 3 Step 16 |
+
+---
+
+### SOV-DEC-195
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-195 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Dashboard, onboarding, and settings remain deferred to Step 17. Advanced overlay components (tooltip, popover, dropdown, toast) remain deferred.** |
+| **Source** | Phase 3 Step 16 |
+| **Revisit condition** | Historical — records what Step 16 did. |

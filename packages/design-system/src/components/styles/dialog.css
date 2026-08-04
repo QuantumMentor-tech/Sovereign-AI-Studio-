@@ -1,0 +1,25 @@
+/* ─── Dialog ──────────────────────────────────────────────────────────────── */
+.sov-dialog {
+  background: var(--sov-color-surface-overlay);
+  color: var(--sov-color-text-primary);
+  border: var(--sov-border-default);
+  border-radius: var(--sov-component-dialog-radius);
+  padding: var(--sov-component-dialog-padding);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--sov-shadow-high);
+}
+.sov-dialog--sm { width: var(--sov-component-dialog-width-sm); }
+.sov-dialog--md { width: var(--sov-component-dialog-width-md); }
+.sov-dialog--lg { width: var(--sov-component-dialog-width-lg); }
+.sov-dialog::backdrop { background: rgba(0,0,0,0.72); }
+.sov-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sov-space-4); margin-bottom: var(--sov-space-4); }
+.sov-dialog__title  { font-size: var(--sov-font-size-500); font-weight: var(--sov-font-weight-semibold); margin: 0; flex: 1; }
+.sov-dialog__close  { background: transparent; border: none; color: var(--sov-color-icon-default); cursor: pointer; padding: var(--sov-space-1); border-radius: var(--sov-radius-sm); flex-shrink: 0; font-size: var(--sov-font-size-400); }
+.sov-dialog__close:hover { color: var(--sov-color-text-primary); background: var(--sov-color-surface-hover); }
+.sov-dialog__description { color: var(--sov-color-text-tertiary); font-size: var(--sov-font-size-300); margin: 0 0 var(--sov-space-4); }
+.sov-dialog__body   { min-width: 0; }
+.sov-dialog__footer { margin-top: var(--sov-space-6); padding-top: var(--sov-space-4); border-top: var(--sov-border-subtle); }
+@media (prefers-reduced-motion: reduce) {
+  .sov-dialog { transition: none; }
+}

@@ -2,18 +2,28 @@
   "name": "@sovereign/design-system",
   "version": "0.0.0",
   "private": true,
-  "description": "Design tokens and visual identity foundation for Sovereign AI Studio.",
+  "type": "module",
+  "description": "Design tokens, visual identity, and reusable UI components for Sovereign AI Studio.",
+  "types": "./src/index.ts",
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
     "./index.css": "./src/index.css",
     "./tokens.css": "./src/tokens/semantic.css",
     "./dark-theme.css": "./src/themes/dark.css",
     "./brand.css": "./src/brand/brand.css",
-    "./tokens.json": "./src/tokens/design-tokens.json"
+    "./tokens.json": "./src/tokens/design-tokens.json",
+    "./components.json": "./src/components/component-catalog.json"
   },
   "files": [
     "src"
-  ]
+  ],
+  "peerDependencies": {
+    "react": ">=19.2.0 <20.0.0"
+  }
 }

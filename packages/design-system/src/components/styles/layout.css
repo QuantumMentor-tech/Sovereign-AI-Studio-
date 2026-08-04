@@ -1,0 +1,8 @@
+/* ─── Stack and Inline ────────────────────────────────────────────────────── */
+.sov-stack  { display: flex; flex-direction: column; min-width: 0; }
+.sov-inline { display: flex; flex-direction: row;    min-width: 0; }
+
+/* ─── Divider ─────────────────────────────────────────────────────────────── */
+.sov-divider            { flex-shrink: 0; }
+.sov-divider--horizontal { width: 100%; }
+.sov-divider--vertical  { height: 100%; }

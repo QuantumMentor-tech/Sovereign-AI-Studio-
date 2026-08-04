@@ -77,15 +77,15 @@ describe('AppShell', () => {
     await waitFor(() => screen.getByRole('menuitem', { name: /models/i }));
     fireEvent.click(screen.getByRole('menuitem', { name: /models/i }));
     await waitFor(() => {
-      // UnavailableFeaturePage renders a "Not yet implemented" badge
-      const badges = screen.getAllByText(/not yet implemented/i);
-      expect(badges.length).toBeGreaterThan(0);
+      // UnavailableFeaturePage now uses EmptyState with a heading
+      expect(screen.getByRole('heading', { level: 2, name: /models/i })).toBeInTheDocument();
     });
   });
 
   it('backend not configured is shown', async () => {
     render(<App />);
     await waitFor(() => {
+      // StatusBadge or workspace header shows not configured
       expect(screen.getAllByText(/not configured/i).length).toBeGreaterThan(0);
     });
   });

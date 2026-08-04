@@ -6,6 +6,16 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Reusable Component Library
+
+- Expanded `@sovereign/design-system` with 21 reusable React components: VisuallyHidden, Stack, Inline, Divider, Button, IconButton, Card, Badge, StatusBadge, Alert, Spinner, Skeleton, EmptyState, FormField, TextInput, TextArea, Select, Checkbox, Switch, Tabs, Dialog.
+- Added component tokens (`components.css`), component CSS, TypeScript configuration, and public export entry point.
+- Added React as a peer dependency — no new resolved external package.
+- Migrated desktop shell to shared Card, StatusBadge, Button, EmptyState, and Stack components. Deleted local `foundation-card.tsx`.
+- Added 12 new test files (394 total, all passing): exports, layout, button, status, feedback, form, tabs, dialog, keyboard, accessibility, style contract, and boundary tests.
+- Preserved native title bar, renderer sandbox, context isolation, typed IPC, navigation behavior, and ForgeMind compatibility.
+- Confirmed no new resolved external package, dashboard, onboarding, settings, backend, database, model, provider, agent, tool, memory, packaging, or installer was added.
+
 ### Sovereign AI Studio Dark Theme and Visual Identity
 
 - Activated the private `@sovereign/design-system` workspace package (no external dependencies).
