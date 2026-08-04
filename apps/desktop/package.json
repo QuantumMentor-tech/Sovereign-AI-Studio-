@@ -1,0 +1,40 @@
+{
+  "name": "@sovereign/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secure desktop foundation for Sovereign AI Studio.",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build:main": "vite build --config vite.main.config.ts",
+    "build:preload": "vite build --config vite.preload.config.ts",
+    "build:renderer": "vite build --config vite.renderer.config.ts",
+    "build": "npm run clean && npm run build:main && npm run build:preload && npm run build:renderer && node scripts/verify-build.mjs",
+    "start": "npm run build && npm run start:built",
+    "start:built": "electron dist/main/main.js",
+    "typecheck": "tsc --project tsconfig.main.json --noEmit && tsc --project tsconfig.preload.json --noEmit && tsc --project tsconfig.renderer.json --noEmit && tsc --project tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
+    "verify:build": "node scripts/verify-build.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "7.0.0",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "26.1.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.3",
+    "electron": "43.1.0",
+    "jsdom": "30.0.1",
+    "typescript": "6.0.3",
+    "vite": "8.1.4",
+    "vitest": "4.1.10"
+  }
+}

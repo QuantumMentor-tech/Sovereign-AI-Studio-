@@ -231,11 +231,11 @@
   "roadmap": {
     "total_phases": 18,
     "total_steps": 110,
-    "current_phase": 2,
-    "current_step": 12,
-    "current_step_name": "Local Development Bootstrap and Baseline Tests",
-    "next_step": 13,
-    "next_step_name": "Electron, React, and TypeScript Desktop Foundation",
+    "current_phase": 3,
+    "current_step": 13,
+    "current_step_name": "Electron, React, and TypeScript Desktop Foundation",
+    "next_step": 14,
+    "next_step_name": "Main Navigation and Workspace Layout",
     "next_step_status": "not_started"
   },
   "decisions": [

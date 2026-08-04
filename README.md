@@ -714,7 +714,7 @@ eventually be built around this ForgeMind foundation. Key confirmed decisions:
 - No private datacenter is required for the initial project
 - External LLM providers are optional teachers and fallbacks — never mandatory
 - The approved roadmap contains **18 phases and 110 steps**
-- Current progress: **Phase 2 Complete — Step 12** — Bootstrap and baseline tests established
+- Current progress: **Phase 3, Step 13** — First desktop application running (Electron + React + TypeScript)
 - Internal alpha target: **Phase 10, Step 63**
 - Practical MVP target: **Phase 11, Step 70**
 - Production beta target: **Phase 17, Step 105**
@@ -722,10 +722,10 @@ eventually be built around this ForgeMind foundation. Key confirmed decisions:
 - Six MVP specialists defined: Sovereign Assistant, Sovereign Coder, Sovereign Writer, Sovereign Business, Sovereign Research, Sovereign Market
 - Technology stack: Electron + React + TypeScript (desktop), Python + FastAPI-compatible (backend), SQLite (storage)
 
-**Phase 2 engineering foundation is complete.** The monorepo structure, engineering standards, AI-agent instructions, configuration contracts, dependency strategy, and bootstrap foundation are all established. Node.js 26.6.0, pnpm 11.20.0, Python 3.14.6, and uv 0.12.1 are the approved toolchain. The pnpm workspace and uv-managed Python backend project are bootstrapped with committed lockfiles. 78 foundation tests pass. ForgeMind remains preserved and operational.
+**Phase 3 has started.** The first secure desktop application shell now exists. Electron main, preload, and React renderer boundaries are implemented. A typed IPC contract returns runtime information. The native title bar is enabled. Dark foundation UI is active. 70 desktop tests pass. The Python backend is not connected. Step 14 will add the main navigation and workspace layout.
 
 For AI coding agent instructions, see [`AGENTS.md`](AGENTS.md).
-For bootstrap documentation, see [`docs/sovereign/engineering/bootstrap/README.md`](docs/sovereign/engineering/bootstrap/README.md).
+For desktop documentation, see [`apps/desktop/README.md`](apps/desktop/README.md) and [`docs/sovereign/engineering/desktop/README.md`](docs/sovereign/engineering/desktop/README.md).
 
 **The Sovereign application is not yet implemented.** No Sovereign desktop UI, agent
 framework, model runtime, provider integration, or orchestration layer exists in this

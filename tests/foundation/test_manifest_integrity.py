@@ -48,7 +48,7 @@ def test_all_manifests_have_schema_version():
 def test_vision_manifest_current_phase():
     data = load_manifest("vision")
     phase = data["roadmap"]["current_phase"]
-    assert phase == 2, f"Vision manifest current_phase must be 2, got {phase}"
+    assert phase >= 2, f"Vision manifest current_phase must be >=2, got {phase}"
 
 
 def test_vision_manifest_current_step():

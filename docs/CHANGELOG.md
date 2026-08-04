@@ -6,6 +6,23 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Desktop Foundation
+
+- Added the first runnable Electron 43.1.0, React 19.2.7, TypeScript 6.0.3, and Vite 8.1.4 desktop application.
+- Added isolated Electron main, preload, and React renderer process boundaries.
+- Enabled renderer sandboxing, context isolation, disabled Node integration, web security on, native frame.
+- Added allowlisted typed IPC bridge exposing only `getAppRuntimeInfo` on channel `sovereign:desktop:get-app-runtime-info`.
+- Added navigation restrictions, window-open denial, permission denial by default, CSP meta tag, loopback-only dev server.
+- Added minimal responsive dark foundation screen with loading, error, and runtime-information states.
+- Added six foundation status cards honestly reflecting the unimplemented state.
+- Added desktop tests: 70 passing across 6 test files (package contract, security policy, IPC contract, renderer component, build contract, renderer isolation).
+- Added Vitest test runner, React Testing Library, jsdom for renderer tests.
+- Added development launcher, clean utility, and build-verification utility.
+- Updated root `package.json` with desktop workspace scripts.
+- Confirmed 10 new decisions (SOV-DEC-169 through SOV-DEC-178).
+- Preserved ForgeMind source, tests, configuration, dependencies, CLI, datasets, tokenizers, shards, checkpoints, and models.
+- Confirmed no Python backend, database, model runtime, provider, agent, tool, memory, full navigation, design system, packaging, or installer was implemented.
+
 ### Sovereign AI Studio Local Development Bootstrap
 
 - Pinned Node.js 26.6.0, pnpm 11.20.0, Python 3.14.6, uv 0.12.1, and pytest 9.1.1 as the Step 12 approved toolchain.

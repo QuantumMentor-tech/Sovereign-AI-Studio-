@@ -13,6 +13,12 @@
     "bootstrap:check": "uv run --project services/sovereign-backend python scripts/bootstrap.py check",
     "bootstrap:doctor": "uv run --project services/sovereign-backend python scripts/bootstrap.py doctor",
     "bootstrap:sync:offline": "uv run --project services/sovereign-backend python scripts/bootstrap.py sync --offline",
-    "test:foundation": "uv run --project services/sovereign-backend pytest -p no:cacheprovider tests/foundation"
+    "test:foundation": "uv run --project services/sovereign-backend pytest -p no:cacheprovider tests/foundation",
+    "dev:desktop": "pnpm --filter @sovereign/desktop dev",
+    "build:desktop": "pnpm --filter @sovereign/desktop build",
+    "start:desktop": "pnpm --filter @sovereign/desktop start",
+    "typecheck:desktop": "pnpm --filter @sovereign/desktop typecheck",
+    "test:desktop": "pnpm --filter @sovereign/desktop test",
+    "verify:desktop": "pnpm --filter @sovereign/desktop verify"
   }
 }

@@ -2274,3 +2274,128 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Decision** | **Phase 2 is complete after Step 12 approval.** Phase 3 begins with Step 13: Electron, React, and TypeScript Desktop Foundation. |
 | **Source** | Phase 2 Step 12 |
 | **Revisit condition** | This decision is historical. |
+
+---
+
+### SOV-DEC-169
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-169 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Electron 43.1.0 is the Step 13 desktop runtime.** |
+| **Source** | Phase 3 Step 13 |
+
+---
+
+### SOV-DEC-170
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-170 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **React and React DOM 19.2.7 are the Step 13 renderer foundation.** |
+| **Source** | Phase 3 Step 13 |
+
+---
+
+### SOV-DEC-171
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-171 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Vite 8.1.4 is the Step 13 build foundation.** Three separate Vite configs — main (ESM), preload (CJS), renderer (static). |
+| **Source** | Phase 3 Step 13 |
+
+---
+
+### SOV-DEC-172
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-172 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **TypeScript remains on the 6.0 line (6.0.3) for Step 13.** TypeScript 7 adoption requires a separate compatibility evaluation. |
+| **Source** | Phase 3 Step 13 |
+
+---
+
+### SOV-DEC-173
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-173 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Electron is a development dependency.** It must never be in the production dependencies array. |
+| **Source** | Phase 3 Step 13 |
+| **Revisit condition** | Never — packaging is a separate release concern. |
+
+---
+
+### SOV-DEC-174
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-174 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Renderer sandboxing, context isolation, and disabled Node integration are permanently required.** These settings may never be weakened. |
+| **Source** | Phase 3 Step 13 |
+| **Revisit condition** | Never. |
+
+---
+
+### SOV-DEC-175
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-175 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Only one typed IPC contract is allowed in Step 13:** `sovereign:desktop:get-app-runtime-info`. No generic execution, filesystem, shell, or backend channels. |
+| **Source** | Phase 3 Step 13 |
+| **Revisit condition** | New channels added in later steps via approved dependency on the shared contracts package. |
+
+---
+
+### SOV-DEC-176
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-176 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Native window framing remains enabled (`frame: true`).** Custom title bar is deferred to a future dedicated step. |
+| **Source** | Phase 3 Step 13 |
+
+---
+
+### SOV-DEC-177
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-177 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Production renderer content is local (`file://`).** No remote content loading in production. Development server binds to loopback only. |
+| **Source** | Phase 3 Step 13 |
+| **Revisit condition** | Never for local production loading. |
+
+---
+
+### SOV-DEC-178
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-178 |
+| **Date** | 2026-08-03 |
+| **Status** | Confirmed |
+| **Decision** | **Main navigation, design system, backend lifecycle, and packaging are all deferred to their respective later steps.** Step 13 creates only the foundation layer. |
+| **Source** | Phase 3 Step 13 |
+| **Revisit condition** | This is historical — records what Step 13 did. |

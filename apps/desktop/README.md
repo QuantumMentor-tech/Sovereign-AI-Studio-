@@ -1,64 +1,42 @@
-# apps/desktop/
+# @sovereign/desktop
 
-> **Purpose:** Sovereign AI Studio cross-platform desktop application
-> **Status:** Reserved
-> **Owner Phase:** Phase 3
-> **Runtime code allowed now:** No
-> **Technology:** Electron + React + TypeScript + Vite (future)
-
----
+> **Status:** Phase 3 Step 13 — Desktop foundation active
 
 ## Purpose
 
-This directory will contain the complete Sovereign AI Studio desktop application, including:
+The Electron, React, and TypeScript desktop application foundation for Sovereign AI Studio.
 
-- Electron main process (desktop lifecycle, backend process management, session token)
-- Secure preload bridge (typed IPC allowlist between renderer and main)
-- React renderer (UI, user interaction, view state, accessibility)
-- Design system integration
-- Approval dialogs and agent interfaces
-- Model Lab interface
-- Native OS integration
+## Technology Stack
 
-## Architecture References
+- **Runtime:** Electron 43.1.0
+- **UI:** React 19.2.7 + TypeScript 6.0.3
+- **Build:** Vite 8.1.4
+- **Tests:** Vitest 4.1.10 + React Testing Library 16.3.2
 
-- [`docs/sovereign/architecture/MASTER_SYSTEM_ARCHITECTURE.md`](../../docs/sovereign/architecture/MASTER_SYSTEM_ARCHITECTURE.md) — Process architecture
-- [`docs/sovereign/architecture/PROCESS_AND_TRUST_BOUNDARIES.md`](../../docs/sovereign/architecture/PROCESS_AND_TRUST_BOUNDARIES.md) — Desktop security boundaries
-- [`docs/sovereign/architecture/adr/ADR-001-DESKTOP-FRAMEWORK.md`](../../docs/sovereign/architecture/adr/ADR-001-DESKTOP-FRAMEWORK.md) — Desktop framework decision
+## Security Baseline
 
-## Security Rules
+- `nodeIntegration: false` — renderer has no Node.js access
+- `contextIsolation: true` — isolated bridge
+- `sandbox: true` — OS-level sandboxing
+- `webSecurity: true` — CSP and same-origin enforced
+- `frame: true` — native OS title bar
 
-- Context isolation: `contextIsolation: true`
-- Node integration: `nodeIntegration: false`
-- Content Security Policy: enforced
-- Renderer must not access Node.js APIs directly
-- Renderer must not hold provider API keys
-- All backend communication routes through Electron main process
+## Commands
 
-## Forbidden in This Step (Phase 2 Step 7)
-
-- `package.json`
-- `src/` directory or any TypeScript/JavaScript files
-- Electron configuration files
-- Vite configuration
-- React components
-- Assets or icons
-- Test files
-- Build output
-
-## Future Planned Structure
-
-```
-apps/desktop/
-├── src/
-│   ├── main/          # Electron main process
-│   ├── preload/       # Typed preload bridge
-│   └── renderer/      # React application
-└── tests/
-    ├── unit/
-    ├── component/
-    ├── e2e/
-    └── visual/
+```bash
+pnpm dev:desktop        # Development launch
+pnpm build:desktop      # Production build
+pnpm start:desktop      # Production launch
+pnpm typecheck:desktop  # Type checking
+pnpm test:desktop       # Tests (70 passing)
+pnpm verify:desktop     # Full verification
 ```
 
-Implementation begins in Phase 3. This file documents the boundary only.
+## Current Limitations
+
+- No backend connection (Phase 4)
+- No navigation (Phase 3 Step 14)
+- No design system (Phase 3 Step 15)
+- Main/preload changes require restart in development
+
+See [`docs/sovereign/engineering/desktop/`](../../docs/sovereign/engineering/desktop/) for full documentation.

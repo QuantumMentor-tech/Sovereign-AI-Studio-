@@ -55,6 +55,10 @@ node_modules/
 services/sovereign-backend/.venv/
 .uv-cache/
 
+# Sovereign desktop generated output
+apps/desktop/dist/
+apps/desktop/node_modules/
+
 # Egg / dist build artifacts
 *.egg-info/
 dist/

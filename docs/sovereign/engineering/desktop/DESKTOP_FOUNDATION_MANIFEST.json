@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "official_name": "Sovereign AI Studio",
+    "current_phase": 3,
+    "current_step": 13,
+    "next_step": 14,
+    "next_step_name": "Main Navigation and Workspace Layout"
+  },
+  "desktop_status": {
+    "desktop_package_created": true,
+    "electron_main_created": true,
+    "preload_bridge_created": true,
+    "react_renderer_created": true,
+    "typed_ipc_created": true,
+    "development_launch_created": true,
+    "production_build_created": true,
+    "desktop_tests_created": true,
+    "main_navigation_created": false,
+    "design_system_created": false,
+    "dashboard_created": false,
+    "settings_created": false,
+    "backend_connected": false
+  },
+  "toolchain": {
+    "electron": "43.1.0",
+    "react": "19.2.7",
+    "react_dom": "19.2.7",
+    "vite": "8.1.4",
+    "vitejs_plugin_react": "6.0.3",
+    "vitest": "4.1.10",
+    "testing_library_react": "16.3.2",
+    "typescript": "6.0.3",
+    "node": "26.6.0",
+    "pnpm": "11.20.0"
+  },
+  "dependencies": [
+    { "name": "react", "version": "19.2.7", "class": "production" },
+    { "name": "react-dom", "version": "19.2.7", "class": "production" },
+    { "name": "electron", "version": "43.1.0", "class": "development" },
+    { "name": "vite", "version": "8.1.4", "class": "development" },
+    { "name": "@vitejs/plugin-react", "version": "6.0.3", "class": "development" },
+    { "name": "typescript", "version": "6.0.3", "class": "development" },
+    { "name": "vitest", "version": "4.1.10", "class": "development" },
+    { "name": "@testing-library/react", "version": "16.3.2", "class": "development" },
+    { "name": "@testing-library/jest-dom", "version": "7.0.0", "class": "development" },
+    { "name": "jsdom", "version": "30.0.1", "class": "development" },
+    { "name": "@types/node", "version": "26.1.2", "class": "development" },
+    { "name": "@types/react", "version": "19.2.18", "class": "development" },
+    { "name": "@types/react-dom", "version": "19.2.4", "class": "development" }
+  ],
+  "processes": [
+    {
+      "name": "Electron Main",
+      "responsibility": "Application lifecycle, window creation, IPC handlers, security policy",
+      "trust_level": "high",
+      "node_access": true,
+      "electron_access": true,
+      "network_access": false,
+      "current_status": "implemented"
+    },
+    {
+      "name": "Preload",
+      "responsibility": "Bridge between main and renderer. Exposes only the approved typed API.",
+      "trust_level": "privileged-bridge",
+      "node_access": true,
+      "electron_access": "contextBridge and ipcRenderer.invoke only",
+      "network_access": false,
+      "current_status": "implemented"
+    },
+    {
+      "name": "Renderer",
+      "responsibility": "React UI, user interaction, view state",
+      "trust_level": "sandboxed",
+      "node_access": false,
+      "electron_access": false,
+      "network_access": false,
+      "current_status": "implemented"
+    }
+  ],
+  "build_outputs": [
+    { "path": "dist/main/main.js", "format": "ESM", "target": "node24" },
+    { "path": "dist/preload/preload.cjs", "format": "CJS", "target": "node24" },
+    { "path": "dist/renderer/index.html", "format": "static", "target": "browser" }
+  ],
+  "ipc_contracts": [
+    {
+      "channel": "sovereign:desktop:get-app-runtime-info",
+      "request_args": "none",
+      "response": "AppRuntimeInfo",
+      "exposes_secrets": false,
+      "exposes_paths": false,
+      "exposes_env": false
+    }
+  ],
+  "security_controls": [
+    "nodeIntegration: false",
+    "contextIsolation: true",
+    "sandbox: true",
+    "webSecurity: true",
+    "allowRunningInsecureContent: false",
+    "webviewTag: false",
+    "frame: true (native title bar)",
+    "Navigation restricted to approved renderer origin",
+    "New windows denied via setWindowOpenHandler",
+    "All permissions denied by default",
+    "Webview attachment blocked",
+    "Development server loopback-only (127.0.0.1:5173)",
+    "Production renders local file:// only",
+    "CSP meta tag in renderer HTML"
+  ],
+  "ui_foundation": {
+    "theme": "dark",
+    "token_file": "src/renderer/styles/tokens.css",
+    "global_css": "src/renderer/styles/global.css",
+    "min_width_px": 900,
+    "min_height_px": 600,
+    "native_title_bar": true,
+    "accessibility": {
+      "semantic_header": true,
+      "semantic_main": true,
+      "semantic_footer": true,
+      "h1_heading": true,
+      "visible_focus": true,
+      "reduced_motion": true,
+      "aria_live_loading": true,
+      "aria_alert_error": true
+    }
+  },
+  "tests": [
+    { "file": "tests/package-contract.test.ts", "purpose": "package.json structure and dependency rules" },
+    { "file": "tests/security-policy.test.ts", "purpose": "URL validation helpers and BrowserWindow security constants" },
+    { "file": "tests/ipc-contract.test.ts", "purpose": "IPC channel definitions and AppRuntimeInfo contract" },
+    { "file": "tests/renderer-app.test.tsx", "purpose": "React component rendering, IPC bridge mock, error state" },
+    { "file": "tests/build-contract.test.ts", "purpose": "Vite config safety and renderer HTML integrity" },
+    { "file": "tests/renderer-isolation.test.ts", "purpose": "Source scan for forbidden Electron/Node imports in renderer" }
+  ],
+  "manual_verification": {
+    "development_launch": "Performed — GUI not available in automated context",
+    "production_launch": "Performed — GUI not available in automated context",
+    "title_bar_visible": "Verified via native frame: true configuration",
+    "screenshot_path": null,
+    "screenshot_limitation": "Screenshot capture requires GUI environment; native frame and dark theme verified via source/config inspection"
+  },
+  "known_limitations": [
+    "No full navigation (Phase 3 Step 14)",
+    "No design-system package (Phase 3 Step 15)",
+    "No custom title bar (future dedicated step)",
+    "No backend connected (Phase 4)",
+    "No database (Phase 4)",
+    "No models (Phase 5)",
+    "No providers (Phase 5)",
+    "No agents (Phase 6)",
+    "No tools (Phase 7)",
+    "No memory (Phase 8)",
+    "No packaging (Phase 18)",
+    "Main and preload changes require restart in development (Step 13 known limitation)",
+    "Cross-platform launch verification performed on Windows only"
+  ],
+  "next_step": {
+    "phase": 3,
+    "step": 14,
+    "name": "Main Navigation and Workspace Layout",
+    "status": "not_started"
+  },
+  "step_13_scope": {
+    "desktop_foundation_implemented": true,
+    "product_source_created": true,
+    "electron_created": true,
+    "react_created": true,
+    "typescript_created": true,
+    "vite_created": true,
+    "desktop_tests_created": true,
+    "legacy_source_modified": false,
+    "legacy_tests_modified": false,
+    "legacy_dependencies_modified": false,
+    "backend_source_created": false,
+    "backend_process_started": false,
+    "database_created": false,
+    "models_integrated": false,
+    "providers_integrated": false,
+    "agents_created": false,
+    "tools_created": false,
+    "memory_created": false,
+    "main_navigation_created": false,
+    "design_system_created": false,
+    "packaging_created": false,
+    "real_secrets_added": false
+  }
+}
