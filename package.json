@@ -24,6 +24,11 @@
     "audit:desktop:responsive": "pnpm --filter @sovereign/desktop audit:responsive",
     "visual:desktop:verify": "pnpm --filter @sovereign/desktop visual:verify",
     "visual:desktop:update": "pnpm --filter @sovereign/desktop visual:update",
-    "verify:phase3": "pnpm --filter @sovereign/desktop verify:phase3"
+    "verify:phase3": "pnpm --filter @sovereign/desktop verify:phase3",
+    "backend:doctor": "uv run --project services/sovereign-backend python -m sovereign_backend doctor",
+    "backend:test": "uv run --project services/sovereign-backend pytest -p no:cacheprovider services/sovereign-backend/tests",
+    "backend:smoke": "uv run --project services/sovereign-backend python services/sovereign-backend/scripts/smoke_backend.py",
+    "backend:verify": "uv run --project services/sovereign-backend python services/sovereign-backend/scripts/verify_backend.py",
+    "backend:serve": "uv run --project services/sovereign-backend python -m sovereign_backend serve"
   }
 }

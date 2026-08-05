@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Sovereign AI Studio",
+    "phase": 4,
+    "step": 19,
+    "step_name": "Python Backend Service Foundation"
+  },
+  "backend_status": {
+    "python_package_created": true,
+    "fastapi_application_created": true,
+    "uvicorn_server_created": true,
+    "loopback_binding_created": true,
+    "ephemeral_port_created": true,
+    "authentication_created": true,
+    "liveness_endpoint_created": true,
+    "readiness_endpoint_created": true,
+    "runtime_metadata_endpoint_created": true,
+    "structured_errors_created": true,
+    "structured_logging_created": true,
+    "desktop_connected": false,
+    "database_created": false
+  },
+  "runtime": {
+    "python_version": "3.14.6",
+    "fastapi_version": "0.115.14",
+    "uvicorn_version": "0.34.3",
+    "pydantic_version": "2.13.4"
+  },
+  "dependencies": [
+    { "name": "fastapi",     "version": "0.115.14", "type": "runtime",     "purpose": "Web framework and ASGI application" },
+    { "name": "uvicorn",     "version": "0.34.3",   "type": "runtime",     "purpose": "ASGI server" },
+    { "name": "pydantic",    "version": "2.13.4",   "type": "runtime",     "purpose": "Data validation and response models" },
+    { "name": "pytest",      "version": "9.1.1",    "type": "development", "purpose": "Test runner" },
+    { "name": "httpx",       "version": "0.28.1",   "type": "development", "purpose": "ASGI test client (via starlette.testclient)" }
+  ],
+  "configuration": [
+    { "var": "SOVEREIGN_BACKEND_AUTH_TOKEN",        "type": "str",  "required": true,  "secret": true,  "default": null },
+    { "var": "SOVEREIGN_BACKEND_HOST",              "type": "str",  "required": false, "secret": false, "default": "127.0.0.1" },
+    { "var": "SOVEREIGN_BACKEND_PORT",              "type": "int",  "required": false, "secret": false, "default": 0 },
+    { "var": "SOVEREIGN_BACKEND_LOG_LEVEL",         "type": "str",  "required": false, "secret": false, "default": "INFO" },
+    { "var": "SOVEREIGN_BACKEND_ENABLE_API_DOCS",   "type": "bool", "required": false, "secret": false, "default": false },
+    { "var": "SOVEREIGN_BACKEND_MAX_REQUEST_BYTES", "type": "int",  "required": false, "secret": false, "default": 1048576 },
+    { "var": "SOVEREIGN_BACKEND_STARTUP_TIMEOUT_SECONDS",  "type": "int", "required": false, "secret": false, "default": 20 },
+    { "var": "SOVEREIGN_BACKEND_SHUTDOWN_TIMEOUT_SECONDS", "type": "int", "required": false, "secret": false, "default": 10 }
+  ],
+  "network_policy": {
+    "default_host": "127.0.0.1",
+    "default_port": 0,
+    "public_binding_allowed": false,
+    "cors_enabled": false,
+    "proxy_headers_trusted": false,
+    "external_runtime_requests": false
+  },
+  "authentication": {
+    "scheme": "Bearer",
+    "token_source": "SOVEREIGN_BACKEND_AUTH_TOKEN environment variable",
+    "token_minimum_length": 32,
+    "constant_time_comparison": true,
+    "token_logged": false,
+    "token_returned": false,
+    "token_accepted_by_cli": false,
+    "renderer_access": false
+  },
+  "api": {
+    "prefix": "/api/v1",
+    "public_endpoint_count": 1,
+    "protected_endpoint_count": 2,
+    "documentation_default": "disabled",
+    "openapi_default": "disabled",
+    "websocket_count": 0,
+    "sse_endpoint_count": 0
+  },
+  "startup_protocol": {
+    "version": "1.0",
+    "prefix": "SOVEREIGN_BACKEND_READY",
+    "stdout_fields": ["startup_protocol_version", "service", "host", "port", "pid", "backend_version", "api_protocol_version"],
+    "token_excluded": true,
+    "environment_excluded": true
+  },
+  "logging": {
+    "format": "JSON (one object per line)",
+    "destination": "stderr",
+    "redaction": true,
+    "access_log": "disabled (Uvicorn default suppressed)"
+  },
+  "tests": [
+    { "file": "test_app_factory.py",      "count": 11, "type": "unit" },
+    { "file": "test_authentication.py",   "count": 10, "type": "security" },
+    { "file": "test_cli.py",              "count": 12, "type": "cli" },
+    { "file": "test_configuration.py",    "count": 15, "type": "unit" },
+    { "file": "test_error_contract.py",   "count": 9,  "type": "contract" },
+    { "file": "test_health_endpoints.py", "count": 12, "type": "integration" },
+    { "file": "test_host_policy.py",      "count": 7,  "type": "security" },
+    { "file": "test_lifecycle.py",        "count": 12, "type": "unit" },
+    { "file": "test_logging_redaction.py","count": 13, "type": "unit" },
+    { "file": "test_metadata_endpoint.py","count": 12, "type": "integration" },
+    { "file": "test_no_external_network.py", "count": 5, "type": "security" },
+    { "file": "test_openapi_policy.py",   "count": 5,  "type": "contract" },
+    { "file": "test_package_boundaries.py", "count": "N per file", "type": "boundary" },
+    { "file": "test_request_context.py",  "count": 6,  "type": "integration" },
+    { "file": "test_request_limits.py",   "count": 6,  "type": "integration" },
+    { "file": "test_security_headers.py", "count": 8,  "type": "security" },
+    { "file": "test_server_socket.py",    "count": 5,  "type": "socket" },
+    { "file": "test_startup_protocol.py", "count": 12, "type": "protocol" }
+  ],
+  "desktop_integration": {
+    "electron_process_management_created": false,
+    "electron_backend_connection_created": false,
+    "desktop_ipc_changed": false,
+    "preload_changed": false,
+    "renderer_backend_access_created": false
+  },
+  "known_limitations": [
+    "Desktop does not start the backend (Step 20 scope)",
+    "Desktop does not connect to the backend (Step 20 scope)",
+    "Token is manually supplied for Step 19 development",
+    "No database, no persistence",
+    "No WebSockets, no SSE, no background jobs",
+    "No models, providers, agents, tools, memory",
+    "API docs disabled by default",
+    "IPv6 loopback not enabled",
+    "No CI integration yet"
+  ],
+  "next_step": {
+    "phase": 4,
+    "step": 20,
+    "name": "Electron-Owned Backend Lifecycle and Authenticated Desktop Connection",
+    "status": "not-started"
+  },
+  "step_19_scope": {
+    "backend_foundation_implemented": true,
+    "backend_source_created": true,
+    "backend_tests_created": true,
+    "backend_documentation_created": true,
+    "uv_lockfile_changed": true,
+    "pnpm_lockfile_changed": false,
+    "desktop_source_modified": false,
+    "design_system_modified": false,
+    "desktop_ipc_modified": false,
+    "preload_modified": false,
+    "database_created": false,
+    "models_integrated": false,
+    "providers_integrated": false,
+    "agents_created": false,
+    "tools_created": false,
+    "memory_created": false,
+    "legacy_source_modified": false,
+    "legacy_tests_modified": false,
+    "legacy_dependencies_modified": false,
+    "real_secrets_added": false
+  }
+}

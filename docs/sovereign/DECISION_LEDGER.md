@@ -2920,3 +2920,327 @@ resolved and recorded above. Answers will be provided in later steps of the road
 | **Date** | 2026-08-04 |
 | **Status** | Confirmed |
 | **Rationale** | Step 18 is scope-bounded to accessibility, responsiveness, and visual baseline work. Python backend, database, models, agents, tools, and memory are Phase 4+ work. |
+
+---
+
+### SOV-DEC-222
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-222 |
+| **Decision** | FastAPI is the Sovereign local backend API framework |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | FastAPI provides async-native ASGI, Pydantic integration, automatic OpenAPI (disabled by default), and a mature security model. It is well-maintained, has no Rust build requirement at the versions used, and is the established standard for Python API services. |
+
+---
+
+### SOV-DEC-223
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-223 |
+| **Decision** | Uvicorn is the local ASGI server |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Uvicorn is the recommended production server for FastAPI. It is pure Python, has no Rust build requirement, and supports programmatic configuration required for pre-bound socket startup. |
+
+---
+
+### SOV-DEC-224
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-224 |
+| **Decision** | Pydantic defines strict backend contracts |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Pydantic v2 provides validated configuration, frozen response models, SecretStr for token protection, and `model_dump()` for safe serialization. Version 2.13.4 has pre-built wheels for Python 3.14. |
+
+---
+
+### SOV-DEC-225
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-225 |
+| **Decision** | HTTPX is permitted for backend API tests |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | HTTPX is the recommended async-capable HTTP client for FastAPI testing. Starlette's TestClient (included with FastAPI) provides synchronous ASGI testing, which is used instead of raw httpx.AsyncClient to avoid requiring pytest-asyncio. |
+
+---
+
+### SOV-DEC-226
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-226 |
+| **Decision** | Backend source uses a src layout |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | The src layout prevents accidental import of the package from the project root without installation, catches import errors earlier, and is the recommended practice for production Python packages. |
+
+---
+
+### SOV-DEC-227
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-227 |
+| **Decision** | Backend binds only to 127.0.0.1 |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Using exactly 127.0.0.1 (not localhost, not ::1, not 0.0.0.0) is the most explicit loopback constraint. It avoids DNS resolution ambiguity, IPv6 fallback surprises, and network-interface selection nondeterminism. |
+
+---
+
+### SOV-DEC-228
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-228 |
+| **Decision** | Default backend port is 0 (ephemeral) |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Ephemeral ports prevent conflicts with other local services, eliminate the need for port configuration in production, and are the standard approach for desktop-spawned local services. |
+
+---
+
+### SOV-DEC-229
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-229 |
+| **Decision** | The OS selects the production local port |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | OS port assignment via socket.bind("127.0.0.1", 0) guarantees an available port without coordination. The actual port is discovered through the startup descriptor. |
+
+---
+
+### SOV-DEC-230
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-230 |
+| **Decision** | The server pre-binds its socket |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Pre-binding reads the actual assigned port before Uvicorn starts, allowing the startup descriptor to report the correct port before the server is fully accepting connections. |
+
+---
+
+### SOV-DEC-231
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-231 |
+| **Decision** | Startup discovery uses a versioned stdout descriptor |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | A machine-readable prefix + JSON line on stdout separates discovery from logging (stderr). The version field allows consumers to validate compatibility before parsing. |
+
+---
+
+### SOV-DEC-232
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-232 |
+| **Decision** | Backend logs use stderr; startup descriptor uses stdout |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Separating channels allows Electron main to read stdout for the descriptor and pipe stderr to a log file without mixing concerns. |
+
+---
+
+### SOV-DEC-233
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-233 |
+| **Decision** | Authentication uses bearer tokens |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Bearer tokens over HTTP on loopback are sufficient for a local-only service. JWT is unnecessary complexity for a single-consumer local service with no user accounts. |
+
+---
+
+### SOV-DEC-234
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-234 |
+| **Decision** | Electron main will own token generation in Step 20 |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Electron main uses crypto.randomBytes for cryptographically secure tokens, stores the token in main-process memory, passes it to the backend child process via env, and uses it to authenticate IPC-proxied requests. |
+
+---
+
+### SOV-DEC-235
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-235 |
+| **Decision** | Renderer never receives the backend token |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | The renderer sandbox could be compromised by malicious content. The token in the renderer would expose the entire backend API to potential injection attacks. All backend access is mediated by the typed IPC bridge. |
+
+---
+
+### SOV-DEC-236
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-236 |
+| **Decision** | Token is supplied through process environment |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | The child process environment is controlled by Electron main. The OS does not expose child environment to other processes on modern systems. This is the standard method for secret delivery to subprocesses. |
+
+---
+
+### SOV-DEC-237
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-237 |
+| **Decision** | Token is never accepted through CLI arguments |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | CLI arguments are visible in process listings (`ps`, Task Manager). Accepting the token through --auth-token would expose it to other users on the same machine. |
+
+---
+
+### SOV-DEC-238
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-238 |
+| **Decision** | Token comparison uses constant-time comparison |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | String equality in Python short-circuits on first mismatch, enabling timing-based token enumeration. secrets.compare_digest runs in constant time regardless of where the mismatch occurs. |
+
+---
+
+### SOV-DEC-239
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-239 |
+| **Decision** | Liveness is the only unauthenticated endpoint |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Liveness returns only {"status": "alive"} — no sensitive information. A process monitor may need to check liveness without a token. All operational endpoints require authentication. |
+
+---
+
+### SOV-DEC-240
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-240 |
+| **Decision** | CORS is disabled by default |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | The renderer must never call the backend directly. No browser-to-backend flow is intended. Enabling CORS would allow any compromised web content in the renderer to call backend APIs. |
+
+---
+
+### SOV-DEC-241
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-241 |
+| **Decision** | Proxy headers are not trusted |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | X-Forwarded-Host and similar headers can be spoofed. For a local-only service, no reverse proxy is expected. Trusting proxy headers would allow Host header bypass attacks. |
+
+---
+
+### SOV-DEC-242
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-242 |
+| **Decision** | API documentation is disabled by default |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | The Swagger UI and ReDoc expose the full API schema. They are useful for development but should not be active in production to reduce the API surface area. |
+
+---
+
+### SOV-DEC-243
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-243 |
+| **Decision** | Structured errors use stable public codes |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Stable codes allow consumers to programmatically distinguish error types without parsing human-readable messages. Python exception class names are not exposed as codes. |
+
+---
+
+### SOV-DEC-244
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-244 |
+| **Decision** | Structured logs exclude bodies and secrets |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Request and response bodies may contain user data or credentials. Logs are written to a potentially persistent stderr stream. Exclusion prevents accidental data leakage. |
+
+---
+
+### SOV-DEC-245
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-245 |
+| **Decision** | Uvicorn default access logging is disabled |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Uvicorn's default access log may include raw paths or query strings containing sensitive identifiers. The request-context middleware emits safe structured events with controlled fields. |
+
+---
+
+### SOV-DEC-246
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-246 |
+| **Decision** | No database is added in Step 19 |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Database schema design, migration strategy, and ORM choice require separate planning. Step 19 establishes the service foundation only. SQLite and persistence are Phase 4 Step 21+ work. |
+
+---
+
+### SOV-DEC-247
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-247 |
+| **Decision** | No desktop integration is added in Step 19 |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | The backend must be independently runnable and testable before desktop integration. Decoupling the foundation from the integration reduces risk and allows isolated verification of both layers. |
+
+---
+
+### SOV-DEC-248
+
+| Field | Value |
+|---|---|
+| **Decision ID** | SOV-DEC-248 |
+| **Decision** | Step 20 owns backend lifecycle and authenticated desktop connection |
+| **Date** | 2026-08-05 |
+| **Status** | Confirmed |
+| **Rationale** | Electron process management (spawn, monitor, restart, shutdown) and IPC bridge authentication are a distinct architectural concern that requires the backend foundation to be stable first. |

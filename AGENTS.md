@@ -422,3 +422,26 @@ All agents must follow these quality rules after Phase 3 Step 18:
 - **Do not hide scrollbars globally.** Scrollbars may be styled but must not be removed globally.
 - **Visual reports must remain local.** Do not upload screenshots or reports.
 - **Do not begin Phase 4 Step 19 automatically.** Phase 4 requires explicit project-owner instruction.
+
+---
+
+## 20. Phase 4 Backend Rules (Step 19+)
+
+All agents must follow these backend rules:
+
+- **The backend binds only to 127.0.0.1.** Never bind to 0.0.0.0, localhost, or any LAN address.
+- **Port 0 is the default.** The OS assigns the production port. Do not hardcode a shared fixed port.
+- **Protected endpoints require bearer authentication.** The liveness endpoint (`/-/live`) is the only unauthenticated endpoint.
+- **Tokens must never be logged or returned.** The `observability/redaction.py` module enforces this. Never bypass it.
+- **Tokens must never be accepted through CLI arguments.** Environment variable only.
+- **Renderer access to the backend is prohibited.** The renderer must never call the backend directly. All backend access goes through Electron main (Step 20+).
+- **Desktop integration belongs to Step 20.** Do not add backend spawning, connection, or discovery to desktop source in Step 19.
+- **FastAPI application imports must have no side effects.** No server startup, no socket binding, no settings loading on module import.
+- **API documentation remains disabled by default.** Only enable when `SOVEREIGN_BACKEND_ENABLE_API_DOCS=true` is explicitly set for development.
+- **CORS remains disabled by default.** No CORSMiddleware registration without explicit architecture approval.
+- **Errors use the standard envelope.** `{"error": {"code": "...", "message": "...", "request_id": "..."}}`. No stack traces. No raw exception names.
+- **Request IDs must be preserved.** Every response must carry `X-Request-ID`.
+- **Logs must remain structured and redacted.** JSON to stderr only. Never log request bodies, query strings, auth headers, or environment values.
+- **Backend source may not import desktop or ForgeMind code.** Package boundary tests enforce this.
+- **Database, models, providers, agents, tools, and memory remain deferred.** Do not implement these in Step 19.
+- **Do not begin Step 20 automatically.** Step 20 requires explicit project-owner instruction.

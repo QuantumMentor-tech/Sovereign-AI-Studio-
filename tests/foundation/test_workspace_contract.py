@@ -99,9 +99,10 @@ def test_no_electron_source():
 
 def test_no_backend_source_package():
     backend_src = REPO_ROOT / "services" / "sovereign-backend" / "src"
-    assert not backend_src.exists(), (
-        "services/sovereign-backend/src/ must NOT exist at Step 12 — "
-        "backend implementation is Phase 4"
+    # Step 19: backend src/ now exists — this assertion is updated
+    assert backend_src.exists(), (
+        "services/sovereign-backend/src/ must exist at Step 19 — "
+        "the Python backend foundation was implemented in Phase 4 Step 19"
     )
 
 

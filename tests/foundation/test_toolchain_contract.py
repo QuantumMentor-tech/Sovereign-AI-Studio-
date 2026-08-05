@@ -96,9 +96,17 @@ def test_backend_no_unapproved_runtime_dependency():
     with open(pyproject_path, "rb") as f:
         data = tomllib.load(f)
     runtime_deps = data["project"].get("dependencies", [])
-    assert len(runtime_deps) == 0, (
-        f"Backend must have zero runtime dependencies at Step 12, "
-        f"found: {runtime_deps}"
+    # Step 19: approved runtime dependencies are fastapi, uvicorn, pydantic
+    approved = {"fastapi", "uvicorn", "pydantic"}
+    unapproved = []
+    for dep in runtime_deps:
+        # Extract package name (strip version specifier)
+        pkg_name = dep.split("=")[0].split(">")[0].split("<")[0].strip().lower()
+        if pkg_name not in approved:
+            unapproved.append(dep)
+    assert len(unapproved) == 0, (
+        f"Backend has unapproved runtime dependencies (only fastapi, uvicorn, pydantic allowed): "
+        f"{unapproved}"
     )
 
 

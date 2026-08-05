@@ -1,17 +1,39 @@
 [project]
 name = "sovereign-backend"
-version = "0.0.0"
-description = "Reserved Python project for the future Sovereign AI Studio local backend."
+version = "0.1.0"
+description = "Secure local Python backend service for Sovereign AI Studio."
 requires-python = ">=3.14,<3.16"
-dependencies = []
+dependencies = [
+    "fastapi==0.115.14",
+    "uvicorn==0.34.3",
+    "pydantic==2.13.4",
+]
 
 [dependency-groups]
 dev = [
-    "pytest>=9.1,<10"
+    "pytest>=9.1,<10",
+    "httpx==0.28.1",
 ]
 
+[project.scripts]
+sovereign-backend = "sovereign_backend.cli:main"
+
 [tool.uv]
-package = false
+package = true
 
 [tool.uv.workspace]
 members = ["."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-p no:cacheprovider -q"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sovereign_backend"]

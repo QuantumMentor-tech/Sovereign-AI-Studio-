@@ -6,6 +6,17 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Python Backend Foundation
+
+- Added the first production-structured Sovereign Python backend package using FastAPI, Uvicorn, Pydantic, and a `src`-layout architecture.
+- Added loopback-only binding, operating-system-assigned ephemeral ports, pre-bound socket startup, and a versioned machine-readable readiness descriptor.
+- Added bearer-token authentication, constant-time token comparison, strict environment configuration, host validation, request-size protection, security headers, request IDs, normalized API errors, structured logging, and secret redaction.
+- Added a minimal public liveness endpoint (`GET /-/live`), authenticated readiness endpoint (`GET /api/v1/health/ready`), and authenticated safe runtime-metadata endpoint (`GET /api/v1/meta/runtime`).
+- Added backend CLI commands for serving, diagnostics, version reporting, and redacted effective configuration.
+- Added backend unit, ASGI, socket, startup-protocol, authentication, security, error, logging, package-boundary, no-network, and subprocess smoke tests (224 tests).
+- Preserved the complete Phase 3 desktop implementation, native title bar, Electron security boundaries, single typed IPC contract, navigation, Dashboard, onboarding, Settings, design system, visual baselines, and ForgeMind compatibility.
+- Confirmed that no Electron backend lifecycle, desktop backend connection, database, model, provider, agent, tool, memory system, package, installer, or updater was implemented.
+
 ### Sovereign AI Studio Accessibility, Responsive, and Visual Baselines
 
 - Added application-level route announcements, live-region support, focus hardening, forced-colors styling, higher-contrast styling, text-spacing resilience, and zoom-resilience protections.
