@@ -26,7 +26,10 @@
     "verify:phase3": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs && node scripts/ui-audit-controller.mjs accessibility && node scripts/ui-audit-controller.mjs responsive && node scripts/ui-audit-controller.mjs visual",
     "test:backend-integration": "cross-env RUN_BACKEND_INTEGRATION=true vitest run tests/backend-process-integration.test.ts",
     "smoke:backend-lifecycle": "node scripts/smoke-backend-lifecycle.mjs",
-    "verify:step20": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs"
+    "verify:step20": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
+    "test:backend-lifecycle": "vitest run tests/backend-lifecycle-transitions.test.ts tests/backend-lifecycle-invariants.test.ts tests/backend-generation.test.ts tests/backend-operation-gate.test.ts tests/backend-restart-budget.test.ts tests/backend-health-scheduler.test.ts tests/backend-power-events.test.ts tests/backend-lifecycle-history.test.ts tests/backend-stale-events.test.ts tests/backend-lifecycle-races.test.ts tests/backend-lifecycle-stress.test.ts tests/backend-listener-cleanup.test.ts tests/backend-timer-cleanup.test.ts tests/backend-window-recreation.test.ts tests/backend-development-signals.test.ts",
+    "stress:backend-lifecycle": "node scripts/stress-backend-lifecycle.mjs",
+    "verify:step21": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs"
   },
   "dependencies": {
     "@sovereign/design-system": "workspace:*",

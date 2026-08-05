@@ -8,6 +8,7 @@ import '@testing-library/jest-dom';
 // The real bridge is provided by the preload in production.
 if (typeof window !== 'undefined') {
   const mockBackendStatus = {
+    revision: 1,
     status: 'starting',
     service: 'sovereign-backend',
     backendVersion: null,

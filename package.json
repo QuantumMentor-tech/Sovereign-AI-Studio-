@@ -32,6 +32,9 @@
     "backend:serve": "uv run --project services/sovereign-backend python -m sovereign_backend serve",
     "test:desktop:backend-integration": "pnpm --filter @sovereign/desktop test:backend-integration",
     "smoke:desktop:backend-lifecycle": "pnpm --filter @sovereign/desktop smoke:backend-lifecycle",
-    "verify:step20": "pnpm --filter @sovereign/desktop verify:step20"
+    "verify:step20": "pnpm --filter @sovereign/desktop verify:step20",
+    "test:desktop:backend-lifecycle": "pnpm --filter @sovereign/desktop test:backend-lifecycle",
+    "stress:desktop:backend-lifecycle": "pnpm --filter @sovereign/desktop stress:backend-lifecycle",
+    "verify:step21": "pnpm --filter @sovereign/desktop verify:step21"
   }
 }

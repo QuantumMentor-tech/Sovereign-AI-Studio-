@@ -468,3 +468,26 @@ All agents must follow these desktop-backend integration rules:
 - **Integration changes require real-process tests.** Unit tests with fakes are necessary but not sufficient.
 - **Secret-leak tests are mandatory.** Run them after any change to IPC, preload, or renderer.
 - **Do not begin Step 21 automatically.** Step 21 requires explicit project-owner instruction.
+
+---
+
+## 22. Phase 4 Lifecycle Manager Rules (Step 21+)
+
+All agents must follow these lifecycle rules:
+
+- **Maintain exactly one canonical backend lifecycle manager.** Never create a second.
+- **Every launch must receive a new generation.** `BackendGeneration.next()` is called in `_doStart()`.
+- **Every async callback must validate its generation.** Stale callbacks must be silently ignored.
+- **Start, stop, restart, and quit must be serialized** via `BackendOperationGate`.
+- **Final quit has priority over all other operations.** `markQuitting()` sets the final-quit flag.
+- **Status revisions must be monotonic.** `BackendStatusStore` increments revision on every non-duplicate transition.
+- **Stale renderer status must be ignored.** Renderer context checks `revision > currentRevision`.
+- **Health checks must not overlap.** `BackendHealthScheduler` uses `_currentCheckInFlight` guard.
+- **Health monitoring pauses during system suspend.** `BackendPowerEvents` triggers scheduler pause.
+- **Resume requires authenticated revalidation.** `healthScheduler.resume()` triggers immediate check.
+- **Automatic restart remains limited to one.** `BackendRestartBudget.canAutoRestart()` enforces this.
+- **No lifecycle history reaches renderer.** `BackendLifecycleHistory` is main-process-only.
+- **No token, host, port, PID, command, or raw logs may be exposed.** Step 20 boundary preserved.
+- **No lifecycle state may be persisted.** Memory-only.
+- **Lifecycle changes require race and cleanup tests.** See `backend-lifecycle-races.test.ts`.
+- **Do not begin Step 22 automatically.** Step 22 requires explicit project-owner instruction.

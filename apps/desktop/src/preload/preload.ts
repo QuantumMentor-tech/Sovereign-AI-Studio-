@@ -52,7 +52,10 @@ const backendBridge = Object.freeze({
       if (
         typeof rawSnapshot === 'object' &&
         rawSnapshot !== null &&
-        typeof (rawSnapshot as Record<string, unknown>)['status'] === 'string'
+        typeof (rawSnapshot as Record<string, unknown>)['status'] === 'string' &&
+        typeof (rawSnapshot as Record<string, unknown>)['revision'] === 'number' &&
+        Number.isInteger((rawSnapshot as Record<string, unknown>)['revision']) &&
+        ((rawSnapshot as Record<string, unknown>)['revision'] as number) >= 0
       ) {
         listener(rawSnapshot as BackendStatusSnapshot);
       }

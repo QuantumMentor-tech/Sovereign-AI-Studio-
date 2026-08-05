@@ -6,6 +6,17 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Backend Process Lifecycle Manager
+
+- Hardened the existing Electron-owned backend lifecycle manager into the canonical process supervisor for Sovereign AI Studio.
+- Added an explicit lifecycle transition table, invariant validation, serialized start, stop, restart, and quit operations, idempotent start and stop behavior, and final-quit priority.
+- Added monotonic process generations and stale-event rejection for startup descriptors, child exits, readiness responses, health checks, timeouts, shutdown callbacks, and resume checks.
+- Added monotonic renderer-safe status revisions and rejection of duplicate or out-of-order backend status events.
+- Added a non-overlapping health scheduler, suspend-time monitoring pause, authenticated resume revalidation, bounded automatic-restart policy, and deterministic manual-restart behavior.
+- Added bounded main-only lifecycle history, listener cleanup, timer cleanup, window-recreation handling, development-signal handling, race tests, stress tests, stale-event tests, power-event tests, and real-process orphan checks.
+- Preserved the secure Step 20 communication boundary, existing IPC contracts, preload methods, Dashboard, Settings, native title bar, Electron security settings, Python backend API, accessibility baselines, visual baselines, and ForgeMind compatibility.
+- Confirmed that no new dependency, lockfile change, backend endpoint, task system, streaming system, database, model, provider, agent, tool, memory system, package, installer, or updater was added.
+
 ### Sovereign AI Studio Electron-Owned Backend Integration
 
 - Added Electron-main ownership of the Sovereign Python backend process, including secure launch, startup-descriptor parsing, authenticated readiness verification, health monitoring, controlled restart, unexpected-exit handling, and graceful shutdown.

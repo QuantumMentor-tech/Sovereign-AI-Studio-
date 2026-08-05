@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Sovereign AI Studio",
+    "phase": 4,
+    "step": 21,
+    "step_name": "Backend Process Lifecycle Manager"
+  },
+  "lifecycle_status": {
+    "canonical_manager_hardened": true,
+    "second_manager_created": false,
+    "state_machine_validated": true,
+    "operation_serialization_created": true,
+    "generation_safety_created": true,
+    "stale_event_rejection_created": true,
+    "health_scheduler_hardened": true,
+    "suspend_resume_created": true,
+    "automatic_restart_budget_created": true,
+    "resource_cleanup_verified": true,
+    "orphan_prevention_verified": true
+  },
+  "states": [
+    "idle", "starting", "ready", "degraded", "restarting",
+    "stopping", "stopped", "failed", "unavailable"
+  ],
+  "transitions": {
+    "idle":        ["starting", "unavailable", "stopping"],
+    "starting":    ["ready", "failed", "stopping", "unavailable"],
+    "ready":       ["degraded", "restarting", "stopping", "failed"],
+    "degraded":    ["ready", "restarting", "stopping", "failed"],
+    "restarting":  ["ready", "failed", "stopping", "unavailable"],
+    "failed":      ["starting", "restarting", "stopping", "unavailable"],
+    "unavailable": ["starting", "stopping"],
+    "stopping":    ["stopped", "failed"],
+    "stopped":     ["starting", "unavailable"]
+  },
+  "invariants": [
+    "at_most_one_child",
+    "at_most_one_token",
+    "health_timer_only_in_ready_degraded",
+    "no_token_in_stopped",
+    "no_client_in_stopped",
+    "no_child_in_unavailable",
+    "no_start_after_final_quit",
+    "monotonic_revision"
+  ],
+  "operation_serialization": {
+    "start_idempotent": true,
+    "stop_idempotent": true,
+    "restart_serialized": true,
+    "quit_has_priority": true,
+    "health_checks_overlap": false,
+    "third_party_mutex_used": false
+  },
+  "generation_policy": {
+    "monotonic_generation": true,
+    "generation_exposed_to_renderer": false,
+    "stale_startup_ignored": true,
+    "stale_exit_ignored": true,
+    "stale_health_result_ignored": true,
+    "stale_timeout_ignored": true
+  },
+  "health_monitoring": {
+    "interval_seconds": 10,
+    "max_consecutive_failures": 3,
+    "degraded_after_failure_count": 1,
+    "failed_after_failure_count": 3,
+    "overlapping_checks_possible": false,
+    "generation_tagged": true,
+    "paused_during_suspend": true
+  },
+  "restart_policy": {
+    "automatic_restart_limit": 1,
+    "automatic_restart_delay_ms": 500,
+    "manual_restart_cooldown_ms": 5000,
+    "manual_restart_replenishes_automatic_budget": false,
+    "infinite_restart_possible": false
+  },
+  "power_events": {
+    "suspend_pauses_health": true,
+    "resume_triggers_revalidation": true,
+    "suspend_stops_child": false,
+    "suspend_consumes_budget": false,
+    "generation_safe": true
+  },
+  "resource_ownership": {
+    "token_owner": "BackendLifecycleManager",
+    "process_owner": "BackendLifecycleManager",
+    "health_timer_owner": "BackendHealthScheduler (per generation)",
+    "power_listeners_owner": "BackendPowerEvents",
+    "lifecycle_history_owner": "BackendLifecycleHistory (main only)",
+    "status_revision_owner": "BackendStatusStore"
+  },
+  "tests": [
+    { "file": "backend-lifecycle-transitions.test.ts", "type": "unit",    "step": 21 },
+    { "file": "backend-lifecycle-invariants.test.ts",  "type": "unit",    "step": 21 },
+    { "file": "backend-generation.test.ts",             "type": "unit",    "step": 21 },
+    { "file": "backend-operation-gate.test.ts",         "type": "unit",    "step": 21 },
+    { "file": "backend-restart-budget.test.ts",         "type": "unit",    "step": 21 },
+    { "file": "backend-health-scheduler.test.ts",       "type": "unit",    "step": 21 },
+    { "file": "backend-power-events.test.ts",           "type": "unit",    "step": 21 },
+    { "file": "backend-lifecycle-history.test.ts",      "type": "unit",    "step": 21 },
+    { "file": "backend-stale-events.test.ts",           "type": "stale",   "step": 21 },
+    { "file": "backend-lifecycle-races.test.ts",        "type": "race",    "step": 21 },
+    { "file": "backend-lifecycle-stress.test.ts",       "type": "stress",  "step": 21 },
+    { "file": "backend-listener-cleanup.test.ts",       "type": "cleanup", "step": 21 },
+    { "file": "backend-timer-cleanup.test.ts",          "type": "cleanup", "step": 21 },
+    { "file": "backend-window-recreation.test.ts",      "type": "window",  "step": 21 },
+    { "file": "backend-development-signals.test.ts",    "type": "signals", "step": 21 },
+    { "file": "step-21-completion-contract.test.ts",    "type": "contract","step": 21 }
+  ],
+  "known_limitations": [
+    "Backend launch requires uv in PATH",
+    "No packaged Python runtime",
+    "Automatic restart limited to one session attempt",
+    "Lifecycle history not user-visible or persistent",
+    "No system-wide orphan process scanner",
+    "Direct child termination assumes backend creates no descendants",
+    "Power-event behavior requires cross-platform verification",
+    "No local job system",
+    "No task execution",
+    "No streaming"
+  ],
+  "next_step": {
+    "phase": 4,
+    "step": 22,
+    "name": "Local Job and Task Execution System",
+    "status": "not-started"
+  },
+  "step_21_scope": {
+    "process_lifecycle_manager_implemented": true,
+    "existing_manager_replaced_with_second_manager": false,
+    "local_jobs_created": false,
+    "task_execution_created": false,
+    "streaming_created": false,
+    "progress_events_created": false,
+    "task_cancellation_created": false,
+    "new_backend_endpoints_created": false,
+    "new_ipc_contracts_created": false,
+    "new_preload_methods_created": false,
+    "new_external_dependencies_added": false,
+    "pnpm_lockfile_changed": false,
+    "uv_lockfile_changed": false,
+    "database_created": false,
+    "models_integrated": false,
+    "providers_integrated": false,
+    "agents_created": false,
+    "tools_created": false,
+    "memory_created": false,
+    "legacy_source_modified": false,
+    "legacy_tests_modified": false,
+    "legacy_dependencies_modified": false,
+    "real_secrets_added": false
+  }
+}

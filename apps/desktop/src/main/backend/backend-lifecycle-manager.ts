@@ -1,8 +1,18 @@
 /**
- * Backend lifecycle manager — Step 20.
- * Owns token, process, client, health monitoring, restart logic, and shutdown.
- * One instance in Electron main. Operations are serialized.
- * Uses dependency injection for testability.
+ * Backend lifecycle manager — Step 21 (hardened).
+ * Canonical single process supervisor. No second manager.
+ *
+ * Hardening added in Step 21:
+ * - Explicit transition validation
+ * - Monotonic process generations + stale-event rejection
+ * - Operation gate (serialized start/stop/restart/quit)
+ * - Restart budget enforcement
+ * - Non-overlapping health scheduler
+ * - Suspend/resume power events
+ * - Lifecycle history (main-only, bounded)
+ * - Monotonic renderer status revisions
+ * - Owned-process disposal
+ * - Idempotent start and stop
  */
 import { EventEmitter } from 'node:events';
 import type { BackendStatusSnapshot, BackendRestartResult } from '../../shared/backend-contracts.js';
@@ -14,8 +24,17 @@ import { buildBackendChildEnv } from './backend-environment.js';
 import { resolveBackendCommand, isBackendUnavailable } from './backend-command-resolver.js';
 import { BackendErrorCodes, getSafeMessage } from './backend-errors.js';
 import { backendLog } from './backend-logging.js';
+import { BackendGeneration } from './backend-generation.js';
+import { BackendOperationGate } from './backend-operation-gate.js';
+import { BackendRestartBudget } from './backend-restart-budget.js';
+import { BackendHealthScheduler, HEALTH_INTERVAL_MS, MAX_CONSECUTIVE_FAILURES } from './backend-health-scheduler.js';
+import { BackendPowerEvents } from './backend-power-events.js';
+import { BackendLifecycleHistory } from './backend-lifecycle-history.js';
+import { canTransition } from './backend-lifecycle-transitions.js';
+import type { PowerMonitorAdapter } from './backend-power-events.js';
+import type { HealthSchedulerDeps } from './backend-health-scheduler.js';
 
-/** Internal lifecycle states (broader than renderer status). */
+/** Internal lifecycle states. */
 export type BackendLifecycleState =
   | 'idle'
   | 'starting'
@@ -27,16 +46,10 @@ export type BackendLifecycleState =
   | 'failed'
   | 'unavailable';
 
-/** Health-check interval (10 seconds). */
-const HEALTH_INTERVAL_MS = 10_000;
-/** Consecutive failures before failed state. */
-const MAX_HEALTH_FAILURES = 3;
-/** Delay before automatic restart (500ms). */
-const AUTO_RESTART_DELAY_MS = 500;
-/** Maximum automatic restarts per session. */
-const MAX_AUTO_RESTARTS = 1;
 /** Restart cooldown (5 seconds). */
 const RESTART_COOLDOWN_MS = 5_000;
+/** Delay before automatic restart (500ms). */
+const AUTO_RESTART_DELAY_MS = 500;
 
 export interface LifecycleManagerDeps {
   generateToken?: () => string;
@@ -47,20 +60,26 @@ export interface LifecycleManagerDeps {
   clearInterval?: typeof globalThis.clearInterval;
   setTimeout?: typeof globalThis.setTimeout;
   clearTimeout?: typeof globalThis.clearTimeout;
+  powerMonitorAdapter?: PowerMonitorAdapter;
 }
 
 export class BackendLifecycleManager extends EventEmitter {
   private _state: BackendLifecycleState = 'idle';
   private _statusStore: BackendStatusStore;
+  private _generation: BackendGeneration;
+  private _gate: BackendOperationGate;
+  private _budget: BackendRestartBudget;
+  private _history: BackendLifecycleHistory;
+  private _powerEvents: BackendPowerEvents;
+  private _healthScheduler: BackendHealthScheduler | null = null;
+
+  // Owned per-launch resources
   private _process: BackendProcessWrapper | null = null;
   private _client: BackendClient | null = null;
   private _token: string | null = null;
-  private _operationPromise: Promise<void> | null = null;
-  private _healthTimer: ReturnType<typeof setInterval> | null = null;
-  private _healthFailures = 0;
-  private _autoRestartCount = 0;
+  private _restartDelayTimer: ReturnType<typeof setTimeout> | null = null;
+
   private _lastRestartTime = 0;
-  private _isQuitting = false;
   private readonly _deps: Required<LifecycleManagerDeps>;
 
   constructor(deps: LifecycleManagerDeps = {}) {
@@ -69,16 +88,30 @@ export class BackendLifecycleManager extends EventEmitter {
     this._statusStore.on('status-changed', (snap: BackendStatusSnapshot) => {
       this.emit('status-changed', snap);
     });
+
+    this._generation = new BackendGeneration();
+    this._gate = new BackendOperationGate();
+    this._budget = new BackendRestartBudget(1);
+    this._history = new BackendLifecycleHistory();
+    this._powerEvents = new BackendPowerEvents(deps.powerMonitorAdapter);
+
     this._deps = {
-      generateToken:  deps.generateToken   ?? generateBackendToken,
-      resolveCommand: deps.resolveCommand  ?? resolveBackendCommand,
-      createProcess:  deps.createProcess   ?? (() => new BackendProcessWrapper()),
-      createClient:   deps.createClient    ?? ((port, token) => new BackendClient({ port, token })),
-      setInterval:    deps.setInterval     ?? globalThis.setInterval.bind(globalThis),
-      clearInterval:  deps.clearInterval   ?? globalThis.clearInterval.bind(globalThis),
-      setTimeout:     deps.setTimeout      ?? globalThis.setTimeout.bind(globalThis),
-      clearTimeout:   deps.clearTimeout    ?? globalThis.clearTimeout.bind(globalThis),
+      generateToken:       deps.generateToken        ?? generateBackendToken,
+      resolveCommand:      deps.resolveCommand        ?? resolveBackendCommand,
+      createProcess:       deps.createProcess         ?? (() => new BackendProcessWrapper()),
+      createClient:        deps.createClient          ?? ((port, token) => new BackendClient({ port, token })),
+      setInterval:         deps.setInterval           ?? globalThis.setInterval.bind(globalThis),
+      clearInterval:       deps.clearInterval         ?? globalThis.clearInterval.bind(globalThis),
+      setTimeout:          deps.setTimeout            ?? globalThis.setTimeout.bind(globalThis),
+      clearTimeout:        deps.clearTimeout          ?? globalThis.clearTimeout.bind(globalThis),
+      powerMonitorAdapter: deps.powerMonitorAdapter   ?? undefined as never,
     };
+
+    // Register power events
+    this._powerEvents.register({
+      onSuspend: () => this._handleSuspend(),
+      onResume:  () => this._handleResume(),
+    });
   }
 
   get status(): BackendStatusSnapshot {
@@ -90,42 +123,56 @@ export class BackendLifecycleManager extends EventEmitter {
   }
 
   // ---------------------------------------------------------------------------
-  // Start
+  // Start (idempotent)
   // ---------------------------------------------------------------------------
 
   async start(): Promise<void> {
-    if (this._state !== 'idle' && this._state !== 'stopped' && this._state !== 'failed') {
-      return; // Duplicate start prevention
+    // Idempotency: if already started or starting, return early
+    if (this._state === 'starting' || this._state === 'restarting') {
+      return; // Wait for active operation if needed
     }
-    if (this._operationPromise !== null) return;
-    this._operationPromise = this._doStart().finally(() => { this._operationPromise = null; });
-    return this._operationPromise;
+    if (this._state === 'ready' || this._state === 'degraded') {
+      return; // Already running
+    }
+    if (this._gate.isFinalQuitRequested) return;
+
+    await this._gate.runExclusive('start', () => this._doStart());
   }
 
   private async _doStart(): Promise<void> {
+    if (this._gate.isFinalQuitRequested) return;
+
+    // Re-check after acquiring gate
+    if (this._state === 'ready' || this._state === 'degraded') return;
+
     backendLog.startRequested();
-    this._setState('starting');
+    this._transition('starting');
     this._statusStore.transition('starting', { canRetry: false, canRestart: false });
+
+    const gen = this._generation.next();
+    this._record('start_requested', gen);
 
     // Resolve command
     const commandResult = this._deps.resolveCommand();
     if (isBackendUnavailable(commandResult)) {
-      this._setState('unavailable');
+      if (!this._generation.isCurrent(gen)) return;
+      this._transition('unavailable');
       this._statusStore.transition('unavailable', {
         lastError: { code: BackendErrorCodes.EXECUTABLE_UNAVAILABLE, message: getSafeMessage(BackendErrorCodes.EXECUTABLE_UNAVAILABLE) },
         canRetry: false,
         canRestart: false,
       });
       backendLog.startFailed(BackendErrorCodes.EXECUTABLE_UNAVAILABLE);
+      this._record('command_unavailable', gen, BackendErrorCodes.EXECUTABLE_UNAVAILABLE);
       return;
     }
 
-    // Generate token
+    // Generate fresh token for this generation
     const token = this._deps.generateToken();
     this._token = token;
     const env = buildBackendChildEnv({ token });
 
-    // Spawn
+    // Spawn child
     const proc = this._deps.createProcess();
     this._process = proc;
 
@@ -133,22 +180,31 @@ export class BackendLifecycleManager extends EventEmitter {
     try {
       descriptor = await proc.start(commandResult, env, {
         onExit: (code, _signal) => {
+          // Only handle exit for current generation
+          if (!this._generation.isCurrent(gen)) return;
           if (this._state === 'ready' || this._state === 'degraded') {
-            this._handleUnexpectedExit(code);
+            this._handleUnexpectedExit(gen, code);
           }
         },
       });
     } catch (err) {
+      if (!this._generation.isCurrent(gen)) return; // Stale — cancelled
       const errCode = err instanceof Error ? err.message : BackendErrorCodes.SPAWN_FAILED;
-      this._setState('failed');
-      this._token = null;
-      this._process = null;
+      this._disposeCurrentProcess();
+      this._transition('failed');
       this._statusStore.transition('failed', {
         lastError: { code: errCode, message: getSafeMessage(errCode as never) },
         canRetry: true,
         canRestart: false,
       });
       backendLog.startFailed(errCode);
+      this._record('start_failed', gen, errCode);
+      return;
+    }
+
+    if (!this._generation.isCurrent(gen)) {
+      // Process started but we were superseded — stop it
+      await proc.stop(5_000).catch(() => {});
       return;
     }
 
@@ -156,29 +212,34 @@ export class BackendLifecycleManager extends EventEmitter {
     const client = this._deps.createClient(descriptor.port, token);
     this._client = client;
 
-    // Authenticated readiness verification
+    // Authenticated readiness
     try {
       await client.checkReadiness();
       backendLog.readinessVerified();
     } catch (err) {
+      if (!this._generation.isCurrent(gen)) return;
       const errCode = err instanceof Error ? err.message : BackendErrorCodes.READINESS_FAILED;
-      await this._cleanupAfterFailure(errCode);
+      await this._cleanupAfterFailure(gen, errCode);
       return;
     }
+
+    if (!this._generation.isCurrent(gen)) return;
 
     // Runtime metadata
     let metadata;
     try {
       metadata = await client.getRuntimeMetadata();
     } catch (err) {
+      if (!this._generation.isCurrent(gen)) return;
       const errCode = err instanceof Error ? err.message : BackendErrorCodes.METADATA_INVALID;
-      await this._cleanupAfterFailure(errCode);
+      await this._cleanupAfterFailure(gen, errCode);
       return;
     }
 
+    if (!this._generation.isCurrent(gen)) return;
+
     // Mark ready
-    this._setState('ready');
-    this._healthFailures = 0;
+    this._transition('ready');
     this._statusStore.transition('ready', {
       backendVersion: metadata.backendVersion,
       apiProtocolVersion: metadata.apiProtocolVersion,
@@ -187,69 +248,92 @@ export class BackendLifecycleManager extends EventEmitter {
       canRetry: false,
     });
     backendLog.ready(metadata.backendVersion, metadata.apiProtocolVersion);
-    this._startHealthMonitoring();
+    this._record('start_succeeded', gen);
+
+    // Start health monitoring for this generation
+    this._startHealthScheduler(gen);
   }
 
   // ---------------------------------------------------------------------------
-  // Health monitoring
+  // Health scheduler
   // ---------------------------------------------------------------------------
 
-  private _startHealthMonitoring(): void {
-    this._stopHealthMonitoring();
-    const timer = this._deps.setInterval(async () => {
-      if (this._state !== 'ready' && this._state !== 'degraded') {
-        this._stopHealthMonitoring();
-        return;
+  private _startHealthScheduler(gen: number): void {
+    this._stopHealthScheduler();
+
+    const scheduler = new BackendHealthScheduler(
+      {
+        runCheck: async (checkGen) => {
+          if (!this._generation.isCurrent(checkGen)) return 'healthy'; // Stale — ignore
+          if (this._client === null) return 'unhealthy';
+          try {
+            await this._client.checkReadiness();
+            return 'healthy';
+          } catch {
+            return 'unhealthy';
+          }
+        },
+        onResult: (checkGen, result, failures) => {
+          if (!this._generation.isCurrent(checkGen)) return; // Stale
+          this._handleHealthResult(result, failures);
+        },
+      },
+      {
+        setInterval:  this._deps.setInterval,
+        clearInterval: this._deps.clearInterval,
+        setTimeout:   this._deps.setTimeout,
+        clearTimeout: this._deps.clearTimeout,
       }
-      try {
-        await this._client!.checkReadiness();
-        if (this._state === 'degraded') {
-          this._healthFailures = 0;
-          this._setState('ready');
-          this._statusStore.transition('ready', {
-            backendVersion: this._statusStore.current.backendVersion,
-            apiProtocolVersion: this._statusStore.current.apiProtocolVersion,
-            capabilities: this._statusStore.current.capabilities,
-            canRestart: true,
-          });
-          backendLog.healthRestored();
-        } else {
-          this._healthFailures = 0;
-        }
-      } catch {
-        this._healthFailures++;
-        if (this._healthFailures === 1) {
-          this._setState('degraded');
-          this._statusStore.transition('degraded', {
-            backendVersion: this._statusStore.current.backendVersion,
-            apiProtocolVersion: this._statusStore.current.apiProtocolVersion,
-            capabilities: this._statusStore.current.capabilities,
-            canRestart: true,
-            lastError: { code: BackendErrorCodes.HEALTH_FAILED, message: getSafeMessage(BackendErrorCodes.HEALTH_FAILED) },
-          });
-          backendLog.healthDegraded();
-        } else if (this._healthFailures >= MAX_HEALTH_FAILURES) {
-          this._stopHealthMonitoring();
-          this._setState('failed');
-          this._statusStore.transition('failed', {
-            lastError: { code: BackendErrorCodes.HEALTH_FAILED, message: getSafeMessage(BackendErrorCodes.HEALTH_FAILED) },
-            canRetry: true,
-            canRestart: false,
-          });
-        }
-      }
-    }, HEALTH_INTERVAL_MS);
-    // Use unref so health timer doesn't keep Electron alive
-    if (timer && typeof (timer as NodeJS.Timeout).unref === 'function') {
-      (timer as NodeJS.Timeout).unref();
+    );
+
+    scheduler.start(gen);
+    this._healthScheduler = scheduler;
+  }
+
+  private _stopHealthScheduler(): void {
+    if (this._healthScheduler !== null) {
+      this._healthScheduler.stop();
+      this._healthScheduler = null;
     }
-    this._healthTimer = timer;
   }
 
-  private _stopHealthMonitoring(): void {
-    if (this._healthTimer !== null) {
-      this._deps.clearInterval(this._healthTimer);
-      this._healthTimer = null;
+  private _handleHealthResult(result: 'healthy' | 'unhealthy', failures: number): void {
+    if (result === 'healthy') {
+      if (this._state === 'degraded') {
+        this._transition('ready');
+        this._statusStore.transition('ready', {
+          backendVersion: this._statusStore.current.backendVersion,
+          apiProtocolVersion: this._statusStore.current.apiProtocolVersion,
+          capabilities: this._statusStore.current.capabilities,
+          canRestart: true,
+        });
+        backendLog.healthRestored();
+        this._record('health_recovered', this._generation.current);
+      }
+      return;
+    }
+
+    // Unhealthy
+    if (failures === 1 && this._state === 'ready') {
+      this._transition('degraded');
+      this._statusStore.transition('degraded', {
+        backendVersion: this._statusStore.current.backendVersion,
+        apiProtocolVersion: this._statusStore.current.apiProtocolVersion,
+        capabilities: this._statusStore.current.capabilities,
+        canRestart: true,
+        lastError: { code: BackendErrorCodes.HEALTH_FAILED, message: getSafeMessage(BackendErrorCodes.HEALTH_FAILED) },
+      });
+      backendLog.healthDegraded();
+      this._record('health_degraded', this._generation.current, BackendErrorCodes.HEALTH_FAILED);
+    } else if (failures >= MAX_CONSECUTIVE_FAILURES) {
+      this._stopHealthScheduler();
+      this._transition('failed');
+      this._statusStore.transition('failed', {
+        lastError: { code: BackendErrorCodes.HEALTH_FAILED, message: getSafeMessage(BackendErrorCodes.HEALTH_FAILED) },
+        canRetry: true,
+        canRestart: false,
+      });
+      this._record('health_failed_terminal', this._generation.current, BackendErrorCodes.HEALTH_FAILED);
     }
   }
 
@@ -257,31 +341,43 @@ export class BackendLifecycleManager extends EventEmitter {
   // Unexpected exit
   // ---------------------------------------------------------------------------
 
-  private _handleUnexpectedExit(code: number | null): void {
-    this._stopHealthMonitoring();
+  private _handleUnexpectedExit(gen: number, _code: number | null): void {
+    if (!this._generation.isCurrent(gen)) return; // Stale
+
+    this._stopHealthScheduler();
     this._client = null;
     const exitCode = BackendErrorCodes.PROCESS_EXITED;
     backendLog.processExited(exitCode);
+    this._record('unexpected_exit', gen, exitCode);
 
-    if (this._autoRestartCount < MAX_AUTO_RESTARTS && !this._isQuitting) {
-      this._autoRestartCount++;
-      backendLog.autoRestartRequested(this._autoRestartCount);
+    if (this._budget.canAutoRestart() && !this._gate.isFinalQuitRequested) {
+      this._budget.consumeAutoRestart();
+      backendLog.autoRestartRequested(this._budget.automaticUsed);
       this._token = null;
       this._process = null;
-      this._setState('restarting');
+      this._transition('restarting');
       this._statusStore.transition('restarting', { canRestart: false, canRetry: false });
-      this._deps.setTimeout(async () => {
-        if (!this._isQuitting) await this._doStart();
+
+      const capturedGen = gen;
+      const timer = this._deps.setTimeout(async () => {
+        if (!this._generation.isCurrent(capturedGen) || this._gate.isFinalQuitRequested) return;
+        await this._gate.runExclusive('restart', () => this._doStart()).catch(() => {});
       }, AUTO_RESTART_DELAY_MS);
+
+      if (timer && typeof (timer as NodeJS.Timeout).unref === 'function') {
+        (timer as NodeJS.Timeout).unref();
+      }
+      this._restartDelayTimer = timer;
     } else {
       this._token = null;
       this._process = null;
-      this._setState('failed');
+      this._transition('failed');
       this._statusStore.transition('failed', {
         lastError: { code: exitCode, message: getSafeMessage(BackendErrorCodes.PROCESS_EXITED) },
         canRetry: true,
         canRestart: false,
       });
+      this._record('start_failed', gen, BackendErrorCodes.RESTART_LIMIT_REACHED);
     }
   }
 
@@ -290,26 +386,29 @@ export class BackendLifecycleManager extends EventEmitter {
   // ---------------------------------------------------------------------------
 
   async restart(): Promise<BackendRestartResult> {
-    if (this._isQuitting) {
+    if (this._gate.isFinalQuitRequested) {
       return { success: false, status: this._statusStore.current, safeMessage: 'Application is shutting down.' };
     }
 
-    // Cooldown enforcement
     const now = Date.now();
     if (now - this._lastRestartTime < RESTART_COOLDOWN_MS) {
       return { success: false, status: this._statusStore.current, safeMessage: 'Restart cooldown is active. Please wait.' };
     }
 
-    // Serialize restart
-    if (this._operationPromise !== null) {
+    if (this._gate.isActive) {
+      return { success: false, status: this._statusStore.current, safeMessage: 'Another operation is in progress.' };
+    }
+
+    // Block restart when starting or restarting or stopping
+    if (this._state === 'starting' || this._state === 'restarting' || this._state === 'stopping') {
       return { success: false, status: this._statusStore.current, safeMessage: 'Another operation is in progress.' };
     }
 
     this._lastRestartTime = now;
     backendLog.restartRequested();
+    this._record('restart_requested', this._generation.current);
 
-    this._operationPromise = this._doRestart().finally(() => { this._operationPromise = null; });
-    await this._operationPromise;
+    await this._gate.runExclusive('restart', () => this._doRestart()).catch(() => {});
 
     const success = this._state === 'ready';
     return {
@@ -320,66 +419,150 @@ export class BackendLifecycleManager extends EventEmitter {
   }
 
   private async _doRestart(): Promise<void> {
-    this._stopHealthMonitoring();
-    await this._stopCurrent();
+    this._stopHealthScheduler();
+    this._clearRestartDelayTimer();
+    this._generation.invalidate(); // Stale all previous callbacks
+    await this._stopCurrentProcess();
     this._token = null;
     this._process = null;
-    this._setState('restarting');
+    this._client = null;
+    this._transition('restarting');
     this._statusStore.transition('restarting', { canRestart: false, canRetry: false });
     await this._doStart();
   }
 
   // ---------------------------------------------------------------------------
-  // Stop
+  // Stop (idempotent)
   // ---------------------------------------------------------------------------
 
   async stop(): Promise<void> {
     if (this._state === 'stopped' || this._state === 'idle') return;
-    backendLog.stopRequested();
-    this._stopHealthMonitoring();
-    await this._stopCurrent();
-    this._token = null;
-    this._client = null;
-    this._setState('stopped');
-    this._statusStore.transition('stopped', { canRetry: false, canRestart: false });
-    backendLog.stopped();
+
+    await this._gate.runExclusive('stop', () => this._doStop());
   }
 
-  private async _stopCurrent(): Promise<void> {
-    const proc = this._process;
-    if (proc === null) return;
-    this._setState('stopping');
-    await proc.stop(10_000);
-    this._process = null;
+  private async _doStop(): Promise<void> {
+    if (this._state === 'stopped' || this._state === 'idle') return;
+
+    backendLog.stopRequested();
+    this._record('stop_requested', this._generation.current);
+    this._stopHealthScheduler();
+    this._clearRestartDelayTimer();
+    this._generation.invalidate(); // Stale all pending callbacks
+
+    if (canTransition(this._state, 'stopping')) {
+      this._transition('stopping');
+    }
+
+    await this._stopCurrentProcess();
+
+    this._token = null;
+    this._client = null;
+    this._transition('stopped');
+    this._statusStore.transition('stopped', { canRetry: false, canRestart: false });
+    backendLog.stopped();
+    this._record('stop_succeeded', this._generation.current);
   }
 
   // ---------------------------------------------------------------------------
-  // Graceful shutdown
+  // Graceful shutdown (application quit)
   // ---------------------------------------------------------------------------
 
   markQuitting(): void {
-    this._isQuitting = true;
-    this._stopHealthMonitoring();
+    this._gate.requestFinalQuit();
+    this._stopHealthScheduler();
+    this._clearRestartDelayTimer();
   }
 
   // ---------------------------------------------------------------------------
-  // Helpers
+  // Suspend / Resume
   // ---------------------------------------------------------------------------
 
-  private _setState(state: BackendLifecycleState): void {
-    this._state = state;
+  private _handleSuspend(): void {
+    if (this._state !== 'ready' && this._state !== 'degraded') return;
+    this._healthScheduler?.pause();
+    this._record('suspend', this._generation.current);
   }
 
-  private async _cleanupAfterFailure(errCode: string): Promise<void> {
-    await this._stopCurrent().catch(() => {});
+  private _handleResume(): void {
+    if (this._gate.isFinalQuitRequested) return;
+    if (this._state !== 'ready' && this._state !== 'degraded') return;
+    const gen = this._generation.current;
+    this._healthScheduler?.resume(gen);
+    this._record('resume', gen);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Disposal
+  // ---------------------------------------------------------------------------
+
+  dispose(): void {
+    this._powerEvents.dispose();
+    this._stopHealthScheduler();
+    this._clearRestartDelayTimer();
+    this._generation.invalidate();
+    this._history.clear();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Internal helpers
+  // ---------------------------------------------------------------------------
+
+  private _transition(to: BackendLifecycleState): void {
+    // Log invalid transitions in debug but don't throw in production
+    if (!canTransition(this._state, to)) {
+      backendLog.startFailed(`invalid_transition_${this._state}_to_${to}`);
+    }
+    this._state = to;
+  }
+
+  private async _stopCurrentProcess(): Promise<void> {
+    const proc = this._process;
+    if (proc === null) return;
+    this._process = null;
+    await proc.stop(10_000);
+  }
+
+  private _disposeCurrentProcess(): void {
     this._token = null;
+    this._process = null;
     this._client = null;
-    this._setState('failed');
+  }
+
+  private _clearRestartDelayTimer(): void {
+    if (this._restartDelayTimer !== null) {
+      this._deps.clearTimeout(this._restartDelayTimer);
+      this._restartDelayTimer = null;
+    }
+  }
+
+  private async _cleanupAfterFailure(gen: number, errCode: string): Promise<void> {
+    if (!this._generation.isCurrent(gen)) return;
+    await this._stopCurrentProcess().catch(() => {});
+    this._disposeCurrentProcess();
+    this._transition('failed');
     this._statusStore.transition('failed', {
       lastError: { code: errCode, message: getSafeMessage(errCode as never) },
       canRetry: true,
       canRestart: false,
     });
     backendLog.startFailed(errCode);
+    this._record('start_failed', gen, errCode);
+  }
+
+  private _record(event: string, gen: number, errorCode?: string): void {
+    this._history.record({
+      event,
+      state: this._state,
+      revision: this._statusStore.revision,
+      errorCode: errorCode ?? null,
+      operationName: this._gate.getActiveOperation(),
+      autoRestartConsumed: this._budget.automaticUsed > 0,
+    });
+  }
+
+  /** Main-only access to lifecycle history for testing/diagnostics. */
+  _getHistorySnapshot() {
+    return this._history.snapshot();
   }
 }

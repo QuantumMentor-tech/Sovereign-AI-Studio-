@@ -45,6 +45,7 @@ export interface BackendSafeError {
  * Never contains: token, host, port, PID, command, environment, raw logs.
  */
 export interface BackendStatusSnapshot {
+  readonly revision: number;       // Monotonic renderer-safe revision (starts at 1)
   readonly status: BackendRendererStatus;
   readonly service: string;
   readonly backendVersion: string | null;
