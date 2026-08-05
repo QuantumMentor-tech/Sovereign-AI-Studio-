@@ -6,6 +6,17 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Electron-Owned Backend Integration
+
+- Added Electron-main ownership of the Sovereign Python backend process, including secure launch, startup-descriptor parsing, authenticated readiness verification, health monitoring, controlled restart, unexpected-exit handling, and graceful shutdown.
+- Added fresh per-process bearer-token generation using cryptographically secure random bytes, sanitized child environments, fixed shell-free launch commands, and strict loopback, protocol, host, port, service, and process validation.
+- Added a main-process authenticated backend client with fixed endpoints, request timeouts, response-size limits, safe error mapping, and no generic renderer proxy.
+- Added typed backend status, restart, and status-changed IPC contracts with sender validation and a minimal secure preload bridge.
+- Added live sanitized backend status to the Dashboard, System Settings, workspace header, and status bar without exposing the backend token, host, port, PID, command, environment, or raw logs.
+- Added backend lifecycle, parser, client, environment, token, IPC, preload, renderer, restart, shutdown, process-integration, secret-leak, and renderer-boundary tests.
+- Preserved the native title bar, renderer sandbox, context isolation, disabled Node integration, local-first security model, design system, navigation, product interfaces, accessibility baselines, visual baselines, and ForgeMind compatibility.
+- Confirmed that no new dependency, lockfile change, database, persistent settings, model, provider, agent, tool, memory system, package, installer, or updater was added.
+
 ### Sovereign AI Studio Python Backend Foundation
 
 - Added the first production-structured Sovereign Python backend package using FastAPI, Uvicorn, Pydantic, and a `src`-layout architecture.

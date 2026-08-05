@@ -6,9 +6,14 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { SettingsPage } from '../src/renderer/settings/settings-page.js';
 import { SessionPreferencesProvider } from '../src/renderer/experience/session-preferences-context.js';
+import { BackendStatusProvider } from '../src/renderer/backend/backend-context.js';
 
 function wrapper({ children }: { readonly children: ReactElement }): ReactElement {
-  return <SessionPreferencesProvider>{children}</SessionPreferencesProvider>;
+  return (
+    <SessionPreferencesProvider>
+      <BackendStatusProvider>{children}</BackendStatusProvider>
+    </SessionPreferencesProvider>
+  );
 }
 
 const mockRuntime = {

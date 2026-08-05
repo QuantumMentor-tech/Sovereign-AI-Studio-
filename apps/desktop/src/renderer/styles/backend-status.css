@@ -1,0 +1,31 @@
+/**
+ * Backend status styles — Step 20.
+ * Minimal styles for backend status indicators.
+ */
+
+/* Backend status badge in compact areas */
+.sov-backend-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sov-space-2);
+  white-space: nowrap;
+}
+
+.sov-backend-status__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--sov-radius-round);
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Forced-colors support */
+@media (forced-colors: active) {
+  .sov-backend-status {
+    forced-color-adjust: none;
+  }
+  .sov-backend-status__dot {
+    border: 2px solid CanvasText;
+    background: transparent;
+  }
+}

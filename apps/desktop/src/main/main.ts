@@ -2,6 +2,7 @@ import { app } from 'electron';
 import { registerSecurityHandlers } from './security-policy.js';
 import { registerAppIpc } from './register-app-ipc.js';
 import { createMainWindow } from './create-main-window.js';
+import { BackendLifecycleManager, registerBackendIpc, registerBackendShutdown } from './backend/index.js';
 import type { BrowserWindow } from 'electron';
 
 /** Enable Electron security warnings in development */
@@ -14,10 +15,15 @@ app.enableSandbox();
 
 let mainWindow: BrowserWindow | null = null;
 let cleanupIpc: (() => void) | null = null;
+let cleanupBackendIpc: (() => void) | null = null;
+let backendManager: BackendLifecycleManager | null = null;
 
 function init(): void {
   registerSecurityHandlers();
   cleanupIpc = registerAppIpc();
+
+  // Create backend lifecycle manager
+  backendManager = new BackendLifecycleManager();
 
   app.on('window-all-closed', () => {
     // On Windows and Linux, quit when all windows are closed.
@@ -36,13 +42,31 @@ function init(): void {
 
   app.on('before-quit', () => {
     cleanupIpc?.();
+    cleanupBackendIpc?.();
   });
 }
 
 app.whenReady().then(() => {
   try {
     init();
+
+    // Register backend IPC (must happen before window creation so renderer can subscribe)
+    cleanupBackendIpc = registerBackendIpc(
+      backendManager!,
+      () => mainWindow,
+    );
+
+    // Register graceful shutdown coordination
+    registerBackendShutdown(backendManager!);
+
+    // Create the main window — does NOT wait for backend startup
     mainWindow = createMainWindow();
+
+    // Start backend asynchronously — window is already visible
+    void backendManager!.start().catch((err: unknown) => {
+      console.error('[main] Backend start error:', err instanceof Error ? err.message : String(err));
+    });
+
   } catch (err) {
     console.error('[main] Fatal startup error:', err instanceof Error ? err.message : String(err));
     app.exit(1);

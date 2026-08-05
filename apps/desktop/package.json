@@ -23,7 +23,10 @@
     "audit:responsive": "npm run build && node scripts/ui-audit-controller.mjs responsive",
     "visual:verify": "node scripts/ui-audit-controller.mjs visual",
     "visual:update": "node scripts/ui-audit-controller.mjs visual --update-baselines",
-    "verify:phase3": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs && node scripts/ui-audit-controller.mjs accessibility && node scripts/ui-audit-controller.mjs responsive && node scripts/ui-audit-controller.mjs visual"
+    "verify:phase3": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs && node scripts/ui-audit-controller.mjs accessibility && node scripts/ui-audit-controller.mjs responsive && node scripts/ui-audit-controller.mjs visual",
+    "test:backend-integration": "cross-env RUN_BACKEND_INTEGRATION=true vitest run tests/backend-process-integration.test.ts",
+    "smoke:backend-lifecycle": "node scripts/smoke-backend-lifecycle.mjs",
+    "verify:step20": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs"
   },
   "dependencies": {
     "@sovereign/design-system": "workspace:*",

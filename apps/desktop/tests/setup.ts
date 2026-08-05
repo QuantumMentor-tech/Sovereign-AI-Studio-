@@ -3,3 +3,40 @@
  * Runs before each test file.
  */
 import '@testing-library/jest-dom';
+
+// Mock window.sovereign.backend for tests that render backend-aware components
+// The real bridge is provided by the preload in production.
+if (typeof window !== 'undefined') {
+  const mockBackendStatus = {
+    status: 'starting',
+    service: 'sovereign-backend',
+    backendVersion: null,
+    apiProtocolVersion: null,
+    capabilities: null,
+    lastError: null,
+    canRetry: false,
+    canRestart: false,
+    updatedAt: new Date().toISOString(),
+  };
+
+  (window as unknown as Record<string, unknown>)['sovereign'] = {
+    desktop: {
+      getAppRuntimeInfo: () => Promise.resolve({
+        appName: 'Sovereign AI Studio',
+        appVersion: '0.0.0',
+        platform: 'win32',
+        arch: 'x64',
+        electronVersion: '43.1.0',
+        chromiumVersion: '128.0.0',
+        nodeVersion: '26.6.0',
+        isDevelopment: true,
+        backendStatus: 'not-configured',
+      }),
+    },
+    backend: {
+      getStatus: () => Promise.resolve(mockBackendStatus),
+      restart: () => Promise.resolve({ success: false, status: mockBackendStatus, safeMessage: 'Test environment' }),
+      onStatusChanged: (_listener: unknown) => () => { /* noop unsubscribe */ },
+    },
+  };
+}

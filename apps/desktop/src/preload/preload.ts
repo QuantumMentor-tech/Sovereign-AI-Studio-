@@ -8,12 +8,19 @@
  *  - Do NOT expose filesystem APIs.
  *  - Do NOT expose shell APIs.
  *  - Do NOT expose environment variables.
+ *  - Do NOT expose backend token, host, port, or PID.
+ *  - Do NOT expose generic IPC methods.
  *  - Bridge must be minimal, readonly, typed, and frozen.
  */
 
 import { contextBridge, ipcRenderer } from 'electron';
 import { IpcChannels } from '../shared/ipc/channels.js';
+import { BackendIpcChannels } from '../shared/backend-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
+import type {
+  BackendStatusSnapshot,
+  BackendRestartResult,
+} from '../shared/backend-contracts.js';
 
 /** The public bridge shape exposed on window.sovereign.desktop */
 const desktopBridge = Object.freeze({
@@ -25,6 +32,42 @@ const desktopBridge = Object.freeze({
     ipcRenderer.invoke(IpcChannels.GET_APP_RUNTIME_INFO) as Promise<AppRuntimeInfo>,
 });
 
+/** The public backend bridge — sanitized status and lifecycle control only. */
+const backendBridge = Object.freeze({
+  /** Get the current sanitized backend status snapshot. */
+  getStatus: (): Promise<BackendStatusSnapshot> =>
+    ipcRenderer.invoke(BackendIpcChannels.GET_STATUS) as Promise<BackendStatusSnapshot>,
+
+  /** Request a controlled backend restart. */
+  restart: (): Promise<BackendRestartResult> =>
+    ipcRenderer.invoke(BackendIpcChannels.RESTART) as Promise<BackendRestartResult>,
+
+  /**
+   * Subscribe to backend status-changed events from main.
+   * Returns an unsubscribe function — must be called during component cleanup.
+   * The Electron event object is never forwarded to the renderer.
+   */
+  onStatusChanged: (listener: (status: BackendStatusSnapshot) => void): (() => void) => {
+    const wrappedListener = (_event: Electron.IpcRendererEvent, rawSnapshot: unknown) => {
+      if (
+        typeof rawSnapshot === 'object' &&
+        rawSnapshot !== null &&
+        typeof (rawSnapshot as Record<string, unknown>)['status'] === 'string'
+      ) {
+        listener(rawSnapshot as BackendStatusSnapshot);
+      }
+    };
+
+    ipcRenderer.on(BackendIpcChannels.STATUS_CHANGED, wrappedListener);
+
+    // Return unsubscribe function that removes the exact registered listener
+    return () => {
+      ipcRenderer.removeListener(BackendIpcChannels.STATUS_CHANGED, wrappedListener);
+    };
+  },
+});
+
 contextBridge.exposeInMainWorld('sovereign', {
   desktop: desktopBridge,
+  backend: backendBridge,
 });

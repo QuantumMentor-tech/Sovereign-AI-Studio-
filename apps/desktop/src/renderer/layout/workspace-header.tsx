@@ -1,6 +1,8 @@
 import type { ReactElement } from 'react';
 import type { AppRuntimeInfo } from '../../shared/contracts/app-runtime-info.js';
 import { WorkspaceOfflineIcon } from '../icons/navigation-icons.js';
+import { BackendStatusSummary } from '../backend/backend-status-summary.js';
+import { useBackendStatus } from '../backend/backend-context.js';
 
 interface WorkspaceHeaderProps {
   readonly runtimeInfo: AppRuntimeInfo | null;
@@ -55,7 +57,7 @@ export function WorkspaceHeader({ runtimeInfo }: WorkspaceHeaderProps): ReactEle
           color: 'var(--color-text-muted)',
         }}
       >
-        <span>Backend: Not configured</span>
+        <BackendStatusSummary compact />
         {runtimeInfo !== null && (
           <span style={{ color: 'var(--color-success)', fontSize: '0.75rem' }}>
             v{runtimeInfo.appVersion}

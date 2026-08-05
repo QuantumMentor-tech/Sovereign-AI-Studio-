@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Sovereign AI Studio",
+    "phase": 4,
+    "step": 20,
+    "step_name": "Electron-Owned Backend Lifecycle and Authenticated Desktop Connection"
+  },
+  "integration_status": {
+    "electron_owns_backend_process": true,
+    "electron_generates_backend_token": true,
+    "backend_started_by_desktop": true,
+    "authenticated_backend_connection": true,
+    "backend_status_exposed_safely": true,
+    "backend_restart_created": true,
+    "backend_shutdown_created": true,
+    "renderer_direct_backend_access": false,
+    "database_created": false
+  },
+  "process_lifecycle": {
+    "launch_mode": "development-uv",
+    "shell_used": false,
+    "default_host": "127.0.0.1",
+    "default_port": 0,
+    "startup_timeout_seconds": 20,
+    "shutdown_timeout_seconds": 10,
+    "health_interval_seconds": 10,
+    "automatic_restart_limit": 1,
+    "packaged_backend_available": false
+  },
+  "authentication": {
+    "token_owner": "electron-main",
+    "token_generation": "crypto.randomBytes(48).toString('base64url')",
+    "token_bytes": 48,
+    "token_persisted": false,
+    "token_passed_by_environment": true,
+    "token_passed_by_arguments": false,
+    "token_exposed_to_preload": false,
+    "token_exposed_to_renderer": false,
+    "token_logged": false
+  },
+  "startup_protocol": {
+    "version": "1.0",
+    "prefix": "SOVEREIGN_BACKEND_READY",
+    "validated_fields": ["startup_protocol_version", "service", "host", "port", "pid", "backend_version", "api_protocol_version"],
+    "token_excluded": true,
+    "authenticated_verification_required": true
+  },
+  "backend_client": {
+    "http_implementation": "node:http",
+    "fixed_host": "127.0.0.1",
+    "fixed_paths": ["/-/live", "/api/v1/health/ready", "/api/v1/meta/runtime"],
+    "request_timeout_ms": 3000,
+    "max_response_bytes": 262144,
+    "redirects_followed": false,
+    "proxy_used": false,
+    "renderer_accessible": false
+  },
+  "ipc": {
+    "existing_contract_count": 1,
+    "new_contract_count": 3,
+    "final_contract_count": 4,
+    "channels": [
+      "sovereign:desktop:get-app-runtime-info",
+      "backend:get-status",
+      "backend:restart",
+      "backend:status-changed"
+    ],
+    "generic_ipc_exposed": false,
+    "sender_validation": true
+  },
+  "preload": {
+    "approved_methods": ["getStatus", "restart", "onStatusChanged"],
+    "token_exposed": false,
+    "host_exposed": false,
+    "port_exposed": false,
+    "pid_exposed": false,
+    "generic_ipc_exposed": false
+  },
+  "renderer": {
+    "backend_status_context_created": true,
+    "dashboard_status_integrated": true,
+    "settings_status_integrated": true,
+    "workspace_header_integrated": true,
+    "status_bar_integrated": true,
+    "host_exposed": false,
+    "port_exposed": false,
+    "pid_exposed": false,
+    "token_exposed": false
+  },
+  "recovery": {
+    "automatic_restart_limit": 1,
+    "auto_restart_delay_ms": 500,
+    "restart_cooldown_ms": 5000,
+    "user_restart_available": true,
+    "shutdown_timeout_ms": 10000
+  },
+  "tests": [
+    { "file": "backend-token.test.ts",              "type": "unit",         "step": 20 },
+    { "file": "backend-environment.test.ts",         "type": "unit",         "step": 20 },
+    { "file": "backend-command-resolver.test.ts",    "type": "unit",         "step": 20 },
+    { "file": "backend-startup-parser.test.ts",      "type": "unit",         "step": 20 },
+    { "file": "backend-client.test.ts",              "type": "contract",     "step": 20 },
+    { "file": "backend-status-store.test.ts",        "type": "unit",         "step": 20 },
+    { "file": "backend-lifecycle-manager.test.ts",   "type": "unit",         "step": 20 },
+    { "file": "backend-process-integration.test.ts", "type": "integration",  "step": 20 },
+    { "file": "backend-restart.test.ts",             "type": "unit",         "step": 20 },
+    { "file": "backend-shutdown.test.ts",            "type": "unit",         "step": 20 },
+    { "file": "backend-ipc.test.ts",                 "type": "contract",     "step": 20 },
+    { "file": "preload-backend-bridge.test.ts",      "type": "contract",     "step": 20 },
+    { "file": "backend-renderer-context.test.tsx",   "type": "renderer",     "step": 20 },
+    { "file": "backend-ui-integration.test.tsx",     "type": "renderer",     "step": 20 },
+    { "file": "backend-secret-leak.test.ts",         "type": "security",     "step": 20 },
+    { "file": "renderer-backend-boundary.test.ts",   "type": "boundary",     "step": 20 },
+    { "file": "step-20-completion-contract.test.ts", "type": "completion",   "step": 20 }
+  ],
+  "platform_coverage": [
+    { "platform": "win32", "architecture": "x64", "status": "verified", "step": 20 }
+  ],
+  "known_limitations": [
+    "Backend launch depends on uv being available in PATH",
+    "No packaged Python runtime",
+    "Automatic restart limited to one attempt per session",
+    "Real integration tests require RUN_BACKEND_INTEGRATION=true",
+    "IPv6 loopback not supported",
+    "No persistent backend preferences",
+    "No database, models, providers, agents, tools, memory"
+  ],
+  "next_step": {
+    "phase": 4,
+    "step": 21,
+    "name": "SQLite and Persistent Preferences Foundation",
+    "status": "not-started"
+  },
+  "step_20_scope": {
+    "desktop_backend_lifecycle_implemented": true,
+    "authenticated_desktop_connection_implemented": true,
+    "health_monitoring_implemented": true,
+    "controlled_restart_implemented": true,
+    "shutdown_coordination_implemented": true,
+    "renderer_direct_http_created": false,
+    "new_external_dependencies_added": false,
+    "pnpm_lockfile_changed": false,
+    "uv_lockfile_changed": false,
+    "database_created": false,
+    "persistent_settings_created": false,
+    "models_integrated": false,
+    "providers_integrated": false,
+    "agents_created": false,
+    "tools_created": false,
+    "memory_created": false,
+    "legacy_source_modified": false,
+    "legacy_tests_modified": false,
+    "legacy_dependencies_modified": false,
+    "native_title_bar_preserved": true,
+    "real_secrets_added": false
+  }
+}

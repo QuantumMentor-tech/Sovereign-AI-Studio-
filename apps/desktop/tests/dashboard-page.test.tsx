@@ -7,11 +7,14 @@ import type { ReactElement } from 'react';
 import { DashboardPage } from '../src/renderer/dashboard/dashboard-page.js';
 import { SessionPreferencesProvider } from '../src/renderer/experience/session-preferences-context.js';
 import { OnboardingProvider } from '../src/renderer/onboarding/onboarding-context.js';
+import { BackendStatusProvider } from '../src/renderer/backend/backend-context.js';
 
 function wrapper({ children }: { readonly children: ReactElement }): ReactElement {
   return (
     <SessionPreferencesProvider>
-      <OnboardingProvider>{children}</OnboardingProvider>
+      <OnboardingProvider>
+        <BackendStatusProvider>{children}</BackendStatusProvider>
+      </OnboardingProvider>
     </SessionPreferencesProvider>
   );
 }
@@ -47,9 +50,11 @@ describe('DashboardPage', () => {
     expect(headings.length).toBeGreaterThan(0);
   });
 
-  it('shows backend not configured', () => {
+  it('shows backend status', () => {
     renderDashboard();
-    expect(screen.getAllByText(/not configured/i).length).toBeGreaterThan(0);
+    // Backend status is shown (starting/not configured/etc.)
+    const statusTexts = screen.getAllByText(/starting|not configured|ready|failed|unavailable/i);
+    expect(statusTexts.length).toBeGreaterThan(0);
   });
 
   it('shows local-only status', () => {

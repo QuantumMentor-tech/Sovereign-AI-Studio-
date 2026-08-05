@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { BackendStatusSummary } from '../backend/backend-status-summary.js';
 
 export function StatusBar(): ReactElement {
   return (
@@ -41,12 +42,10 @@ export function StatusBar(): ReactElement {
           />
           Local only
         </span>
-        <span style={{ color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>
-          Backend: Not configured
-        </span>
+        <BackendStatusSummary compact />
       </div>
       <span style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
-        Phase 3 · Step 14
+        Phase 4 · Step 20
       </span>
     </footer>
   );

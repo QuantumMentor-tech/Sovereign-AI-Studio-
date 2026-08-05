@@ -3,11 +3,13 @@ import { AppShell } from './layout/app-shell.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import { SessionPreferencesProvider } from './experience/session-preferences-context.js';
 import { OnboardingProvider } from './onboarding/onboarding-context.js';
+import { BackendStatusProvider } from './backend/backend-context.js';
+import { BackendStatusAnnouncer } from './backend/backend-status-announcer.js';
 
 /**
  * Root application component.
  * Owns the single runtime-info IPC call.
- * Wraps with session preference and onboarding providers.
+ * Wraps with session preference, onboarding, and backend-status providers.
  */
 export function App(): React.ReactElement {
   const [runtimeInfo, setRuntimeInfo] = useState<AppRuntimeInfo | null>(null);
@@ -49,7 +51,10 @@ export function App(): React.ReactElement {
   return (
     <SessionPreferencesProvider>
       <OnboardingProvider>
-        <AppShell runtimeInfo={runtimeInfo} />
+        <BackendStatusProvider>
+          <BackendStatusAnnouncer />
+          <AppShell runtimeInfo={runtimeInfo} />
+        </BackendStatusProvider>
       </OnboardingProvider>
     </SessionPreferencesProvider>
   );

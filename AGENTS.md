@@ -445,3 +445,26 @@ All agents must follow these backend rules:
 - **Backend source may not import desktop or ForgeMind code.** Package boundary tests enforce this.
 - **Database, models, providers, agents, tools, and memory remain deferred.** Do not implement these in Step 19.
 - **Do not begin Step 20 automatically.** Step 20 requires explicit project-owner instruction.
+
+---
+
+## 21. Phase 4 Desktop-Backend Integration Rules (Step 20+)
+
+All agents must follow these desktop-backend integration rules:
+
+- **Electron main exclusively owns backend processes.** No other process may start, stop, or restart the backend.
+- **Electron main exclusively owns backend tokens.** Tokens are generated in main, stored in main memory, and cleared after shutdown.
+- **Renderer direct backend access is prohibited.** The renderer must never call the backend via fetch, XMLHttpRequest, WebSocket, or any HTTP API.
+- **Preload may expose only approved typed operations** — `getStatus`, `restart`, `onStatusChanged`. No generic IPC.
+- **Backend host, port, PID, token, command, and logs are secret or internal.** They must never appear in IPC payloads, preload API, or renderer source.
+- **Child processes must use `shell: false`.** Never shell-wrap the backend launch.
+- **Child environments must be sanitized.** Remove proxy variables, Python interpreter variables, and unrelated secrets.
+- **Startup descriptors must be strictly validated.** Service name, host, port, PID, and protocol versions must all match.
+- **Readiness requires authenticated verification.** A valid descriptor alone is insufficient.
+- **Automatic restart is limited to one attempt per session.** No infinite restart loops.
+- **Shutdown must prevent orphan processes.** Always wait for backend exit and escalate if needed.
+- **IPC senders must be validated.** Reject unapproved origins on every IPC handler.
+- **No generic backend proxy may be created.** No `backend:request` or `backend:fetch` IPC channels.
+- **Integration changes require real-process tests.** Unit tests with fakes are necessary but not sufficient.
+- **Secret-leak tests are mandatory.** Run them after any change to IPC, preload, or renderer.
+- **Do not begin Step 21 automatically.** Step 21 requires explicit project-owner instruction.

@@ -29,6 +29,9 @@
     "backend:test": "uv run --project services/sovereign-backend pytest -p no:cacheprovider services/sovereign-backend/tests",
     "backend:smoke": "uv run --project services/sovereign-backend python services/sovereign-backend/scripts/smoke_backend.py",
     "backend:verify": "uv run --project services/sovereign-backend python services/sovereign-backend/scripts/verify_backend.py",
-    "backend:serve": "uv run --project services/sovereign-backend python -m sovereign_backend serve"
+    "backend:serve": "uv run --project services/sovereign-backend python -m sovereign_backend serve",
+    "test:desktop:backend-integration": "pnpm --filter @sovereign/desktop test:backend-integration",
+    "smoke:desktop:backend-lifecycle": "pnpm --filter @sovereign/desktop smoke:backend-lifecycle",
+    "verify:step20": "pnpm --filter @sovereign/desktop verify:step20"
   }
 }

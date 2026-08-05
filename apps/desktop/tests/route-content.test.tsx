@@ -8,11 +8,14 @@ import type { ReactElement } from 'react';
 import { RouteContent } from '../src/renderer/navigation/route-content.js';
 import { SessionPreferencesProvider } from '../src/renderer/experience/session-preferences-context.js';
 import { OnboardingProvider } from '../src/renderer/onboarding/onboarding-context.js';
+import { BackendStatusProvider } from '../src/renderer/backend/backend-context.js';
 
 function Wrapper({ children }: { readonly children: ReactElement }): ReactElement {
   return (
     <SessionPreferencesProvider>
-      <OnboardingProvider>{children}</OnboardingProvider>
+      <OnboardingProvider>
+        <BackendStatusProvider>{children}</BackendStatusProvider>
+      </OnboardingProvider>
     </SessionPreferencesProvider>
   );
 }

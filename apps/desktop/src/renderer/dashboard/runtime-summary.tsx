@@ -1,22 +1,24 @@
 import type { ReactElement } from 'react';
 import type { AppRuntimeInfo } from '../../shared/contracts/app-runtime-info.js';
 import { Card, Stack } from '@sovereign/design-system';
+import { useBackendStatus } from '../backend/backend-context.js';
 
 interface RuntimeSummaryProps {
   readonly runtimeInfo: AppRuntimeInfo | null;
 }
 
 export function RuntimeSummary({ runtimeInfo }: RuntimeSummaryProps): ReactElement | null {
+  const { status: backendStatus } = useBackendStatus();
   if (runtimeInfo === null) return null;
 
   const rows: Array<[string, string]> = [
-    ['Version', runtimeInfo.appVersion],
-    ['Platform', `${runtimeInfo.platform} (${runtimeInfo.arch})`],
-    ['Electron', runtimeInfo.electronVersion],
-    ['Chromium', runtimeInfo.chromiumVersion],
-    ['Node (embedded)', runtimeInfo.nodeVersion],
-    ['Mode', runtimeInfo.isDevelopment ? 'Development' : 'Production'],
-    ['Backend', runtimeInfo.backendStatus],
+    ['Version',           runtimeInfo.appVersion],
+    ['Platform',          `${runtimeInfo.platform} (${runtimeInfo.arch})`],
+    ['Electron',          runtimeInfo.electronVersion],
+    ['Chromium',          runtimeInfo.chromiumVersion],
+    ['Node (embedded)',   runtimeInfo.nodeVersion],
+    ['Mode',              runtimeInfo.isDevelopment ? 'Development' : 'Production'],
+    ['Backend',           backendStatus.status + (backendStatus.backendVersion ? ` v${backendStatus.backendVersion}` : '')],
   ];
 
   return (

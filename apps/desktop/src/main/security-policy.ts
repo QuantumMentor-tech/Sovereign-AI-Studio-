@@ -1,5 +1,5 @@
 import { app, shell } from 'electron';
-import type { WebContents, Permission, AuthenticationResponseDetails } from 'electron';
+import type { WebContents, Permission, AuthenticationResponseDetails, WebFrameMain } from 'electron';
 
 /** Approved loopback dev server origin */
 const DEV_ORIGIN = 'http://127.0.0.1:5173';
@@ -103,4 +103,23 @@ export function registerSecurityHandlers(): void {
       event.preventDefault();
     });
   });
+}
+
+/**
+ * IPC sender validation — approve only the main Sovereign window renderer.
+ * Rejects subframes, external pages, DevTools, and destroyed frames.
+ */
+export function isSenderApproved(frame: WebFrameMain | null): boolean {
+  if (frame === null) return false;
+  try {
+    const url = frame.url;
+    if (!url) return false;
+    // Approve local file:// URLs (production renderer)
+    if (url.startsWith('file://')) return true;
+    // Approve the exact approved dev origin
+    if (isApprovedDevUrl(url)) return true;
+    return false;
+  } catch {
+    return false;
+  }
 }
