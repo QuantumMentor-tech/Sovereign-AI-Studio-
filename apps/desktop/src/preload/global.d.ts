@@ -8,26 +8,32 @@ import type {
   BackendStatusSnapshot,
   BackendRestartResult,
 } from '../shared/backend-contracts.js';
+import type {
+  TaskCatalogResponse,
+  JobSnapshot,
+  JobSubmitRequest,
+  JobListQuery,
+  JobListResponse,
+} from '../shared/task-contracts.js';
 
 declare global {
   interface Window {
     sovereign: {
-      /** Desktop runtime information bridge */
       readonly desktop: {
-        /** Request AppRuntimeInfo from the main process. */
         getAppRuntimeInfo(): Promise<AppRuntimeInfo>;
       };
-      /** Backend lifecycle bridge — sanitized status only */
       readonly backend: {
-        /** Get the current sanitized backend status snapshot. */
         getStatus(): Promise<BackendStatusSnapshot>;
-        /** Request a controlled backend restart. Returns sanitized result. */
         restart(): Promise<BackendRestartResult>;
-        /**
-         * Subscribe to status changes.
-         * Returns an unsubscribe function — call it during component cleanup.
-         */
         onStatusChanged(listener: (status: BackendStatusSnapshot) => void): () => void;
+      };
+      readonly tasks: {
+        getCatalog(): Promise<TaskCatalogResponse>;
+      };
+      readonly jobs: {
+        submit(request: JobSubmitRequest): Promise<JobSnapshot>;
+        get(jobId: string): Promise<JobSnapshot | null>;
+        list(query: JobListQuery): Promise<JobListResponse>;
       };
     };
   }

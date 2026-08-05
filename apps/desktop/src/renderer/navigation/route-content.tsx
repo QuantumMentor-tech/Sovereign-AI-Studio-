@@ -8,6 +8,7 @@ import type { AppRuntimeInfo } from '../../shared/contracts/app-runtime-info.js'
 // Lazy-load product pages to keep the import graph clean
 import { DashboardPage } from '../dashboard/dashboard-page.js';
 import { SettingsPage } from '../settings/settings-page.js';
+import { ActivityPage } from '../activity/activity-page.js';
 
 interface RouteContentProps {
   readonly activeRouteId: NavigationRouteId;
@@ -44,13 +45,15 @@ export function RouteContent({
     case 'settings':
       return <SettingsPage runtimeInfo={runtimeInfo} />;
 
+    case 'activity':
+      return <ActivityPage />;
+
     case 'workspaces':
     case 'agents':
     case 'models':
     case 'knowledge':
     case 'tools':
     case 'model-lab':
-    case 'activity':
       return (
         <UnavailableFeaturePage
           heading={item.pageHeading}

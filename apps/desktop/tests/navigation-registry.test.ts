@@ -65,12 +65,16 @@ describe('Navigation registry', () => {
     expect(settings?.availability).toBe('available');
   });
 
-  it('all non-home non-settings routes are placeholders', () => {
+  it('all non-home non-settings non-activity routes are placeholders', () => {
     for (const item of NAVIGATION_ITEMS) {
-      if (item.id !== 'home' && item.id !== 'settings') {
+      if (item.id !== 'home' && item.id !== 'settings' && item.id !== 'activity') {
         expect(item.availability, `Expected placeholder for ${item.id}`).toBe('placeholder');
       }
     }
+  });
+
+  it('activity route is available in Step 22', () => {
+    expect(ROUTE_MAP.get('activity')?.availability).toBe('available');
   });
 
   it('settings belongs to system group', () => {

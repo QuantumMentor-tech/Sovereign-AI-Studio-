@@ -13,6 +13,7 @@ import './styles/dashboard.css';
 import './styles/onboarding.css';
 import './styles/settings.css';
 import './styles/backend-status.css';
+import './styles/activity.css';
 import { App } from './app.js';
 import { ErrorBoundary } from './error-boundary.js';
 

@@ -3,6 +3,7 @@ import { registerSecurityHandlers } from './security-policy.js';
 import { registerAppIpc } from './register-app-ipc.js';
 import { createMainWindow } from './create-main-window.js';
 import { BackendLifecycleManager, registerBackendIpc, registerBackendShutdown } from './backend/index.js';
+import { registerJobIpc } from './jobs/index.js';
 import type { BrowserWindow } from 'electron';
 
 /** Enable Electron security warnings in development */
@@ -16,6 +17,7 @@ app.enableSandbox();
 let mainWindow: BrowserWindow | null = null;
 let cleanupIpc: (() => void) | null = null;
 let cleanupBackendIpc: (() => void) | null = null;
+let cleanupJobIpc: (() => void) | null = null;
 let backendManager: BackendLifecycleManager | null = null;
 
 function init(): void {
@@ -43,6 +45,7 @@ function init(): void {
   app.on('before-quit', () => {
     cleanupIpc?.();
     cleanupBackendIpc?.();
+    cleanupJobIpc?.();
   });
 }
 
@@ -55,6 +58,9 @@ app.whenReady().then(() => {
       backendManager!,
       () => mainWindow,
     );
+
+    // Register job IPC
+    cleanupJobIpc = registerJobIpc(backendManager!);
 
     // Register graceful shutdown coordination
     registerBackendShutdown(backendManager!);

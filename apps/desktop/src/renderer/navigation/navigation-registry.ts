@@ -129,15 +129,15 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
     id: 'activity',
     label: 'Activity',
     shortLabel: 'Activity',
-    description: 'Audit log and operation history.',
+    description: 'Local job history and task execution.',
     group: 'development',
     iconId: 'activity',
-    availability: 'placeholder',
+    availability: 'available',
     futureOwnerPhase: 4,
     futureOwnerStep: 22,
     breadcrumbLabel: 'Activity',
     pageHeading: 'Activity',
-    pageSummary: 'Activity log — not yet implemented.',
+    pageSummary: 'Local job execution and task history.',
   },
   // ── System ────────────────────────────────────────────────────────────────
   {

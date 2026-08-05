@@ -1,0 +1,21 @@
+/**
+ * Activity page styles — Step 22.
+ */
+
+.sov-activity-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sov-space-4);
+}
+
+@media (max-width: 600px) {
+  .sov-activity-catalog {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .sov-activity-catalog {
+    forced-color-adjust: none;
+  }
+}

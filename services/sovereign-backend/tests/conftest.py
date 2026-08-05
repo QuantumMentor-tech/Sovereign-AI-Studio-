@@ -5,6 +5,7 @@ Uses Starlette TestClient (sync ASGI test client, included with FastAPI).
 """
 from __future__ import annotations
 
+import asyncio
 import secrets
 import pytest
 from starlette.testclient import TestClient
@@ -12,9 +13,12 @@ from pydantic import SecretStr
 
 from sovereign_backend.config import BackendSettings
 from sovereign_backend.app import create_app
+from sovereign_backend.tasks.registry import TaskRegistry
+from sovereign_backend.jobs.manager import JobManager
+from sovereign_backend.jobs.worker_pool import WorkerPool
 
 
-VALID_TOKEN = secrets.token_hex(32)   # 64 hex chars — always >= 32
+VALID_TOKEN = secrets.token_hex(32)
 WRONG_TOKEN = secrets.token_hex(32)
 
 
@@ -41,10 +45,30 @@ def valid_settings() -> BackendSettings:
 
 @pytest.fixture
 def test_app(valid_settings):
-    """Create a test FastAPI app with injected settings and state pre-marked ready."""
+    """Create a test FastAPI app with injected settings and a running job system."""
+    from sovereign_backend.tasks.catalog import build_production_registry
     app = create_app(valid_settings)
     app.state.service_state.mark_ready("127.0.0.1", 9999)
-    return app
+
+    # Set up job system for tests
+    registry = build_production_registry()
+    job_manager = JobManager(registry)
+
+    # Start worker pool via event loop
+    loop = asyncio.new_event_loop()
+    worker_pool = WorkerPool(job_manager)
+    loop.run_until_complete(worker_pool.start())
+
+    app.state.job_manager = job_manager
+    app.state.worker_pool = worker_pool
+
+    yield app
+
+    # Cleanup
+    job_manager.begin_shutdown()
+    loop.run_until_complete(job_manager.drain_queued_jobs())
+    loop.run_until_complete(worker_pool.stop())
+    loop.close()
 
 
 @pytest.fixture
@@ -62,3 +86,8 @@ def auth_header(valid_token) -> dict[str, str]:
 @pytest.fixture
 def request_id_header() -> dict[str, str]:
     return {"X-Request-ID": "test-request-1"}
+
+
+@pytest.fixture
+def job_manager(test_app) -> JobManager:
+    return test_app.state.job_manager

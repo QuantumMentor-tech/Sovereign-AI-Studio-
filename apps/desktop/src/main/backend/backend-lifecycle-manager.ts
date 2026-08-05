@@ -565,4 +565,26 @@ export class BackendLifecycleManager extends EventEmitter {
   _getHistorySnapshot() {
     return this._history.snapshot();
   }
+
+  /**
+   * Main-process-only capability: run a callback with the current authenticated backend client.
+   * Rejects when backend is not ready or client is stale.
+   */
+  async withReadyBackendClient<T>(
+    callback: (client: import('./backend-client.js').BackendClient) => Promise<T>
+  ): Promise<T> {
+    if (this._state !== 'ready' && this._state !== 'degraded') {
+      throw new Error('backend_not_ready');
+    }
+    if (this._client === null) {
+      throw new Error('backend_not_ready');
+    }
+    const capturedClient = this._client;
+    const capturedGen = this._generation.current;
+    const result = await callback(capturedClient);
+    if (!this._generation.isCurrent(capturedGen)) {
+      throw new Error('backend_stale_client');
+    }
+    return result;
+  }
 }

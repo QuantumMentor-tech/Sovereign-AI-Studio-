@@ -53,6 +53,13 @@ async def _handle_starlette_http(request: Request, exc: StarletteHTTPException) 
     req_id = _get_request_id(request)
     status = exc.status_code
 
+    # Pass through structured error envelopes from route handlers (job system etc.)
+    if isinstance(exc.detail, dict) and "error" in exc.detail:
+        headers = {}
+        if status == 401:
+            headers["WWW-Authenticate"] = "Bearer"
+        return JSONResponse(status_code=status, content=exc.detail, headers=headers)
+
     if status == 404:
         return _envelope_response(ERR_NOT_FOUND, "The requested resource was not found.", status, req_id)
     if status == 405:

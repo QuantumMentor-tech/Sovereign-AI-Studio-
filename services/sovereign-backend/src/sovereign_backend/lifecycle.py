@@ -1,6 +1,6 @@
 """
-FastAPI application lifespan manager.
-Handles startup validation and graceful shutdown.
+FastAPI application lifespan manager — Step 22.
+Handles startup validation, job-system initialization, and graceful shutdown.
 """
 from __future__ import annotations
 
@@ -19,32 +19,24 @@ __all__ = ["make_lifespan"]
 
 
 def make_lifespan(settings: "BackendSettings"):
-    """
-    Create a lifespan context manager for the given settings.
-    The bound address is patched into state after socket binding in server.py.
-    """
-
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         from sovereign_backend.state import ServiceState
+        from sovereign_backend.tasks.catalog import build_production_registry
+        from sovereign_backend.jobs.manager import JobManager
+        from sovereign_backend.jobs.worker_pool import WorkerPool
 
         state: ServiceState = app.state.service_state
 
-        # --- Startup ---------------------------------------------------------
         logger.info(
-            '{"event": "service_starting", "service": "sovereign-backend", '
-            '"backend_version": "%s"}',
+            '{"event": "service_starting", "service": "sovereign-backend", "backend_version": "%s"}',
             state.backend_version,
         )
 
-        # Validate loopback constraint
         if settings.host != "127.0.0.1":
             state.mark_failed()
-            raise RuntimeError(
-                f"Startup refused: host must be 127.0.0.1, got {settings.host!r}"
-            )
+            raise RuntimeError(f"Startup refused: host must be 127.0.0.1, got {settings.host!r}")
 
-        # Confirm token is configured (already validated in load_settings but belt-and-suspenders)
         try:
             raw = settings.auth_token.get_secret_value()
             if not raw or len(raw) < 32:
@@ -53,23 +45,36 @@ def make_lifespan(settings: "BackendSettings"):
             state.mark_failed()
             raise RuntimeError("Startup refused: authentication token is not properly configured")
 
-        # State will be marked ready by server.py after socket is bound
-        logger.info(
-            '{"event": "service_lifespan_ready", "service": "sovereign-backend"}'
-        )
+        # Build job system
+        registry = build_production_registry()
+        job_manager = JobManager(registry)
+        worker_pool = WorkerPool(job_manager)
+
+        # Attach to app state
+        app.state.job_manager = job_manager
+        app.state.worker_pool = worker_pool
+
+        # Start workers
+        await worker_pool.start()
+
+        logger.info('{"event": "service_lifespan_ready", "service": "sovereign-backend"}')
 
         yield
 
         # --- Shutdown --------------------------------------------------------
         state.mark_stopping()
-        logger.info(
-            '{"event": "service_stopping", "service": "sovereign-backend"}'
-        )
+        logger.info('{"event": "service_stopping", "service": "sovereign-backend"}')
 
-        # Safe cleanup (no database, no model, no background workers in Step 19)
+        # Shutdown job system
+        job_manager.begin_shutdown()
+        await job_manager.drain_queued_jobs()
+        await worker_pool.stop()
+
+        # Clear references
+        app.state.job_manager = None
+        app.state.worker_pool = None
+
         state.mark_stopped()
-        logger.info(
-            '{"event": "service_stopped", "service": "sovereign-backend"}'
-        )
+        logger.info('{"event": "service_stopped", "service": "sovereign-backend"}')
 
     return lifespan

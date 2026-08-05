@@ -39,5 +39,13 @@ if (typeof window !== 'undefined') {
       restart: () => Promise.resolve({ success: false, status: mockBackendStatus, safeMessage: 'Test environment' }),
       onStatusChanged: (_listener: unknown) => () => { /* noop unsubscribe */ },
     },
+    tasks: {
+      getCatalog: () => Promise.resolve({ tasks: [] }),
+    },
+    jobs: {
+      submit: () => Promise.resolve(null),
+      get: () => Promise.resolve(null),
+      list: () => Promise.resolve({ jobs: [], count: 0 }),
+    },
   };
 }

@@ -491,3 +491,23 @@ All agents must follow these lifecycle rules:
 - **No lifecycle state may be persisted.** Memory-only.
 - **Lifecycle changes require race and cleanup tests.** See `backend-lifecycle-races.test.ts`.
 - **Do not begin Step 22 automatically.** Step 22 requires explicit project-owner instruction.
+
+---
+
+## 23. Phase 4 Job System Rules (Step 22+)
+
+All agents must follow these job-system rules:
+
+- **Production tasks must be statically registered.** Never use dynamic imports, eval, exec, or plugin loading.
+- **Renderer-defined task handlers are prohibited.** The renderer cannot define, name, or reference task handlers.
+- **Arbitrary code and shell execution are prohibited.** Tasks may only invoke approved statically-registered handlers.
+- **Every task requires strict parameter and result models.** Reject unknown fields. Enforce size limits.
+- **Queue capacity must remain bounded.** Maximum 100 queued jobs. Return 429 when full.
+- **Worker concurrency must remain bounded.** Maximum 2 workers. Verify in tests.
+- **Job results must remain size-limited.** Maximum 256 KiB. Fail job if exceeded.
+- **Job history remains memory-only until persistence is approved.** Backend restart clears all jobs.
+- **Client request IDs are generated in Electron main.** Renderer cannot supply them.
+- **Repeated client request IDs must be idempotent.** Same task+params → same job. Different → 409.
+- **Renderer may access jobs only through typed preload methods.** No direct HTTP access.
+- **Streaming and cancellation belong to Step 23.** Do not add progress percentages before Step 23.
+- **Do not begin Step 23 automatically.** Step 23 requires explicit project-owner instruction.

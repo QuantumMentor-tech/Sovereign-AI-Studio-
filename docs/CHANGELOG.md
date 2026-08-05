@@ -6,6 +6,18 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Local Job and Task Execution
+
+- Added a static backend task registry with strict parameter, result, timeout, and catalog contracts.
+- Added an in-memory local job system with UUID job identifiers, monotonic revisions, idempotent client request handling, bounded FIFO queueing, two asynchronous workers, execution timeouts, result-size limits, and bounded terminal-job retention.
+- Added the first production task, Backend Self-Check, which validates the safe local backend task foundation without exposing secrets, paths, ports, process identifiers, providers, models, or user data.
+- Added authenticated task-catalog, job-submission, job-detail, and job-list backend endpoints.
+- Added fixed Electron-main job-client methods, four typed IPC contracts, four secure preload methods, strict sender and payload validation, and no generic backend proxy.
+- Converted the Activity route into a functional interface with task discovery, diagnostic-task execution, recent job history, job details, manual refresh, and bounded temporary polling.
+- Added registry, state, queue, worker, timeout, idempotency, retention, shutdown, API, IPC, preload, renderer, polling, security, and real-backend integration tests.
+- Preserved the canonical backend lifecycle manager, token secrecy, Electron security boundaries, native title bar, route IDs, accessibility baseline, visual baseline system, and ForgeMind compatibility.
+- Confirmed that no new dependency, lockfile change, streaming system, progress event, cancellation system, database, persistent job history, model, provider, agent, tool, memory system, package, installer, or updater was added.
+
 ### Sovereign AI Studio Backend Process Lifecycle Manager
 
 - Hardened the existing Electron-owned backend lifecycle manager into the canonical process supervisor for Sovereign AI Studio.

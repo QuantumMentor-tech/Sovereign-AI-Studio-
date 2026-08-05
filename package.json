@@ -35,6 +35,7 @@
     "verify:step20": "pnpm --filter @sovereign/desktop verify:step20",
     "test:desktop:backend-lifecycle": "pnpm --filter @sovereign/desktop test:backend-lifecycle",
     "stress:desktop:backend-lifecycle": "pnpm --filter @sovereign/desktop stress:backend-lifecycle",
-    "verify:step21": "pnpm --filter @sovereign/desktop verify:step21"
+    "verify:step21": "pnpm --filter @sovereign/desktop verify:step21",
+    "verify:step22": "pnpm --filter @sovereign/desktop verify:step22"
   }
 }

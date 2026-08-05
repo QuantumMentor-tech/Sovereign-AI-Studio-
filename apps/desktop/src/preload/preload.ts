@@ -16,11 +16,19 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { IpcChannels } from '../shared/ipc/channels.js';
 import { BackendIpcChannels } from '../shared/backend-ipc-channels.js';
+import { TaskIpcChannels } from '../shared/task-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type {
   BackendStatusSnapshot,
   BackendRestartResult,
 } from '../shared/backend-contracts.js';
+import type {
+  TaskCatalogResponse,
+  JobSnapshot,
+  JobSubmitRequest,
+  JobListQuery,
+  JobListResponse,
+} from '../shared/task-contracts.js';
 
 /** The public bridge shape exposed on window.sovereign.desktop */
 const desktopBridge = Object.freeze({
@@ -73,4 +81,16 @@ const backendBridge = Object.freeze({
 contextBridge.exposeInMainWorld('sovereign', {
   desktop: desktopBridge,
   backend: backendBridge,
+  tasks: Object.freeze({
+    getCatalog: (): Promise<TaskCatalogResponse> =>
+      ipcRenderer.invoke(TaskIpcChannels.GET_CATALOG) as Promise<TaskCatalogResponse>,
+  }),
+  jobs: Object.freeze({
+    submit: (request: JobSubmitRequest): Promise<JobSnapshot> =>
+      ipcRenderer.invoke(TaskIpcChannels.SUBMIT_JOB, request) as Promise<JobSnapshot>,
+    get: (jobId: string): Promise<JobSnapshot | null> =>
+      ipcRenderer.invoke(TaskIpcChannels.GET_JOB, jobId) as Promise<JobSnapshot | null>,
+    list: (query: JobListQuery): Promise<JobListResponse> =>
+      ipcRenderer.invoke(TaskIpcChannels.LIST_JOBS, query) as Promise<JobListResponse>,
+  }),
 });
