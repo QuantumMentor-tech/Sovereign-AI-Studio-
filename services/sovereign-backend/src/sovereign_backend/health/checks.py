@@ -120,6 +120,14 @@ def _not_configured(name: str) -> ComponentHealth:
     return ComponentHealth(name=name, status="not-configured")
 
 
+def _get_database_health(app: FastAPI) -> ComponentHealth:
+    db_manager = getattr(app.state, "db_manager", None)
+    if db_manager is None:
+        return ComponentHealth(name="database", status="not-configured")
+    from sovereign_backend.database.health import get_database_component_health
+    return get_database_component_health(db_manager)
+
+
 def compute_overall_status(components: list[ComponentHealth]) -> HealthStatus:
     """Compute overall health from component health list."""
     status_by_name = {c.name: c.status for c in components}
@@ -159,9 +167,9 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
     c_streaming = _check_event_streaming(app)
     c_logging = _check_logging_emitter(app)
 
-    # Not-configured future components
+    # Not-configured future components (except database which is now active)
     not_configured = [
-        _not_configured("database"),
+        _get_database_health(app),
         _not_configured("models"),
         _not_configured("providers"),
         _not_configured("agents"),

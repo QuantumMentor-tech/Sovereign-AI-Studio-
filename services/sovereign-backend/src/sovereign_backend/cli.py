@@ -133,6 +133,87 @@ def _cmd_print_config(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_database_status(args: argparse.Namespace) -> int:
+    """Show database status — no path displayed."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        print("  Database:        not configured")
+        return 0
+
+    from sovereign_backend.database.migrations import MigrationEngine, LATEST_VERSION
+    engine = MigrationEngine(db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms)
+
+    if not db_config.db_path.exists():
+        print("  Database:        not yet created (will bootstrap on next service start)")
+        return 0
+
+    try:
+        state = engine.get_state()
+        print(f"  Database:        configured")
+        print(f"  Schema version:  {state.schema_version}")
+        print(f"  Latest version:  {LATEST_VERSION}")
+        print(f"  Status:          {'current' if state.is_current else 'migration required'}")
+    except Exception as exc:
+        print(f"  Database:        error reading state: {type(exc).__name__}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _cmd_database_migrate(args: argparse.Namespace) -> int:
+    """Apply pending migrations. Requires SOVEREIGN_BACKEND_DATA_DIR."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Configuration error: {exc}", file=sys.stderr)
+        return 1
+
+    from sovereign_backend.database.migrations import MigrationEngine, MigrationError, LATEST_VERSION
+    engine = MigrationEngine(db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms)
+
+    if not db_config.db_path.exists():
+        print("Database does not exist. Bootstrap will occur on service start.", file=sys.stderr)
+        return 1
+
+    try:
+        engine.validate_and_migrate(auto_apply=True)
+        print(f"Migration complete. Schema version: {LATEST_VERSION}")
+        return 0
+    except MigrationError as exc:
+        print(f"Migration error: {exc.safe_message}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f"Migration failed: {type(exc).__name__}", file=sys.stderr)
+        return 1
+
+
+def _cmd_database_verify(args: argparse.Namespace) -> int:
+    """Run full PRAGMA integrity_check. Safe output only — no path displayed."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        return 1
+
+    if not db_config.db_path.exists():
+        print("Database does not exist.", file=sys.stderr)
+        return 1
+
+    from sovereign_backend.database.manager import DatabaseManager
+    mgr = DatabaseManager(db_config)
+    result = mgr.full_integrity_check()
+    if result == "ok":
+        print("Integrity check: passed")
+        return 0
+    else:
+        print(f"Integrity check: FAILED — {result}", file=sys.stderr)
+        return 1
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="sovereign-backend",
@@ -157,6 +238,16 @@ def main() -> None:
     config_p.set_defaults(func=_cmd_print_config)
 
     # NOTE: --auth-token, --api-key, --password are intentionally absent
+
+    # database
+    db_p = sub.add_parser("database", help="Database management commands")
+    db_sub = db_p.add_subparsers(dest="db_command", required=True)
+    db_status_p = db_sub.add_parser("status", help="Show database status")
+    db_status_p.set_defaults(func=_cmd_database_status)
+    db_migrate_p = db_sub.add_parser("migrate", help="Apply pending migrations (requires data dir)")
+    db_migrate_p.set_defaults(func=_cmd_database_migrate)
+    db_verify_p = db_sub.add_parser("verify", help="Run full database integrity check")
+    db_verify_p.set_defaults(func=_cmd_database_verify)
 
     args = parser.parse_args()
     exit_code = args.func(args)

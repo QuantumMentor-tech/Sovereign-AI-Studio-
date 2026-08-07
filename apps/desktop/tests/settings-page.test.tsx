@@ -7,11 +7,14 @@ import type { ReactElement } from 'react';
 import { SettingsPage } from '../src/renderer/settings/settings-page.js';
 import { SessionPreferencesProvider } from '../src/renderer/experience/session-preferences-context.js';
 import { BackendStatusProvider } from '../src/renderer/backend/backend-context.js';
+import { HealthProvider } from '../src/renderer/health/health-context.js';
 
 function wrapper({ children }: { readonly children: ReactElement }): ReactElement {
   return (
     <SessionPreferencesProvider>
-      <BackendStatusProvider>{children}</BackendStatusProvider>
+      <BackendStatusProvider>
+        <HealthProvider>{children}</HealthProvider>
+      </BackendStatusProvider>
     </SessionPreferencesProvider>
   );
 }

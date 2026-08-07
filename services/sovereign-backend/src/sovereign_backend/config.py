@@ -48,6 +48,10 @@ class BackendSettings(BaseModel):
     )
     startup_timeout_seconds: int = Field(default=20, gt=0, description="Server startup timeout")
     shutdown_timeout_seconds: int = Field(default=10, gt=0, description="Server shutdown timeout")
+    # Step 25: database configuration (injected via child environment from Electron main)
+    data_dir: str | None = Field(default=None, description="Trusted data directory (supplied by Electron main, not renderer)")
+    auto_apply_migrations: bool = Field(default=False, description="Auto-apply existing-database migrations on startup")
+    sqlite_busy_timeout_ms: int = Field(default=5000, ge=1000, description="SQLite busy timeout in milliseconds")
 
     @field_validator("host")
     @classmethod
@@ -120,6 +124,9 @@ def load_settings(environ: dict[str, str] | None = None) -> BackendSettings:
         max_request_bytes=int(_get("MAX_REQUEST_BYTES", str(MAX_REQUEST_BYTES_DEFAULT))),
         startup_timeout_seconds=int(_get("STARTUP_TIMEOUT_SECONDS", "20")),
         shutdown_timeout_seconds=int(_get("SHUTDOWN_TIMEOUT_SECONDS", "10")),
+        data_dir=_get("DATA_DIR"),
+        auto_apply_migrations=_get("AUTO_APPLY_MIGRATIONS", "false").lower() in ("1", "true", "yes"),
+        sqlite_busy_timeout_ms=int(_get("SQLITE_BUSY_TIMEOUT_MS", "5000")),
     )
 
     # Remove the token from os.environ after successful loading

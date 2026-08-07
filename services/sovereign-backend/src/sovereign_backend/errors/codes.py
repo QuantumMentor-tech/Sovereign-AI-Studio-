@@ -30,3 +30,8 @@ ERR_SERVICE_NOT_READY: Final[str] = "service_not_ready"
 ERR_INTERNAL_ERROR: Final[str] = "internal_error"
 ERR_DATABASE_NOT_CONFIGURED: Final[str] = "database_not_configured"
 ERR_BACKEND_UNAVAILABLE: Final[str] = "backend_unavailable"
+# Step 25 database error codes
+ERR_DATABASE_MIGRATION_REQUIRED: Final[str] = "database_migration_required"
+ERR_DATABASE_SCHEMA_TOO_NEW: Final[str] = "database_schema_too_new"
+ERR_DATABASE_MIGRATION_CHECKSUM_MISMATCH: Final[str] = "database_migration_checksum_mismatch"
+ERR_DATABASE_INTEGRITY_FAILED: Final[str] = "database_integrity_failed"

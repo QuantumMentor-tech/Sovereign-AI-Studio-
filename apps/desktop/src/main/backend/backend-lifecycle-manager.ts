@@ -78,6 +78,7 @@ export class BackendLifecycleManager extends EventEmitter {
   private _client: BackendClient | null = null;
   private _token: string | null = null;
   private _restartDelayTimer: ReturnType<typeof setTimeout> | null = null;
+  private _dataDir: string | null = null;  // Step 25: trusted data directory
 
   private _lastRestartTime = 0;
   private readonly _deps: Required<LifecycleManagerDeps>;
@@ -126,6 +127,11 @@ export class BackendLifecycleManager extends EventEmitter {
   // Start (idempotent)
   // ---------------------------------------------------------------------------
 
+  /** Set the trusted data directory before starting (Step 25). */
+  setDataDir(dataDir: string): void {
+    this._dataDir = dataDir;
+  }
+
   async start(): Promise<void> {
     // Idempotency: if already started or starting, return early
     if (this._state === 'starting' || this._state === 'restarting') {
@@ -170,7 +176,7 @@ export class BackendLifecycleManager extends EventEmitter {
     // Generate fresh token for this generation
     const token = this._deps.generateToken();
     this._token = token;
-    const env = buildBackendChildEnv({ token });
+    const env = buildBackendChildEnv({ token, dataDir: this._dataDir ?? undefined });
 
     // Spawn child
     const proc = this._deps.createProcess();

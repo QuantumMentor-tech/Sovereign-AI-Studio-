@@ -23,6 +23,18 @@ class CapabilityStatus(FrozenModel):
     memory: CapabilityStatusValue = "not-configured"
 
 
+def build_capability_status(db_manager: object | None = None) -> "CapabilityStatus":
+    """Build accurate capability status from the current database manager state."""
+    db_value: CapabilityStatusValue = "not-configured"
+    if db_manager is not None:
+        try:
+            status = getattr(db_manager, "status", "not-configured")
+            db_value = "active" if status == "ready" else "not-configured"
+        except Exception:
+            pass
+    return CapabilityStatus(database=db_value)
+
+
 class RuntimeMetadataResponse(FrozenModel):
     """
     Authenticated runtime metadata.

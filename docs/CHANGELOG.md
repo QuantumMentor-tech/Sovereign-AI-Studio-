@@ -6,7 +6,26 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
-### Sovereign AI Studio Error Handling, Logging, and Health Monitoring
+### Sovereign AI Studio SQLite Database Architecture
+
+- Established backend-exclusive SQLite database architecture using the Python standard library (`sqlite3`) only. No ORM. No external packages. Lockfiles unchanged.
+- Added `database/` package with: config, errors, models, pragmas, connection factory, transaction helpers, migration engine, database manager, and health integration.
+- Fixed database filename (`sovereign.sqlite3`) in a trusted application data directory (`SOVEREIGN_BACKEND_DATA_DIR`). Renderer cannot select path or filename.
+- WAL journal mode, foreign key enforcement, 5s busy timeout, NORMAL synchronous on every connection.
+- Short-lived connections with `sqlite3.Row` factory. One `asyncio.Lock` for write serialization. All blocking SQLite work via `asyncio.to_thread`.
+- Migration engine: SHA-256 checksums, atomic application with `BEGIN IMMEDIATE`, fresh-database auto-bootstrap, existing-database auto-migrate requires opt-in, future-schema rejected, checksum-mismatch rejected.
+- Initial migration v1 (`initial-system-schema`): creates only `sovereign_schema_migrations` and `sovereign_database_metadata`. No domain tables, no job tables, no user tables.
+- Database identity: UUID v4 `database_id` generated on fresh bootstrap, stable across restarts. Never displayed in normal UI. Never included in API responses.
+- Quick integrity check (`PRAGMA quick_check`) on every startup. Full `integrity_check` available via CLI.
+- Deep health database component updated: shows healthy/unhealthy/not-configured based on `DatabaseManager` state. No path in response.
+- Runtime capability `database` reports `active` after successful initialization.
+- Database CLI commands: `sovereign-backend database status`, `database migrate`, `database verify`.
+- Electron main resolves trusted data directory from `app.getPath('userData')/sovereign-data`. Path passed to backend only through child environment. Never exposed through preload or IPC.
+- `setDataDir()` added to `BackendLifecycleManager`. `buildBackendChildEnv` extended with optional `dataDir`.
+- Settings System Health panel shows database status (ready/not configured). No path, no ID, no reset/delete buttons.
+- 650 backend tests pass. 1346 desktop tests pass. No new dependencies.
+
+
 
 - Added a cross-layer safe error taxonomy with 13 stable categories (authentication, authorization, validation, not-found, conflict, capacity, timeout, cancellation, unavailable, dependency, protocol, integrity, internal), explicit retryability rules, and category metadata in every error envelope.
 - Added correlation IDs (X-Correlation-ID, UUID v4 only) generated in Electron main for user-initiated operations, propagated to the backend, returned in responses, and included in safe errors and structured logs.

@@ -27,12 +27,14 @@ async def runtime_metadata(
     """
     state = request.app.state.service_state
     settings = request.app.state.settings
+    db_manager = getattr(request.app.state, "db_manager", None)
 
+    from sovereign_backend.models.metadata import build_capability_status
     return RuntimeMetadataResponse(
         process_id=state.process_id,
         bound_host=state.bound_host,
         bound_port=state.bound_port,
         enable_api_docs=settings.enable_api_docs,
         service_status=state.status,
-        capabilities=CapabilityStatus(),  # all not-configured / disabled in Step 19
+        capabilities=build_capability_status(db_manager),
     )

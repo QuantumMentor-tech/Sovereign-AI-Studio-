@@ -58,6 +58,7 @@ const BLOCKED_KEYS = new Set([
 export interface BackendChildEnvInput {
   readonly token: string;
   readonly logLevel?: string;
+  readonly dataDir?: string;
   /** Allow tests to inject a fake parent environment */
   readonly parentEnv?: NodeJS.ProcessEnv;
 }
@@ -89,6 +90,12 @@ export function buildBackendChildEnv(input: BackendChildEnvInput): NodeJS.Proces
   child['SOVEREIGN_BACKEND_AUTH_TOKEN'] = input.token;
   child['SOVEREIGN_BACKEND_LOG_LEVEL'] = input.logLevel ?? 'WARNING';
   child['SOVEREIGN_BACKEND_ENABLE_API_DOCS'] = 'false';
+
+  // Step 25: inject trusted data directory if provided
+  // Never accept renderer input — dataDir is resolved by main process only
+  if (input.dataDir !== undefined && input.dataDir.length > 0) {
+    child['SOVEREIGN_BACKEND_DATA_DIR'] = input.dataDir;
+  }
 
   return child;
 }

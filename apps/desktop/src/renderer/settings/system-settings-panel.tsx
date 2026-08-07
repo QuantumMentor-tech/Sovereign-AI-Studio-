@@ -3,6 +3,7 @@ import type { AppRuntimeInfo } from '../../shared/contracts/app-runtime-info.js'
 import { Stack, Card, StatusBadge } from '@sovereign/design-system';
 import { useBackendStatus } from '../backend/backend-context.js';
 import { BackendRestartControl } from '../backend/backend-restart-control.js';
+import { useHealth } from '../health/health-context.js';
 
 interface SystemSettingsPanelProps {
   readonly runtimeInfo: AppRuntimeInfo | null;
@@ -19,6 +20,10 @@ function capabilityIntent(val: string | undefined): 'available' | 'not-configure
 
 export function SystemSettingsPanel({ runtimeInfo }: SystemSettingsPanelProps): ReactElement {
   const { status } = useBackendStatus();
+  const { health } = useHealth();
+
+  // Derive database status from health components (safe — no path)
+  const dbComp = health.components.find(c => c.name === 'database');
 
   const runtimeRows: Array<[string, string]> = runtimeInfo === null
     ? [['Status', 'Loading runtime information…']]
@@ -111,6 +116,33 @@ export function SystemSettingsPanel({ runtimeInfo }: SystemSettingsPanelProps): 
 
       {/* Restart Control */}
       <BackendRestartControl />
+
+      {/* Database Status */}
+      <Card variant="outlined" padding="md">
+        <Card.Header>
+          <h3 style={{ margin: 0, fontSize: 'var(--sov-font-size-300)', fontWeight: 'var(--sov-font-weight-semibold)', color: 'var(--sov-color-text-secondary)' }}>
+            Local Database
+          </h3>
+        </Card.Header>
+        <Card.Body>
+          <Stack gap={2}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--sov-space-4)', fontSize: 'var(--sov-font-size-300)' }}>
+              <span style={{ color: 'var(--sov-color-text-tertiary)' }}>Status</span>
+              <span style={{ color: 'var(--sov-color-text-primary)' }}>
+                {dbComp != null
+                  ? dbComp.status === 'healthy' ? 'Ready'
+                  : dbComp.status === 'not-configured' ? 'Not configured'
+                  : dbComp.status === 'unavailable' ? 'Unavailable'
+                  : 'Initializing'
+                  : 'Not configured'}
+              </span>
+            </div>
+            <p style={{ margin: 0, fontSize: 'var(--sov-font-size-100)', color: 'var(--sov-color-text-tertiary)' }}>
+              Data is stored locally. No data is transmitted to external servers.
+            </p>
+          </Stack>
+        </Card.Body>
+      </Card>
     </Stack>
   );
 }

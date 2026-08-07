@@ -546,3 +546,21 @@ All agents must follow these observability rules:
 - **Health history is memory-only.** Never persist, never expose full history to renderer.
 - **Health IPC: health:get, health:refresh, health:changed only.** Renderer cannot supply URL, timeout, or component list.
 - **Do not begin Phase 5 Step 25 automatically.** Step 25 requires explicit project-owner instruction.
+
+---
+
+## 26. Phase 5 Database Rules (Step 25+)
+
+All agents must follow these database rules:
+
+- **The Python backend exclusively owns the SQLite database.** Electron main must never open SQLite directly.
+- **The renderer cannot select the database path.** The path comes from Electron's approved application data directory only.
+- **Database path must never appear in API responses, health responses, or any IPC payload.**
+- **Use Python stdlib `sqlite3` only.** No ORM, no Alembic, no SQLAlchemy, no external packages.
+- **Every connection must apply required pragmas.** foreign_keys=ON, busy_timeout=5000, synchronous=NORMAL. WAL mode set on initialization.
+- **Never edit an already-applied migration.** Add a new migration for any schema change.
+- **Fresh database auto-bootstraps. Existing database requires opt-in `SOVEREIGN_BACKEND_AUTO_APPLY_MIGRATIONS=true`.**
+- **Future schema version (database newer than app) must always be rejected.**
+- **Checksum mismatch must always be rejected.**
+- **No domain tables in Step 25.** No jobs, users, projects, workspaces, models, datasets, agents, tools, memory, conversations.
+- **Do not begin Step 26 automatically.** Step 26 requires explicit project-owner instruction.

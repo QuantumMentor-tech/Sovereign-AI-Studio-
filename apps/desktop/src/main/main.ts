@@ -10,6 +10,7 @@ import {
 import { registerJobIpc } from './jobs/index.js';
 import { HealthStore, HealthMonitor, registerHealthIpc } from './health/index.js';
 import { initLogWriter, writeMainLog } from './observability/log-writer.js';
+import { resolveTrustedDataDir, ensureTrustedDataDir } from './database/database-data-directory.js';
 import type { BrowserWindow } from 'electron';
 
 if (process.env['NODE_ENV'] !== 'production') {
@@ -35,6 +36,7 @@ function init(): void {
   cleanupIpc = registerAppIpc();
 
   backendManager = new BackendLifecycleManager();
+  backendManager.setDataDir(resolveTrustedDataDir());
   healthStore = new HealthStore();
   healthMonitor = new HealthMonitor(healthStore);
 

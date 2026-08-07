@@ -57,6 +57,9 @@ def test_app(valid_settings):
     event_broker = EventBroker()
     app.state.event_broker = event_broker
 
+    # No database in unit tests — db_manager is None (database not configured)
+    app.state.db_manager = None
+
     # Set up job system for tests (with broker)
     registry = build_production_registry()
     job_manager = JobManager(registry, broker=event_broker)
