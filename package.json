@@ -38,6 +38,8 @@
     "verify:step21": "pnpm --filter @sovereign/desktop verify:step21",
     "verify:step22": "pnpm --filter @sovereign/desktop verify:step22",
     "backend:test:step23": "uv run --project services/sovereign-backend pytest --asyncio-mode=auto -p no:cacheprovider services/sovereign-backend/tests",
-    "verify:step23": "pnpm --filter @sovereign/desktop verify:step23"
+    "verify:step23": "pnpm --filter @sovereign/desktop verify:step23",
+    "backend:test:step24": "uv run --project services/sovereign-backend pytest --asyncio-mode=auto -p no:cacheprovider services/sovereign-backend/tests",
+    "verify:step24": "pnpm --filter @sovereign/desktop verify:step24"
   }
 }

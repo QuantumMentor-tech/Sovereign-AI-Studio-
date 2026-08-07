@@ -1,11 +1,12 @@
 """
-Request-ID middleware.
-Accepts a caller-provided request ID only when it matches a safe format.
-Otherwise generates a UUID4. Attaches to request state and response header.
+Request-context middleware — Step 24 (updated).
+Attaches request ID and correlation ID to every request.
+Correlation ID: X-Correlation-ID header (UUID v4 only).
+Request ID: X-Request-ID header (existing behavior preserved).
 """
 from __future__ import annotations
-
 import re
+import time
 import uuid
 import logging
 
@@ -14,12 +15,15 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from sovereign_backend.constants import REQUEST_ID_HEADER
+from sovereign_backend.observability.correlation import (
+    CORRELATION_ID_HEADER,
+    sanitize_correlation_id,
+)
 
 __all__ = ["RequestContextMiddleware"]
 
 logger = logging.getLogger(__name__)
 
-# Allowed pattern: letters, numbers, hyphen, underscore — max 64 characters
 _SAFE_REQUEST_ID_RE = re.compile(r"^[a-zA-Z0-9_\-]{1,64}$")
 
 
@@ -28,10 +32,6 @@ def _generate_request_id() -> str:
 
 
 def _sanitize_request_id(value: str | None) -> str:
-    """
-    Accept the caller's request ID if it matches the safe pattern.
-    Generate a new UUID4 otherwise.
-    """
     if value and _SAFE_REQUEST_ID_RE.match(value):
         return value
     return _generate_request_id()
@@ -39,41 +39,41 @@ def _sanitize_request_id(value: str | None) -> str:
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
     """
-    Attaches a request ID to every request.
-    Returns the request ID in the X-Request-ID response header.
-    Includes the request ID in structured request-completion log events.
-    Does not log query strings, request bodies, or authorization headers.
+    Attaches request ID and correlation ID to every request.
+    Returns both in response headers.
+    Logs safe request-completion events.
     """
 
     async def dispatch(self, request: Request, call_next) -> Response:
-        import time
+        caller_req_id = request.headers.get(REQUEST_ID_HEADER)
+        request_id = _sanitize_request_id(caller_req_id)
 
-        caller_id = request.headers.get(REQUEST_ID_HEADER)
-        request_id = _sanitize_request_id(caller_id)
+        caller_corr_id = request.headers.get(CORRELATION_ID_HEADER)
+        correlation_id = sanitize_correlation_id(caller_corr_id)
 
-        # Attach to request state for downstream use
         request.state.request_id = request_id
+        request.state.correlation_id = correlation_id
 
         start = time.monotonic()
+        response: Response | None = None
 
         try:
             response = await call_next(request)
-        except Exception:
-            raise
         finally:
             duration_ms = round((time.monotonic() - start) * 1000, 1)
-            # Log safe fields — no body, no query, no auth header
+            status = response.status_code if response is not None else 0
             logger.info(
                 "",
                 extra={
                     "request_id": request_id,
+                    "correlation_id": correlation_id,
                     "method": request.method,
-                    "path": request.url.path,  # path only, not full URL with query
-                    "status_code": getattr(response, "status_code", 0) if "response" in dir() else 0,
+                    "path": request.url.path,
+                    "status_code": status,
                     "duration_ms": duration_ms,
                 },
             )
 
-        # Attach request ID to response
         response.headers[REQUEST_ID_HEADER] = request_id
+        response.headers[CORRELATION_ID_HEADER] = correlation_id
         return response

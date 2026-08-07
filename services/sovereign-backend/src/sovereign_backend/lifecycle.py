@@ -47,6 +47,10 @@ def make_lifespan(settings: "BackendSettings"):
             state.mark_failed()
             raise RuntimeError("Startup refused: authentication token is not properly configured")
 
+        # Register token for redaction scanning (never logs the token itself)
+        from sovereign_backend.observability.redaction import register_active_token
+        register_active_token(settings.auth_token.get_secret_value())
+
         # Build event broker
         event_broker = EventBroker()
         app.state.event_broker = event_broker
@@ -87,5 +91,9 @@ def make_lifespan(settings: "BackendSettings"):
 
         state.mark_stopped()
         logger.info('{"event": "service_stopped", "service": "sovereign-backend"}')
+
+        # Clear token registry on shutdown
+        from sovereign_backend.observability.redaction import clear_active_tokens
+        clear_active_tokens()
 
     return lifespan

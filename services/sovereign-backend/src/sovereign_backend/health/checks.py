@@ -1,0 +1,205 @@
+"""
+Component health checks — Step 24.
+Lightweight probes. No external network. No file scan. No process enumeration.
+Target: under 250ms total.
+"""
+from __future__ import annotations
+import time
+from typing import Any
+from fastapi import FastAPI
+from sovereign_backend.health.models import (
+    ComponentHealth, SafeHealthMetrics, HealthStatus,
+)
+from sovereign_backend.jobs.manager import MAX_QUEUE_SIZE
+from sovereign_backend.jobs.worker_pool import WORKER_COUNT
+
+__all__ = ["run_all_checks", "compute_overall_status"]
+
+# Queue utilization thresholds
+_QUEUE_DEGRADED_PCT = 70.0
+_QUEUE_UNHEALTHY_PCT = 90.0
+
+# Essential components whose unhealthy status makes overall health unhealthy
+_ESSENTIAL = frozenset({
+    "backend-service", "task-registry", "job-manager", "worker-pool",
+})
+
+
+def _check_backend_service(app: FastAPI) -> ComponentHealth:
+    svc = getattr(app.state, "service_state", None)
+    if svc is None or not svc.is_ready:
+        return ComponentHealth(name="backend-service", status="unhealthy", message="Service not ready")
+    return ComponentHealth(name="backend-service", status="healthy")
+
+
+def _check_task_registry(app: FastAPI) -> ComponentHealth:
+    mgr = getattr(app.state, "job_manager", None)
+    if mgr is None:
+        return ComponentHealth(name="task-registry", status="unhealthy", message="Job manager unavailable")
+    try:
+        catalog = mgr._registry.get_catalog()
+        count = len(catalog)
+        if count == 0:
+            return ComponentHealth(name="task-registry", status="degraded", message="No tasks registered")
+        return ComponentHealth(name="task-registry", status="healthy")
+    except Exception:
+        return ComponentHealth(name="task-registry", status="degraded", message="Registry probe failed")
+
+
+def _check_job_manager(app: FastAPI) -> ComponentHealth:
+    mgr = getattr(app.state, "job_manager", None)
+    if mgr is None:
+        return ComponentHealth(name="job-manager", status="unhealthy", message="Job manager unavailable")
+    if mgr._shutting_down:
+        return ComponentHealth(name="job-manager", status="unavailable", message="Shutting down")
+    return ComponentHealth(name="job-manager", status="healthy")
+
+
+def _check_worker_pool(app: FastAPI) -> ComponentHealth:
+    wp = getattr(app.state, "worker_pool", None)
+    if wp is None:
+        return ComponentHealth(name="worker-pool", status="unhealthy", message="Worker pool unavailable")
+    if not wp._started:
+        return ComponentHealth(name="worker-pool", status="degraded", message="Workers not started")
+    alive = sum(1 for t in wp._tasks if not t.done())
+    if alive == 0:
+        return ComponentHealth(name="worker-pool", status="unhealthy", message="No workers alive")
+    if alive < WORKER_COUNT:
+        return ComponentHealth(name="worker-pool", status="degraded",
+                               message=f"{alive}/{WORKER_COUNT} workers alive")
+    return ComponentHealth(name="worker-pool", status="healthy")
+
+
+def _check_job_queue(app: FastAPI) -> tuple[ComponentHealth, int, int, float]:
+    mgr = getattr(app.state, "job_manager", None)
+    if mgr is None:
+        return ComponentHealth(name="job-queue", status="unhealthy", message="Queue unavailable"), 0, 0, 0.0
+    queued = mgr.queue.qsize()
+    capacity = MAX_QUEUE_SIZE
+    pct = (queued / capacity * 100.0) if capacity > 0 else 0.0
+    if pct >= _QUEUE_UNHEALTHY_PCT:
+        status: HealthStatus = "unhealthy"
+        msg = f"Queue {pct:.0f}% full"
+    elif pct >= _QUEUE_DEGRADED_PCT:
+        status = "degraded"
+        msg = f"Queue {pct:.0f}% full"
+    else:
+        status = "healthy"
+        msg = None
+    return ComponentHealth(name="job-queue", status=status, message=msg if status != "healthy" else None), queued, capacity, pct
+
+
+def _check_event_broker(app: FastAPI) -> tuple[ComponentHealth, int, int, int]:
+    broker = getattr(app.state, "event_broker", None)
+    if broker is None:
+        return ComponentHealth(name="event-broker", status="unhealthy", message="Event broker unavailable"), 0, 0, 0
+    history_count = len(broker._history)
+    history_cap = broker._history.maxlen or 1000
+    subs = len(broker._subscribers)
+    return ComponentHealth(name="event-broker", status="healthy"), history_count, history_cap, subs
+
+
+def _check_event_streaming(app: FastAPI) -> ComponentHealth:
+    broker = getattr(app.state, "event_broker", None)
+    if broker is None:
+        return ComponentHealth(name="event-streaming", status="unhealthy", message="Broker unavailable")
+    if broker._heartbeat_task is not None and not broker._heartbeat_task.done():
+        return ComponentHealth(name="event-streaming", status="healthy")
+    return ComponentHealth(name="event-streaming", status="degraded", message="Heartbeat not running")
+
+
+def _check_logging_emitter(_app: FastAPI) -> ComponentHealth:
+    import logging
+    root = logging.getLogger()
+    if root.handlers:
+        return ComponentHealth(name="logging-emitter", status="healthy")
+    return ComponentHealth(name="logging-emitter", status="degraded", message="No handlers configured")
+
+
+def _not_configured(name: str) -> ComponentHealth:
+    return ComponentHealth(name=name, status="not-configured")
+
+
+def compute_overall_status(components: list[ComponentHealth]) -> HealthStatus:
+    """Compute overall health from component health list."""
+    status_by_name = {c.name: c.status for c in components}
+    # Any essential unhealthy → overall unhealthy
+    for name in _ESSENTIAL:
+        s = status_by_name.get(name)
+        if s in ("unhealthy", "unavailable"):
+            return "unhealthy"
+    # Any component degraded → overall degraded
+    for c in components:
+        if c.status == "degraded":
+            return "degraded"
+    # Any essential unavailable → overall unavailable
+    for name in _ESSENTIAL:
+        if status_by_name.get(name) == "unavailable":
+            return "unavailable"
+    return "healthy"
+
+
+def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetrics]:
+    """Run all component health checks. Returns (components, metrics)."""
+    svc = getattr(app.state, "service_state", None)
+    uptime = None
+    if svc is not None and svc.startup_monotonic:
+        uptime = round(time.monotonic() - svc.startup_monotonic, 1)
+
+    mgr = getattr(app.state, "job_manager", None)
+    wp = getattr(app.state, "worker_pool", None)
+
+    # Run checks
+    c_service = _check_backend_service(app)
+    c_registry = _check_task_registry(app)
+    c_manager = _check_job_manager(app)
+    c_workers = _check_worker_pool(app)
+    c_queue, queued, cap, q_pct = _check_job_queue(app)
+    c_broker, hist_count, hist_cap, subs = _check_event_broker(app)
+    c_streaming = _check_event_streaming(app)
+    c_logging = _check_logging_emitter(app)
+
+    # Not-configured future components
+    not_configured = [
+        _not_configured("database"),
+        _not_configured("models"),
+        _not_configured("providers"),
+        _not_configured("agents"),
+        _not_configured("tools"),
+        _not_configured("memory"),
+    ]
+
+    components = [
+        c_service, c_registry, c_manager, c_workers,
+        c_queue, c_broker, c_streaming, c_logging,
+        *not_configured,
+    ]
+
+    # Collect safe metrics
+    running = 0
+    retained = 0
+    active_w = 0
+    if mgr is not None:
+        retained = mgr.store.size
+    if wp is not None:
+        active_w = sum(1 for t in wp._tasks if not t.done())
+
+    import logging as _logging
+    log_status = "healthy" if _logging.getLogger().handlers else "degraded"
+
+    metrics = SafeHealthMetrics(
+        uptime_seconds=uptime,
+        worker_count=WORKER_COUNT,
+        active_workers=active_w,
+        queued_jobs=queued,
+        running_jobs=running,
+        queue_capacity=cap,
+        queue_utilization_pct=round(q_pct, 1),
+        retained_jobs=retained,
+        event_history_count=hist_count,
+        event_history_capacity=hist_cap,
+        active_event_subscribers=subs,
+        logging_emitter_status=log_status,
+    )
+
+    return components, metrics

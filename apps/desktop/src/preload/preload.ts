@@ -18,6 +18,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 import { IpcChannels } from '../shared/ipc/channels.js';
 import { BackendIpcChannels } from '../shared/backend-ipc-channels.js';
 import { TaskIpcChannels } from '../shared/task-ipc-channels.js';
+import { HealthIpcChannels } from '../shared/health-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type {
   BackendStatusSnapshot,
@@ -32,6 +33,8 @@ import type {
 } from '../shared/task-contracts.js';
 import type { JobEventEnvelope } from '../shared/job-event-contracts.js';
 import { isJobEventEnvelope } from '../shared/job-event-contracts.js';
+import type { HealthSnapshot } from '../shared/health-contracts.js';
+import { isHealthSnapshot } from '../shared/health-contracts.js';
 
 /** The public bridge shape exposed on window.sovereign.desktop */
 const desktopBridge = Object.freeze({
@@ -106,6 +109,23 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.on(TaskIpcChannels.JOB_EVENT, wrappedListener);
       return () => {
         ipcRenderer.removeListener(TaskIpcChannels.JOB_EVENT, wrappedListener);
+      };
+    },
+  }),
+  health: Object.freeze({
+    get: (): Promise<HealthSnapshot> =>
+      ipcRenderer.invoke(HealthIpcChannels.GET) as Promise<HealthSnapshot>,
+    refresh: (): Promise<HealthSnapshot> =>
+      ipcRenderer.invoke(HealthIpcChannels.REFRESH) as Promise<HealthSnapshot>,
+    onChanged: (listener: (snap: HealthSnapshot) => void): (() => void) => {
+      const wrappedListener = (_ev: Electron.IpcRendererEvent, rawSnap: unknown) => {
+        if (isHealthSnapshot(rawSnap)) {
+          listener(rawSnap);
+        }
+      };
+      ipcRenderer.on(HealthIpcChannels.CHANGED, wrappedListener);
+      return () => {
+        ipcRenderer.removeListener(HealthIpcChannels.CHANGED, wrappedListener);
       };
     },
   }),

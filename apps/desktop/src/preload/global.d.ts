@@ -17,6 +17,7 @@ import type {
   JobListResponse,
 } from '../shared/task-contracts.js';
 import type { JobEventEnvelope } from '../shared/job-event-contracts.js';
+import type { HealthSnapshot } from '../shared/health-contracts.js';
 
 declare global {
   interface Window {
@@ -38,6 +39,11 @@ declare global {
         list(query: JobListQuery): Promise<JobListResponse>;
         cancel(jobId: string): Promise<JobSnapshot>;
         onEvent(listener: (event: JobEventEnvelope) => void): () => void;
+      };
+      readonly health?: {
+        get(): Promise<HealthSnapshot>;
+        refresh(): Promise<HealthSnapshot>;
+        onChanged(listener: (snap: HealthSnapshot) => void): () => void;
       };
     };
   }

@@ -528,3 +528,21 @@ All agents must follow these streaming and cancellation rules:
 - **Progress must never crash a job handler.** `ProgressReporter` swallows all exceptions internally.
 - **The fallback poll interval is 5 seconds, not 1 second.** Do not reintroduce 1s polling.
 - **Do not begin Step 24 automatically.** Step 24 requires explicit project-owner instruction.
+
+---
+
+## 25. Phase 4 Observability Rules (Step 24+)
+
+All agents must follow these observability rules:
+
+- **Never log token, authorization header, request body, response body, job parameters, or job results.** Structured logs may include event, request_id, correlation_id, job_id, error_code, duration_ms, status_code only.
+- **Apply redaction before in-memory retention, file serialization, and IPC forwarding.** Never trust that a log line is safe before redacting.
+- **Active tokens must be registered for string-level redaction.** Call `register_active_token` after backend startup.
+- **Log rotation uses Node stdlib only.** No external packages. Maximum 5 MiB active file, 5 rotated files, 32 KiB per line.
+- **Write failures must not crash Electron.** Mark sink degraded. Never retry in a tight loop.
+- **Never upload logs.** No telemetry, no remote logging, no crash-report upload.
+- **Deep health must be lightweight.** No filesystem scan, no external network, no process enumeration. Target under 250ms.
+- **Database remains not-configured.** Do not implement persistence until Step 25+.
+- **Health history is memory-only.** Never persist, never expose full history to renderer.
+- **Health IPC: health:get, health:refresh, health:changed only.** Renderer cannot supply URL, timeout, or component list.
+- **Do not begin Phase 5 Step 25 automatically.** Step 25 requires explicit project-owner instruction.

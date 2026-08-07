@@ -17,6 +17,7 @@ import type {
   JobListResponse,
 } from '../../shared/task-contracts.js';
 import type { JobEventEnvelope } from '../../shared/job-event-contracts.js';
+import type { HealthSnapshot } from '../../shared/health-contracts.js';
 
 interface SovereignDesktopBridge {
   readonly getAppRuntimeInfo: () => Promise<AppRuntimeInfo>;
@@ -40,11 +41,18 @@ interface SovereignJobsBridge {
   readonly onEvent: (listener: (event: JobEventEnvelope) => void) => () => void;
 }
 
+interface SovereignHealthBridge {
+  readonly get: () => Promise<HealthSnapshot>;
+  readonly refresh: () => Promise<HealthSnapshot>;
+  readonly onChanged: (listener: (snap: HealthSnapshot) => void) => () => void;
+}
+
 interface SovereignBridge {
   readonly desktop: SovereignDesktopBridge;
   readonly backend?: SovereignBackendBridge;
   readonly tasks?: SovereignTasksBridge;
   readonly jobs?: SovereignJobsBridge;
+  readonly health?: SovereignHealthBridge;
 }
 
 declare global {

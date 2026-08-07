@@ -6,7 +6,25 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
-### Sovereign AI Studio Streaming Events, Progress, and Cancellation
+### Sovereign AI Studio Error Handling, Logging, and Health Monitoring
+
+- Added a cross-layer safe error taxonomy with 13 stable categories (authentication, authorization, validation, not-found, conflict, capacity, timeout, cancellation, unavailable, dependency, protocol, integrity, internal), explicit retryability rules, and category metadata in every error envelope.
+- Added correlation IDs (X-Correlation-ID, UUID v4 only) generated in Electron main for user-initiated operations, propagated to the backend, returned in responses, and included in safe errors and structured logs.
+- Strengthened backend structured logs: added correlation_id, component, job_id, event_id fields; hard 32 KiB per-line limit; forbidden fields enforced (authorization, token, secret, password, request_body, response_body, job_parameters, job_result, hostname, working_directory).
+- Added active-token scanning to redaction: registered active tokens are detected and replaced in log strings before in-memory retention, file serialization, and IPC forwarding.
+- Added Electron-main structured JSONL logging: sovereign-main.jsonl and sovereign-backend.jsonl in the approved app log directory. Log rotation with 5 MiB active file limit, 5 rotated files, and a 32 KiB per-line cap using Node stdlib only.
+- Added backend stderr ingestion: valid JSON lines parsed, redacted twice, forbidden fields stripped (pid, token, authorization), source metadata added, written to sovereign-backend.jsonl. Malformed non-JSON lines handled safely.
+- Added logging-failure resilience: write failure marks the sink degraded without crashing Electron. Never retries in a tight loop. Never uploads logs.
+- Added deep-health endpoint: GET /api/v1/health/details (authenticated). Returns component health and safe metrics. Under 250ms target. No PID, port, host, path, or token in response. Final protected endpoint count: 9.
+- Added 14 health components: backend-service, task-registry, job-manager, worker-pool, job-queue (utilization thresholds: 70% degraded, 90% unhealthy), event-broker, event-streaming, logging-emitter, database (not-configured), models, providers, agents, tools, memory.
+- Added generation-safe deep-health monitor in Electron main: 30-second polling, immediate check on backend ready, no overlapping requests, stops before restart/shutdown, bound to lifecycle generation, never restarts backend.
+- Added bounded health history: 50 snapshots in memory, never persisted, never exposed as full history to renderer.
+- Added 3 health IPC channels (health:get, health:refresh, health:changed). Final IPC channel count: 13. Added health:get(), health:refresh(), health:onChanged() to preload bridge.
+- Added System Health UI in renderer: overall status, active component rows (text-based, not color-only), future capability status, last-check time, Refresh Health button, log-retention policy summary. No log viewer, no log paths, no export.
+- Added accessible health announcements: transitions to unhealthy/degraded/recovery announced via live region. No announcement for every scheduled poll.
+- Phase 4 is complete (Steps 19–24). No new dependencies. Both lockfiles unchanged. ForgeMind unchanged.
+
+
 
 - Replaced the Step 22 1-second polling loop with an authenticated SSE stream from the backend through Electron main to the renderer. The renderer never makes HTTP requests directly.
 - Added an `EventBroker` with bounded in-memory history (1,000 events), bounded subscriber queues (256 entries), monotonic event IDs, heartbeats (15s), and session-ID tracking per backend startup.

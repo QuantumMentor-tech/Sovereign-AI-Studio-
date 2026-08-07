@@ -46,7 +46,12 @@ export function JobDetailPanel({ job, onJobCancelled }: JobDetailPanelProps): Re
               </pre>
             </div>
           )}
-          <JobCancelControl job={job} onCancelled={onJobCancelled} />
+          {onJobCancelled !== undefined && (
+            <JobCancelControl job={job} onCancelled={onJobCancelled} />
+          )}
+          {onJobCancelled === undefined && (
+            <JobCancelControl job={job} />
+          )}
         </Stack>
       </Card.Body>
     </Card>

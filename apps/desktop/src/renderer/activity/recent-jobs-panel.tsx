@@ -7,9 +7,10 @@ interface RecentJobsPanelProps {
   readonly jobs: readonly JobSnapshot[];
   readonly selectedJobId: string | null;
   readonly onSelectJob: (jobId: string) => void;
+  readonly onJobCancelled?: (job: JobSnapshot) => void;
 }
 
-export function RecentJobsPanel({ jobs, selectedJobId, onSelectJob }: RecentJobsPanelProps): ReactElement {
+export function RecentJobsPanel({ jobs, selectedJobId, onSelectJob, onJobCancelled: _onJobCancelled }: RecentJobsPanelProps): ReactElement {
   if (jobs.length === 0) {
     return (
       <Card variant="outlined" padding="md">

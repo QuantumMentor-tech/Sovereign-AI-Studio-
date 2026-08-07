@@ -1,0 +1,13 @@
+/* Health panel styles — Step 24.
+   Uses design tokens only. No hardcoded color values.
+   Respects reduced motion. Readable at 200% zoom. */
+
+.sov-health-status-healthy  { color: var(--sov-color-success-text); }
+.sov-health-status-degraded { color: var(--sov-color-warning-text); }
+.sov-health-status-unhealthy,
+.sov-health-status-unavailable { color: var(--sov-color-danger-text); }
+.sov-health-status-not-configured { color: var(--sov-color-text-tertiary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sov-health-transition { transition: none !important; }
+}

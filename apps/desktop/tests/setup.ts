@@ -50,5 +50,26 @@ if (typeof window !== 'undefined') {
       cancel: () => Promise.resolve(null),
       onEvent: (_listener: unknown) => () => { /* noop unsubscribe */ },
     },
+    health: {
+      get: () => Promise.resolve({
+        revision: 0,
+        overall_status: 'unavailable',
+        checked_at: '',
+        components: [],
+        safe_metrics: {},
+        last_error: null,
+        can_refresh: false,
+      }),
+      refresh: () => Promise.resolve({
+        revision: 0,
+        overall_status: 'unavailable',
+        checked_at: '',
+        components: [],
+        safe_metrics: {},
+        last_error: null,
+        can_refresh: false,
+      }),
+      onChanged: (_listener: unknown) => () => { /* noop */ },
+    },
   };
 }

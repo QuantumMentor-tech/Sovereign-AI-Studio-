@@ -32,7 +32,8 @@
     "verify:step21": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
     "verify:step22": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
     "verify:step23": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
-    "test:step23": "vitest run tests/task-contracts-step23.test.ts tests/job-event-parser.test.ts tests/job-event-store.test.ts tests/backend-job-event-stream.test.ts tests/job-event-reducer.test.ts tests/job-event-context.test.tsx tests/job-cancel-ipc.test.ts tests/preload-step23-bridge.test.ts tests/activity-page-step23.test.tsx tests/activity-progress.test.tsx tests/activity-cancel.test.tsx tests/renderer-boundary-step23.test.ts tests/job-secret-leak-step23.test.ts tests/step-23-desktop-contract.test.ts"
+    "test:step23": "vitest run tests/task-contracts-step23.test.ts tests/job-event-parser.test.ts tests/job-event-store.test.ts tests/backend-job-event-stream.test.ts tests/job-event-reducer.test.ts tests/job-event-context.test.tsx tests/job-cancel-ipc.test.ts tests/preload-step23-bridge.test.ts tests/activity-page-step23.test.tsx tests/activity-progress.test.tsx tests/activity-cancel.test.tsx tests/renderer-boundary-step23.test.ts tests/job-secret-leak-step23.test.ts tests/step-23-desktop-contract.test.ts",
+    "verify:step24": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs"
   },
   "dependencies": {
     "@sovereign/design-system": "workspace:*",
