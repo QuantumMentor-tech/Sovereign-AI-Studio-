@@ -1,99 +1,106 @@
 /**
- * Activity page — Step 22.
- * Functional local job interface. Truthful state.
- * No streaming. No progress percentages. No cancellation. No fake data.
+ * Activity page — Step 23.
+ * Live updates via SSE events. Cancellation. Progress. No 1s polling.
+ * Fallback refresh when stream is degraded.
  */
 import {
   useCallback, useEffect, useRef, useState, type ReactElement,
 } from 'react';
 import { Stack, Alert, Button } from '@sovereign/design-system';
 import { JobApiProvider, useJobApi } from '../jobs/job-api-context.js';
+import { JobEventProvider, useJobEvents } from '../jobs/job-event-context.js';
 import { TaskCatalogPanel } from './task-catalog-panel.js';
 import { RecentJobsPanel } from './recent-jobs-panel.js';
 import { RunDiagnosticTask } from './run-diagnostic-task.js';
 import { JobDetailPanel } from './job-detail-panel.js';
+import { EventStreamStatusIndicator } from './event-stream-status.js';
 import { useBackendStatus } from '../backend/backend-context.js';
 import { AccessibilityLiveRegion } from '../accessibility/accessibility-live-region.js';
 import type { TaskCatalogEntry, JobSnapshot } from '../../shared/task-contracts.js';
-import { isTerminalState } from '../jobs/job-state-utils.js';
 
-const POLL_INTERVAL_MS = 1_000;
-const MAX_POLL_DURATION_MS = 60_000;
+// Fallback refresh when stream is degraded
+const FALLBACK_INTERVAL_MS = 5_000;
+const FALLBACK_MAX_DURATION_MS = 60_000;
 
 function ActivityContent(): ReactElement {
-  const { getCatalog, listJobs, getJob } = useJobApi();
+  const { getCatalog, listJobs } = useJobApi();
+  const { jobs, applyList, applySnapshot, handleReset } = useJobEvents();
   const { status: backendStatus } = useBackendStatus();
 
   const [catalog, setCatalog] = useState<readonly TaskCatalogEntry[]>([]);
-  const [jobs, setJobs] = useState<readonly JobSnapshot[]>([]);
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [streamStatus, setStreamStatus] = useState<'connecting' | 'connected' | 'degraded' | 'disconnected'>('disconnected');
 
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const pollStartRef = useRef<number>(0);
+  const fallbackRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const fallbackStartRef = useRef<number>(0);
   const mountedRef = useRef(true);
+  const prevBackendStatusRef = useRef(backendStatus.status);
 
   const isReady = backendStatus.status === 'ready' || backendStatus.status === 'degraded';
 
-  // Load catalog and jobs when backend becomes ready
+  const stopFallback = useCallback(() => {
+    if (fallbackRef.current !== null) {
+      clearInterval(fallbackRef.current);
+      fallbackRef.current = null;
+    }
+  }, []);
+
+  const startFallback = useCallback(() => {
+    if (fallbackRef.current !== null) return;
+    fallbackStartRef.current = Date.now();
+    fallbackRef.current = setInterval(async () => {
+      if (!mountedRef.current || !isReady) { stopFallback(); return; }
+      if (Date.now() - fallbackStartRef.current > FALLBACK_MAX_DURATION_MS) { stopFallback(); return; }
+      const jobList = await listJobs({ limit: 20 });
+      if (mountedRef.current && jobList !== null) applyList(jobList.jobs);
+    }, FALLBACK_INTERVAL_MS);
+  }, [listJobs, isReady, stopFallback, applyList]);
+
+  // Load initial data
   const loadData = useCallback(async () => {
     if (!isReady) return;
     const [cat, jobList] = await Promise.all([getCatalog(), listJobs({ limit: 20 })]);
     if (!mountedRef.current) return;
     if (cat !== null) setCatalog(cat.tasks);
-    if (jobList !== null) setJobs(jobList.jobs);
-    setLoadError(null);
-  }, [getCatalog, listJobs, isReady]);
+    if (jobList !== null) applyList(jobList.jobs);
+  }, [getCatalog, listJobs, isReady, applyList]);
 
   useEffect(() => {
     mountedRef.current = true;
+    const prev = prevBackendStatusRef.current;
+    prevBackendStatusRef.current = backendStatus.status;
+
+    // Backend restarted — clear jobs
+    if (prev !== 'starting' && (backendStatus.status === 'starting' || backendStatus.status === 'restarting')) {
+      handleReset();
+    }
+
     void loadData();
-    return () => { mountedRef.current = false; stopPolling(); };
+    return () => { mountedRef.current = false; stopFallback(); };
   }, [backendStatus.status]);
 
-  // Polling
-  const stopPolling = useCallback(() => {
-    if (pollRef.current !== null) {
-      clearInterval(pollRef.current);
-      pollRef.current = null;
-    }
-  }, []);
-
-  const startPolling = useCallback(() => {
-    if (pollRef.current !== null) return;
-    pollStartRef.current = Date.now();
-    pollRef.current = setInterval(async () => {
-      if (!mountedRef.current || !isReady) { stopPolling(); return; }
-      if (Date.now() - pollStartRef.current > MAX_POLL_DURATION_MS) { stopPolling(); return; }
-
-      const jobList = await listJobs({ limit: 20 });
-      if (!mountedRef.current || jobList === null) return;
-      setJobs(jobList.jobs);
-
-      const hasActive = jobList.jobs.some(j => !isTerminalState(j.state));
-      if (!hasActive) stopPolling();
-
-      // Detect newly terminal jobs for announcements
-      const firstTerminal = jobList.jobs.find(j => isTerminalState(j.state));
-      if (firstTerminal?.state === 'succeeded') setAnnouncement('Job completed successfully.');
-      else if (firstTerminal?.state === 'failed' || firstTerminal?.state === 'timed-out') setAnnouncement('Job encountered an error.');
-    }, POLL_INTERVAL_MS);
-  }, [listJobs, isReady, stopPolling]);
-
   const handleJobSubmitted = useCallback((job: JobSnapshot) => {
-    setJobs(prev => [job, ...prev.filter(j => j.job_id !== job.job_id)]);
+    applySnapshot(job);
     setSelectedJobId(job.job_id);
     setAnnouncement('Job submitted successfully.');
-    startPolling();
-  }, [startPolling]);
+  }, [applySnapshot]);
+
+  const handleJobCancelled = useCallback((job: JobSnapshot) => {
+    applySnapshot(job);
+    setAnnouncement('Job cancellation requested.');
+  }, [applySnapshot]);
 
   const handleRefresh = useCallback(async () => {
     await loadData();
     setAnnouncement('Activity refreshed.');
   }, [loadData]);
 
-  const selectedJob = jobs.find(j => j.job_id === selectedJobId) ?? null;
+  const jobList = Array.from(jobs.values()).sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  ).slice(0, 20);
+
+  const selectedJob = selectedJobId !== null ? (jobs.get(selectedJobId) ?? null) : null;
 
   if (!isReady) {
     return (
@@ -116,11 +123,10 @@ function ActivityContent(): ReactElement {
 
       <Alert intent="info">
         Job history is memory-only. Restarting the backend clears all job records.
-        Streaming, progress, and cancellation are not yet implemented.
+        Progress and cancellation are available. Streaming uses SSE through Electron main.
       </Alert>
 
       <Stack gap={6} style={{ marginTop: 'var(--sov-space-6)' }}>
-        {/* Task Catalog */}
         <section aria-labelledby="catalog-heading">
           <h3 id="catalog-heading" style={{ margin: '0 0 var(--sov-space-3)', fontSize: 'var(--sov-font-size-400)', fontWeight: 'var(--sov-font-weight-semibold)', color: 'var(--sov-color-text-secondary)' }}>
             Available Tasks
@@ -128,7 +134,6 @@ function ActivityContent(): ReactElement {
           <TaskCatalogPanel tasks={catalog} />
         </section>
 
-        {/* Run Diagnostic */}
         <section aria-labelledby="run-heading">
           <h3 id="run-heading" style={{ margin: '0 0 var(--sov-space-3)', fontSize: 'var(--sov-font-size-400)', fontWeight: 'var(--sov-font-weight-semibold)', color: 'var(--sov-color-text-secondary)' }}>
             Run a Task
@@ -136,7 +141,6 @@ function ActivityContent(): ReactElement {
           <RunDiagnosticTask onJobSubmitted={handleJobSubmitted} />
         </section>
 
-        {/* Refresh */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ margin: 0, fontSize: 'var(--sov-font-size-400)', fontWeight: 'var(--sov-font-weight-semibold)', color: 'var(--sov-color-text-secondary)' }}>
             Recent Jobs
@@ -146,9 +150,16 @@ function ActivityContent(): ReactElement {
           </Button>
         </div>
 
-        <RecentJobsPanel jobs={jobs} selectedJobId={selectedJobId} onSelectJob={setSelectedJobId} />
+        <RecentJobsPanel
+          jobs={jobList}
+          selectedJobId={selectedJobId}
+          onSelectJob={setSelectedJobId}
+          onJobCancelled={handleJobCancelled}
+        />
 
-        {selectedJob !== null && <JobDetailPanel job={selectedJob} />}
+        {selectedJob !== null && (
+          <JobDetailPanel job={selectedJob} onJobCancelled={handleJobCancelled} />
+        )}
       </Stack>
     </section>
   );
@@ -157,7 +168,9 @@ function ActivityContent(): ReactElement {
 export function ActivityPage(): ReactElement {
   return (
     <JobApiProvider>
-      <ActivityContent />
+      <JobEventProvider>
+        <ActivityContent />
+      </JobEventProvider>
     </JobApiProvider>
   );
 }

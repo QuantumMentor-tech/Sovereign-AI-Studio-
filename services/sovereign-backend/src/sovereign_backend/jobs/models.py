@@ -1,14 +1,16 @@
 """
-Job data models.
-Internal job record and public job snapshot.
+Job data models — Step 23 (updated from Step 22).
+Added: cancelling, cancelled states; ACTIVE_STATES; latest_progress field.
 """
 from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Literal
 
-JobState = Literal["queued", "running", "succeeded", "failed", "timed-out"]
-TERMINAL_STATES: frozenset[str] = frozenset({"succeeded", "failed", "timed-out"})
+JobState = Literal["queued", "running", "cancelling", "cancelled", "succeeded", "failed", "timed-out"]
+TERMINAL_STATES: frozenset[str] = frozenset({"succeeded", "failed", "timed-out", "cancelled"})
+ACTIVE_STATES: frozenset[str] = frozenset({"queued", "running", "cancelling"})
+CANCELLABLE_STATES: frozenset[str] = frozenset({"queued", "running"})
 
 
 def _now_iso() -> str:
@@ -45,6 +47,7 @@ class JobRecord:
         self.completed_at: str | None = None
         self.result: dict[str, Any] | None = None
         self.error: dict[str, str] | None = None
+        self.latest_progress: dict[str, Any] | None = None
 
     def _bump_revision(self) -> None:
         self.revision += 1
@@ -53,6 +56,17 @@ class JobRecord:
         assert self.state == "queued", f"Cannot run from {self.state}"
         self.state = "running"
         self.started_at = _now_iso()
+        self._bump_revision()
+
+    def transition_cancelling(self) -> None:
+        assert self.state in CANCELLABLE_STATES, f"Cannot cancel from {self.state}"
+        self.state = "cancelling"
+        self._bump_revision()
+
+    def transition_cancelled(self, cancelled_from: str = "running") -> None:
+        assert self.state in ("cancelling", "running", "queued"), f"Cannot complete cancel from {self.state}"
+        self.state = "cancelled"
+        self.completed_at = _now_iso()
         self._bump_revision()
 
     def transition_succeeded(self, result: dict[str, Any]) -> None:
@@ -77,13 +91,17 @@ class JobRecord:
         self.completed_at = _now_iso()
         self._bump_revision()
 
+    def update_progress(self, progress: dict[str, Any]) -> None:
+        """Update latest_progress without bumping revision."""
+        self.latest_progress = progress
+
     @property
     def is_terminal(self) -> bool:
         return self.state in TERMINAL_STATES
 
     def to_public(self) -> dict[str, Any]:
         """Sanitized public snapshot — no parameters, no client_request_id."""
-        return {
+        snap: dict[str, Any] = {
             "job_id": self.job_id,
             "task_type": self.task_type,
             "task_version": self.task_version,
@@ -95,3 +113,6 @@ class JobRecord:
             "result": self.result,
             "error": self.error,
         }
+        if self.latest_progress is not None:
+            snap["progress"] = self.latest_progress
+        return snap

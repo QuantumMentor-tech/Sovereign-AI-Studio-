@@ -10,11 +10,13 @@ export function isTerminalState(state: JobState): boolean {
 
 export function jobStateLabel(state: JobState): string {
   switch (state) {
-    case 'queued':    return 'Queued';
-    case 'running':   return 'Running';
-    case 'succeeded': return 'Succeeded';
-    case 'failed':    return 'Failed';
-    case 'timed-out': return 'Timed out';
+    case 'queued':     return 'Queued';
+    case 'running':    return 'Running';
+    case 'cancelling': return 'Cancelling';
+    case 'cancelled':  return 'Cancelled';
+    case 'succeeded':  return 'Succeeded';
+    case 'failed':     return 'Failed';
+    case 'timed-out':  return 'Timed out';
   }
 }
 

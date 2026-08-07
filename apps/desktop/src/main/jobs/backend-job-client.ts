@@ -1,12 +1,11 @@
 /**
- * Electron-main job client — Step 22.
- * Uses the authenticated backend connection.
- * Fixed paths, fixed methods. No arbitrary URLs from renderer.
- * Token applied internally through the existing BackendClient.
+ * Electron-main job client — Step 23 (updated from Step 22).
+ * Added: cancelJob method.
  */
 import * as http from 'node:http';
 import * as crypto from 'node:crypto';
 import type { BackendClient } from '../backend/backend-client.js';
+import { BackendJobEventStream } from './backend-job-event-stream.js';
 import type {
   TaskCatalogResponse,
   JobSnapshot,
@@ -22,6 +21,7 @@ const PATHS = {
   CATALOG:  '/api/v1/tasks/catalog',
   JOBS:     '/api/v1/jobs',
   JOB:      (id: string) => `/api/v1/jobs/${id}`,
+  JOB_CANCEL: (id: string) => `/api/v1/jobs/${id}/cancel`,
 } as const;
 
 /** Internal HTTP helper reusing the client's connection parameters. */
@@ -103,6 +103,18 @@ export class BackendJobClient {
     const res = await doRequest(this._port, this._token, 'GET', path) as { status: number; body: unknown };
     if (res.status !== 200) throw new Error('backend_readiness_failed');
     return res.body as JobListResponse;
+  }
+
+  async cancelJob(jobId: string): Promise<JobSnapshot> {
+    const res = await doRequest(this._port, this._token, 'POST', PATHS.JOB_CANCEL(jobId)) as { status: number; body: unknown };
+    if (res.status === 200) return res.body as JobSnapshot;
+    const err = (res.body as Record<string, unknown>)?.['error'] as Record<string, string> | undefined;
+    throw new Error(err?.['code'] ?? 'internal_job_error');
+  }
+
+  /** Create a job event stream using this client's connection parameters. */
+  createEventStream(generation: number): BackendJobEventStream {
+    return new BackendJobEventStream(this._port, this._token, generation);
   }
 
   /** Create from a BackendClient's internal connection (main-only). */

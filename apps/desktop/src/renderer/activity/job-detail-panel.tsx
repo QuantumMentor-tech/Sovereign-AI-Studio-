@@ -1,13 +1,20 @@
+/**
+ * Job detail panel — Step 23 (updated from Step 22).
+ * Added: progress display, cancel control.
+ */
 import type { ReactElement } from 'react';
 import { Card, Stack } from '@sovereign/design-system';
 import type { JobSnapshot } from '../../shared/task-contracts.js';
 import { JobStatusBadge } from './job-status-badge.js';
+import { JobProgress } from './job-progress.js';
+import { JobCancelControl } from './job-cancel-control.js';
 
 interface JobDetailPanelProps {
   readonly job: JobSnapshot;
+  readonly onJobCancelled?: (job: JobSnapshot) => void;
 }
 
-export function JobDetailPanel({ job }: JobDetailPanelProps): ReactElement {
+export function JobDetailPanel({ job, onJobCancelled }: JobDetailPanelProps): ReactElement {
   return (
     <Card variant="outlined" padding="md">
       <Card.Header>
@@ -30,6 +37,7 @@ export function JobDetailPanel({ job }: JobDetailPanelProps): ReactElement {
               {job.error.message}
             </div>
           )}
+          <JobProgress job={job} />
           {job.result && (
             <div style={{ marginTop: 'var(--sov-space-2)' }}>
               <div style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-tertiary)', marginBottom: 'var(--sov-space-1)' }}>Result</div>
@@ -38,6 +46,7 @@ export function JobDetailPanel({ job }: JobDetailPanelProps): ReactElement {
               </pre>
             </div>
           )}
+          <JobCancelControl job={job} onCancelled={onJobCancelled} />
         </Stack>
       </Card.Body>
     </Card>

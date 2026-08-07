@@ -1,0 +1,59 @@
+{
+  "step": 23,
+  "title": "Streaming Events, Progress, and Cancellation",
+  "completed_at": "2026-08-07",
+  "branch": "phase-4/step-23-streaming-progress-cancellation",
+  "test_counts": {
+    "backend": 419,
+    "desktop": 1177,
+    "backend_skipped": 0,
+    "desktop_skipped": 6
+  },
+  "new_states": ["cancelling", "cancelled"],
+  "new_ipc_channels": ["jobs:cancel", "jobs:event"],
+  "new_backend_endpoints": [
+    "GET /api/v1/jobs/events",
+    "POST /api/v1/jobs/{job_id}/cancel"
+  ],
+  "key_components": {
+    "backend": [
+      "events/broker.py",
+      "events/models.py",
+      "events/sse.py",
+      "jobs/cancellation.py",
+      "jobs/progress.py",
+      "jobs/execution_context.py",
+      "api/routes/job_events.py"
+    ],
+    "desktop_main": [
+      "main/jobs/backend-job-event-stream.ts",
+      "main/jobs/job-event-parser.ts",
+      "main/jobs/job-event-store.ts"
+    ],
+    "desktop_renderer": [
+      "renderer/jobs/job-event-reducer.ts",
+      "renderer/jobs/job-event-context.tsx",
+      "renderer/activity/job-progress.tsx",
+      "renderer/activity/job-cancel-control.tsx",
+      "renderer/activity/event-stream-status.tsx"
+    ],
+    "shared": [
+      "shared/job-event-contracts.ts",
+      "shared/job-event-protocol.ts",
+      "shared/task-contracts.ts (updated)"
+    ]
+  },
+  "security_properties": [
+    "Token only in Authorization header — never in URL or query string",
+    "Renderer never connects to backend directly",
+    "isJobEventEnvelope guard in preload before IPC forward",
+    "validateJobEvent rejects envelopes with token/password/auth_token fields",
+    "isValidJobIdForCancel enforces UUID v4 format",
+    "Subscriber queues bounded to 256 entries",
+    "Event history bounded to 1000 entries"
+  ],
+  "lockfile_hashes": {
+    "pnpm": "3672E7A2ADD43150",
+    "uv": "D99F0CB66E2112CA"
+  }
+}

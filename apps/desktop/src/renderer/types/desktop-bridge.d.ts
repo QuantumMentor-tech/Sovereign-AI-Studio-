@@ -1,17 +1,50 @@
 /**
  * Type declarations for the preload bridge exposed on window.sovereign.
- * The renderer must compile without importing Electron.
- * Any attempt to use process, require, ipcRenderer, etc. will fail type checking.
+ * Renderer-side only — must NOT import Electron.
+ * Step 23: added backend, tasks, jobs (cancel, onEvent).
  */
 
 import type { AppRuntimeInfo } from '../../shared/contracts/app-runtime-info.js';
+import type {
+  BackendStatusSnapshot,
+  BackendRestartResult,
+} from '../../shared/backend-contracts.js';
+import type {
+  TaskCatalogResponse,
+  JobSnapshot,
+  JobSubmitRequest,
+  JobListQuery,
+  JobListResponse,
+} from '../../shared/task-contracts.js';
+import type { JobEventEnvelope } from '../../shared/job-event-contracts.js';
 
 interface SovereignDesktopBridge {
   readonly getAppRuntimeInfo: () => Promise<AppRuntimeInfo>;
 }
 
+interface SovereignBackendBridge {
+  readonly getStatus: () => Promise<BackendStatusSnapshot>;
+  readonly restart: () => Promise<BackendRestartResult>;
+  readonly onStatusChanged: (listener: (status: BackendStatusSnapshot) => void) => () => void;
+}
+
+interface SovereignTasksBridge {
+  readonly getCatalog: () => Promise<TaskCatalogResponse>;
+}
+
+interface SovereignJobsBridge {
+  readonly submit: (request: JobSubmitRequest) => Promise<JobSnapshot>;
+  readonly get: (jobId: string) => Promise<JobSnapshot | null>;
+  readonly list: (query: JobListQuery) => Promise<JobListResponse>;
+  readonly cancel: (jobId: string) => Promise<JobSnapshot>;
+  readonly onEvent: (listener: (event: JobEventEnvelope) => void) => () => void;
+}
+
 interface SovereignBridge {
   readonly desktop: SovereignDesktopBridge;
+  readonly backend?: SovereignBackendBridge;
+  readonly tasks?: SovereignTasksBridge;
+  readonly jobs?: SovereignJobsBridge;
 }
 
 declare global {

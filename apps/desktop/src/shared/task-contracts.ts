@@ -1,11 +1,14 @@
 /**
- * Task and job renderer-facing contracts — Step 22.
+ * Task and job renderer-facing contracts — Step 23 (updated from Step 22).
  * Readonly fields. Strict unions. No handler internals.
+ * Added: cancelling, cancelled states; progress field; CANCELLABLE_JOB_STATES.
  */
 
-export type JobState = 'queued' | 'running' | 'succeeded' | 'failed' | 'timed-out';
+export type JobState = 'queued' | 'running' | 'cancelling' | 'cancelled' | 'succeeded' | 'failed' | 'timed-out';
 
-export const TERMINAL_JOB_STATES = new Set<JobState>(['succeeded', 'failed', 'timed-out']);
+export const TERMINAL_JOB_STATES = new Set<JobState>(['succeeded', 'failed', 'timed-out', 'cancelled']);
+export const ACTIVE_JOB_STATES = new Set<JobState>(['queued', 'running', 'cancelling']);
+export const CANCELLABLE_JOB_STATES = new Set<JobState>(['queued', 'running', 'cancelling']);
 
 export interface TaskCatalogEntry {
   readonly task_type: string;
@@ -24,6 +27,15 @@ export interface JobSafeError {
   readonly message: string;
 }
 
+export interface JobProgressSnapshot {
+  readonly sequence: number;
+  readonly stage: string;
+  readonly message: string;
+  readonly percentage?: number;
+  readonly completed_units?: number;
+  readonly total_units?: number;
+}
+
 export interface JobSnapshot {
   readonly job_id: string;
   readonly task_type: string;
@@ -35,6 +47,7 @@ export interface JobSnapshot {
   readonly completed_at: string | null;
   readonly result: Record<string, unknown> | null;
   readonly error: JobSafeError | null;
+  readonly progress?: JobProgressSnapshot | null;
 }
 
 export interface JobListQuery {

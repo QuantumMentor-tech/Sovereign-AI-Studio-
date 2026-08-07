@@ -107,7 +107,7 @@ async def list_jobs(
 ) -> dict:
     """List recent jobs, newest first."""
     # Validate state filter
-    valid_states = {"queued", "running", "succeeded", "failed", "timed-out"}
+    valid_states = {"queued", "running", "cancelling", "cancelled", "succeeded", "failed", "timed-out"}
     if state is not None and state not in valid_states:
         req_id = getattr(getattr(request, "state", None), "request_id", None)
         from sovereign_backend.errors.codes import ERR_INVALID_REQUEST

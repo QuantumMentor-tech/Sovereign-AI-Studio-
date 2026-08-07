@@ -1,7 +1,8 @@
 /**
- * Global type declarations for the preload bridge — Step 20.
+ * Global type declarations for the preload bridge — Step 23 (updated from Step 20).
  * Describes the shape of window.sovereign as exposed by contextBridge.
  * No token, host, port, PID, generic IPC, or internal details.
+ * Step 23: added cancel and onEvent to jobs bridge.
  */
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type {
@@ -15,6 +16,7 @@ import type {
   JobListQuery,
   JobListResponse,
 } from '../shared/task-contracts.js';
+import type { JobEventEnvelope } from '../shared/job-event-contracts.js';
 
 declare global {
   interface Window {
@@ -34,6 +36,8 @@ declare global {
         submit(request: JobSubmitRequest): Promise<JobSnapshot>;
         get(jobId: string): Promise<JobSnapshot | null>;
         list(query: JobListQuery): Promise<JobListResponse>;
+        cancel(jobId: string): Promise<JobSnapshot>;
+        onEvent(listener: (event: JobEventEnvelope) => void): () => void;
       };
     };
   }

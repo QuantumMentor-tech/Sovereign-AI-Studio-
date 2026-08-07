@@ -89,7 +89,15 @@ export class BackendStatusStore extends EventEmitter {
   /** Convenience method for transitioning to a new state. */
   transition(
     status: BackendRendererStatus,
-    opts: Omit<Parameters<typeof BackendStatusStore.createSnapshot>[1], never> = {}
+    opts: {
+      service?: string;
+      backendVersion?: string | null;
+      apiProtocolVersion?: string | null;
+      capabilities?: BackendCapabilities | null;
+      lastError?: BackendSafeError | null;
+      canRetry?: boolean;
+      canRestart?: boolean;
+    } = {}
   ): void {
     this.update({
       status,

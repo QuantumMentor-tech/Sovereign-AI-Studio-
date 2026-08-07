@@ -6,7 +6,33 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
-### Sovereign AI Studio Local Job and Task Execution
+### Sovereign AI Studio Streaming Events, Progress, and Cancellation
+
+- Replaced the Step 22 1-second polling loop with an authenticated SSE stream from the backend through Electron main to the renderer. The renderer never makes HTTP requests directly.
+- Added an `EventBroker` with bounded in-memory history (1,000 events), bounded subscriber queues (256 entries), monotonic event IDs, heartbeats (15s), and session-ID tracking per backend startup.
+- Added a `sse_event_generator` that handles heartbeats, `Last-Event-ID` replay, session-change resets (`stream.reset`), and backpressure removal of slow subscribers.
+- Added two new job states — `cancelling` and `cancelled` — plus `ACTIVE_STATES` and `CANCELLABLE_STATES` constants to the backend model.
+- Added a `POST /api/v1/jobs/{job_id}/cancel` endpoint that transitions queued jobs directly to `cancelled` and running jobs to `cancelling`, signals the `CancellationHandle`, and returns the updated snapshot.
+- Added a `GET /api/v1/jobs/events` authenticated SSE endpoint.
+- Added `ExecutionContext` injected into task handlers: `report_progress()`, `is_cancellation_requested()`, `checkpoint()`.
+- Added `ProgressReporter` with monotonic sequence, message/stage truncation, and automatic percentage derivation.
+- Added `CancellationHandle` with 5-second cooperative grace period before force-cancellation of the asyncio task.
+- Updated the diagnostic task to report 5 progress events (20%→100%) with cooperative cancellation checkpoints.
+- Added `BackendJobEventStream` (Node.js `http.request` SSE client) with incremental `SseLineParser`, `JobEventStore` for reconnect state, 3 bounded reconnect attempts (250ms/500ms/1000ms), and 60s no-data timeout.
+- Added `isJobEventEnvelope` and `validateJobEvent` guards in preload: reject envelopes containing `token`, `password`, or `auth_token` fields. `isValidJobIdForCancel` enforces UUID v4 format.
+- Added two new IPC channels: `jobs:cancel` (invoke) and `jobs:event` (push). Total: 6 channels.
+- Extended preload bridge: `window.sovereign.jobs.cancel()` and `window.sovereign.jobs.onEvent()`.
+- Added `jobStoreReducer` with stale-revision rejection, session-change reset, and progress application.
+- Added `JobEventProvider` / `useJobEvents` — subscribes to IPC push events, applies to in-memory `Map<id, JobSnapshot>`.
+- Added `JobProgress` component with `<progress>` element (determinate or indeterminate), stage label, and message.
+- Added `JobCancelControl` component — cancel button that calls `window.sovereign.jobs.cancel`, shows "Cancelling…" while in progress, shows error on failure, returns `null` for terminal states.
+- Added `EventStreamStatusIndicator` for live/degraded/disconnected feedback.
+- Rewrote `ActivityPage` to use `JobEventProvider`, 5s fallback poll (max 60s) when degraded, and no 1s polling.
+- Added 419 backend tests and 1,177 desktop tests (all passing). 6 real-backend integration tests skipped.
+- Preserved token secrecy, loopback-only binding, Electron security boundaries, accessibility baseline, visual baselines, navigation structure, design system, and ForgeMind compatibility.
+- Confirmed that no new dependency, lockfile change, database, persistent job history, model, provider, agent, tool, memory system, package, installer, or updater was added.
+
+
 
 - Added a static backend task registry with strict parameter, result, timeout, and catalog contracts.
 - Added an in-memory local job system with UUID job identifiers, monotonic revisions, idempotent client request handling, bounded FIFO queueing, two asynchronous workers, execution timeouts, result-size limits, and bounded terminal-job retention.

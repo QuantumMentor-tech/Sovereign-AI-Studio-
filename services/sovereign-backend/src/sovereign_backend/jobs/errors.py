@@ -18,6 +18,8 @@ ERR_JOB_RESULT_TOO_LARGE: Final[str] = "job_result_too_large"
 ERR_JOB_PARAMETERS_TOO_LARGE: Final[str] = "job_parameters_too_large"
 ERR_SERVICE_SHUTTING_DOWN: Final[str] = "service_shutting_down"
 ERR_INTERNAL_JOB_ERROR: Final[str] = "internal_job_error"
+ERR_JOB_CANCELLED: Final[str] = "job_cancelled"
+ERR_CANCELLATION_INVALID_STATE: Final[str] = "cancellation_invalid_state"
 
 _SAFE_MESSAGES: dict[str, str] = {
     ERR_TASK_NOT_FOUND:            "The requested task type was not found.",
@@ -34,6 +36,8 @@ _SAFE_MESSAGES: dict[str, str] = {
     ERR_JOB_PARAMETERS_TOO_LARGE:  "The job parameters exceeded the allowed size limit.",
     ERR_SERVICE_SHUTTING_DOWN:     "The service is shutting down. Please try again later.",
     ERR_INTERNAL_JOB_ERROR:        "An internal job system error occurred.",
+    ERR_JOB_CANCELLED:             "The job was cancelled.",
+    ERR_CANCELLATION_INVALID_STATE:"The job cannot be cancelled in its current state.",
 }
 
 

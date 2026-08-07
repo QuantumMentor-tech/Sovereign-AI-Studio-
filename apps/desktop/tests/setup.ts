@@ -1,6 +1,7 @@
 /**
  * Vitest setup file — configures DOM matchers and safe cleanup.
  * Runs before each test file.
+ * Step 23: added cancel and onEvent to jobs mock.
  */
 import '@testing-library/jest-dom';
 
@@ -46,6 +47,8 @@ if (typeof window !== 'undefined') {
       submit: () => Promise.resolve(null),
       get: () => Promise.resolve(null),
       list: () => Promise.resolve({ jobs: [], count: 0 }),
+      cancel: () => Promise.resolve(null),
+      onEvent: (_listener: unknown) => () => { /* noop unsubscribe */ },
     },
   };
 }

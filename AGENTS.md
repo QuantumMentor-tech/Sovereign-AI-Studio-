@@ -509,5 +509,22 @@ All agents must follow these job-system rules:
 - **Client request IDs are generated in Electron main.** Renderer cannot supply them.
 - **Repeated client request IDs must be idempotent.** Same task+params → same job. Different → 409.
 - **Renderer may access jobs only through typed preload methods.** No direct HTTP access.
-- **Streaming and cancellation belong to Step 23.** Do not add progress percentages before Step 23.
-- **Do not begin Step 23 automatically.** Step 23 requires explicit project-owner instruction.
+
+---
+
+## 24. Phase 4 Streaming and Cancellation Rules (Step 23+)
+
+All agents must follow these streaming and cancellation rules:
+
+- **The renderer must never connect to the backend directly.** All SSE and cancel calls go through Electron main via IPC.
+- **The SSE token must only appear in the Authorization header.** Never in URLs, query strings, body, or renderer-visible fields.
+- **Job events forwarded to the renderer must pass `isJobEventEnvelope()`.** Reject envelopes containing `token`, `password`, or `auth_token`.
+- **`isValidJobIdForCancel()` must be called before forwarding cancel requests.** Enforce UUID v4 format.
+- **EventBroker history is bounded to 1,000 events.** Never remove this limit without explicit approval.
+- **Subscriber queues are bounded to 256 entries.** Slow subscribers must be removed.
+- **Cancellation is cooperative.** Handlers must check `ctx.is_cancellation_requested()` or call `ctx.checkpoint()`. No forced process termination without grace period.
+- **`CANCELLABLE_STATES` is `{queued, running}` (backend).** The `cancelling` state means cancellation is already in progress.
+- **Terminal jobs return the current snapshot from `cancel_job()` — no error.** Only `cancelling` raises 409.
+- **Progress must never crash a job handler.** `ProgressReporter` swallows all exceptions internally.
+- **The fallback poll interval is 5 seconds, not 1 second.** Do not reintroduce 1s polling.
+- **Do not begin Step 24 automatically.** Step 24 requires explicit project-owner instruction.

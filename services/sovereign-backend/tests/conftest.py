@@ -2,6 +2,7 @@
 Test fixtures for the Sovereign backend.
 No real tokens. No persistent files. No external network. No global env leakage.
 Uses Starlette TestClient (sync ASGI test client, included with FastAPI).
+Step 23: Added event_broker to test_app fixture.
 """
 from __future__ import annotations
 
@@ -45,14 +46,20 @@ def valid_settings() -> BackendSettings:
 
 @pytest.fixture
 def test_app(valid_settings):
-    """Create a test FastAPI app with injected settings and a running job system."""
+    """Create a test FastAPI app with injected settings, running job system, and event broker."""
     from sovereign_backend.tasks.catalog import build_production_registry
+    from sovereign_backend.events.broker import EventBroker
+
     app = create_app(valid_settings)
     app.state.service_state.mark_ready("127.0.0.1", 9999)
 
-    # Set up job system for tests
+    # Set up event broker
+    event_broker = EventBroker()
+    app.state.event_broker = event_broker
+
+    # Set up job system for tests (with broker)
     registry = build_production_registry()
-    job_manager = JobManager(registry)
+    job_manager = JobManager(registry, broker=event_broker)
 
     # Start worker pool via event loop
     loop = asyncio.new_event_loop()
@@ -68,6 +75,7 @@ def test_app(valid_settings):
     job_manager.begin_shutdown()
     loop.run_until_complete(job_manager.drain_queued_jobs())
     loop.run_until_complete(worker_pool.stop())
+    loop.run_until_complete(event_broker.stop())
     loop.close()
 
 

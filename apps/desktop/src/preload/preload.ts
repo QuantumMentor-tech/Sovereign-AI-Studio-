@@ -1,6 +1,7 @@
 /**
  * Preload script — runs in a privileged context before the renderer loads.
  * Exposes ONLY the approved typed bridge via contextBridge.
+ * Step 23: added cancel and onEvent to jobs bridge.
  *
  * Rules:
  *  - Do NOT expose ipcRenderer directly.
@@ -29,6 +30,8 @@ import type {
   JobListQuery,
   JobListResponse,
 } from '../shared/task-contracts.js';
+import type { JobEventEnvelope } from '../shared/job-event-contracts.js';
+import { isJobEventEnvelope } from '../shared/job-event-contracts.js';
 
 /** The public bridge shape exposed on window.sovereign.desktop */
 const desktopBridge = Object.freeze({
@@ -92,5 +95,18 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(TaskIpcChannels.GET_JOB, jobId) as Promise<JobSnapshot | null>,
     list: (query: JobListQuery): Promise<JobListResponse> =>
       ipcRenderer.invoke(TaskIpcChannels.LIST_JOBS, query) as Promise<JobListResponse>,
+    cancel: (jobId: string): Promise<JobSnapshot> =>
+      ipcRenderer.invoke(TaskIpcChannels.CANCEL_JOB, jobId) as Promise<JobSnapshot>,
+    onEvent: (listener: (event: JobEventEnvelope) => void): (() => void) => {
+      const wrappedListener = (_ev: Electron.IpcRendererEvent, rawEvent: unknown) => {
+        if (isJobEventEnvelope(rawEvent)) {
+          listener(rawEvent);
+        }
+      };
+      ipcRenderer.on(TaskIpcChannels.JOB_EVENT, wrappedListener);
+      return () => {
+        ipcRenderer.removeListener(TaskIpcChannels.JOB_EVENT, wrappedListener);
+      };
+    },
   }),
 });

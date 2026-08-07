@@ -1,5 +1,5 @@
-import { app, shell } from 'electron';
-import type { WebContents, Permission, AuthenticationResponseDetails, WebFrameMain } from 'electron';
+import { app, shell, session } from 'electron';
+import type { WebContents, AuthenticationResponseDetails, WebFrameMain } from 'electron';
 
 /** Approved loopback dev server origin */
 const DEV_ORIGIN = 'http://127.0.0.1:5173';
@@ -41,7 +41,7 @@ export function isApprovedProductionUrl(url: string): boolean {
  */
 export function denyAllPermissions(
   _webContents: WebContents,
-  _permission: Permission,
+  _permission: string,
   callback: (granted: boolean) => void
 ): void {
   callback(false);
@@ -51,12 +51,12 @@ export function denyAllPermissions(
  * Deny all permission checks by default.
  */
 export function denyAllPermissionChecks(
-  _webContents: WebContents,
+  _webContents: WebContents | null,
   _permission: string,
   _requestingOrigin: string,
-  callback: (granted: boolean) => void
-): void {
-  callback(false);
+  _details: unknown
+): boolean {
+  return false;
 }
 
 /**
@@ -64,7 +64,6 @@ export function denyAllPermissionChecks(
  * Must be called before windows are created.
  */
 export function registerSecurityHandlers(): void {
-  const { session } = app;
   const defaultSession = session.defaultSession;
 
   // Deny all permission requests
@@ -74,7 +73,7 @@ export function registerSecurityHandlers(): void {
   defaultSession.setPermissionCheckHandler(denyAllPermissionChecks);
 
   // Deny certificate errors (any error means don't load)
-  defaultSession.setCertificateVerifyProc((_request, callback) => {
+  defaultSession.setCertificateVerifyProc((_request: unknown, callback: (result: number) => void) => {
     callback(-2); // deny
   });
 
