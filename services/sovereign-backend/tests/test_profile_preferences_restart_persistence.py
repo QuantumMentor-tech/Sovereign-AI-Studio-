@@ -53,6 +53,7 @@ async def test_preferences_survive_restart(tmp_path):
 
 @pytest.mark.asyncio
 async def test_schema_version_stable_across_restart(tmp_path):
+    from sovereign_backend.database.migrations import LATEST_VERSION
     cfg = DatabaseConfig(data_dir=tmp_path)
     mgr1 = DatabaseManager(cfg)
     await mgr1.initialize()
@@ -60,4 +61,4 @@ async def test_schema_version_stable_across_restart(tmp_path):
 
     mgr2 = DatabaseManager(cfg)
     await mgr2.initialize()
-    assert mgr2.schema_version == v1 == 2
+    assert mgr2.schema_version == v1 == LATEST_VERSION

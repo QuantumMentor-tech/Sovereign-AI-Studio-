@@ -581,3 +581,20 @@ All agents must follow these profile and preferences rules:
 - **No browser storage.** No localStorage, sessionStorage, or IndexedDB for profile or preferences.
 - **Renderer receives no database path or database ID.** Status travels through health IPC only.
 - **Do not begin Step 27 automatically.** Step 27 requires explicit project-owner instruction.
+
+---
+
+## 28. Phase 5 Project and Workspace Rules (Step 27+)
+
+All agents must follow these project and workspace rules:
+
+- **Hard deletion is not implemented.** Archive is the only removal operation. Never add DELETE endpoints for projects or workspaces.
+- **Archiving a project atomically archives all its active workspaces.** Never archive a project without handling its workspaces in the same transaction.
+- **Restoring a project does NOT auto-restore workspaces.** Users must explicitly restore each workspace.
+- **Workspace type is descriptive only.** It must never trigger scripts, shell commands, file creation, or agent execution.
+- **No filesystem workspaces.** Do not create directories, repositories, or Git remotes based on project or workspace records.
+- **Selection persists across restarts.** Never store selection in browser storage.
+- **Foreign keys must be enforced.** A workspace must always reference a valid project.
+- **Name uniqueness is case-insensitive.** Enforce this within the active status scope.
+- **Optimistic concurrency on all updates.** expected_revision is required. Never silently overwrite.
+- **Do not begin Step 28 automatically.** Step 28 requires explicit project-owner instruction.

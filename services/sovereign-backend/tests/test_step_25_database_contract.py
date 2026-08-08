@@ -91,5 +91,5 @@ def test_no_external_network_in_database_package():
 
 def test_latest_schema_version_is_one():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    # Step 25 established v1; Step 26 adds v2. Latest version is now 2.
-    assert LATEST_VERSION == 2
+    # Step 27 adds v3 — latest is now 3
+    assert LATEST_VERSION == 3

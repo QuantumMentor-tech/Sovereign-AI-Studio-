@@ -65,12 +65,16 @@ describe('Navigation registry', () => {
     expect(settings?.availability).toBe('available');
   });
 
-  it('all non-home non-settings non-activity routes are placeholders', () => {
+  it('all non-home non-settings non-activity non-workspaces routes are placeholders', () => {
     for (const item of NAVIGATION_ITEMS) {
-      if (item.id !== 'home' && item.id !== 'settings' && item.id !== 'activity') {
+      if (item.id !== 'home' && item.id !== 'settings' && item.id !== 'activity' && item.id !== 'workspaces') {
         expect(item.availability, `Expected placeholder for ${item.id}`).toBe('placeholder');
       }
     }
+  });
+
+  it('workspaces route is available in Step 27', () => {
+    expect(ROUTE_MAP.get('workspaces')?.availability).toBe('available');
   });
 
   it('activity route is available in Step 22', () => {

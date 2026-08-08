@@ -20,18 +20,10 @@ import { BackendIpcChannels } from '../shared/backend-ipc-channels.js';
 import { TaskIpcChannels } from '../shared/task-ipc-channels.js';
 import { HealthIpcChannels } from '../shared/health-ipc-channels.js';
 import { ProfileIpcChannels } from '../shared/profile-ipc-channels.js';
+import { ProjectWorkspaceIpcChannels } from '../shared/project-workspace-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
-import type {
-  BackendStatusSnapshot,
-  BackendRestartResult,
-} from '../shared/backend-contracts.js';
-import type {
-  TaskCatalogResponse,
-  JobSnapshot,
-  JobSubmitRequest,
-  JobListQuery,
-  JobListResponse,
-} from '../shared/task-contracts.js';
+import type { BackendStatusSnapshot, BackendRestartResult } from '../shared/backend-contracts.js';
+import type { TaskCatalogResponse, JobSnapshot, JobSubmitRequest, JobListQuery, JobListResponse } from '../shared/task-contracts.js';
 import type { JobEventEnvelope } from '../shared/job-event-contracts.js';
 import { isJobEventEnvelope } from '../shared/job-event-contracts.js';
 import type { HealthSnapshot } from '../shared/health-contracts.js';
@@ -40,6 +32,8 @@ import type { ProfileSnapshot, ProfileUpdateRequest } from '../shared/profile-co
 import { isProfileSnapshot } from '../shared/profile-contracts.js';
 import type { PreferencesSnapshot, PreferencesPatchRequest } from '../shared/preferences-contracts.js';
 import { isPreferencesSnapshot } from '../shared/preferences-contracts.js';
+import type { ProjectListResponse, ProjectSnapshot, ProjectCreateRequest, ProjectUpdateRequest } from '../shared/project-contracts.js';
+import type { WorkspaceListResponse, WorkspaceSnapshot, WorkspaceCreateRequest, WorkspaceUpdateRequest, WorkspaceSelectionSnapshot, WorkspaceSelectionRequest } from '../shared/workspace-contracts.js';
 
 /** The public bridge shape exposed on window.sovereign.desktop */
 const desktopBridge = Object.freeze({
@@ -145,5 +139,37 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(ProfileIpcChannels.PREFERENCES_GET) as Promise<PreferencesSnapshot>,
     update: (request: PreferencesPatchRequest): Promise<{ snapshot: PreferencesSnapshot; conflict: boolean }> =>
       ipcRenderer.invoke(ProfileIpcChannels.PREFERENCES_UPDATE, request) as Promise<{ snapshot: PreferencesSnapshot; conflict: boolean }>,
+  }),
+  projects: Object.freeze({
+    list: (opts?: { status?: string; q?: string; limit?: number }) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.PROJECTS_LIST, opts) as Promise<ProjectListResponse>,
+    create: (req: ProjectCreateRequest) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.PROJECTS_CREATE, req) as Promise<{ snapshot: ProjectSnapshot; conflict: boolean }>,
+    get: (projectId: string) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.PROJECTS_GET, projectId) as Promise<ProjectSnapshot | null>,
+    update: (projectId: string, req: ProjectUpdateRequest) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.PROJECTS_UPDATE, projectId, req) as Promise<{ snapshot: ProjectSnapshot; conflict: boolean }>,
+    archive: (projectId: string, expected_revision: number) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.PROJECTS_ARCHIVE, projectId, { expected_revision }) as Promise<{ snapshot: ProjectSnapshot; conflict: boolean }>,
+    restore: (projectId: string, expected_revision: number) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.PROJECTS_RESTORE, projectId, { expected_revision }) as Promise<{ snapshot: ProjectSnapshot; conflict: boolean }>,
+  }),
+  workspaces: Object.freeze({
+    list: (projectId: string, opts?: { status?: string; q?: string; limit?: number }) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_LIST, { projectId, ...opts }) as Promise<WorkspaceListResponse>,
+    create: (projectId: string, req: WorkspaceCreateRequest) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_CREATE, projectId, req) as Promise<{ snapshot: WorkspaceSnapshot; conflict: boolean }>,
+    get: (workspaceId: string) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_GET, workspaceId) as Promise<WorkspaceSnapshot | null>,
+    update: (workspaceId: string, req: WorkspaceUpdateRequest) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_UPDATE, workspaceId, req) as Promise<{ snapshot: WorkspaceSnapshot; conflict: boolean }>,
+    archive: (workspaceId: string, expected_revision: number) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_ARCHIVE, workspaceId, { expected_revision }) as Promise<{ snapshot: WorkspaceSnapshot; conflict: boolean }>,
+    restore: (workspaceId: string, expected_revision: number) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_RESTORE, workspaceId, { expected_revision }) as Promise<{ snapshot: WorkspaceSnapshot; conflict: boolean }>,
+    getSelection: () =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_GET_SELECTION) as Promise<WorkspaceSelectionSnapshot>,
+    setSelection: (req: WorkspaceSelectionRequest) =>
+      ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_SET_SELECTION, req) as Promise<{ snapshot: WorkspaceSelectionSnapshot; conflict: boolean }>,
   }),
 });

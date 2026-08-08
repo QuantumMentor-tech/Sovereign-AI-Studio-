@@ -73,18 +73,30 @@ def make_lifespan(settings: "BackendSettings"):
         # ── Profile and preferences services ────────────────────────────────
         profile_service = None
         preferences_service = None
+        project_service = None
+        workspace_service = None
         if db_manager is not None and db_manager.status == "ready":
             from sovereign_backend.profile.service import ProfileService
             from sovereign_backend.preferences.service import PreferencesService
+            from sovereign_backend.projects.service import ProjectService
+            from sovereign_backend.workspaces.service import WorkspaceService
             profile_service = ProfileService(
                 db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
             )
             preferences_service = PreferencesService(
                 db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
             )
-            logger.info('{"event": "profile_preferences_services_initialized"}')
+            project_service = ProjectService(
+                db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
+            )
+            workspace_service = WorkspaceService(
+                db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
+            )
+            logger.info('{"event": "domain_services_initialized"}')
         app.state.profile_service = profile_service
         app.state.preferences_service = preferences_service
+        app.state.project_service = project_service
+        app.state.workspace_service = workspace_service
         event_broker = EventBroker()
         app.state.event_broker = event_broker
         registry = build_production_registry()
@@ -109,6 +121,8 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.job_manager = None
         app.state.worker_pool = None
         app.state.db_manager = None
+        app.state.project_service = None
+        app.state.workspace_service = None
         state.mark_stopped()
         logger.info('{"event": "service_stopped", "service": "sovereign-backend"}')
         from sovereign_backend.observability.redaction import clear_active_tokens

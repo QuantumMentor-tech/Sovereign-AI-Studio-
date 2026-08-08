@@ -9,6 +9,7 @@ import type { AppRuntimeInfo } from '../../shared/contracts/app-runtime-info.js'
 import { DashboardPage } from '../dashboard/dashboard-page.js';
 import { SettingsPage } from '../settings/settings-page.js';
 import { ActivityPage } from '../activity/activity-page.js';
+import { WorkspacesPage } from '../workspaces/workspaces-page.js';
 
 interface RouteContentProps {
   readonly activeRouteId: NavigationRouteId;
@@ -49,6 +50,8 @@ export function RouteContent({
       return <ActivityPage />;
 
     case 'workspaces':
+      return <WorkspacesPage />;
+
     case 'agents':
     case 'models':
     case 'knowledge':

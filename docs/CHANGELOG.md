@@ -6,7 +6,26 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
-### Sovereign AI Studio User Profile and Preferences System
+### Sovereign AI Studio Project and Workspace Manager
+
+- Added migration v3 (`projects-and-workspaces`): creates `sovereign_projects`, `sovereign_workspaces`, `sovereign_workspace_selection` tables with 6 optimized indexes. No filesystem, no deletion.
+- Project records: UUID v4 ID, name (max 120 chars, case-insensitive uniqueness among active), description (max 2000 chars), status (active/archived), revision, timestamps. Archive is reversible; hard deletion is not implemented.
+- Workspace records: belong to exactly one project (foreign key enforced), name unique within active project, workspace_type (general/development/research/documentation/testing — descriptive only, no filesystem/shell side effects), revision.
+- Active selection singleton (`local-selection`): persists active project and workspace across restarts. Revision-safe. Cleared on archive of referenced items.
+- Optimistic concurrency on all updates and selection changes. 409 on revision conflict.
+- Archiving a project atomically archives all its active workspaces in the same transaction and clears the selection if affected.
+- Restoring a project does NOT auto-restore workspaces. Restoring a workspace requires its parent project to be active.
+- 14 new authenticated endpoints: list/create/get/update/archive/restore projects (6), list/create/get/update/archive/restore workspaces (6), get/set selection (2). Final total: 27 protected endpoints.
+- Added `projects/` and `workspaces/` backend packages with models, repositories, services using Step 25 connection architecture.
+- Added 14 new IPC channels. Final total: 31 invokable channels.
+- Preload: `window.sovereign.projects.*` (6 methods), `window.sovereign.workspaces.*` (8 methods including selection).
+- Workspaces route changed from `placeholder` → `available`. Available routes: home, workspaces, activity, settings (4). Total routes: 9.
+- `WorkspacesPage`: search, status filter, project list, project detail, workspace list, workspace detail, create forms, archive/restore controls.
+- `ArchiveControl`: accessible confirmation dialog explaining consequences, no native `confirm()`.
+- `WorkspaceSelection`: `Project / Workspace` header display, truncation, accessible labels.
+- 914 backend tests pass. 1585 desktop tests pass. No new dependencies. Lockfiles unchanged.
+
+
 
 - Added migration v2 (`user-profile-and-preferences`): creates `sovereign_user_profile` (display name, preferred name, locale, time zone, revision) and `sovereign_user_preferences` (onboarding completed, sidebar collapsed, restore last route, last route, motion preference, revision). No job, project, workspace, or credential tables.
 - Added singleton profile record (`local-user`) with strict validation: display name max 80 chars, no control chars; locale BCP 47 pattern; time zone IANA format; preferred name max 50 chars.

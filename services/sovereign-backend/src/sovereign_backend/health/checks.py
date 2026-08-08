@@ -120,6 +120,54 @@ def _not_configured(name: str) -> ComponentHealth:
     return ComponentHealth(name=name, status="not-configured")
 
 
+def _check_projects_repository(app: FastAPI) -> ComponentHealth:
+    svc = getattr(app.state, "project_service", None)
+    if svc is None:
+        return ComponentHealth(name="projects-repository", status="not-configured")
+    try:
+        db_manager = getattr(app.state, "db_manager", None)
+        if db_manager is None:
+            return ComponentHealth(name="projects-repository", status="unavailable")
+        from sovereign_backend.projects.repository import ProjectRepository
+        repo = ProjectRepository(db_manager._config.db_path, busy_timeout_ms=db_manager._config.busy_timeout_ms)
+        repo.count_active()  # Lightweight probe
+        return ComponentHealth(name="projects-repository", status="healthy")
+    except Exception:
+        return ComponentHealth(name="projects-repository", status="degraded", message="Read probe failed")
+
+
+def _check_workspaces_repository(app: FastAPI) -> ComponentHealth:
+    svc = getattr(app.state, "workspace_service", None)
+    if svc is None:
+        return ComponentHealth(name="workspaces-repository", status="not-configured")
+    try:
+        db_manager = getattr(app.state, "db_manager", None)
+        if db_manager is None:
+            return ComponentHealth(name="workspaces-repository", status="unavailable")
+        from sovereign_backend.workspaces.repository import WorkspaceRepository
+        repo = WorkspaceRepository(db_manager._config.db_path, busy_timeout_ms=db_manager._config.busy_timeout_ms)
+        repo.count_active()
+        return ComponentHealth(name="workspaces-repository", status="healthy")
+    except Exception:
+        return ComponentHealth(name="workspaces-repository", status="degraded", message="Read probe failed")
+
+
+def _check_workspace_selection(app: FastAPI) -> ComponentHealth:
+    svc = getattr(app.state, "workspace_service", None)
+    if svc is None:
+        return ComponentHealth(name="workspace-selection", status="not-configured")
+    try:
+        db_manager = getattr(app.state, "db_manager", None)
+        if db_manager is None:
+            return ComponentHealth(name="workspace-selection", status="unavailable")
+        from sovereign_backend.workspaces.repository import WorkspaceRepository
+        repo = WorkspaceRepository(db_manager._config.db_path, busy_timeout_ms=db_manager._config.busy_timeout_ms)
+        repo.get_selection()  # Ensures singleton exists
+        return ComponentHealth(name="workspace-selection", status="healthy")
+    except Exception:
+        return ComponentHealth(name="workspace-selection", status="degraded", message="Selection probe failed")
+
+
 def _get_database_health(app: FastAPI) -> ComponentHealth:
     db_manager = getattr(app.state, "db_manager", None)
     if db_manager is None:
@@ -210,6 +258,9 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _get_database_health(app),
         _check_user_profile(app),
         _check_preferences(app),
+        _check_projects_repository(app),
+        _check_workspaces_repository(app),
+        _check_workspace_selection(app),
         _not_configured("models"),
         _not_configured("providers"),
         _not_configured("agents"),

@@ -7,7 +7,9 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_2():
-    assert LATEST_VERSION == 2
+    from sovereign_backend.database.migrations import LATEST_VERSION
+    # Step 27 adds v3 — latest is now 3
+    assert LATEST_VERSION == 3
 
 
 @pytest.mark.asyncio
@@ -15,7 +17,8 @@ async def test_migration_2_applied_on_fresh_bootstrap(tmp_path):
     cfg = DatabaseConfig(data_dir=tmp_path)
     mgr = DatabaseManager(cfg)
     await mgr.initialize()
-    assert mgr.schema_version == 2
+    from sovereign_backend.database.migrations import LATEST_VERSION
+    assert mgr.schema_version == LATEST_VERSION
 
 
 @pytest.mark.asyncio

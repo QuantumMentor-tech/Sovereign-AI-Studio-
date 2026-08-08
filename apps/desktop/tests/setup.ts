@@ -119,5 +119,23 @@ if (typeof window !== 'undefined') {
         conflict: false,
       }),
     },
+    projects: {
+      list: () => Promise.resolve({ projects: [], count: 0 }),
+      create: () => Promise.resolve({ snapshot: { project_id: 'p1', name: 'Test', description: null, status: 'active', revision: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), archived_at: null }, conflict: false }),
+      get: () => Promise.resolve(null),
+      update: () => Promise.resolve({ snapshot: { project_id: 'p1', name: 'Test', description: null, status: 'active', revision: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), archived_at: null }, conflict: false }),
+      archive: () => Promise.resolve({ snapshot: { project_id: 'p1', name: 'Test', description: null, status: 'archived', revision: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), archived_at: new Date().toISOString() }, conflict: false }),
+      restore: () => Promise.resolve({ snapshot: { project_id: 'p1', name: 'Test', description: null, status: 'active', revision: 3, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), archived_at: null }, conflict: false }),
+    },
+    workspaces: {
+      list: () => Promise.resolve({ workspaces: [], count: 0 }),
+      create: () => Promise.resolve({ snapshot: { workspace_id: 'w1', project_id: 'p1', name: 'WS', description: null, workspace_type: 'general', status: 'active', revision: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), archived_at: null }, conflict: false }),
+      get: () => Promise.resolve(null),
+      update: () => Promise.resolve({ snapshot: { workspace_id: 'w1', project_id: 'p1', name: 'WS', description: null, workspace_type: 'general', status: 'active', revision: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), archived_at: null }, conflict: false }),
+      archive: () => Promise.resolve({ snapshot: { workspace_id: 'w1', project_id: 'p1', name: 'WS', description: null, workspace_type: 'general', status: 'archived', revision: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), archived_at: new Date().toISOString() }, conflict: false }),
+      restore: () => Promise.resolve({ snapshot: { workspace_id: 'w1', project_id: 'p1', name: 'WS', description: null, workspace_type: 'general', status: 'active', revision: 3, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), archived_at: null }, conflict: false }),
+      getSelection: () => Promise.resolve({ active_project_id: null, active_workspace_id: null, revision: 1, updated_at: new Date().toISOString() }),
+      setSelection: () => Promise.resolve({ snapshot: { active_project_id: null, active_workspace_id: null, revision: 2, updated_at: new Date().toISOString() }, conflict: false }),
+    },
   };
 }
