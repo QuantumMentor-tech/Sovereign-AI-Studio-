@@ -6,7 +6,23 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
-### Sovereign AI Studio SQLite Database Architecture
+### Sovereign AI Studio User Profile and Preferences System
+
+- Added migration v2 (`user-profile-and-preferences`): creates `sovereign_user_profile` (display name, preferred name, locale, time zone, revision) and `sovereign_user_preferences` (onboarding completed, sidebar collapsed, restore last route, last route, motion preference, revision). No job, project, workspace, or credential tables.
+- Added singleton profile record (`local-user`) with strict validation: display name max 80 chars, no control chars; locale BCP 47 pattern; time zone IANA format; preferred name max 50 chars.
+- Added singleton preferences record (`local-preferences`) with approved fields only: 3 motion values (system/reduced/full), 9 approved route IDs, boolean flags. No arbitrary keys, no theme selector.
+- Added optimistic concurrency: every PUT/PATCH requires `expected_revision`; mismatched revision returns HTTP 409 with `profile_revision_conflict` or `preferences_revision_conflict`.
+- Added `GET/PUT /api/v1/profile` and `GET/PATCH /api/v1/preferences` (authenticated). Final protected endpoint count: 13. Public endpoint count: 1.
+- Added `profile/` and `preferences/` backend packages with models, repository, service layers using Step 25 connection/transaction architecture.
+- Added health components: `user-profile` and `preferences` (healthy when singleton exists and readable; no values exposed in health response).
+- Added 4 new IPC channels: `profile:get`, `profile:update`, `preferences:get`, `preferences:update`. Final IPC count: 13 invokable channels.
+- Added preload bridge: `window.sovereign.profile.get/update()`, `window.sovereign.preferences.get/update()`.
+- Added `ProfileProvider`, `useProfile`, `ProfileForm` — loads profile when backend is ready, tracks drafts separately, revision-conflict safe, no browser storage.
+- Added `PreferencesProvider`, `usePreferences`, `PreferencesForm` — sidebar, motion, restore-last-route, onboarding status. No localStorage.
+- Added `BackendProfileClient` (main-process) with fixed paths only. `profile-payload-validation.ts` validates all IPC input before forwarding.
+- 781 backend tests pass. 1459 desktop tests pass. Both lockfiles unchanged. No new dependencies.
+
+
 
 - Established backend-exclusive SQLite database architecture using the Python standard library (`sqlite3`) only. No ORM. No external packages. Lockfiles unchanged.
 - Added `database/` package with: config, errors, models, pragmas, connection factory, transaction helpers, migration engine, database manager, and health integration.

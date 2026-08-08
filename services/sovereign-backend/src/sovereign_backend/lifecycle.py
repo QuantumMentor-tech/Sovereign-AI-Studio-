@@ -70,7 +70,21 @@ def make_lifespan(settings: "BackendSettings"):
 
         app.state.db_manager = db_manager
 
-        # ── Job system ───────────────────────────────────────────────────────
+        # ── Profile and preferences services ────────────────────────────────
+        profile_service = None
+        preferences_service = None
+        if db_manager is not None and db_manager.status == "ready":
+            from sovereign_backend.profile.service import ProfileService
+            from sovereign_backend.preferences.service import PreferencesService
+            profile_service = ProfileService(
+                db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
+            )
+            preferences_service = PreferencesService(
+                db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
+            )
+            logger.info('{"event": "profile_preferences_services_initialized"}')
+        app.state.profile_service = profile_service
+        app.state.preferences_service = preferences_service
         event_broker = EventBroker()
         app.state.event_broker = event_broker
         registry = build_production_registry()

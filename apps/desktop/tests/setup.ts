@@ -71,5 +71,53 @@ if (typeof window !== 'undefined') {
       }),
       onChanged: (_listener: unknown) => () => { /* noop */ },
     },
+    profile: {
+      get: () => Promise.resolve({
+        profile_id: 'local-user',
+        display_name: null,
+        preferred_name: null,
+        locale: 'en',
+        time_zone: 'UTC',
+        revision: 1,
+        updated_at: new Date().toISOString(),
+      }),
+      update: () => Promise.resolve({
+        snapshot: {
+          profile_id: 'local-user',
+          display_name: null,
+          preferred_name: null,
+          locale: 'en',
+          time_zone: 'UTC',
+          revision: 2,
+          updated_at: new Date().toISOString(),
+        },
+        conflict: false,
+      }),
+    },
+    preferences: {
+      get: () => Promise.resolve({
+        preferences_id: 'local-preferences',
+        onboarding_completed: false,
+        sidebar_collapsed: false,
+        restore_last_route: true,
+        last_route_id: 'home',
+        motion_preference: 'system',
+        revision: 1,
+        updated_at: new Date().toISOString(),
+      }),
+      update: () => Promise.resolve({
+        snapshot: {
+          preferences_id: 'local-preferences',
+          onboarding_completed: false,
+          sidebar_collapsed: false,
+          restore_last_route: true,
+          last_route_id: 'home',
+          motion_preference: 'system',
+          revision: 2,
+          updated_at: new Date().toISOString(),
+        },
+        conflict: false,
+      }),
+    },
   };
 }

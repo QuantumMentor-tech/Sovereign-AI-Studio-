@@ -128,6 +128,44 @@ def _get_database_health(app: FastAPI) -> ComponentHealth:
     return get_database_component_health(db_manager)
 
 
+def _check_user_profile(app: FastAPI) -> ComponentHealth:
+    """Verify the profile singleton exists and is readable. No values exposed."""
+    svc = getattr(app.state, "profile_service", None)
+    if svc is None:
+        return ComponentHealth(name="user-profile", status="not-configured")
+    try:
+        db_manager = getattr(app.state, "db_manager", None)
+        if db_manager is None:
+            return ComponentHealth(name="user-profile", status="unavailable")
+        from sovereign_backend.profile.repository import ProfileRepository
+        repo = ProfileRepository(db_manager._config.db_path, busy_timeout_ms=db_manager._config.busy_timeout_ms)
+        record = repo.ensure_exists()
+        if record is None or record.revision < 1:
+            return ComponentHealth(name="user-profile", status="degraded", message="Invalid revision")
+        return ComponentHealth(name="user-profile", status="healthy")
+    except Exception:
+        return ComponentHealth(name="user-profile", status="degraded", message="Read probe failed")
+
+
+def _check_preferences(app: FastAPI) -> ComponentHealth:
+    """Verify the preferences singleton exists and is readable. No values exposed."""
+    svc = getattr(app.state, "preferences_service", None)
+    if svc is None:
+        return ComponentHealth(name="preferences", status="not-configured")
+    try:
+        db_manager = getattr(app.state, "db_manager", None)
+        if db_manager is None:
+            return ComponentHealth(name="preferences", status="unavailable")
+        from sovereign_backend.preferences.repository import PreferencesRepository
+        repo = PreferencesRepository(db_manager._config.db_path, busy_timeout_ms=db_manager._config.busy_timeout_ms)
+        record = repo.ensure_exists()
+        if record is None or record.revision < 1:
+            return ComponentHealth(name="preferences", status="degraded", message="Invalid revision")
+        return ComponentHealth(name="preferences", status="healthy")
+    except Exception:
+        return ComponentHealth(name="preferences", status="degraded", message="Read probe failed")
+
+
 def compute_overall_status(components: list[ComponentHealth]) -> HealthStatus:
     """Compute overall health from component health list."""
     status_by_name = {c.name: c.status for c in components}
@@ -170,6 +208,8 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
     # Not-configured future components (except database which is now active)
     not_configured = [
         _get_database_health(app),
+        _check_user_profile(app),
+        _check_preferences(app),
         _not_configured("models"),
         _not_configured("providers"),
         _not_configured("agents"),

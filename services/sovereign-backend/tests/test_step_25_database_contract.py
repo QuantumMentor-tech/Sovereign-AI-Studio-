@@ -74,6 +74,7 @@ def test_no_job_tables_in_schema(tmp_path):
     asyncio.run(mgr.initialize())
     with open_connection(cfg.db_path) as conn:
         tables = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()]
+    # Profile and preferences tables added in Step 26 — that's expected
     for bad in ("jobs", "job_events", "task_history", "activity_history",
                 "users", "projects", "workspaces", "models", "datasets",
                 "artifacts", "agents", "tools", "memory", "conversations"):
@@ -90,4 +91,5 @@ def test_no_external_network_in_database_package():
 
 def test_latest_schema_version_is_one():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 1
+    # Step 25 established v1; Step 26 adds v2. Latest version is now 2.
+    assert LATEST_VERSION == 2

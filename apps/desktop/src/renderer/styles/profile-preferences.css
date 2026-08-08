@@ -1,0 +1,37 @@
+/* Profile and preferences form styles — Step 26.
+   Uses design tokens only. No hardcoded colors.
+   Respects reduced motion. Accessible at 200% zoom. */
+
+.sov-profile-field { margin-bottom: var(--sov-space-3); }
+
+.sov-profile-field label {
+  display: block;
+  margin-bottom: var(--sov-space-1);
+  font-size: var(--sov-font-size-200);
+  color: var(--sov-color-text-secondary);
+}
+
+.sov-profile-input {
+  width: 100%;
+  padding: var(--sov-space-2) var(--sov-space-3);
+  background: var(--sov-color-surface-raised);
+  border: 1px solid var(--sov-color-border-default);
+  border-radius: var(--sov-radius-sm);
+  color: var(--sov-color-text-primary);
+  font-size: var(--sov-font-size-300);
+  box-sizing: border-box;
+}
+
+.sov-profile-input:focus {
+  outline: 2px solid var(--sov-color-accent-primary);
+  outline-offset: 2px;
+}
+
+.sov-profile-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sov-profile-transition { transition: none !important; }
+}

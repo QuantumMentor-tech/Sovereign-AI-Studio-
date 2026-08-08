@@ -59,6 +59,8 @@ def test_app(valid_settings):
 
     # No database in unit tests — db_manager is None (database not configured)
     app.state.db_manager = None
+    app.state.profile_service = None
+    app.state.preferences_service = None
 
     # Set up job system for tests (with broker)
     registry = build_production_registry()

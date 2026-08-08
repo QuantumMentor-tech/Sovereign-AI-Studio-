@@ -564,3 +564,20 @@ All agents must follow these database rules:
 - **Checksum mismatch must always be rejected.**
 - **No domain tables in Step 25.** No jobs, users, projects, workspaces, models, datasets, agents, tools, memory, conversations.
 - **Do not begin Step 26 automatically.** Step 26 requires explicit project-owner instruction.
+
+---
+
+## 27. Phase 5 Profile and Preferences Rules (Step 26+)
+
+All agents must follow these profile and preferences rules:
+
+- **Profile is a singleton: exactly one `local-user` row.** Never create multiple user records.
+- **Preferences is a singleton: exactly one `local-preferences` row.** Never create multiple preferences records.
+- **Every update requires `expected_revision`.** Mismatched revision returns 409. Never silently overwrite.
+- **No sensitive profile fields allowed.** No password, email, avatar, location, API key, credentials, or authentication tokens in profile or preferences tables.
+- **Preferences fields are strictly enumerated.** No arbitrary keys, no theme selector, no provider config.
+- **Motion preference values: system, reduced, full only.** No other values allowed.
+- **Approved route IDs come from the navigation registry.** No external URLs, no slashes in route IDs.
+- **No browser storage.** No localStorage, sessionStorage, or IndexedDB for profile or preferences.
+- **Renderer receives no database path or database ID.** Status travels through health IPC only.
+- **Do not begin Step 27 automatically.** Step 27 requires explicit project-owner instruction.

@@ -18,6 +18,8 @@ import type {
 } from '../shared/task-contracts.js';
 import type { JobEventEnvelope } from '../shared/job-event-contracts.js';
 import type { HealthSnapshot } from '../shared/health-contracts.js';
+import type { ProfileSnapshot, ProfileUpdateRequest } from '../shared/profile-contracts.js';
+import type { PreferencesSnapshot, PreferencesPatchRequest } from '../shared/preferences-contracts.js';
 
 declare global {
   interface Window {
@@ -44,6 +46,14 @@ declare global {
         get(): Promise<HealthSnapshot>;
         refresh(): Promise<HealthSnapshot>;
         onChanged(listener: (snap: HealthSnapshot) => void): () => void;
+      };
+      readonly profile?: {
+        get(): Promise<ProfileSnapshot>;
+        update(request: ProfileUpdateRequest): Promise<{ snapshot: ProfileSnapshot; conflict: boolean }>;
+      };
+      readonly preferences?: {
+        get(): Promise<PreferencesSnapshot>;
+        update(request: PreferencesPatchRequest): Promise<{ snapshot: PreferencesSnapshot; conflict: boolean }>;
       };
     };
   }

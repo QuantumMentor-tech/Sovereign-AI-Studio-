@@ -19,6 +19,7 @@ import { IpcChannels } from '../shared/ipc/channels.js';
 import { BackendIpcChannels } from '../shared/backend-ipc-channels.js';
 import { TaskIpcChannels } from '../shared/task-ipc-channels.js';
 import { HealthIpcChannels } from '../shared/health-ipc-channels.js';
+import { ProfileIpcChannels } from '../shared/profile-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type {
   BackendStatusSnapshot,
@@ -35,6 +36,10 @@ import type { JobEventEnvelope } from '../shared/job-event-contracts.js';
 import { isJobEventEnvelope } from '../shared/job-event-contracts.js';
 import type { HealthSnapshot } from '../shared/health-contracts.js';
 import { isHealthSnapshot } from '../shared/health-contracts.js';
+import type { ProfileSnapshot, ProfileUpdateRequest } from '../shared/profile-contracts.js';
+import { isProfileSnapshot } from '../shared/profile-contracts.js';
+import type { PreferencesSnapshot, PreferencesPatchRequest } from '../shared/preferences-contracts.js';
+import { isPreferencesSnapshot } from '../shared/preferences-contracts.js';
 
 /** The public bridge shape exposed on window.sovereign.desktop */
 const desktopBridge = Object.freeze({
@@ -128,5 +133,17 @@ contextBridge.exposeInMainWorld('sovereign', {
         ipcRenderer.removeListener(HealthIpcChannels.CHANGED, wrappedListener);
       };
     },
+  }),
+  profile: Object.freeze({
+    get: (): Promise<ProfileSnapshot> =>
+      ipcRenderer.invoke(ProfileIpcChannels.PROFILE_GET) as Promise<ProfileSnapshot>,
+    update: (request: ProfileUpdateRequest): Promise<{ snapshot: ProfileSnapshot; conflict: boolean }> =>
+      ipcRenderer.invoke(ProfileIpcChannels.PROFILE_UPDATE, request) as Promise<{ snapshot: ProfileSnapshot; conflict: boolean }>,
+  }),
+  preferences: Object.freeze({
+    get: (): Promise<PreferencesSnapshot> =>
+      ipcRenderer.invoke(ProfileIpcChannels.PREFERENCES_GET) as Promise<PreferencesSnapshot>,
+    update: (request: PreferencesPatchRequest): Promise<{ snapshot: PreferencesSnapshot; conflict: boolean }> =>
+      ipcRenderer.invoke(ProfileIpcChannels.PREFERENCES_UPDATE, request) as Promise<{ snapshot: PreferencesSnapshot; conflict: boolean }>,
   }),
 });

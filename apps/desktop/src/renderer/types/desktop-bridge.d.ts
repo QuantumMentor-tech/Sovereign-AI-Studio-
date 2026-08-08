@@ -18,6 +18,8 @@ import type {
 } from '../../shared/task-contracts.js';
 import type { JobEventEnvelope } from '../../shared/job-event-contracts.js';
 import type { HealthSnapshot } from '../../shared/health-contracts.js';
+import type { ProfileSnapshot, ProfileUpdateRequest } from '../../shared/profile-contracts.js';
+import type { PreferencesSnapshot, PreferencesPatchRequest } from '../../shared/preferences-contracts.js';
 
 interface SovereignDesktopBridge {
   readonly getAppRuntimeInfo: () => Promise<AppRuntimeInfo>;
@@ -47,12 +49,24 @@ interface SovereignHealthBridge {
   readonly onChanged: (listener: (snap: HealthSnapshot) => void) => () => void;
 }
 
+interface SovereignProfileBridge {
+  readonly get: () => Promise<ProfileSnapshot>;
+  readonly update: (request: ProfileUpdateRequest) => Promise<{ snapshot: ProfileSnapshot; conflict: boolean }>;
+}
+
+interface SovereignPreferencesBridge {
+  readonly get: () => Promise<PreferencesSnapshot>;
+  readonly update: (request: PreferencesPatchRequest) => Promise<{ snapshot: PreferencesSnapshot; conflict: boolean }>;
+}
+
 interface SovereignBridge {
   readonly desktop: SovereignDesktopBridge;
   readonly backend?: SovereignBackendBridge;
   readonly tasks?: SovereignTasksBridge;
   readonly jobs?: SovereignJobsBridge;
   readonly health?: SovereignHealthBridge;
+  readonly profile?: SovereignProfileBridge;
+  readonly preferences?: SovereignPreferencesBridge;
 }
 
 declare global {

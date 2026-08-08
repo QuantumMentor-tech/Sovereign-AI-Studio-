@@ -35,3 +35,6 @@ ERR_DATABASE_MIGRATION_REQUIRED: Final[str] = "database_migration_required"
 ERR_DATABASE_SCHEMA_TOO_NEW: Final[str] = "database_schema_too_new"
 ERR_DATABASE_MIGRATION_CHECKSUM_MISMATCH: Final[str] = "database_migration_checksum_mismatch"
 ERR_DATABASE_INTEGRITY_FAILED: Final[str] = "database_integrity_failed"
+# Step 26 profile/preferences error codes
+ERR_PROFILE_REVISION_CONFLICT: Final[str] = "profile_revision_conflict"
+ERR_PREFERENCES_REVISION_CONFLICT: Final[str] = "preferences_revision_conflict"
