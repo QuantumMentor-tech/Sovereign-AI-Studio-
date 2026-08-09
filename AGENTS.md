@@ -37,10 +37,13 @@
 | Phase 2 Step 7 — Monorepo directory skeleton | ✅ Complete |
 | Phase 2 Step 8 — Coding standards and architecture conventions | ✅ Complete |
 | Phase 2 Step 9 — AI agent instruction files | ✅ Complete |
-| Phase 2 Step 10+ — Configuration, tooling, implementation | ❌ Not started |
-| Sovereign desktop application | ❌ Not started |
-| Sovereign backend | ❌ Not started |
-| Database, agents, tools, memory, providers | ❌ Not started |
+| Phase 2–4 Steps 10–24 — Toolchain, desktop shell, backend, job system, observability | ✅ Complete |
+| Phase 5 Step 25 — SQLite database architecture | ✅ Complete |
+| Phase 5 Step 26 — User profile and preferences persistence | ✅ Complete |
+| Phase 5 Step 27 — Project and workspace manager | ✅ Complete |
+| Phase 5 Step 28 — Model, dataset, and artifact registry | ✅ Complete |
+| Phase 5 Step 29 — Schema migration governance | ✅ Complete |
+| Phase 5 Step 30+ — Agents, tools, memory, providers | ❌ Not started |
 
 ---
 
@@ -614,3 +617,23 @@ All agents must follow these registry rules:
 - **Source path is never returned in API responses, logs, errors, or health.**
 - **No files are copied, moved, or deleted.** Archiving does not affect the underlying file.
 - **Do not begin Step 29 automatically.** Step 29 requires explicit project-owner instruction.
+
+---
+
+## 30. Phase 5 Schema Migration Governance Rules (Step 29+)
+
+All agents must follow these schema migration governance rules:
+
+- **Migration v5 (`migration-governance`) is immutable.** Never edit `v0005_migration_governance.py` after release. Its checksum is locked.
+- **`sovereign_schema_state` has exactly one row (`state_id = 'local-schema'`).** Never insert additional rows.
+- **Schema fingerprint is SHA-256 of ordered migration set.** Truncated to 12 chars for API display. Never expose the full 64-char hash in any UI or API response.
+- **`MigrationPlanner` is read-only.** It must never mutate the database under any circumstances.
+- **`MigrationRunner` acquires the process-level `_MIGRATION_LOCK` before any application.** Concurrent attempts must raise `database_migration_in_progress` immediately — no queuing.
+- **Migration failure always rolls back atomically.** On exception, `ROLLBACK` is attempted before re-raising.
+- **Failure codes stored in `sovereign_migration_runs.failure_code` are truncated to 64 chars.** No raw SQL, no paths, no stack traces stored.
+- **Destructive migrations (`risk_classification = 'destructive'`) are blocked from auto-apply.** They require explicit operator action.
+- **Migrations with `requires_backup = True` are blocked until `verified_backup_available = True`.** The backup gate cannot be bypassed automatically.
+- **Schema API endpoints never expose: database path, database ID, raw SQL, full fingerprint, auth token, process ID.** `SchemaStatusResponse` and `MigrationPlanResponse` are safe models only.
+- **Migration plan is always read-only via the API.** `GET /api/v1/database/migrations/plan` never applies migrations.
+- **`--dry-run` for CLI migrate command must not modify the database.** Report only.
+- **Do not begin Step 30 automatically.** Step 30 requires explicit project-owner instruction.

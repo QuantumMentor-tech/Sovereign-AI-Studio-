@@ -22,6 +22,14 @@ ERR_DATABASE_MIGRATION_CHECKSUM_MISMATCH: Final[str] = "database_migration_check
 ERR_DATABASE_INTEGRITY_FAILED: Final[str] = "database_integrity_failed"
 ERR_DATABASE_UNAVAILABLE: Final[str] = "database_unavailable"
 ERR_DATABASE_WRITE_FAILED: Final[str] = "database_write_failed"
+# Step 29 governance codes
+ERR_DATABASE_MIGRATION_IN_PROGRESS: Final[str] = "database_migration_in_progress"
+ERR_DATABASE_MIGRATION_FAILED: Final[str] = "database_migration_failed"
+ERR_DATABASE_MIGRATION_PLAN_INVALID: Final[str] = "database_migration_plan_invalid"
+ERR_DATABASE_MIGRATION_BACKUP_REQUIRED: Final[str] = "database_migration_backup_required"
+ERR_DATABASE_MIGRATION_NOT_PERMITTED: Final[str] = "database_migration_not_permitted"
+ERR_DATABASE_SCHEMA_STATE_INCONSISTENT: Final[str] = "database_schema_state_inconsistent"
+ERR_DATABASE_SCHEMA_FINGERPRINT_MISMATCH: Final[str] = "database_schema_fingerprint_mismatch"
 
 _MESSAGES: dict[str, str] = {
     ERR_DATABASE_NOT_CONFIGURED:             "Database is not configured.",

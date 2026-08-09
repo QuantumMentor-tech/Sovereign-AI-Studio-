@@ -175,7 +175,6 @@ def _get_database_health(app: FastAPI) -> ComponentHealth:
     from sovereign_backend.database.health import get_database_component_health
     return get_database_component_health(db_manager)
 
-
 def _check_user_profile(app: FastAPI) -> ComponentHealth:
     """Verify the profile singleton exists and is readable. No values exposed."""
     svc = getattr(app.state, "profile_service", None)

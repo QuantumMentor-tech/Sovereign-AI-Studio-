@@ -1,7 +1,6 @@
 """
-Database manager — Step 25.
-Owns lifecycle: create, bootstrap, validate, integrity, write serialization.
-One asyncio write lock. No global connection.
+Database manager — Step 29 (updated from Step 25).
+Owns lifecycle, schema state, fingerprint, and migration runner integration.
 """
 from __future__ import annotations
 import asyncio
@@ -21,6 +20,8 @@ from sovereign_backend.database.errors import (
 from sovereign_backend.database.migrations import MigrationEngine, MigrationError, LATEST_VERSION
 from sovereign_backend.database.models import DatabaseStatus
 from sovereign_backend.database.pragmas import apply_wal_mode
+from sovereign_backend.database.schema_fingerprint import compute_fingerprint_from_db
+from sovereign_backend.database.schema_state import SchemaStateManager
 
 __all__ = ["DatabaseManager"]
 
@@ -38,6 +39,10 @@ class DatabaseManager:
         self._journal_mode: str = "unknown"
         self._error_code: str | None = None
         self._migration_engine = MigrationEngine(
+            config.db_path,
+            busy_timeout_ms=config.busy_timeout_ms,
+        )
+        self._schema_state = SchemaStateManager(
             config.db_path,
             busy_timeout_ms=config.busy_timeout_ms,
         )
@@ -109,12 +114,13 @@ class DatabaseManager:
         logger.info('{"event": "database_ready", "schema_version": %d}', self._schema_version)
 
     async def _bootstrap_new(self) -> None:
-        """Bootstrap fresh database with WAL and all migrations."""
-        # Initialize WAL before applying migrations
+        """Bootstrap fresh database with WAL, all migrations, and schema state."""
         await asyncio.to_thread(self._init_wal)
         async with self._write_lock:
             await asyncio.to_thread(self._migration_engine.bootstrap)
             await asyncio.to_thread(self._create_metadata)
+            # Initialize schema state after bootstrap
+            await asyncio.to_thread(self._init_schema_state)
 
     async def _validate_existing(self) -> None:
         """Validate and optionally migrate an existing database."""
@@ -122,12 +128,39 @@ class DatabaseManager:
             self._migration_engine.validate_and_migrate,
             self._config.auto_apply_migrations,
         )
+        # Refresh schema state after validation/migration
+        await asyncio.to_thread(self._refresh_schema_state)
 
     def _init_wal(self) -> None:
         """Set WAL journal mode on the database."""
         with open_connection(self._config.db_path, busy_timeout_ms=self._config.busy_timeout_ms) as conn:
             mode = apply_wal_mode(conn)
             self._journal_mode = mode
+
+    def _init_schema_state(self) -> None:
+        """Initialize schema state after fresh bootstrap."""
+        fp = compute_fingerprint_from_db(self._config.db_path, self._config.busy_timeout_ms) or "0" * 64
+        self._schema_state.upsert_state(
+            current_schema_version=LATEST_VERSION,
+            schema_fingerprint=fp,
+            migration_status="current",
+            last_successful_migration_version=LATEST_VERSION,
+        )
+
+    def _refresh_schema_state(self) -> None:
+        """Refresh schema state after migration or validation."""
+        try:
+            state = self._migration_engine.get_state()
+            fp = compute_fingerprint_from_db(self._config.db_path, self._config.busy_timeout_ms) or "0" * 64
+            migration_status = "current" if state.is_current else "migration-required"
+            self._schema_state.upsert_state(
+                current_schema_version=state.schema_version,
+                schema_fingerprint=fp,
+                migration_status=migration_status,
+                last_successful_migration_version=state.schema_version,
+            )
+        except Exception:
+            pass  # Schema state refresh failure must not crash startup
 
     def _create_metadata(self) -> None:
         """Insert initial metadata after fresh bootstrap."""
@@ -199,3 +232,8 @@ class DatabaseManager:
         """Execute a write operation under the serialization lock."""
         async with self._write_lock:
             return await asyncio.to_thread(fn)
+
+    def get_migration_planner(self):
+        """Return a read-only migration planner for this database."""
+        from sovereign_backend.database.migration_planner import MigrationPlanner
+        return MigrationPlanner(self._config.db_path, self._config.busy_timeout_ms)

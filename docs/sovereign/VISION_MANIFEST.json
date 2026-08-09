@@ -8,7 +8,7 @@
     "advanced_interface": "Local CLI (existing ForgeMind Studio Python CLI preserved)",
     "target_platforms": ["Windows", "macOS", "Linux"],
     "operation_model": "Local-first with optional external provider support",
-    "status": "Vision and legacy-preservation stage — application implementation not started"
+    "status": "Phase 5 Step 29 complete — Schema migration governance implemented"
   },
   "legacy_foundation": {
     "project_name": "ForgeMind Studio",
@@ -232,16 +232,19 @@
     "total_phases": 18,
     "total_steps": 110,
     "current_phase": 5,
-    "current_step": 28,
-    "current_step_name": "Model, Dataset, and Artifact Registry",
-    "next_step": 29,
-    "next_step_name": "TBD — Phase 5 Step 29",
+    "current_step": 29,
+    "current_step_name": "Schema Migration Governance",
+    "next_step": 30,
+    "next_step_name": "TBD — Phase 5 Step 30",
     "next_step_status": "not_started",
     "phase_4_complete": true,
     "phase_5_started": true,
     "database_architecture_created": true,
     "user_profile_created": true,
-    "user_preferences_created": true
+    "user_preferences_created": true,
+    "project_workspace_manager_created": true,
+    "asset_registry_created": true,
+    "schema_migration_governance_created": true,
     "phase_3_complete": true,
     "backend_foundation_created": true,
     "desktop_backend_integration_created": true,
@@ -252,8 +255,7 @@
     "job_cancellation_created": true,
     "observability_created": true,
     "error_taxonomy_created": true,
-    "deep_health_created": true,
-    "phase_4_complete": true
+    "deep_health_created": true
   },
   "decisions": [
     {"id": "SOV-DEC-001", "summary": "Official project name is Sovereign AI Studio", "status": "confirmed"},

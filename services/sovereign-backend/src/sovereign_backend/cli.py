@@ -162,8 +162,43 @@ def _cmd_database_status(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_database_plan(args: argparse.Namespace) -> int:
+    """Show migration plan — read-only."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        return 1
+
+    if not db_config.db_path.exists():
+        print("  Database does not exist yet (will bootstrap on service start).")
+        return 0
+
+    from sovereign_backend.database.migration_planner import MigrationPlanner
+    planner = MigrationPlanner(db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms)
+    status = planner.build_schema_status()
+    plan = planner.build_plan(auto_apply=False, verified_backup_available=False)
+
+    print(f"  Plan state:          {plan.plan_state}")
+    print(f"  Current version:     {status.current_schema_version}")
+    print(f"  Latest version:      {status.latest_supported_schema_version}")
+    print(f"  Minimum version:     {status.minimum_supported_schema_version}")
+    print(f"  Migration status:    {status.migration_status}")
+    print(f"  Fingerprint:         {status.schema_fingerprint_short}…")
+    print(f"  Pending migrations:  {len(plan.pending_migrations)}")
+    for m in plan.pending_migrations:
+        print(f"    v{m.version}: {m.name} [{m.risk_classification}]" +
+              (" *** BACKUP REQUIRED ***" if m.requires_backup else ""))
+    if plan.blocking_reasons:
+        for r in plan.blocking_reasons:
+            print(f"  Blocked: {r}")
+    return 0
+
+
 def _cmd_database_migrate(args: argparse.Namespace) -> int:
     """Apply pending migrations. Requires SOVEREIGN_BACKEND_DATA_DIR."""
+    dry_run = getattr(args, "dry_run", False)
     try:
         from sovereign_backend.database.config import get_database_config
         db_config = get_database_config()
@@ -171,18 +206,53 @@ def _cmd_database_migrate(args: argparse.Namespace) -> int:
         print(f"Configuration error: {exc}", file=sys.stderr)
         return 1
 
-    from sovereign_backend.database.migrations import MigrationEngine, MigrationError, LATEST_VERSION
-    engine = MigrationEngine(db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms)
-
     if not db_config.db_path.exists():
         print("Database does not exist. Bootstrap will occur on service start.", file=sys.stderr)
         return 1
 
-    try:
-        engine.validate_and_migrate(auto_apply=True)
+    from sovereign_backend.database.migration_planner import MigrationPlanner
+    from sovereign_backend.database.migrations import MigrationError, LATEST_VERSION
+    planner = MigrationPlanner(db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms)
+    plan = planner.build_plan(auto_apply=True, verified_backup_available=False)
+
+    if dry_run or getattr(args, 'dry_run', False):
+        print(f"  Dry run — no changes will be made.")
+        print(f"  Plan state:          {plan.plan_state}")
+        print(f"  Current version:     {plan.current_schema_version}")
+        print(f"  Target version:      {plan.target_schema_version}")
+        print(f"  Pending migrations:  {len(plan.pending_migrations)}")
+        for m in plan.pending_migrations:
+            print(f"    v{m.version}: {m.name} [{m.risk_classification}]" +
+                  (" (backup required)" if m.requires_backup else ""))
+        if plan.blocking_reasons:
+            for r in plan.blocking_reasons:
+                print(f"  Blocked: {r}")
+        return 0
+
+    if plan.plan_state == "current":
+        from sovereign_backend.database.migrations import LATEST_VERSION
         print(f"Migration complete. Schema version: {LATEST_VERSION}")
         return 0
-    except MigrationError as exc:
+
+    if plan.blocking_reasons:
+        for r in plan.blocking_reasons:
+            print(f"Blocked: {r}", file=sys.stderr)
+        return 1
+
+    import asyncio
+    from sovereign_backend.database.migration_runner import MigrationRunner, MigrationRunnerError
+
+    async def _run_migrate():
+        lock = asyncio.Lock()
+        runner = MigrationRunner(db_config.db_path, lock, db_config.busy_timeout_ms)
+        return await runner.apply_pending(auto_apply=True, verified_backup_available=False)
+
+    try:
+        applied = asyncio.run(_run_migrate())
+        from sovereign_backend.database.migrations import LATEST_VERSION
+        print(f"Migration complete. Applied {applied} migration(s). Schema version: {LATEST_VERSION}")
+        return 0
+    except MigrationRunnerError as exc:
         print(f"Migration error: {exc.safe_message}", file=sys.stderr)
         return 1
     except Exception as exc:
@@ -245,9 +315,12 @@ def main() -> None:
     db_status_p = db_sub.add_parser("status", help="Show database status")
     db_status_p.set_defaults(func=_cmd_database_status)
     db_migrate_p = db_sub.add_parser("migrate", help="Apply pending migrations (requires data dir)")
+    db_migrate_p.add_argument("--dry-run", action="store_true", default=False, help="Show what would happen without applying")
     db_migrate_p.set_defaults(func=_cmd_database_migrate)
     db_verify_p = db_sub.add_parser("verify", help="Run full database integrity check")
     db_verify_p.set_defaults(func=_cmd_database_verify)
+    db_plan_p = db_sub.add_parser("plan", help="Show migration plan (read-only)")
+    db_plan_p.set_defaults(func=_cmd_database_plan)
 
     args = parser.parse_args()
     exit_code = args.func(args)

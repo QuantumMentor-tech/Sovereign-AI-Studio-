@@ -6,6 +6,31 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Schema Migration Governance
+
+- Added migration v5 (`migration-governance`): creates `sovereign_schema_state` (schema fingerprint singleton) and `sovereign_migration_runs` (migration execution audit history). Additive, no backup required.
+- **LATEST_VERSION** advanced to **5**.
+- Added `SchemaStateManager` — maintains singleton row tracking `current_schema_version`, `schema_fingerprint`, `migration_status`, `last_successful_migration_version`, `last_migration_run_id`.
+- Added `SchemaFingerprint` — deterministic SHA-256 of applied migration set (version + name + checksum ordered). Truncated to 12 chars for API display.
+- Added `MigrationPlanner` — read-only plan builder. Returns `SchemaStatusResponse` and `MigrationPlanResponse`. Never mutates the database.
+- Added `MigrationPreflight` — validates checksums, future-schema detection, backup requirements, destructive migration gates before any application.
+- Added `MigrationRunner` — transactional executor with `threading.Lock` concurrent protection, run history recording, schema state updates post-apply.
+- Added `MigrationHistoryManager` — records run lifecycle (running → succeeded/failed) in `sovereign_migration_runs`. Failure codes truncated to 64 chars.
+- Added risk classification system: `additive` / `column-add` / `index-add` / `destructive`. Destructive migrations are blocked from auto-apply.
+- Added backup requirement gate: migrations with `requires_backup=True` blocked unless `verified_backup_available=True`.
+- Added **GET /api/v1/database/schema** — safe schema status endpoint. No path, no DB ID, no raw SQL.
+- Added **GET /api/v1/database/migrations/plan** — safe migration plan endpoint. Read-only, auth-gated.
+- Added `sovereign-backend database plan` CLI command (read-only plan display).
+- Added `sovereign-backend database migrate --dry-run` flag.
+- Updated `DatabaseManager` with `_init_schema_state`, `_refresh_schema_state`, `get_migration_planner()`.
+- Updated `database health` degraded state when migrations are available.
+- Added 7 new error codes: `database_migration_in_progress`, `database_migration_failed`, `database_migration_plan_invalid`, `database_migration_backup_required`, `database_migration_not_permitted`, `database_schema_state_inconsistent`, `database_schema_fingerprint_mismatch`.
+- Added `scripts/verify_schema_compatibility.py` — release verification script.
+- 142 new backend tests (19 files). 5 new desktop tests. Updated 7 existing schema version assertions.
+- Backend: 1145+ tests pass. Desktop: 1677+ tests pass. No new dependencies. Lockfiles unchanged.
+
+
+
 ### Sovereign AI Studio Model, Dataset, and Artifact Registry
 
 - Added migration v4 (`model-dataset-artifact-registry`): creates `sovereign_models`, `sovereign_datasets`, `sovereign_artifacts` tables with 9 indexes. No file execution, no content parsing.
