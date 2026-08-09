@@ -9,7 +9,7 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 def test_latest_version_is_2():
     from sovereign_backend.database.migrations import LATEST_VERSION
     # Step 27 adds v3 — latest is now 3
-    assert LATEST_VERSION == 3
+    assert LATEST_VERSION == 4  # updated in Step 28
 
 
 @pytest.mark.asyncio
@@ -65,3 +65,4 @@ async def test_v1_migration_row_preserved(tmp_path):
     with open_connection(cfg.db_path) as conn:
         row = conn.execute("SELECT version FROM sovereign_schema_migrations WHERE version=1").fetchone()
     assert row is not None
+

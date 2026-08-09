@@ -11,6 +11,7 @@ import { registerJobIpc } from './jobs/index.js';
 import { HealthStore, HealthMonitor, registerHealthIpc } from './health/index.js';
 import { registerProfileIpc } from './profile/index.js';
 import { registerProjectWorkspaceIpc } from './workspaces/index.js';
+import { registerRegistryIpc, clearAllTokens } from './registry/index.js';
 import { initLogWriter, writeMainLog } from './observability/log-writer.js';
 import { resolveTrustedDataDir, ensureTrustedDataDir } from './database/database-data-directory.js';
 import type { BrowserWindow } from 'electron';
@@ -28,6 +29,7 @@ let cleanupJobIpc: (() => void) | null = null;
 let cleanupHealthIpc: (() => void) | null = null;
 let cleanupProfileIpc: (() => void) | null = null;
 let cleanupProjectWorkspaceIpc: (() => void) | null = null;
+let cleanupRegistryIpc: (() => void) | null = null;
 let backendManager: BackendLifecycleManager | null = null;
 let healthStore: HealthStore | null = null;
 let healthMonitor: HealthMonitor | null = null;
@@ -63,6 +65,8 @@ function init(): void {
     cleanupHealthIpc?.();
     cleanupProfileIpc?.();
     cleanupProjectWorkspaceIpc?.();
+    clearAllTokens();
+    cleanupRegistryIpc?.();
     healthStore?.reset();
   });
 }
@@ -80,6 +84,7 @@ app.whenReady().then(() => {
 
     cleanupProfileIpc = registerProfileIpc(backendManager!);
     cleanupProjectWorkspaceIpc = registerProjectWorkspaceIpc(backendManager!);
+    cleanupRegistryIpc = registerRegistryIpc(backendManager!);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

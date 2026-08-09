@@ -1,0 +1,8 @@
+/* Registry page styles — Step 28. Design tokens only. */
+.sov-registry-available { color: var(--sov-color-success-text); }
+.sov-registry-missing   { color: var(--sov-color-warning-text); }
+.sov-registry-unknown   { color: var(--sov-color-text-tertiary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sov-registry-transition { transition: none !important; }
+}

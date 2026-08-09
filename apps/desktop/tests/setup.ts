@@ -137,5 +137,14 @@ if (typeof window !== 'undefined') {
       getSelection: () => Promise.resolve({ active_project_id: null, active_workspace_id: null, revision: 1, updated_at: new Date().toISOString() }),
       setSelection: () => Promise.resolve({ snapshot: { active_project_id: null, active_workspace_id: null, revision: 2, updated_at: new Date().toISOString() }, conflict: false }),
     },
+    registry: {
+      selectSource: () => Promise.resolve({ cancelled: true }),
+      list: () => Promise.resolve({ items: [], count: 0 }),
+      create: () => Promise.resolve(null),
+      get: () => Promise.resolve(null),
+      update: () => Promise.resolve({ data: null, conflict: false }),
+      changeStatus: () => Promise.resolve({ data: null, conflict: false }),
+      refresh: () => Promise.resolve(null),
+    },
   };
 }

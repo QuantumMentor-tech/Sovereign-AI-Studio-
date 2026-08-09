@@ -71,6 +71,15 @@ declare global {
         getSelection(): Promise<WorkspaceSelectionSnapshot>;
         setSelection(req: WorkspaceSelectionRequest): Promise<{ snapshot: WorkspaceSelectionSnapshot; conflict: boolean }>;
       };
+      readonly registry?: {
+        selectSource(kind: import('../shared/registry-contracts.js').RegistryEntityKind): Promise<import('../shared/registry-contracts.js').SourceSelectionOutcome>;
+        list(kind: import('../shared/registry-contracts.js').RegistryEntityKind, query: import('../shared/registry-contracts.js').RegistryListQuery): Promise<unknown>;
+        create(kind: import('../shared/registry-contracts.js').RegistryEntityKind, request: unknown): Promise<unknown>;
+        get(kind: import('../shared/registry-contracts.js').RegistryEntityKind, id: string): Promise<unknown>;
+        update(kind: import('../shared/registry-contracts.js').RegistryEntityKind, id: string, request: unknown): Promise<unknown>;
+        changeStatus(kind: import('../shared/registry-contracts.js').RegistryEntityKind, id: string, operation: import('../shared/registry-contracts.js').RegistryStatusOperation, expected_revision: number): Promise<unknown>;
+        refresh(kind: import('../shared/registry-contracts.js').RegistryEntityKind, id: string): Promise<unknown>;
+      };
     };
   }
 }

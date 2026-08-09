@@ -598,3 +598,19 @@ All agents must follow these project and workspace rules:
 - **Name uniqueness is case-insensitive.** Enforce this within the active status scope.
 - **Optimistic concurrency on all updates.** expected_revision is required. Never silently overwrite.
 - **Do not begin Step 28 automatically.** Step 28 requires explicit project-owner instruction.
+
+---
+
+## 29. Phase 5 Registry Rules (Step 28+)
+
+All agents must follow these registry rules:
+
+- **The renderer must never receive an absolute file path.** Token-only pattern: main generates token → renderer sends token → main resolves token → backend receives path.
+- **Selection tokens are single-use, 5-minute TTL, UUID v4.** Never refresh silently. Never persist.
+- **No model loading, no inference, no dataset parsing, no artifact execution.** Registry is metadata-only.
+- **Denied extensions must always be rejected:** .exe, .dll, .bat, .cmd, .ps1, .sh, .app, .dmg and others.
+- **Symlinks must be rejected.** Check before file existence to prevent TOCTOU.
+- **Availability refresh never reads file contents.** Check existence and size only.
+- **Source path is never returned in API responses, logs, errors, or health.**
+- **No files are copied, moved, or deleted.** Archiving does not affect the underlying file.
+- **Do not begin Step 29 automatically.** Step 29 requires explicit project-owner instruction.

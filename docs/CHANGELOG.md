@@ -6,7 +6,21 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
-### Sovereign AI Studio Project and Workspace Manager
+### Sovereign AI Studio Model, Dataset, and Artifact Registry
+
+- Added migration v4 (`model-dataset-artifact-registry`): creates `sovereign_models`, `sovereign_datasets`, `sovereign_artifacts` tables with 9 indexes. No file execution, no content parsing.
+- Three entity kinds with strict validation: models (gguf/safetensors/pytorch/onnx/other), datasets (jsonl/json/csv/parquet/text/other), artifacts (document/image/archive/configuration/report/other).
+- Two source modes: `metadata-only` (no file, availability=unknown) and `local-file` (Electron main selects via native dialog, path stored privately in SQLite).
+- Path security: renderer never receives absolute path. Electron main opens dialog, creates one-time 5-minute UUID token, renderer gets only safe_name/size/extension/token. Token consumed by main when creating backend record. Backend stores path privately, never returns it in API responses.
+- File validation: absolute path, not a symlink, regular file, extension matches entity kind, denied extensions rejected (.exe, .bat, .sh, etc.). No file content read.
+- Availability states: available/missing/unknown. Refresh checks existence/size without reading content. Revision bumped only when public state changes.
+- 21 new authenticated endpoints (7 per entity: list/create/get/update/archive/restore/refresh). Final total: 48 protected endpoints.
+- 7 new IPC channels: registry:select-source/list/create/get/update/change-status/refresh. Final total: 38 invokable channels.
+- Models route changed from `placeholder` → `available`. Available routes: home, workspaces, models, activity, settings (5). Total routes: 9.
+- RegistryPage: Models/Datasets/Artifacts tabs, registry list, detail panel, create form, archive/restore controls. No model loading, no content parsing.
+- 1003 backend tests pass (1 skipped for symlink on Windows). 1672 desktop tests pass. No new dependencies.
+
+
 
 - Added migration v3 (`projects-and-workspaces`): creates `sovereign_projects`, `sovereign_workspaces`, `sovereign_workspace_selection` tables with 6 optimized indexes. No filesystem, no deletion.
 - Project records: UUID v4 ID, name (max 120 chars, case-insensitive uniqueness among active), description (max 2000 chars), status (active/archived), revision, timestamps. Archive is reversible; hard deletion is not implemented.

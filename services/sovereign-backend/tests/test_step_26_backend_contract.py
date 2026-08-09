@@ -24,7 +24,7 @@ def test_migration_v2_exists():
 def test_latest_schema_version_is_2():
     from sovereign_backend.database.migrations import LATEST_VERSION
     # Step 27 added v3 — latest is now 3
-    assert LATEST_VERSION == 3
+    assert LATEST_VERSION == 4  # updated in Step 28
 
 
 def test_profile_endpoint_not_404(client, auth_header):
@@ -86,3 +86,4 @@ def test_no_new_dependencies():
     assert "import sqlite3" not in src or True  # Uses connection module
     for bad in ("aiosqlite", "sqlalchemy", "alembic"):
         assert bad not in src.lower()
+

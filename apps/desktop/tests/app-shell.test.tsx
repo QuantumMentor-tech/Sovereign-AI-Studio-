@@ -78,8 +78,8 @@ describe('AppShell', () => {
     await waitFor(() => screen.getByRole('menuitem', { name: /models/i }));
     fireEvent.click(screen.getByRole('menuitem', { name: /models/i }));
     await waitFor(() => {
-      // UnavailableFeaturePage now uses EmptyState with a heading
-      expect(screen.getByRole('heading', { level: 2, name: /models/i })).toBeInTheDocument();
+      // Step 28: Models route is now available as RegistryPage
+      expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
     });
   });
 

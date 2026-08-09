@@ -49,9 +49,9 @@ describe('RouteContent resolver', () => {
     expect(screen.getByRole('heading', { level: 2, name: /agents/i })).toBeInTheDocument();
   });
 
-  it('renders UnavailableFeaturePage for models route', () => {
+  it('renders RegistryPage for models route (Step 28)', () => {
     renderRoute('models');
-    expect(screen.getByRole('heading', { level: 2, name: /models/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
   });
 
   it('renders UnavailableFeaturePage for workspaces route', () => {

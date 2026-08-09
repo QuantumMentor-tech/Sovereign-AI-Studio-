@@ -78,6 +78,15 @@ interface SovereignBridge {
   readonly preferences?: SovereignPreferencesBridge;
   readonly projects?: SovereignProjectsBridge;
   readonly workspaces?: SovereignWorkspacesBridge;
+  readonly registry?: {
+    selectSource(kind: import('../../shared/registry-contracts.js').RegistryEntityKind): Promise<unknown>;
+    list(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, query: unknown): Promise<unknown>;
+    create(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, request: unknown): Promise<unknown>;
+    get(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, id: string): Promise<unknown>;
+    update(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, id: string, request: unknown): Promise<unknown>;
+    changeStatus(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, id: string, operation: string, expected_revision: number): Promise<unknown>;
+    refresh(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, id: string): Promise<unknown>;
+  };
 }
 
 declare global {

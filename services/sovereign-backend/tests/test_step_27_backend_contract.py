@@ -23,7 +23,7 @@ def test_migration_v3_exists():
 
 def test_latest_schema_version_is_3():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 3
+    assert LATEST_VERSION == 4  # updated in Step 28
 
 
 def test_no_hard_delete():
@@ -86,3 +86,4 @@ def test_no_external_network_in_projects_package():
         for f in src_dir.rglob("*.py"):
             src = f.read_text()
             assert not re.search(r"https?://(?!127\.0\.0\.1)", src)
+

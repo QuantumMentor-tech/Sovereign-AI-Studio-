@@ -61,6 +61,9 @@ def test_app(valid_settings):
     app.state.db_manager = None
     app.state.project_service = None
     app.state.workspace_service = None
+    app.state.model_service = None
+    app.state.dataset_service = None
+    app.state.artifact_service = None
     app.state.profile_service = None
     app.state.preferences_service = None
 

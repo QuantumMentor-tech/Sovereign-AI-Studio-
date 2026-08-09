@@ -21,6 +21,7 @@ import { TaskIpcChannels } from '../shared/task-ipc-channels.js';
 import { HealthIpcChannels } from '../shared/health-ipc-channels.js';
 import { ProfileIpcChannels } from '../shared/profile-ipc-channels.js';
 import { ProjectWorkspaceIpcChannels } from '../shared/project-workspace-ipc-channels.js';
+import { RegistryIpcChannels } from '../shared/registry-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type { BackendStatusSnapshot, BackendRestartResult } from '../shared/backend-contracts.js';
 import type { TaskCatalogResponse, JobSnapshot, JobSubmitRequest, JobListQuery, JobListResponse } from '../shared/task-contracts.js';
@@ -34,6 +35,10 @@ import type { PreferencesSnapshot, PreferencesPatchRequest } from '../shared/pre
 import { isPreferencesSnapshot } from '../shared/preferences-contracts.js';
 import type { ProjectListResponse, ProjectSnapshot, ProjectCreateRequest, ProjectUpdateRequest } from '../shared/project-contracts.js';
 import type { WorkspaceListResponse, WorkspaceSnapshot, WorkspaceCreateRequest, WorkspaceUpdateRequest, WorkspaceSelectionSnapshot, WorkspaceSelectionRequest } from '../shared/workspace-contracts.js';
+import type {
+  RegistryEntityKind, RegistryListQuery, RegistryStatusOperation,
+  SourceSelectionOutcome,
+} from '../shared/registry-contracts.js';
 
 /** The public bridge shape exposed on window.sovereign.desktop */
 const desktopBridge = Object.freeze({
@@ -171,5 +176,21 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_GET_SELECTION) as Promise<WorkspaceSelectionSnapshot>,
     setSelection: (req: WorkspaceSelectionRequest) =>
       ipcRenderer.invoke(ProjectWorkspaceIpcChannels.WORKSPACES_SET_SELECTION, req) as Promise<{ snapshot: WorkspaceSelectionSnapshot; conflict: boolean }>,
+  }),
+  registry: Object.freeze({
+    selectSource: (kind: RegistryEntityKind): Promise<SourceSelectionOutcome> =>
+      ipcRenderer.invoke(RegistryIpcChannels.SELECT_SOURCE, kind) as Promise<SourceSelectionOutcome>,
+    list: (kind: RegistryEntityKind, query: RegistryListQuery): Promise<unknown> =>
+      ipcRenderer.invoke(RegistryIpcChannels.LIST, kind, query),
+    create: (kind: RegistryEntityKind, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RegistryIpcChannels.CREATE, kind, request),
+    get: (kind: RegistryEntityKind, id: string): Promise<unknown> =>
+      ipcRenderer.invoke(RegistryIpcChannels.GET, kind, id),
+    update: (kind: RegistryEntityKind, id: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RegistryIpcChannels.UPDATE, kind, id, request),
+    changeStatus: (kind: RegistryEntityKind, id: string, operation: RegistryStatusOperation, expected_revision: number): Promise<unknown> =>
+      ipcRenderer.invoke(RegistryIpcChannels.CHANGE_STATUS, kind, id, operation, expected_revision),
+    refresh: (kind: RegistryEntityKind, id: string): Promise<unknown> =>
+      ipcRenderer.invoke(RegistryIpcChannels.REFRESH, kind, id),
   }),
 });

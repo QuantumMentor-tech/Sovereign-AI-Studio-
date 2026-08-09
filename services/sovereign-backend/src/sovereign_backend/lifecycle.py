@@ -97,6 +97,22 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.preferences_service = preferences_service
         app.state.project_service = project_service
         app.state.workspace_service = workspace_service
+
+        # ── Registry services ─────────────────────────────────────────────
+        model_service = None
+        dataset_service = None
+        artifact_service = None
+        if db_manager is not None and db_manager.status == "ready":
+            from sovereign_backend.registry.models.service import ModelService
+            from sovereign_backend.registry.datasets.service import DatasetService
+            from sovereign_backend.registry.artifacts.service import ArtifactService
+            model_service = ModelService(db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms)
+            dataset_service = DatasetService(db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms)
+            artifact_service = ArtifactService(db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms)
+            logger.info('{"event": "registry_services_initialized"}')
+        app.state.model_service = model_service
+        app.state.dataset_service = dataset_service
+        app.state.artifact_service = artifact_service
         event_broker = EventBroker()
         app.state.event_broker = event_broker
         registry = build_production_registry()
@@ -123,6 +139,9 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.db_manager = None
         app.state.project_service = None
         app.state.workspace_service = None
+        app.state.model_service = None
+        app.state.dataset_service = None
+        app.state.artifact_service = None
         state.mark_stopped()
         logger.info('{"event": "service_stopped", "service": "sovereign-backend"}')
         from sovereign_backend.observability.redaction import clear_active_tokens

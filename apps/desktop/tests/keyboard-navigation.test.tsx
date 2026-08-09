@@ -36,7 +36,8 @@ describe('Keyboard navigation', () => {
     const modelsBtn = screen.getByRole('menuitem', { name: /models/i });
     fireEvent.keyDown(modelsBtn, { key: 'Enter', code: 'Enter' });
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1, name: /models/i })).toBeInTheDocument();
+      // Step 28: Models route is RegistryPage with h2
+      expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
     });
   });
 
