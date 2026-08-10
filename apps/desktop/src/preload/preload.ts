@@ -23,6 +23,7 @@ import { ProfileIpcChannels } from '../shared/profile-ipc-channels.js';
 import { ProjectWorkspaceIpcChannels } from '../shared/project-workspace-ipc-channels.js';
 import { RegistryIpcChannels } from '../shared/registry-ipc-channels.js';
 import { BackupRecoveryIpcChannels } from '../shared/backup-recovery-ipc-channels.js';
+import { HardwareIpcChannels } from '../shared/hardware-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type { BackendStatusSnapshot, BackendRestartResult } from '../shared/backend-contracts.js';
 import type { TaskCatalogResponse, JobSnapshot, JobSubmitRequest, JobListQuery, JobListResponse } from '../shared/task-contracts.js';
@@ -227,5 +228,11 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(BackupRecoveryIpcChannels.RECOVERY_RESTORE, token, confirmed),
     getHistory: (): Promise<unknown[]> =>
       ipcRenderer.invoke(BackupRecoveryIpcChannels.RECOVERY_GET_HISTORY) as Promise<unknown[]>,
+  }),
+  hardware: Object.freeze({
+    get: (): Promise<unknown> =>
+      ipcRenderer.invoke(HardwareIpcChannels.GET),
+    refresh: (): Promise<unknown> =>
+      ipcRenderer.invoke(HardwareIpcChannels.REFRESH),
   }),
 });

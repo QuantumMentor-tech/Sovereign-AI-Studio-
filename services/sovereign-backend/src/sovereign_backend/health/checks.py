@@ -175,6 +175,26 @@ def _get_database_health(app: FastAPI) -> ComponentHealth:
     from sovereign_backend.database.health import get_database_component_health
     return get_database_component_health(db_manager)
 
+
+def _check_hardware_detection(app: FastAPI) -> ComponentHealth:
+    """Hardware detection service health — Step 31."""
+    svc = getattr(app.state, "hardware_service", None)
+    if svc is None:
+        return ComponentHealth(name="hardware-detection", status="not-configured")
+    try:
+        # Quick check: can we get a cached snapshot or is service ready?
+        cached, is_stale = svc._cache.get_or_stale()
+        if cached is not None:
+            if is_stale:
+                return ComponentHealth(name="hardware-detection", status="degraded",
+                                       message="Snapshot is stale")
+            return ComponentHealth(name="hardware-detection", status="healthy")
+        # No snapshot yet — service exists but hasn't been used
+        return ComponentHealth(name="hardware-detection", status="healthy")
+    except Exception:
+        return ComponentHealth(name="hardware-detection", status="degraded",
+                               message="Hardware service probe failed")
+
 def _check_user_profile(app: FastAPI) -> ComponentHealth:
     """Verify the profile singleton exists and is readable. No values exposed."""
     svc = getattr(app.state, "profile_service", None)
@@ -265,6 +285,7 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _not_configured("agents"),
         _not_configured("tools"),
         _not_configured("memory"),
+        _check_hardware_detection(app),
     ]
 
     components = [

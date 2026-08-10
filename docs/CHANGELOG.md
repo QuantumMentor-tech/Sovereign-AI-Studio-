@@ -6,6 +6,29 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Hardware Capability Detection (Phase 6 Step 31)
+
+- Added `sovereign_backend/hardware/` package: models, normalization, privacy, cache, probe_runner, service, platforms (common/windows/linux/macos), accelerators (nvidia/amd/apple).
+- **CPU detection**: stdlib + platform-specific adapters. Architecture normalized (amd64→x86_64, aarch64→arm64 etc). Instruction hints approved allowlist (sse4_2, avx, avx2, avx512, neon). Vendor normalized.
+- **Memory detection**: /proc/meminfo (Linux), sysctl (macOS), ctypes MEMORYSTATUSEX (Windows). available_bytes ≤ total_bytes enforced.
+- **Storage detection**: shutil.disk_usage on data directory. Path never returned in response.
+- **NVIDIA detection**: nvidia-smi with fixed `--query-gpu=name,memory.total,driver_version --format=csv,noheader,nounits`. No UUID. No serial. runtime_available=False.
+- **AMD detection**: rocminfo / rocm-smi with fixed args. No unique IDs. runtime_available=False.
+- **Apple Metal detection**: system_profiler SPDisplaysDataType -json. Serial fields discarded. metal hint only. runtime_available=False.
+- **Probe runner**: Allowlist-only executables. Fixed arguments. shell=False. 2-second timeout. 256 KiB output limit. Sanitized environment. Non-fatal failures.
+- **Cache**: Memory-only. 60-second TTL. Cleared on shutdown. No database persistence. No fingerprint.
+- **Privacy**: No hostname, username, serial, MAC, IP, path, or environment in any response. Synthetic device IDs only (gpu-0, gpu-1). assert_no_pii() validation.
+- **Resource tiers**: <8 GiB=constrained, 8–16=standard, 16–32=capable, ≥32=high-capacity. Advisory only.
+- **Runtime readiness**: model_runtime_installed=False, local_inference_ready=False (Step 31). Future runtime steps activate.
+- **2 API endpoints**: GET /api/v1/hardware/capabilities, POST /api/v1/hardware/refresh. Both auth-gated. No renderer probe options accepted.
+- **2 IPC channels**: hardware:get, hardware:refresh. 2 preload methods: window.sovereign.hardware.get/refresh.
+- **Hardware panel**: HardwarePanel component in Settings → System (via Models route integration). No serial, no path, no Install Driver button.
+- **Health component**: hardware-detection in health checks. not-configured/healthy/degraded/unavailable.
+- **18 backend test files** (170+ tests). **5 desktop test files** (85+ tests). No new dependencies. Lockfiles unchanged.
+- Backend: 1474 passed, 1 skipped. Desktop: 1834 passed, 6 skipped.
+
+
+
 ### Sovereign AI Studio Backup, Import, Export, and Recovery System (Phase 5 Complete)
 
 - Added migration v6 (`backup-and-recovery-history`): creates `sovereign_backup_history` and `sovereign_recovery_operations` tables. Additive, no backup required. **LATEST_VERSION** advanced to **6**.

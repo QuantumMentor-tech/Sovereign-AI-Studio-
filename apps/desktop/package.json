@@ -41,7 +41,9 @@
     "verify:step29": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
     "test:step29": "vitest run tests/database-schema-contracts.test.ts tests/database-schema-client.test.ts tests/database-schema-health-ui.test.tsx tests/database-schema-path-secret-leak.test.ts tests/step-29-desktop-contract.test.ts",
     "verify:step30": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
-    "test:step30": "vitest run tests/backup-recovery-contracts.test.ts tests/backup-path-token-store.test.ts tests/backup-recovery-validation.test.ts tests/backup-recovery-path-leak.test.ts tests/step-30-desktop-contract.test.ts"
+    "test:step30": "vitest run tests/backup-recovery-contracts.test.ts tests/backup-path-token-store.test.ts tests/backup-recovery-validation.test.ts tests/backup-recovery-path-leak.test.ts tests/step-30-desktop-contract.test.ts",
+    "verify:step31": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
+    "test:step31": "vitest run tests/hardware-contracts.test.ts tests/hardware-validation.test.ts tests/backend-hardware-client.test.ts tests/hardware-secret-leak.test.ts tests/step-31-desktop-contract.test.ts"
   },
   "dependencies": {
     "@sovereign/design-system": "workspace:*",

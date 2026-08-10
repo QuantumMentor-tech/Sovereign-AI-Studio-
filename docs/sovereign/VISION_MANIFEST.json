@@ -8,7 +8,7 @@
     "advanced_interface": "Local CLI (existing ForgeMind Studio Python CLI preserved)",
     "target_platforms": ["Windows", "macOS", "Linux"],
     "operation_model": "Local-first with optional external provider support",
-    "status": "Phase 5 Step 30 complete — Backup, import, export, and recovery implemented. Phase 5 complete."
+    "status": "Phase 6 Step 31 complete — Hardware capability detection implemented."
   },
   "legacy_foundation": {
     "project_name": "ForgeMind Studio",
@@ -232,10 +232,10 @@
     "total_phases": 18,
     "total_steps": 110,
     "current_phase": 5,
-    "current_step": 30,
-    "current_step_name": "Backup, Import, Export, and Recovery System",
-    "next_step": 31,
-    "next_step_name": "TBD — Phase 6 Step 31",
+    "current_step": 31,
+    "current_step_name": "Hardware Capability Detection",
+    "next_step": 32,
+    "next_step_name": "TBD — Phase 6 Step 32",
     "next_step_status": "not_started",
     "phase_4_complete": true,
     "phase_5_started": true,

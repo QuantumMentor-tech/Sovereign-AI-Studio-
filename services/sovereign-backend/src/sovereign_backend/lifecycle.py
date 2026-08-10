@@ -123,6 +123,18 @@ def make_lifespan(settings: "BackendSettings"):
         await worker_pool.start()
         await event_broker.start_heartbeat()
 
+        # ── Hardware service (non-blocking — started after readiness) ───────
+        from sovereign_backend.hardware.service import HardwareService
+        from sovereign_backend.hardware.cache import HardwareCache
+        data_dir_path = None
+        if settings.data_dir:
+            from pathlib import Path
+            data_dir_path = Path(settings.data_dir).resolve()
+        hw_cache = HardwareCache()
+        hw_service = HardwareService(data_dir=data_dir_path, cache=hw_cache)
+        app.state.hardware_service = hw_service
+        logger.info('{"event": "hardware_service_initialized"}')
+
         logger.info('{"event": "service_lifespan_ready", "service": "sovereign-backend"}')
         yield
 
@@ -142,6 +154,11 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.model_service = None
         app.state.dataset_service = None
         app.state.artifact_service = None
+        # Clear hardware cache on shutdown — never persisted
+        hw_svc = getattr(app.state, "hardware_service", None)
+        if hw_svc is not None:
+            hw_svc.clear_cache()
+        app.state.hardware_service = None
         state.mark_stopped()
         logger.info('{"event": "service_stopped", "service": "sovereign-backend"}')
         from sovereign_backend.observability.redaction import clear_active_tokens

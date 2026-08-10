@@ -66,6 +66,7 @@ def test_app(valid_settings):
     app.state.artifact_service = None
     app.state.profile_service = None
     app.state.preferences_service = None
+    # hardware_service is initialized by lifespan — do not override here
 
     # Set up job system for tests (with broker)
     registry = build_production_registry()

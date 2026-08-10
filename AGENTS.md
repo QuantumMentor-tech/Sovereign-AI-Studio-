@@ -44,7 +44,8 @@
 | Phase 5 Step 28 — Model, dataset, and artifact registry | ✅ Complete |
 | Phase 5 Step 29 — Schema migration governance | ✅ Complete |
 | Phase 5 Step 30 — Backup, import, export, and recovery | ✅ Complete |
-| Phase 6 Step 31+ — Agents, tools, memory, providers | ❌ Not started |
+| Phase 6 Step 31 — Hardware capability detection | ✅ Complete |
+| Phase 6 Step 32+ — Local model runtime | ❌ Not started |
 
 ---
 
@@ -657,3 +658,23 @@ All agents must follow these backup and recovery rules:
 - **No database reset or hard-delete controls.** Archiving is the only removal operation.
 - **Model files and datasets are not included in backups.** The database may reference their paths privately.
 - **Do not begin Phase 6 Step 31 automatically.** Step 31 requires explicit project-owner instruction.
+
+---
+
+## 32. Phase 6 Hardware Detection Rules (Step 31+)
+
+All agents must follow these hardware detection rules:
+
+- **No hardware fingerprint.** Never hash the snapshot. Never persist a device identity. snapshot_revision is an in-process monotonic counter.
+- **No serial numbers.** Never read or store BIOS, disk, GPU, or motherboard serial numbers.
+- **No hostname, username, MAC address, IP address.** These fields must never appear in any snapshot, log, or response.
+- **No persistent snapshot storage.** Hardware snapshots are memory-only. Cleared on backend restart.
+- **No external network.** Hardware detection makes no network calls.
+- **No administrator privileges.** All detection uses standard user permissions.
+- **Allowlisted probes only.** Only explicitly allowlisted executables with fixed arguments may be run as subprocesses.
+- **shell=False always.** No shell execution in hardware detection.
+- **2-second probe timeout.** Every subprocess probe is bounded. Failure is non-fatal.
+- **Synthetic device IDs only.** Use gpu-0, gpu-1 etc. Never use hardware UUIDs.
+- **Detecting a GPU ≠ runtime available.** Always set runtime_available=False and sovereign_runtime_support=not-yet-supported until a runtime step validates support.
+- **model_runtime_installed and local_inference_ready are always False in Step 31.** Future runtime steps set these.
+- **Do not begin Step 32 automatically.** Step 32 requires explicit project-owner instruction.
