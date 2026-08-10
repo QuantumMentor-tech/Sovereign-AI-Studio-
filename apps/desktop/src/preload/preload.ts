@@ -22,6 +22,7 @@ import { HealthIpcChannels } from '../shared/health-ipc-channels.js';
 import { ProfileIpcChannels } from '../shared/profile-ipc-channels.js';
 import { ProjectWorkspaceIpcChannels } from '../shared/project-workspace-ipc-channels.js';
 import { RegistryIpcChannels } from '../shared/registry-ipc-channels.js';
+import { BackupRecoveryIpcChannels } from '../shared/backup-recovery-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type { BackendStatusSnapshot, BackendRestartResult } from '../shared/backend-contracts.js';
 import type { TaskCatalogResponse, JobSnapshot, JobSubmitRequest, JobListQuery, JobListResponse } from '../shared/task-contracts.js';
@@ -192,5 +193,39 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(RegistryIpcChannels.CHANGE_STATUS, kind, id, operation, expected_revision),
     refresh: (kind: RegistryEntityKind, id: string): Promise<unknown> =>
       ipcRenderer.invoke(RegistryIpcChannels.REFRESH, kind, id),
+  }),
+  backup: Object.freeze({
+    selectOutput: (): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.BACKUP_SELECT_OUTPUT),
+    create: (token: string, overwriteConfirmed: boolean): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.BACKUP_CREATE, token, overwriteConfirmed),
+    selectInput: (): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.BACKUP_SELECT_INPUT),
+    validate: (token: string): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.BACKUP_VALIDATE, token),
+  }),
+  export: Object.freeze({
+    selectOutput: (): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.EXPORT_SELECT_OUTPUT),
+    create: (token: string): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.EXPORT_CREATE, token),
+  }),
+  import: Object.freeze({
+    selectInput: (): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.IMPORT_SELECT_INPUT),
+    plan: (token: string): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.IMPORT_PLAN, token),
+    apply: (token: string, conflictResolutions: unknown[]): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.IMPORT_APPLY, token, conflictResolutions),
+  }),
+  recovery: Object.freeze({
+    selectBackup: (): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.RECOVERY_SELECT_BACKUP),
+    validate: (token: string): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.RECOVERY_VALIDATE, token),
+    restore: (token: string, confirmed: boolean): Promise<unknown> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.RECOVERY_RESTORE, token, confirmed),
+    getHistory: (): Promise<unknown[]> =>
+      ipcRenderer.invoke(BackupRecoveryIpcChannels.RECOVERY_GET_HISTORY) as Promise<unknown[]>,
   }),
 });

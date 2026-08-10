@@ -43,7 +43,8 @@
 | Phase 5 Step 27 — Project and workspace manager | ✅ Complete |
 | Phase 5 Step 28 — Model, dataset, and artifact registry | ✅ Complete |
 | Phase 5 Step 29 — Schema migration governance | ✅ Complete |
-| Phase 5 Step 30+ — Agents, tools, memory, providers | ❌ Not started |
+| Phase 5 Step 30 — Backup, import, export, and recovery | ✅ Complete |
+| Phase 6 Step 31+ — Agents, tools, memory, providers | ❌ Not started |
 
 ---
 
@@ -637,3 +638,22 @@ All agents must follow these schema migration governance rules:
 - **Migration plan is always read-only via the API.** `GET /api/v1/database/migrations/plan` never applies migrations.
 - **`--dry-run` for CLI migrate command must not modify the database.** Report only.
 - **Do not begin Step 30 automatically.** Step 30 requires explicit project-owner instruction.
+
+---
+
+## 31. Phase 5 Backup and Recovery Rules (Step 30+)
+
+All agents must follow these backup and recovery rules:
+
+- **Backup files are not encrypted.** The UI must always display the unencrypted warning. Never claim ZIP compression is encryption. Never add password-based encryption.
+- **Renderer must never receive a file path, backup path, output path, or archive path.** One-time tokens only. Renderer receives safe_name + token.
+- **Path tokens are UUID v4, 5-minute TTL, single-use, kind-scoped.** Never reuse. Never persist. Never log. Never return to renderer.
+- **Electron main owns all file dialogs.** Renderer cannot provide default path, extension, multi-select, or dialog properties.
+- **Archive extraction is never blind.** Always validate: no traversal (..), no absolute paths, no symlinks, no excessive size, no excessive ratio.
+- **Restore always requires a safety backup.** Never apply restore without first creating an automatic safety backup.
+- **Atomic swap required for restore.** Stage the restored DB before replacing the active DB. Never delete the old DB before the staged copy is verified.
+- **Failed restore must roll back automatically.** If post-restore health check fails, restore previous database. Leave failed restore package for inspection.
+- **No cloud storage.** No upload, no remote destination, no sync service.
+- **No database reset or hard-delete controls.** Archiving is the only removal operation.
+- **Model files and datasets are not included in backups.** The database may reference their paths privately.
+- **Do not begin Phase 6 Step 31 automatically.** Step 31 requires explicit project-owner instruction.

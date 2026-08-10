@@ -284,6 +284,216 @@ def _cmd_database_verify(args: argparse.Namespace) -> int:
         return 1
 
 
+def _cmd_backup_create(args: argparse.Namespace) -> int:
+    """Create a full database backup."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        return 1
+    if not db_config.db_path.exists():
+        print("Database does not exist.", file=sys.stderr)
+        return 1
+    from pathlib import Path
+    from sovereign_backend.backup.full_backup import FullBackupService, BackupError
+    svc = FullBackupService(db_config.db_path, db_config.data_dir, db_config.busy_timeout_ms)
+    try:
+        summary = svc.create_backup(Path(args.output), overwrite_confirmed=args.overwrite)
+        print(f"Backup created: {summary.backup_id}")
+        print(f"  Schema version: {summary.database_schema_version}")
+        print(f"  Archive size:   {summary.archive_size_bytes} bytes")
+        print(f"  Created at:     {summary.created_at}")
+        print("  WARNING: Backup files may contain private local data and are not encrypted by Sovereign AI Studio.")
+        return 0
+    except BackupError as exc:
+        print(f"Backup error: {exc.safe_message}", file=sys.stderr)
+        return 1
+
+
+def _cmd_backup_validate(args: argparse.Namespace) -> int:
+    """Validate a backup archive."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError:
+        # Validation doesn't need the DB — create a minimal config
+        import tempfile
+        from pathlib import Path
+        from sovereign_backend.database.config import DatabaseConfig
+        db_config = DatabaseConfig(data_dir=Path(tempfile.gettempdir()))
+    from pathlib import Path
+    from sovereign_backend.backup.full_backup import FullBackupService
+    svc = FullBackupService(db_config.db_path, db_config.data_dir, db_config.busy_timeout_ms)
+    result = svc.validate_backup(Path(args.source))
+    if result.valid:
+        print(f"  Backup valid:      yes")
+        print(f"  Backup ID:         {result.backup_id}")
+        print(f"  Schema version:    {result.database_schema_version}")
+        print(f"  Format version:    {result.format_version}")
+        print(f"  Created at:        {result.created_at}")
+        print(f"  DB size:           {result.database_size_bytes} bytes")
+        print(f"  Migration compat:  {result.migration_compatible}")
+        return 0
+    else:
+        print(f"  Backup invalid: {result.error_code} — {result.error_detail}", file=sys.stderr)
+        return 1
+
+
+def _cmd_export_create(args: argparse.Namespace) -> int:
+    """Create a portable export."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        return 1
+    if not db_config.db_path.exists():
+        print("Database does not exist.", file=sys.stderr)
+        return 1
+    from pathlib import Path
+    from sovereign_backend.backup.portable_export import PortableExportService, ExportError
+    svc = PortableExportService(db_config.db_path, db_config.data_dir, db_config.busy_timeout_ms)
+    try:
+        summary = svc.create_export(Path(args.output))
+        print(f"Export created: {summary.export_id}")
+        print(f"  Schema version:  {summary.source_schema_version}")
+        print(f"  Records:         {summary.record_counts}")
+        print(f"  Archive size:    {summary.archive_size_bytes} bytes")
+        print("  Note: Source paths are excluded. Export contains sanitized metadata only.")
+        return 0
+    except ExportError as exc:
+        print(f"Export error: {exc.safe_message}", file=sys.stderr)
+        return 1
+
+
+def _cmd_import_plan(args: argparse.Namespace) -> int:
+    """Show import plan (read-only)."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        return 1
+    if not db_config.db_path.exists():
+        print("Database does not exist.", file=sys.stderr)
+        return 1
+    from pathlib import Path
+    from sovereign_backend.backup.import_plan import ImportPlanner, ImportPlanError
+    planner = ImportPlanner(db_config.db_path, db_config.busy_timeout_ms)
+    try:
+        plan = planner.build_plan(Path(args.source))
+        print(f"  Export ID:         {plan.export_id}")
+        print(f"  Source schema:     {plan.source_schema_version}")
+        print(f"  Actions:           {plan.counts}")
+        print(f"  Has conflicts:     {plan.has_conflicts}")
+        print(f"  Has invalid:       {plan.has_invalid}")
+        print(f"  Can apply:         {plan.can_apply}")
+        for entry in plan.entries:
+            if entry.action not in ("skip",):
+                print(f"    [{entry.action.upper()}] {entry.entity_kind}/{entry.record_id}"
+                      + (f" — {entry.reason}" if entry.reason else ""))
+        return 0
+    except ImportPlanError as exc:
+        print(f"Plan error: {exc.safe_message}", file=sys.stderr)
+        return 1
+
+
+def _cmd_import_apply(args: argparse.Namespace) -> int:
+    """Apply a portable import."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        return 1
+    if not db_config.db_path.exists():
+        print("Database does not exist.", file=sys.stderr)
+        return 1
+    from pathlib import Path
+    from sovereign_backend.backup.import_service import ImportService
+    svc = ImportService(db_config.db_path, db_config.data_dir, db_config.busy_timeout_ms)
+    result = svc.apply_import(Path(args.source), conflict_resolutions=[])
+    if result.success:
+        print(f"Import complete. Created: {result.records_created}, "
+              f"Updated: {result.records_updated}, Skipped: {result.records_skipped}")
+        return 0
+    else:
+        print(f"Import failed: {result.error_code} — {result.error_detail}", file=sys.stderr)
+        return 1
+
+
+def _cmd_recovery_validate(args: argparse.Namespace) -> int:
+    """Validate a backup for restore."""
+    from pathlib import Path
+    from sovereign_backend.backup.restore_validation import RestoreValidator
+    validator = RestoreValidator()
+    result = validator.validate(Path(args.source))
+    if result.valid:
+        print(f"  Backup valid for restore: yes")
+        print(f"  Schema version:  {result.database_schema_version}")
+        print(f"  Created at:      {result.created_at}")
+        print(f"  Compat:          {result.migration_compatible}")
+        print(f"  Pending migs:    {result.pending_migration_count}")
+        return 0
+    else:
+        print(f"  Restore blocked: {result.error_code} — {result.error_detail}", file=sys.stderr)
+        return 1
+
+
+def _cmd_recovery_restore(args: argparse.Namespace) -> int:
+    """Restore database from a backup. Requires --confirm."""
+    if not args.confirm:
+        print("Restore requires --confirm flag. This will replace the current database.", file=sys.stderr)
+        print("A safety backup will be created first. Rollback is automatic on failure.", file=sys.stderr)
+        return 1
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        return 1
+    from pathlib import Path
+    from sovereign_backend.backup.restore_service import RestoreService
+    svc = RestoreService(db_config.db_path, db_config.data_dir, db_config.busy_timeout_ms)
+    result = svc.apply_restore(Path(args.source), confirmed=True)
+    if result.success:
+        print(f"Restore complete. New schema version: {result.new_schema_version}")
+        print(f"  Safety backup created: {result.safety_backup_created}")
+        return 0
+    else:
+        rolled = "yes" if result.rolled_back else "no"
+        print(f"Restore failed: {result.error_code} — {result.error_detail}", file=sys.stderr)
+        print(f"  Rolled back: {rolled}", file=sys.stderr)
+        return 1
+
+
+def _cmd_recovery_history(args: argparse.Namespace) -> int:
+    """Show recovery operation history."""
+    try:
+        from sovereign_backend.database.config import get_database_config
+        db_config = get_database_config()
+    except ValueError as exc:
+        print(f"Database not configured: {exc}", file=sys.stderr)
+        return 0
+    if not db_config.db_path.exists():
+        print("  No recovery history (database not found).")
+        return 0
+    from sovereign_backend.backup.recovery_history import RecoveryHistoryManager
+    hist = RecoveryHistoryManager(db_config.db_path, db_config.busy_timeout_ms)
+    rows = hist.get_recovery_history(limit=20)
+    if not rows:
+        print("  No recovery operations recorded.")
+        return 0
+    for row in rows:
+        status = row.get("status", "unknown")
+        rolled = " [ROLLED BACK]" if row.get("rolled_back") else ""
+        print(f"  [{status.upper()}{rolled}] {row.get('operation_type')} — {row.get('created_at')}")
+        if row.get("failure_code"):
+            print(f"    Failure: {row['failure_code']}")
+    return 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="sovereign-backend",
@@ -321,6 +531,48 @@ def main() -> None:
     db_verify_p.set_defaults(func=_cmd_database_verify)
     db_plan_p = db_sub.add_parser("plan", help="Show migration plan (read-only)")
     db_plan_p.set_defaults(func=_cmd_database_plan)
+
+    # backup
+    bk_p = sub.add_parser("backup", help="Backup and recovery commands")
+    bk_sub = bk_p.add_subparsers(dest="bk_command", required=True)
+    bk_create_p = bk_sub.add_parser("create", help="Create a full backup (requires data dir and output path)")
+    bk_create_p.add_argument("output", help="Output .sovbackup file path")
+    bk_create_p.add_argument("--overwrite", action="store_true", default=False, help="Overwrite if output exists")
+    bk_create_p.set_defaults(func=_cmd_backup_create)
+    bk_validate_p = bk_sub.add_parser("validate", help="Validate a backup archive")
+    bk_validate_p.add_argument("source", help="Path to .sovbackup file")
+    bk_validate_p.set_defaults(func=_cmd_backup_validate)
+
+    # export
+    ex_p = sub.add_parser("export", help="Portable export commands")
+    ex_sub = ex_p.add_subparsers(dest="ex_command", required=True)
+    ex_create_p = ex_sub.add_parser("create", help="Create a portable export (requires data dir and output path)")
+    ex_create_p.add_argument("output", help="Output .sovexport file path")
+    ex_create_p.set_defaults(func=_cmd_export_create)
+
+    # import
+    im_p = sub.add_parser("import", help="Portable import commands")
+    im_sub = im_p.add_subparsers(dest="im_command", required=True)
+    im_plan_p = im_sub.add_parser("plan", help="Show import plan (read-only)")
+    im_plan_p.add_argument("source", help="Path to .sovexport file")
+    im_plan_p.set_defaults(func=_cmd_import_plan)
+    im_apply_p = im_sub.add_parser("apply", help="Apply a portable import (requires data dir)")
+    im_apply_p.add_argument("source", help="Path to .sovexport file")
+    im_apply_p.set_defaults(func=_cmd_import_apply)
+
+    # recovery
+    rec_p = sub.add_parser("recovery", help="Full restore commands")
+    rec_sub = rec_p.add_subparsers(dest="rec_command", required=True)
+    rec_val_p = rec_sub.add_parser("validate", help="Validate a backup for restore")
+    rec_val_p.add_argument("source", help="Path to .sovbackup file")
+    rec_val_p.set_defaults(func=_cmd_recovery_validate)
+    rec_restore_p = rec_sub.add_parser("restore", help="Restore from a backup (requires data dir and --confirm)")
+    rec_restore_p.add_argument("source", help="Path to .sovbackup file")
+    rec_restore_p.add_argument("--confirm", action="store_true", default=False,
+                               help="Required: explicitly confirm database replacement")
+    rec_restore_p.set_defaults(func=_cmd_recovery_restore)
+    rec_hist_p = rec_sub.add_parser("history", help="Show recovery operation history")
+    rec_hist_p.set_defaults(func=_cmd_recovery_history)
 
     args = parser.parse_args()
     exit_code = args.func(args)

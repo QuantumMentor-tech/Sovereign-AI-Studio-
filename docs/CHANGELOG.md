@@ -6,6 +6,31 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Backup, Import, Export, and Recovery System (Phase 5 Complete)
+
+- Added migration v6 (`backup-and-recovery-history`): creates `sovereign_backup_history` and `sovereign_recovery_operations` tables. Additive, no backup required. **LATEST_VERSION** advanced to **6**.
+- Added **Full Backup** (`.sovbackup`): SQLite online backup API creates consistent snapshot; written to temp, atomically replaced. ZIP with manifest.json, database/sovereign.sqlite3, checksums.json. SHA-256 checksums. No WAL/SHM included.
+- Added **Backup Validation**: manifest checksum, database checksum, archive structure, future schema rejection.
+- Added **Portable Export** (`.sovexport`): sanitized user records (profile, preferences, projects, workspaces, selection, models, datasets, artifacts). Private source paths excluded. Per-entry SHA-256 checksums. Consistent snapshot via online backup API.
+- Added **Import Planning**: read-only plan builder classifying records as create/update/skip/conflict/invalid. Never mutates database.
+- Added **Import Apply**: transactional merge in dependency order (profile → preferences → projects → workspaces → models/datasets/artifacts). ID remapping. FK validation. Full rollback on failure.
+- Added **Restore Validation**: archive safety, manifest, checksum, future schema check.
+- Added **Full Restore**: validates backup, creates mandatory safety backup, stages restored DB, applies pending migrations, atomic swap, health verification, automatic rollback on failure. Safety backup limit: 3.
+- Added **Recovery History**: `RecoveryHistoryManager` records every backup and restore operation without paths.
+- Added **Archive Safety**: path traversal blocked, symlinks blocked, drive-letter paths blocked, UNC paths blocked, duplicate entries blocked, entry count limited (100), compression ratio limited (100:1), total size limited.
+- Added **Maintenance Mode**: process-level flag for backup/restore serialization.
+- Added **8 API endpoints**: POST /api/v1/backups/create, /validate; POST /api/v1/exports/create; POST /api/v1/imports/plan, /apply; POST /api/v1/recovery/restore/validate, /apply; GET /api/v1/recovery/history.
+- Added **13 desktop IPC channels** and 4 preload namespaces: `window.sovereign.backup`, `.export`, `.import`, `.recovery`.
+- Added **Backup and Recovery** settings tab with full encryption warning, no native `confirm()`, accessible controls.
+- Added **One-time path tokens**: 5-minute TTL, UUID v4, single-use, kind-scoped. Renderer receives only `safe_name + token`.
+- Added **Native dialog service**: save dialogs for backup/export, open dialogs for import/restore. Renderer controls no dialog properties.
+- Added CLI commands: `backup create/validate`, `export create`, `import plan/apply`, `recovery validate/restore/history`.
+- **Phase 5 complete**: 6 database migrations, all domain data persisted, all governance in place.
+- 140+ new backend tests (10 files). 5 new desktop tests. Updated 11 existing version assertions.
+- Backend: 1303 passed, 1 skipped. Desktop: 1781 passed, 6 skipped. No new dependencies. Lockfiles unchanged.
+
+
+
 ### Sovereign AI Studio Schema Migration Governance
 
 - Added migration v5 (`migration-governance`): creates `sovereign_schema_state` (schema fingerprint singleton) and `sovereign_migration_runs` (migration execution audit history). Additive, no backup required.

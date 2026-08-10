@@ -37,9 +37,9 @@ describe('SettingsPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: /settings/i })).toBeInTheDocument();
   });
 
-  it('renders four tabs', () => {
+  it('renders five tabs', () => {
     render(wrapper({ children: <SettingsPage runtimeInfo={mockRuntime} /> }));
-    expect(screen.getAllByRole('tab')).toHaveLength(4);
+    expect(screen.getAllByRole('tab')).toHaveLength(5);
   });
 
   it('general tab is active by default', () => {

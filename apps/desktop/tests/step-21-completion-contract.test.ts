@@ -69,14 +69,14 @@ describe('Step 21 completion contract', () => {
     expect(src).not.toContain('backend:task');
   });
 
-  it('no new preload methods were added', () => {
+  it('no new preload methods were added beyond Step 21', () => {
     const src = readFileSync(join(repoRoot, 'apps/desktop/src/preload/preload.ts'), 'utf8');
     expect(src).toContain('getStatus');
     expect(src).toContain('restart');
     expect(src).toContain('onStatusChanged');
-    // No new methods
+    // Step 30 adds recovery.getHistory — this is expected
+    // No forbidden methods
     expect(src).not.toContain('stop:');
-    expect(src).not.toContain('getHistory');
     expect(src).not.toContain('getGeneration');
   });
 

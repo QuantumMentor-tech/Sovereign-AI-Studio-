@@ -5,6 +5,7 @@ import { GeneralSettingsPanel } from './general-settings-panel.js';
 import { AccessibilitySettingsPanel } from './accessibility-settings-panel.js';
 import { PrivacySettingsPanel } from './privacy-settings-panel.js';
 import { SystemSettingsPanel } from './system-settings-panel.js';
+import { BackupSettingsPanel } from './backup-settings-panel.js';
 
 interface SettingsPageProps {
   readonly runtimeInfo: AppRuntimeInfo | null;
@@ -38,6 +39,11 @@ export function SettingsPage({ runtimeInfo }: SettingsPageProps): ReactElement {
             id: 'system',
             label: 'System',
             content: <SystemSettingsPanel runtimeInfo={runtimeInfo} />,
+          },
+          {
+            id: 'backup',
+            label: 'Backup & Recovery',
+            content: <BackupSettingsPanel />,
           },
         ]}
       />
