@@ -45,7 +45,8 @@
 | Phase 5 Step 29 — Schema migration governance | ✅ Complete |
 | Phase 5 Step 30 — Backup, import, export, and recovery | ✅ Complete |
 | Phase 6 Step 31 — Hardware capability detection | ✅ Complete |
-| Phase 6 Step 32+ — Local model runtime | ❌ Not started |
+| Phase 6 Step 32 — Local model registry and discovery | ✅ Complete |
+| Phase 6 Step 33+ — Local model runtime | ❌ Not started |
 
 ---
 
@@ -678,3 +679,22 @@ All agents must follow these hardware detection rules:
 - **Detecting a GPU ≠ runtime available.** Always set runtime_available=False and sovereign_runtime_support=not-yet-supported until a runtime step validates support.
 - **model_runtime_installed and local_inference_ready are always False in Step 31.** Future runtime steps set these.
 - **Do not begin Step 32 automatically.** Step 32 requires explicit project-owner instruction.
+
+---
+
+## 33. Phase 6 Model Discovery Rules (Step 32+)
+
+All agents must follow these model discovery rules:
+
+- **Never call torch.load.** PyTorch metadata is inferred from filename and size only.
+- **Never unpickle.** No Python pickle deserialization of model files.
+- **trust_remote_code is always False.** No dynamic code execution from model packages.
+- **Never follow symlinks.** Reject symlinks at root and during traversal.
+- **Scan boundaries are enforced.** Max depth 4, max entries 10000, max 30s, max candidates 500.
+- **Private paths never reach renderer.** Use source tokens (5-min TTL, single-use).
+- **No files are copied, moved, or deleted.** Registry is metadata-only.
+- **No network access.** No HuggingFace, no model registries, no package downloads.
+- **No ForgeMind integration.** Model discovery must not import or call ForgeMind.
+- **Detection confidence must be accurate.** verified=GGUF header, reported=JSON config, inferred=filename only.
+- **Never claim runtime support without verification.** runtime_available=False until a runtime adapter validates.
+- **Do not begin Step 33 automatically.** Step 33 requires explicit project-owner instruction.

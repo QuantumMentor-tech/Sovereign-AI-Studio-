@@ -38,7 +38,11 @@ def bootstrapped_db_env(db_env):
     import asyncio
     cfg = DatabaseConfig(data_dir=db_env)
     mgr = DatabaseManager(cfg)
-    asyncio.run(mgr.initialize())
+    loop = asyncio.new_event_loop()
+    try:
+        loop.run_until_complete(mgr.initialize())
+    finally:
+        loop.close()
     return db_env
 
 
@@ -99,7 +103,7 @@ def test_status_command_shows_ready_db(bootstrapped_db_env, capsys):
     result = _cmd_database_status(args)
     assert result == 0
     captured = capsys.readouterr()
-    assert "6" in captured.out
+    assert "7" in captured.out  # updated in Step 32
 
 
 def test_verify_command_passes(bootstrapped_db_env):

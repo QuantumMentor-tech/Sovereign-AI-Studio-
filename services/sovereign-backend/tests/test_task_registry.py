@@ -49,9 +49,9 @@ def test_catalog_excludes_handler():
     assert "display_name" in entry
 
 
-def test_production_registry_has_one_task():
+def test_production_registry_has_two_tasks():
     r = build_production_registry()
-    assert r.count == 1
+    assert r.count == 2  # updated in Step 32
     assert r.resolve("diagnostics.backend-self-check", "1.0") is not None
 
 

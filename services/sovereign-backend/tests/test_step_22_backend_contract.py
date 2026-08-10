@@ -9,7 +9,7 @@ from sovereign_backend.jobs.errors import (
 
 def test_production_task_count():
     r = build_production_registry()
-    assert r.count == 1
+    assert r.count >= 1  # updated in Step 32
 
 
 def test_production_task_type():

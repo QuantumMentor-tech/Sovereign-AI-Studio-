@@ -6,6 +6,28 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Local Model Discovery (Phase 6 Step 32)
+
+- Added migration v7 (`local-model-discovery`): creates `sovereign_model_discovery_runs`, `sovereign_model_discovery_candidates`, `sovereign_model_sources`, `sovereign_model_metadata`. Additive. **LATEST_VERSION** advanced to **7**.
+- **GGUF detection**: reads magic, version, and bounded header metadata (architecture, quantization, context length). Verified confidence. Never loads tensor data.
+- **Safetensors detection**: reads bounded JSON header only. Verified confidence. Never reads tensor data.
+- **Transformers package detection**: reads only allowlisted JSON files (config.json, tokenizer_config.json etc). trust_remote_code=False always. No network.
+- **PyTorch checkpoint detection**: extension + size only. NEVER calls torch.load. NEVER unpickles.
+- **ONNX detection**: extension + magic bytes only. NEVER loads the graph.
+- **DiscoveryScanner**: bounded (max depth 4, max entries 10000, max 30s, max candidates 500). Symlinks rejected. No traversal outside root.
+- **Discovery job** (`models.discover-local` v1.0): production task with progress and cooperative cancellation. 2 production tasks total.
+- **8 new API endpoints**: start, list-runs, get-run, list-candidates, register, ignore, refresh-source, get-metadata.
+- **9 new desktop IPC channels**: models:discovery-select-source, start, list-runs, get-run, list-candidates, register-candidate, ignore-candidate, refresh-source, get-metadata.
+- **9 preload methods**: window.sovereign.models.discovery.* namespace.
+- **Source tokens**: UUID v4, 5-min TTL, single-use, kind-scoped. Renderer gets safe_name + token only.
+- **Duplicate detection**: backend-private canonical path comparison.
+- **Missing source detection**: availability refresh checks path existence.
+- **Discover Local Models panel**: accessible UI with no paths displayed.
+- 7 new backend test files (110+ tests). 2 new desktop test files (28 tests).
+- Backend: 1597 passed, 3 skipped. Desktop: 1864 passed, 6 skipped. No new dependencies. Lockfiles unchanged.
+
+
+
 ### Sovereign AI Studio Hardware Capability Detection (Phase 6 Step 31)
 
 - Added `sovereign_backend/hardware/` package: models, normalization, privacy, cache, probe_runner, service, platforms (common/windows/linux/macos), accelerators (nvidia/amd/apple).

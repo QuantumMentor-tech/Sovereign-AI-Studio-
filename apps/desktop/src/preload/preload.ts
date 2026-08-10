@@ -24,6 +24,7 @@ import { ProjectWorkspaceIpcChannels } from '../shared/project-workspace-ipc-cha
 import { RegistryIpcChannels } from '../shared/registry-ipc-channels.js';
 import { BackupRecoveryIpcChannels } from '../shared/backup-recovery-ipc-channels.js';
 import { HardwareIpcChannels } from '../shared/hardware-ipc-channels.js';
+import { ModelDiscoveryIpcChannels } from '../shared/model-discovery-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type { BackendStatusSnapshot, BackendRestartResult } from '../shared/backend-contracts.js';
 import type { TaskCatalogResponse, JobSnapshot, JobSubmitRequest, JobListQuery, JobListResponse } from '../shared/task-contracts.js';
@@ -234,5 +235,31 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(HardwareIpcChannels.GET),
     refresh: (): Promise<unknown> =>
       ipcRenderer.invoke(HardwareIpcChannels.REFRESH),
+  }),
+  models: Object.freeze({
+    discovery: Object.freeze({
+      selectSource: (sourceKind: string): Promise<unknown> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.SELECT_SOURCE, sourceKind),
+      start: (token: string, projectId: string, workspaceId: string | null): Promise<unknown> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.START, token, projectId, workspaceId),
+      listRuns: (projectId: string): Promise<unknown[]> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.LIST_RUNS, projectId) as Promise<unknown[]>,
+      getRun: (runId: string): Promise<unknown> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.GET_RUN, runId),
+      listCandidates: (runId: string): Promise<unknown[]> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.LIST_CANDIDATES, runId) as Promise<unknown[]>,
+      registerCandidate: (
+        candidateId: string, projectId: string,
+        workspaceId: string | null, displayName: string | null
+      ): Promise<unknown> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.REGISTER_CANDIDATE,
+          candidateId, projectId, workspaceId, displayName),
+      ignoreCandidate: (candidateId: string): Promise<unknown> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.IGNORE_CANDIDATE, candidateId),
+      refreshSource: (modelId: string): Promise<unknown> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.REFRESH_SOURCE, modelId),
+      getMetadata: (modelId: string): Promise<unknown> =>
+        ipcRenderer.invoke(ModelDiscoveryIpcChannels.GET_METADATA, modelId),
+    }),
   }),
 });

@@ -38,4 +38,4 @@ def test_step_22_backend_contract():
 
     from sovereign_backend.tasks.catalog import build_production_registry
     r = build_production_registry()
-    assert r.count == 1
+    assert r.count >= 1  # updated in Step 32

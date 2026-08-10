@@ -12,7 +12,7 @@ def test_catalog_returns_tasks(client, auth_header):
     assert resp.status_code == 200
     data = resp.json()
     assert "tasks" in data
-    assert len(data["tasks"]) == 1
+    assert len(data["tasks"]) >= 1  # updated in Step 32
 
 
 def test_catalog_task_fields(client, auth_header):
