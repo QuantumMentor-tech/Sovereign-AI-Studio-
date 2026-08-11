@@ -6,6 +6,26 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Local Inference Runtime Adapters (Phase 6 Step 33)
+
+- Added migration v8 (`local-runtime-adapters`): creates `sovereign_runtime_adapters` and `sovereign_model_runtime_bindings`. **LATEST_VERSION** advanced to **8**.
+- **Static adapter registry**: 2 production adapters — `llama-cpp` and `transformers`.
+- **llama.cpp adapter**: probes llama-cli/llama-server/main. Fixed argument construction. No shell. No renderer flags. Allowlisted only. 2-second probe timeout. 120-second execution timeout.
+- **Transformers adapter**: probes installed torch+transformers+safetensors packages. local_files_only=True. trust_remote_code=False. Safetensors-only (no pickle loads). CUDA/MPS auto-detected.
+- **RuntimeCoordinator**: one active execution lock, adapter probe, compatibility resolution, generate-once dispatch, shutdown cleanup.
+- **Resource guard**: advisory memory check before execution. CPU never blocked for lack of GPU.
+- **models.generate-once** task v1.0: bounded job-based inference. Max 4000-char prompt, 128 tokens, 120s timeout, 1 MiB output. Prompt never logged or persisted.
+- **3 production tasks total** (self-check, discover-local, generate-once).
+- **7 API endpoints**: list-adapters, probe, compatibility, prepare, generate-once, stop, status.
+- **7 IPC channels**: runtime:list-adapters, probe-adapters, get-compatibility, prepare-model, generate-once, stop, get-status.
+- **7 preload methods**: window.sovereign.runtime.*
+- **Fixed smoke-test prompt**: "Return the single word READY." — never user-editable.
+- **RuntimePanel**: accessible runtime UI, no general prompt editor, no window.confirm().
+- No dependencies added. No downloading. Missing runtimes truthfully report not-installed.
+- Backend: **1718 passed, 3 skipped**. Desktop: **1899 passed, 6 skipped**. Lockfiles unchanged.
+
+
+
 ### Sovereign AI Studio Local Model Discovery (Phase 6 Step 32)
 
 - Added migration v7 (`local-model-discovery`): creates `sovereign_model_discovery_runs`, `sovereign_model_discovery_candidates`, `sovereign_model_sources`, `sovereign_model_metadata`. Additive. **LATEST_VERSION** advanced to **7**.

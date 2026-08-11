@@ -135,6 +135,16 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.hardware_service = hw_service
         logger.info('{"event": "hardware_service_initialized"}')
 
+        # ── Runtime coordinator ───────────────────────────────────────────────
+        from sovereign_backend.runtime.coordinator import RuntimeCoordinator
+        runtime_db_path = db_config.db_path if db_manager is not None else None
+        runtime_coordinator = RuntimeCoordinator(
+            db_path=runtime_db_path,
+            busy_timeout_ms=db_config.busy_timeout_ms if db_manager is not None else 5000,
+        )
+        app.state.runtime_coordinator = runtime_coordinator
+        logger.info('{"event": "runtime_coordinator_initialized"}')
+
         logger.info('{"event": "service_lifespan_ready", "service": "sovereign-backend"}')
         yield
 
@@ -159,6 +169,11 @@ def make_lifespan(settings: "BackendSettings"):
         if hw_svc is not None:
             hw_svc.clear_cache()
         app.state.hardware_service = None
+        # Shutdown runtime coordinator
+        rt_coord = getattr(app.state, "runtime_coordinator", None)
+        if rt_coord is not None:
+            rt_coord.shutdown()
+        app.state.runtime_coordinator = None
         state.mark_stopped()
         logger.info('{"event": "service_stopped", "service": "sovereign-backend"}')
         from sovereign_backend.observability.redaction import clear_active_tokens

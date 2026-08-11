@@ -46,7 +46,8 @@
 | Phase 5 Step 30 — Backup, import, export, and recovery | ✅ Complete |
 | Phase 6 Step 31 — Hardware capability detection | ✅ Complete |
 | Phase 6 Step 32 — Local model registry and discovery | ✅ Complete |
-| Phase 6 Step 33+ — Local model runtime | ❌ Not started |
+| Phase 6 Step 33 — Local inference runtime adapters | ✅ Complete |
+| Phase 6 Step 34+ — Advanced runtime features | ❌ Not started |
 
 ---
 
@@ -698,3 +699,22 @@ All agents must follow these model discovery rules:
 - **Detection confidence must be accurate.** verified=GGUF header, reported=JSON config, inferred=filename only.
 - **Never claim runtime support without verification.** runtime_available=False until a runtime adapter validates.
 - **Do not begin Step 33 automatically.** Step 33 requires explicit project-owner instruction.
+
+---
+
+## 34. Phase 6 Runtime Adapter Rules (Step 33+)
+
+All agents must follow these runtime adapter rules:
+
+- **Never call torch.load on arbitrary files.** The Transformers adapter uses AutoModel.from_pretrained with local_files_only=True. No unsafe pickle loading.
+- **trust_remote_code is always False.** No dynamic code execution from model packages.
+- **Safetensors-only for Transformers.** .bin/.pt/.pth weights require unsafe pickle — not supported.
+- **One active inference at a time.** MAX_SIMULTANEOUS_INFERENCE_JOBS = 1. The coordinator enforces this with a lock.
+- **Prompt and output are never logged or persisted.** Log only safe metadata (finish_reason, duration_ms).
+- **Fixed smoke-test prompt only.** No general prompt editor. No user-configurable test prompts.
+- **llama.cpp executable is allowlisted and verified.** No renderer-supplied paths or flags.
+- **No downloading, no installing.** Missing runtimes report not-installed truthfully.
+- **No runtime installation.** Step 33 detects and uses existing installed runtimes only.
+- **GenerateOnceResult must never echo the prompt.**
+- **No chat sessions, no token streaming in Step 33.** Those belong to Steps 35–36.
+- **Do not begin Step 34 automatically.** Step 34 requires explicit project-owner instruction.

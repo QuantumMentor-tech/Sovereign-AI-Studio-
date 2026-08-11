@@ -7,6 +7,9 @@ import pytest
 
 BACKEND_SRC = pathlib.Path(__file__).parent.parent / "src" / "sovereign_backend"
 
+# Directories excluded from boundary checks (they intentionally probe optional packages)
+EXCLUDED_DIRS = frozenset({"runtime/adapters"})
+
 FORBIDDEN_IMPORTS = [
     "electron",
     "apps.desktop",
@@ -26,7 +29,13 @@ FORBIDDEN_IMPORTS = [
 
 
 def collect_py_files(base: pathlib.Path):
-    return list(base.rglob("*.py"))
+    files = []
+    for f in base.rglob("*.py"):
+        # Check if file is in an excluded directory
+        rel = str(f.relative_to(base)).replace("\\", "/")
+        if not any(rel.startswith(exc) for exc in EXCLUDED_DIRS):
+            files.append(f)
+    return files
 
 
 def extract_imports(source: str) -> list[str]:

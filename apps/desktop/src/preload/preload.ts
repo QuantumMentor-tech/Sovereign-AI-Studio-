@@ -25,6 +25,7 @@ import { RegistryIpcChannels } from '../shared/registry-ipc-channels.js';
 import { BackupRecoveryIpcChannels } from '../shared/backup-recovery-ipc-channels.js';
 import { HardwareIpcChannels } from '../shared/hardware-ipc-channels.js';
 import { ModelDiscoveryIpcChannels } from '../shared/model-discovery-ipc-channels.js';
+import { RuntimeIpcChannels } from '../shared/runtime-ipc-channels.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type { BackendStatusSnapshot, BackendRestartResult } from '../shared/backend-contracts.js';
 import type { TaskCatalogResponse, JobSnapshot, JobSubmitRequest, JobListQuery, JobListResponse } from '../shared/task-contracts.js';
@@ -261,5 +262,21 @@ contextBridge.exposeInMainWorld('sovereign', {
       getMetadata: (modelId: string): Promise<unknown> =>
         ipcRenderer.invoke(ModelDiscoveryIpcChannels.GET_METADATA, modelId),
     }),
+  }),
+  runtime: Object.freeze({
+    listAdapters: (): Promise<unknown> =>
+      ipcRenderer.invoke(RuntimeIpcChannels.LIST_ADAPTERS),
+    probeAdapters: (): Promise<unknown> =>
+      ipcRenderer.invoke(RuntimeIpcChannels.PROBE_ADAPTERS),
+    getCompatibility: (modelId: string, adapterId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(RuntimeIpcChannels.GET_COMPATIBILITY, modelId, adapterId),
+    prepareModel: (modelId: string, adapterId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RuntimeIpcChannels.PREPARE_MODEL, modelId, adapterId),
+    generateOnce: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RuntimeIpcChannels.GENERATE_ONCE, request),
+    stop: (): Promise<unknown> =>
+      ipcRenderer.invoke(RuntimeIpcChannels.STOP),
+    getStatus: (): Promise<unknown> =>
+      ipcRenderer.invoke(RuntimeIpcChannels.GET_STATUS),
   }),
 });

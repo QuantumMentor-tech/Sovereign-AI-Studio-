@@ -45,7 +45,9 @@
     "verify:step31": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
     "test:step31": "vitest run tests/hardware-contracts.test.ts tests/hardware-validation.test.ts tests/backend-hardware-client.test.ts tests/hardware-secret-leak.test.ts tests/step-31-desktop-contract.test.ts",
     "verify:step32": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
-    "test:step32": "vitest run tests/model-discovery-contracts.test.ts tests/step-32-desktop-contract.test.ts"
+    "test:step32": "vitest run tests/model-discovery-contracts.test.ts tests/step-32-desktop-contract.test.ts",
+    "verify:step33": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
+    "test:step33": "vitest run tests/runtime-contracts.test.ts tests/step-33-desktop-contract.test.ts"
   },
   "dependencies": {
     "@sovereign/design-system": "workspace:*",

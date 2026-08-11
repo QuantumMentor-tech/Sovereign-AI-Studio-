@@ -75,8 +75,8 @@ describe('Step 21 completion contract', () => {
     expect(src).toContain('restart');
     expect(src).toContain('onStatusChanged');
     // Step 30 adds recovery.getHistory — this is expected
+    // Step 33 adds runtime.stop() — this is expected
     // No forbidden methods
-    expect(src).not.toContain('stop:');
     expect(src).not.toContain('getGeneration');
   });
 

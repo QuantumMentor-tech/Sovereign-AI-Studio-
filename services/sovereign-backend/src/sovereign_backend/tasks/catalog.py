@@ -1,6 +1,6 @@
 """
 Production task catalog builder.
-Registers exactly two production tasks after Step 32.
+Registers exactly three production tasks after Step 33.
 Test-only tasks are never registered here.
 """
 from __future__ import annotations
@@ -9,6 +9,7 @@ from sovereign_backend.tasks.definitions import TaskDefinition
 from sovereign_backend.tasks.registry import TaskRegistry
 from sovereign_backend.tasks.diagnostics import backend_self_check
 from sovereign_backend.tasks.model_discovery import discover_local_models
+from sovereign_backend.tasks.model_generation import generate_once
 
 __all__ = ["build_production_registry"]
 
@@ -51,6 +52,32 @@ def build_production_registry() -> TaskRegistry:
             },
             "required": ["run_id", "source_path", "source_kind", "db_path"],
             "additional_properties": False,
+        },
+    ))
+
+    registry.register(TaskDefinition(
+        task_type="models.generate-once",
+        task_version="1.0",
+        display_name="Generate (One-Shot)",
+        description="Execute one bounded local inference. "
+                    "Prompt not persisted. Output not persisted. "
+                    "Maximum 128 tokens. 120-second timeout.",
+        timeout_seconds=130,
+        handler=generate_once,
+        enabled=True,
+        parameter_schema={
+            "type": "object",
+            "properties": {
+                "model_id": {"type": "string"},
+                "adapter_id": {"type": "string"},
+                "prompt": {"type": "string"},
+                "maximum_new_tokens": {"type": "integer", "minimum": 1, "maximum": 128},
+                "temperature": {"type": "number", "minimum": 0.0, "maximum": 2.0},
+                "seed": {"type": ["integer", "null"]},
+                "job_id": {"type": "string"},
+            },
+            "required": ["model_id", "adapter_id", "prompt"],
+            "additional_properties": True,
         },
     ))
 

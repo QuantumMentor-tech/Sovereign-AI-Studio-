@@ -61,18 +61,18 @@ def test_discovery_route_exists():
 
 def test_latest_version_is_7():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 7  # updated in Step 32
+    assert LATEST_VERSION == 8  # updated in Step 33
 
 
 def test_all_migrations_has_7():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 7  # updated in Step 32
+    assert len(ALL_MIGRATIONS) == 8  # updated in Step 33
 
 
-def test_production_registry_has_2_tasks():
+def test_production_registry_has_3_tasks():
     from sovereign_backend.tasks.catalog import build_production_registry
     registry = build_production_registry()
-    assert registry.count == 2
+    assert registry.count == 3  # updated in Step 33
 
 
 def test_discovery_task_registered():

@@ -182,18 +182,32 @@ def _check_hardware_detection(app: FastAPI) -> ComponentHealth:
     if svc is None:
         return ComponentHealth(name="hardware-detection", status="not-configured")
     try:
-        # Quick check: can we get a cached snapshot or is service ready?
         cached, is_stale = svc._cache.get_or_stale()
         if cached is not None:
             if is_stale:
                 return ComponentHealth(name="hardware-detection", status="degraded",
                                        message="Snapshot is stale")
             return ComponentHealth(name="hardware-detection", status="healthy")
-        # No snapshot yet — service exists but hasn't been used
         return ComponentHealth(name="hardware-detection", status="healthy")
     except Exception:
         return ComponentHealth(name="hardware-detection", status="degraded",
                                message="Hardware service probe failed")
+
+
+def _check_runtime_coordinator(app: FastAPI) -> ComponentHealth:
+    """Runtime coordinator health — Step 33."""
+    coord = getattr(app.state, "runtime_coordinator", None)
+    if coord is None:
+        return ComponentHealth(name="runtime-coordinator", status="not-configured")
+    try:
+        status = coord.get_status()
+        if status.state == "stopped":
+            return ComponentHealth(name="runtime-coordinator", status="unavailable",
+                                   message="Runtime coordinator stopped")
+        return ComponentHealth(name="runtime-coordinator", status="healthy")
+    except Exception:
+        return ComponentHealth(name="runtime-coordinator", status="degraded",
+                               message="Runtime coordinator probe failed")
 
 def _check_user_profile(app: FastAPI) -> ComponentHealth:
     """Verify the profile singleton exists and is readable. No values exposed."""
@@ -286,6 +300,7 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _not_configured("tools"),
         _not_configured("memory"),
         _check_hardware_detection(app),
+        _check_runtime_coordinator(app),
     ]
 
     components = [
