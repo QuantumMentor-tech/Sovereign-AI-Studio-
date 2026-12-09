@@ -6,6 +6,16 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Prompt, Context, and Session Management (Phase 6 Step 35)
+
+- Added migration v10 (`prompt-context-session-management`): creates `sovereign_prompt_templates`, `sovereign_generation_presets`, `sovereign_generation_sessions`, `sovereign_session_messages`, `sovereign_session_generation_runs`. **LATEST_VERSION** advanced to **10**.
+- **Prompt templates**: `system`, `instruction`, `user` plain-text fragments (1–16,000 chars, no executable expressions), optimistic revisions, soft archive/restore.
+- **Generation presets**: bounded parameters (`temperature`, `top_p`, `top_k`, `repetition_penalty`, `maximum_new_tokens`, `seed`, `stop_sequences`) with adapter-aware compatibility evaluation (`supported`, `partially-supported`, `unsupported`, `unknown`) without mutating saved presets.
+- **Local sessions & messages**: persistent local sessions bound to project/workspace/model/profile, committed `user` and `assistant` messages, 500-message / 4 MiB session limits, deterministic context-window planner (`automatic-window`, `recent-messages`, `manual-selection`) with 5% safety reserve, and local-only token estimation (`ceil(utf8_bytes / 3)` heuristic fallback marked `inferred`).
+- **One-shot session generation**: `models.generate-session-response` v1.0 (5 total production tasks). Persists user message before inference, never persists partial output or logs prompt/response content, and has no token streaming.
+- **22 new API endpoints** and **22 typed IPC channels** exposed via `window.sovereign.promptTemplates.*`, `window.sovereign.generationPresets.*`, and `window.sovereign.sessions.*`.
+- Added **Local Sessions** section inside the Models route with session list/search/archive, editor, context preview, message history, memory-only draft protection, prompt-template manager, generation-preset manager, and explicit local-persistence privacy notice.
+
 ### Sovereign AI Studio Quantization and Model Profile Management (Phase 6 Step 34)
 
 - Added migration v9 (`quantization-and-model-profiles`): creates `sovereign_model_families`, `sovereign_model_variants`, `sovereign_model_profiles`, `sovereign_model_profile_recommendations`. **LATEST_VERSION** advanced to **9**.

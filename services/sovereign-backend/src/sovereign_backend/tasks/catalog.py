@@ -11,6 +11,7 @@ from sovereign_backend.tasks.diagnostics import backend_self_check
 from sovereign_backend.tasks.model_discovery import discover_local_models
 from sovereign_backend.tasks.model_generation import generate_once
 from sovereign_backend.tasks.model_profile_test import test_profile
+from sovereign_backend.tasks.session_generation import generate_session_response
 
 __all__ = ["build_production_registry"]
 
@@ -99,6 +100,32 @@ def build_production_registry() -> TaskRegistry:
                 "job_id": {"type": "string"},
             },
             "required": ["profile_id", "db_path"],
+            "additional_properties": False,
+        },
+    ))
+
+    registry.register(TaskDefinition(
+        task_type="models.generate-session-response",
+        task_version="1.0",
+        display_name="Generate Session Response",
+        description="Execute one-shot local inference for an active session and persist the final response.",
+        timeout_seconds=630,
+        handler=generate_session_response,
+        enabled=True,
+        parameter_schema={
+            "type": "object",
+            "properties": {
+                "session_id": {"type": "string"},
+                "db_path": {"type": "string"},
+                "content": {"type": "string"},
+                "expected_revision": {"type": ["integer", "null"]},
+                "generation_preset_id": {"type": ["string", "null"]},
+                "prompt_template_id": {"type": ["string", "null"]},
+                "context_strategy": {"type": ["string", "null"]},
+                "recent_message_count": {"type": ["integer", "null"]},
+                "selected_message_ids": {"type": ["array", "null"]},
+            },
+            "required": ["session_id", "db_path", "content"],
             "additional_properties": False,
         },
     ))

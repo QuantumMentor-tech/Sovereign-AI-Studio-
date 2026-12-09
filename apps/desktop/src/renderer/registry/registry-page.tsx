@@ -10,6 +10,7 @@ import { RegistryTabs } from './registry-tabs.js';
 import { RegistryList } from './registry-list.js';
 import { RegistryDetail } from './registry-detail.js';
 import { RegistryForm } from './registry-form.js';
+import { LocalSessionsPanel } from '../sessions/local-sessions-panel.js';
 import { AccessibilityLiveRegion } from '../accessibility/accessibility-live-region.js';
 import type { RegistryEntityKind } from '../../shared/registry-contracts.js';
 
@@ -111,6 +112,11 @@ function RegistryContent(): ReactElement {
           )}
         </Stack>
       </div>
+
+      <LocalSessionsPanel
+        projectId={projectId}
+        defaultModelId={activeKind === 'model' && selectedId ? selectedId : ''}
+      />
     </section>
   );
 }

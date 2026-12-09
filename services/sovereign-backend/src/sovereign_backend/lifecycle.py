@@ -114,6 +114,27 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.dataset_service = dataset_service
         app.state.artifact_service = artifact_service
 
+        # ── Prompt, preset, and session services (Step 35) ───────────────
+        prompt_template_service = None
+        generation_preset_service = None
+        generation_session_service = None
+        if db_manager is not None and db_manager.status == "ready":
+            from sovereign_backend.prompts.service import PromptTemplateService
+            from sovereign_backend.generation_presets.service import GenerationPresetService
+            from sovereign_backend.sessions.service import GenerationSessionService
+            prompt_template_service = PromptTemplateService(
+                db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
+            )
+            generation_preset_service = GenerationPresetService(
+                db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
+            )
+            generation_session_service = GenerationSessionService(
+                db_config.db_path, busy_timeout_ms=db_config.busy_timeout_ms
+            )
+        app.state.prompt_template_service = prompt_template_service
+        app.state.generation_preset_service = generation_preset_service
+        app.state.generation_session_service = generation_session_service
+
         # ── Runtime coordinator ───────────────────────────────────────────
         from sovereign_backend.runtime.coordinator import RuntimeCoordinator
         runtime_db_path = db_config.db_path if db_manager is not None else None

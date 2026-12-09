@@ -48,7 +48,8 @@
 | Phase 6 Step 32 — Local model registry and discovery | ✅ Complete |
 | Phase 6 Step 33 — Local inference runtime adapters | ✅ Complete |
 | Phase 6 Step 34 — Quantization and model profile management | ✅ Complete |
-| Phase 6 Step 35+ — Advanced features | ❌ Not started |
+| Phase 6 Step 35 — Prompt, context, and session management | ✅ Complete |
+| Phase 6 Step 36+ — Advanced features | ❌ Not started |
 
 ---
 

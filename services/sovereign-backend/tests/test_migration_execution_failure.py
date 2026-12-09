@@ -104,7 +104,7 @@ async def test_runner_failure_recorded_in_history(tmp_path):
         conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=6")
         conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=7")
         conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=8")
-        conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=9")
+        conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=10")
         conn.execute("COMMIT")
 
     # Inject a bad migration that will fail

@@ -247,6 +247,23 @@ def _check_preferences(app: FastAPI) -> ComponentHealth:
         return ComponentHealth(name="preferences", status="degraded", message="Read probe failed")
 
 
+def _check_step35_component(app: FastAPI, name: str, table: str | None = None) -> ComponentHealth:
+    """Lightweight Step 35 component probe. Never exposes prompt or message content."""
+    db_manager = getattr(app.state, "db_manager", None)
+    if db_manager is None:
+        return ComponentHealth(name=name, status="not-configured")
+    if db_manager.status != "ready":
+        return ComponentHealth(name=name, status="unavailable")
+    if table is not None:
+        try:
+            from sovereign_backend.database.connection import open_connection
+            with open_connection(db_manager._config.db_path, busy_timeout_ms=db_manager._config.busy_timeout_ms) as conn:
+                conn.execute(f"SELECT 1 FROM {table} LIMIT 1").fetchone()
+        except Exception:
+            return ComponentHealth(name=name, status="degraded", message="Table probe failed")
+    return ComponentHealth(name=name, status="healthy")
+
+
 def compute_overall_status(components: list[ComponentHealth]) -> HealthStatus:
     """Compute overall health from component health list."""
     status_by_name = {c.name: c.status for c in components}
@@ -301,6 +318,11 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _not_configured("memory"),
         _check_hardware_detection(app),
         _check_runtime_coordinator(app),
+        _check_step35_component(app, "prompt-template-repository", "sovereign_prompt_templates"),
+        _check_step35_component(app, "generation-preset-repository", "sovereign_generation_presets"),
+        _check_step35_component(app, "generation-session-repository", "sovereign_generation_sessions"),
+        _check_step35_component(app, "context-planner"),
+        _check_step35_component(app, "token-estimator"),
     ]
 
     components = [

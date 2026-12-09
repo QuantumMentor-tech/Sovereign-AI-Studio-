@@ -27,6 +27,23 @@ import { HardwareIpcChannels } from '../shared/hardware-ipc-channels.js';
 import { ModelDiscoveryIpcChannels } from '../shared/model-discovery-ipc-channels.js';
 import { RuntimeIpcChannels } from '../shared/runtime-ipc-channels.js';
 import { ModelProfileIpcChannels } from '../shared/model-profile-ipc-channels.js';
+import { SessionIpcChannels } from '../shared/session-ipc-channels.js';
+import type {
+  PromptTemplate, PromptTemplateCreateRequest, PromptTemplateListFilter,
+  PromptTemplateListResponse, PromptTemplateUpdateRequest,
+} from '../shared/prompt-template-contracts.js';
+import type {
+  GenerationPreset, GenerationPresetCreateRequest, GenerationPresetListFilter,
+  GenerationPresetListResponse, GenerationPresetUpdateRequest,
+  PresetCompatibilityRequest, PresetCompatibilityResult,
+} from '../shared/generation-preset-contracts.js';
+import type {
+  ContextPlanResult, ContextPreviewRequest, GenerationSession,
+  GenerationSessionCreateRequest, GenerationSessionListFilter,
+  GenerationSessionListResponse, GenerationSessionUpdateRequest,
+  SessionBridgeResult, SessionGenerateQueuedResult, SessionGenerateRequest,
+  SessionMessageListResponse,
+} from '../shared/session-contracts.js';
 import type {
   MemoryEstimate, ModelFamily, ModelFamilyCreateRequest, ModelFamilyUpdateRequest,
   ModelProfile, ModelProfileBridgeResult, ModelVariant, ModelVariantUpdateRequest,
@@ -326,5 +343,55 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(ModelProfileIpcChannels.ASSIGN_VARIANT, familyId, modelId),
     getMemoryEstimate: (modelId: string, contextSize: number): Promise<ModelProfileBridgeResult<MemoryEstimate>> =>
       ipcRenderer.invoke(ModelProfileIpcChannels.GET_MEMORY_ESTIMATE, modelId, contextSize),
+  }),
+  promptTemplates: Object.freeze({
+    list: (filter?: PromptTemplateListFilter): Promise<SessionBridgeResult<PromptTemplateListResponse>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_LIST, filter),
+    create: (request: PromptTemplateCreateRequest): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_CREATE, request),
+    get: (templateId: string): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_GET, templateId),
+    update: (templateId: string, request: PromptTemplateUpdateRequest): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_UPDATE, templateId, request),
+    archive: (templateId: string, expectedRevision: number): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_ARCHIVE, templateId, expectedRevision),
+    restore: (templateId: string, expectedRevision: number): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_RESTORE, templateId, expectedRevision),
+  }),
+  generationPresets: Object.freeze({
+    list: (filter?: GenerationPresetListFilter): Promise<SessionBridgeResult<GenerationPresetListResponse>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_LIST, filter),
+    create: (request: GenerationPresetCreateRequest): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_CREATE, request),
+    get: (presetId: string): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_GET, presetId),
+    update: (presetId: string, request: GenerationPresetUpdateRequest): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_UPDATE, presetId, request),
+    archive: (presetId: string, expectedRevision: number): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_ARCHIVE, presetId, expectedRevision),
+    restore: (presetId: string, expectedRevision: number): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_RESTORE, presetId, expectedRevision),
+    checkCompatibility: (presetId: string, request: PresetCompatibilityRequest): Promise<SessionBridgeResult<PresetCompatibilityResult>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_COMPATIBILITY, presetId, request),
+  }),
+  sessions: Object.freeze({
+    list: (filter?: GenerationSessionListFilter): Promise<SessionBridgeResult<GenerationSessionListResponse>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_LIST, filter),
+    create: (request: GenerationSessionCreateRequest): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_CREATE, request),
+    get: (sessionId: string): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_GET, sessionId),
+    update: (sessionId: string, request: GenerationSessionUpdateRequest): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_UPDATE, sessionId, request),
+    archive: (sessionId: string, expectedRevision: number): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_ARCHIVE, sessionId, expectedRevision),
+    restore: (sessionId: string, expectedRevision: number): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_RESTORE, sessionId, expectedRevision),
+    listMessages: (sessionId: string): Promise<SessionBridgeResult<SessionMessageListResponse>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_LIST_MESSAGES, sessionId),
+    previewContext: (sessionId: string, request?: ContextPreviewRequest): Promise<SessionBridgeResult<ContextPlanResult>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_CONTEXT_PREVIEW, sessionId, request),
+    generate: (sessionId: string, request: SessionGenerateRequest): Promise<SessionBridgeResult<SessionGenerateQueuedResult>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_GENERATE, sessionId, request),
   }),
 });

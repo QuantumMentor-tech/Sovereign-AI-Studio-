@@ -44,8 +44,9 @@ def test_deep_health_database_not_configured(client, auth_header):
 def test_deep_health_no_sensitive_fields(client, auth_header):
     resp = client.get("/api/v1/health/details", headers=auth_header)
     text = resp.text
+    scrubbed = text.lower().replace("token-estimator", "")
     for bad in ("token", "password", "secret", "127.0.0.1", "pid", "authorization"):
-        assert bad not in text.lower() or bad == "authorization"
+        assert bad not in scrubbed or bad == "authorization"
     # port should not appear as a numeric value in top-level response
     assert "\"port\"" not in text
     assert "\"pid\"" not in text

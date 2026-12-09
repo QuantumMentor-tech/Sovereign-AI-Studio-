@@ -28,7 +28,7 @@ async def test_backup_creates_valid_archive(tmp_path, ready_db):
     assert out.exists()
     assert summary.status == "completed"
     assert summary.backup_id
-    assert summary.database_schema_version == 9  # updated in Step 34
+    assert summary.database_schema_version == 10  # updated in Step 35
     assert summary.archive_size_bytes > 0
 
 
@@ -58,7 +58,7 @@ async def test_backup_manifest_has_correct_fields(tmp_path, ready_db):
     with zipfile.ZipFile(out, "r") as zf:
         manifest = json.loads(zf.read("manifest.json"))
     assert manifest["format"] == "sovereign-full-backup"
-    assert manifest["database_schema_version"] == 9  # updated in Step 34
+    assert manifest["database_schema_version"] == 10  # updated in Step 35
     assert "database_checksum" in manifest
     assert "path" not in json.dumps(manifest).lower()
 
@@ -87,7 +87,7 @@ async def test_backup_validate_valid(tmp_path, ready_db):
     svc.create_backup(out)
     result = svc.validate_backup(out)
     assert result.valid is True
-    assert result.database_schema_version == 9  # updated in Step 34
+    assert result.database_schema_version == 10  # updated in Step 35
     assert result.migration_compatible is True
 
 
