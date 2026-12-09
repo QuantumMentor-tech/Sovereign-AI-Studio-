@@ -6,6 +6,7 @@
 import type { BrowserWindow, IpcMainInvokeEvent } from 'electron';
 import { ModelDiscoveryIpcChannels } from '../../shared/model-discovery-ipc-channels.js';
 import { BackendModelDiscoveryClient } from './backend-model-discovery-client.js';
+import { createDiscoveryToken } from './discovery-token-store.js';
 
 export type GetConfig = () => { port: number; token: string } | null;
 export type ConsumeDiscoveryToken = (token: string) => { absolute_path: string; source_kind: string } | null;
@@ -36,8 +37,7 @@ export function registerModelDiscoveryIpc(
           properties: ['openDirectory'],
         });
         if (result.canceled || !result.filePaths[0]) return { cancelled: true };
-        const { createBackupToken } = await import('../backup/backup-path-token-store.js');
-        const token = createBackupToken('import-input', result.filePaths[0]);
+        const token = createDiscoveryToken(result.filePaths[0], 'directory');
         const path = require('node:path');
         return {
           selection_token: token,
@@ -54,8 +54,7 @@ export function registerModelDiscoveryIpc(
           properties: ['openFile'],
         });
         if (result.canceled || !result.filePaths[0]) return { cancelled: true };
-        const { createBackupToken } = await import('../backup/backup-path-token-store.js');
-        const token = createBackupToken('import-input', result.filePaths[0]);
+        const token = createDiscoveryToken(result.filePaths[0], 'single-file');
         const path = require('node:path');
         return {
           selection_token: token,

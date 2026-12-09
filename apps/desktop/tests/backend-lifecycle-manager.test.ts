@@ -16,7 +16,7 @@ const FAKE_DESC: BackendStartupDescriptor = {
   api_protocol_version: '1.0',
 };
 
-function makeFakeDeps(overrides: Partial<Parameters<typeof BackendLifecycleManager>[0]> = {}) {
+function makeFakeDeps(overrides: Partial<ConstructorParameters<typeof BackendLifecycleManager>[0]> = {}) {
   const fakeProcess = {
     start: vi.fn().mockResolvedValue(FAKE_DESC),
     stop: vi.fn().mockResolvedValue(undefined),

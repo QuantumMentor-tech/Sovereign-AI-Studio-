@@ -54,7 +54,7 @@ export function WorkspaceDetailPanel({ workspace, isSelected, onSelect, onArchiv
             status={workspace.status as 'active' | 'archived'}
             revision={workspace.revision}
             id={workspace.workspace_id}
-            onDone={onArchived}
+            {...(onArchived !== undefined ? { onDone: onArchived } : {})}
           />
         </Stack>
       </Card.Body>

@@ -6,6 +6,27 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Quantization and Model Profile Management (Phase 6 Step 34)
+
+- Added migration v9 (`quantization-and-model-profiles`): creates `sovereign_model_families`, `sovereign_model_variants`, `sovereign_model_profiles`, `sovereign_model_profile_recommendations`. **LATEST_VERSION** advanced to **9**.
+- **Quantization detection**: verified (GGUF header) → reported (manifest) → inferred (filename) → unknown. Never overrides verified from filename.
+- **Model families**: groups related quantized variants. User approves family membership.
+- **Model variants**: one variant per registered model. Linked to family. Quantization + confidence.
+- **Model profiles**: reusable runtime configs. Name, adapter, compute mode, context, threads, batch, GPU layers, memory map/lock, timeout. Hard limits enforced. No paths, no prompts, no env vars.
+- **One default profile per model** — enforced transactionally. Archiving default requires selecting another.
+- **No hard deletion** — archive/restore only.
+- **Memory estimation**: conservative file-size-based estimates with documented assumptions. Never claimed as guarantees.
+- **Hardware-aware recommendations**: advisory only. Resource tier guidance. No hardware fingerprint.
+- **Recommendations require user approval** — never auto-applied. Expire after 24h. Max 5 per model.
+- **Profile compatibility evaluation**: checks adapter state, context limit, memory pressure, GPU availability, CPU thread count.
+- **models.test-profile task** v1.0 (4 total production tasks): fixed smoke-test prompt, bounded execution.
+- **19 API endpoints** added for model variants, families, profiles, recommendations, memory estimates, compatibility, and tests.
+- **19 desktop IPC channels and preload methods** expose the same typed operations through `window.sovereign.modelProfiles.*`.
+- Added model-only Quantization and Profiles panels with explicit loading, error, empty, validation, compatibility, and advisory states.
+- Backend: 1,855 passed, 3 skipped. Desktop: 1,930+ passed. No new dependencies. Lockfiles unchanged.
+
+
+
 ### Sovereign AI Studio Local Inference Runtime Adapters (Phase 6 Step 33)
 
 - Added migration v8 (`local-runtime-adapters`): creates `sovereign_runtime_adapters` and `sovereign_model_runtime_bindings`. **LATEST_VERSION** advanced to **8**.

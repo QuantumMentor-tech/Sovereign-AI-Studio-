@@ -6,7 +6,10 @@ from unittest.mock import MagicMock, patch
 from sovereign_backend.runtime.coordinator import RuntimeCoordinator
 from sovereign_backend.runtime.adapter_registry import AdapterRegistry
 from sovereign_backend.runtime.adapters.llama_cpp import LlamaCppAdapter
-from sovereign_backend.runtime.models import GenerateOnceRequest, GenerateOnceResult
+from sovereign_backend.runtime.adapters.transformers import TransformersAdapter
+from sovereign_backend.runtime.models import (
+    GenerateOnceRequest, GenerateOnceResult, RuntimeProfileOptions,
+)
 
 
 def _make_coordinator(tmp_path=None):
@@ -59,6 +62,28 @@ def test_coordinator_shutdown():
     coord = _make_coordinator()
     coord.shutdown()
     assert coord._state == "stopped"
+
+
+def test_coordinator_forwards_profile_options_to_transformers():
+    registry = AdapterRegistry()
+    adapter = TransformersAdapter()
+    registry.register(adapter)
+    coord = RuntimeCoordinator(registry=registry)
+    coord._get_model_source_path = MagicMock(return_value="local-model")
+    request = GenerateOnceRequest(model_id="m1", prompt="Hi", maximum_new_tokens=5)
+    options = RuntimeProfileOptions(context_size=4096)
+    expected = GenerateOnceResult(
+        job_id="job-1", model_id="m1", adapter_id="transformers",
+        text="", finish_reason="completed",
+    )
+
+    with patch.object(adapter, "_generate_once_internal", return_value=expected) as generate:
+        result = coord.generate_once_sync(
+            "job-1", request, "transformers", profile_options=options,
+        )
+
+    assert result == expected
+    generate.assert_called_once_with("job-1", request, "local-model", None, options)
 
 
 def test_coordinator_list_adapters_no_paths():

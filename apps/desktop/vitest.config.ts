@@ -10,6 +10,7 @@ export default defineConfig({
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
     exclude: ['node_modules', 'dist'],
     reporters: ['verbose'],
+    maxWorkers: 4,
     testTimeout: 10_000,
     environmentMatchGlobs: [
       ['tests/**/*.test.tsx', 'jsdom'],

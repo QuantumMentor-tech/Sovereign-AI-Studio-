@@ -47,7 +47,7 @@ describe('validateConflictResolutions', () => {
       resolution: 'keep-local',
     }]);
     expect(result).not.toBeNull();
-    expect(result![0].resolution).toBe('keep-local');
+    expect(result![0]!.resolution).toBe('keep-local');
   });
 
   it('rejects invalid resolution value', () => {

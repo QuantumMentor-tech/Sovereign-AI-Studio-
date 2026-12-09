@@ -68,6 +68,74 @@ interface SovereignWorkspacesBridge {
   readonly getSelection: () => Promise<WorkspaceSelectionSnapshot>;
   readonly setSelection: (req: WorkspaceSelectionRequest) => Promise<{ snapshot: WorkspaceSelectionSnapshot; conflict: boolean }>;
 }
+interface SovereignBackupBridge {
+  readonly selectOutput: () => Promise<unknown>;
+  readonly create: (token: string, overwriteConfirmed: boolean) => Promise<unknown>;
+  readonly selectInput: () => Promise<unknown>;
+  readonly validate: (token: string) => Promise<unknown>;
+}
+interface SovereignExportBridge {
+  readonly selectOutput: () => Promise<unknown>;
+  readonly create: (token: string) => Promise<unknown>;
+}
+interface SovereignImportBridge {
+  readonly selectInput: () => Promise<unknown>;
+  readonly plan: (token: string) => Promise<unknown>;
+  readonly apply: (token: string, conflictResolutions: unknown[]) => Promise<unknown>;
+}
+interface SovereignRecoveryBridge {
+  readonly selectBackup: () => Promise<unknown>;
+  readonly validate: (token: string) => Promise<unknown>;
+  readonly restore: (token: string, confirmed: boolean) => Promise<unknown>;
+  readonly getHistory: () => Promise<unknown[]>;
+}
+interface SovereignHardwareBridge {
+  readonly get: () => Promise<unknown>;
+  readonly refresh: () => Promise<unknown>;
+}
+interface SovereignModelsBridge {
+  readonly discovery: {
+    readonly selectSource: (sourceKind: string) => Promise<unknown>;
+    readonly start: (token: string, projectId: string, workspaceId: string | null) => Promise<unknown>;
+    readonly listRuns: (projectId: string) => Promise<unknown[]>;
+    readonly getRun: (runId: string) => Promise<unknown>;
+    readonly listCandidates: (runId: string) => Promise<unknown[]>;
+    readonly registerCandidate: (candidateId: string, projectId: string, workspaceId: string | null, displayName: string | null) => Promise<unknown>;
+    readonly ignoreCandidate: (candidateId: string) => Promise<unknown>;
+    readonly refreshSource: (modelId: string) => Promise<unknown>;
+    readonly getMetadata: (modelId: string) => Promise<unknown>;
+  };
+}
+interface SovereignRuntimeBridge {
+  readonly listAdapters: () => Promise<unknown>;
+  readonly probeAdapters: () => Promise<unknown>;
+  readonly getCompatibility: (modelId: string, adapterId?: string) => Promise<unknown>;
+  readonly prepareModel: (modelId: string, adapterId: string) => Promise<unknown>;
+  readonly generateOnce: (request: unknown) => Promise<unknown>;
+  readonly stop: () => Promise<unknown>;
+  readonly getStatus: () => Promise<unknown>;
+}
+interface SovereignModelProfilesBridge {
+  readonly list: (modelId: string, includeArchived?: boolean) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelProfile[]>>;
+  readonly create: (modelId: string, request: import('../../shared/model-profile-contracts.js').ProfileCreateRequest) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelProfile>>;
+  readonly get: (profileId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelProfile>>;
+  readonly update: (profileId: string, request: import('../../shared/model-profile-contracts.js').ProfileUpdateRequest) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelProfile>>;
+  readonly duplicate: (profileId: string, newName: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelProfile>>;
+  readonly archive: (profileId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ProfileStatusResult>>;
+  readonly restore: (profileId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ProfileStatusResult>>;
+  readonly setDefault: (profileId: string, expectedRevision: number) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ProfileDefaultResult>>;
+  readonly getCompatibility: (profileId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ProfileCompatibilityResult>>;
+  readonly recommend: (modelId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ProfileRecommendation>>;
+  readonly test: (profileId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ProfileTestQueuedResult>>;
+  readonly getVariant: (modelId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelVariant>>;
+  readonly updateVariant: (modelId: string, request: import('../../shared/model-profile-contracts.js').ModelVariantUpdateRequest) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelVariant>>;
+  readonly listFamilies: (projectId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelFamily[]>>;
+  readonly createFamily: (request: import('../../shared/model-profile-contracts.js').ModelFamilyCreateRequest) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelFamily>>;
+  readonly getFamily: (familyId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelFamily>>;
+  readonly updateFamily: (familyId: string, request: import('../../shared/model-profile-contracts.js').ModelFamilyUpdateRequest) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').ModelFamily>>;
+  readonly assignVariant: (familyId: string, modelId: string) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').VariantAssignmentResult>>;
+  readonly getMemoryEstimate: (modelId: string, contextSize: number) => Promise<import('../../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../../shared/model-profile-contracts.js').MemoryEstimate>>;
+}
 interface SovereignBridge {
   readonly desktop: SovereignDesktopBridge;
   readonly backend?: SovereignBackendBridge;
@@ -78,6 +146,14 @@ interface SovereignBridge {
   readonly preferences?: SovereignPreferencesBridge;
   readonly projects?: SovereignProjectsBridge;
   readonly workspaces?: SovereignWorkspacesBridge;
+  readonly backup?: SovereignBackupBridge;
+  readonly export?: SovereignExportBridge;
+  readonly import?: SovereignImportBridge;
+  readonly recovery?: SovereignRecoveryBridge;
+  readonly hardware?: SovereignHardwareBridge;
+  readonly models?: SovereignModelsBridge;
+  readonly runtime?: SovereignRuntimeBridge;
+  readonly modelProfiles?: SovereignModelProfilesBridge;
   readonly registry?: {
     selectSource(kind: import('../../shared/registry-contracts.js').RegistryEntityKind): Promise<unknown>;
     list(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, query: unknown): Promise<unknown>;

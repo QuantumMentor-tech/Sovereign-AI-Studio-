@@ -51,7 +51,7 @@ describe('BackendStatusStore', () => {
   it('does not contain host, port, PID, or token fields', () => {
     const store = new BackendStatusStore();
     store.transition('ready', { backendVersion: '0.1.0' });
-    const snap = store.current as Record<string, unknown>;
+    const snap = store.current as unknown as Record<string, unknown>;
     expect(snap['host']).toBeUndefined();
     expect(snap['port']).toBeUndefined();
     expect(snap['pid']).toBeUndefined();

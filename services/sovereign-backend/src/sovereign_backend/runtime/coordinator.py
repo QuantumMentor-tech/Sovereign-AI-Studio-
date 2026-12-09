@@ -19,7 +19,7 @@ from sovereign_backend.runtime.errors import (
 )
 from sovereign_backend.runtime.models import (
     AdapterInfo, AdapterProbeResult, ModelCompatibilityResult,
-    GenerateOnceRequest, GenerateOnceResult, RuntimeStatus,
+    GenerateOnceRequest, GenerateOnceResult, RuntimeProfileOptions, RuntimeStatus,
 )
 
 __all__ = ["RuntimeCoordinator"]
@@ -110,6 +110,7 @@ class RuntimeCoordinator:
         request: GenerateOnceRequest,
         adapter_id: str,
         ctx=None,
+        profile_options: Optional[RuntimeProfileOptions] = None,
     ) -> GenerateOnceResult:
         """
         Execute one bounded generation synchronously.
@@ -154,9 +155,13 @@ class RuntimeCoordinator:
             from sovereign_backend.runtime.adapters.transformers import TransformersAdapter
 
             if isinstance(adapter, LlamaCppAdapter):
-                return adapter._generate_once_internal(job_id, request, source_path, ctx)
+                return adapter._generate_once_internal(
+                    job_id, request, source_path, ctx, profile_options
+                )
             elif isinstance(adapter, TransformersAdapter):
-                return adapter._generate_once_internal(job_id, request, source_path, ctx)
+                return adapter._generate_once_internal(
+                    job_id, request, source_path, ctx, profile_options
+                )
             else:
                 return GenerateOnceResult(
                     job_id=job_id, model_id=request.model_id, adapter_id=adapter_id,

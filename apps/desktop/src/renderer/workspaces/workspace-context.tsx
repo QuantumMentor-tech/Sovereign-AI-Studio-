@@ -35,14 +35,20 @@ export function WorkspaceProvider({ children }: { children: ReactNode }): ReactE
   const loadProjects = useCallback((status?: string) => {
     if (!isReady) return;
     setIsLoading(true);
-    void window.sovereign?.projects?.list({ status, limit: 50 }).then((result) => {
+    void window.sovereign?.projects?.list({
+      limit: 50,
+      ...(status !== undefined ? { status } : {}),
+    }).then((result) => {
       if (result) setProjects(result.projects);
     }).catch(() => {}).finally(() => setIsLoading(false));
   }, [isReady]);
 
   const loadWorkspaces = useCallback((projectId: string, status?: string) => {
     if (!isReady) return;
-    void window.sovereign?.workspaces?.list(projectId, { status, limit: 50 }).then((result) => {
+    void window.sovereign?.workspaces?.list(projectId, {
+      limit: 50,
+      ...(status !== undefined ? { status } : {}),
+    }).then((result) => {
       if (result) setWorkspaces(result.workspaces);
     }).catch(() => {});
   }, [isReady]);

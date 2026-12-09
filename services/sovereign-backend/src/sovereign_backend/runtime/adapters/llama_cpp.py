@@ -26,7 +26,7 @@ from sovereign_backend.runtime.limits import (
 from sovereign_backend.runtime.models import (
     AdapterInfo, AdapterProbeResult, ModelCompatibilityResult,
     GenerateOnceRequest, GenerateOnceResult, CompatibilityState,
-    ResourceAdvisoryState,
+    ResourceAdvisoryState, RuntimeProfileOptions,
 )
 from sovereign_backend.runtime.resource_guard import check_resource_advisory
 
@@ -247,6 +247,7 @@ class LlamaCppAdapter(BaseRuntimeAdapter):
         request: GenerateOnceRequest,
         model_source_path: str,
         ctx: Optional["ExecutionContext"] = None,
+        profile_options: Optional[RuntimeProfileOptions] = None,
     ) -> GenerateOnceResult:
         """Internal generation. Separated for testability."""
         if self._executable is None:
@@ -277,6 +278,24 @@ class LlamaCppAdapter(BaseRuntimeAdapter):
         if request.seed is not None:
             cmd += ["--seed", str(int(request.seed))]
 
+        execution_timeout = EXECUTION_TIMEOUT_SECONDS
+        if profile_options is not None:
+            gpu_layers = (
+                0 if profile_options.compute_mode == "cpu"
+                else profile_options.gpu_offload_layers
+            )
+            cmd += [
+                "--ctx-size", str(profile_options.context_size),
+                "--threads", str(profile_options.cpu_threads),
+                "--batch-size", str(profile_options.batch_size),
+                "--n-gpu-layers", str(gpu_layers),
+            ]
+            if not profile_options.memory_map_enabled:
+                cmd.append("--no-mmap")
+            if profile_options.memory_lock_enabled:
+                cmd.append("--mlock")
+            execution_timeout = float(profile_options.execution_timeout_seconds)
+
         start = time.monotonic()
         proc: Optional[subprocess.Popen] = None
         try:
@@ -295,7 +314,7 @@ class LlamaCppAdapter(BaseRuntimeAdapter):
             output_truncated = False
 
             try:
-                stdout_data, _ = proc.communicate(timeout=EXECUTION_TIMEOUT_SECONDS)
+                stdout_data, _ = proc.communicate(timeout=execution_timeout)
                 if len(stdout_data) > MAX_OUTPUT_BYTES:
                     stdout_data = stdout_data[:MAX_OUTPUT_BYTES]
                     output_truncated = True

@@ -56,7 +56,7 @@ describe('Session preferences', () => {
 
   it('does not expose a generic setter', () => {
     const { result } = renderHook(() => useSessionPreferences(), { wrapper });
-    expect((result.current as Record<string, unknown>)['setPrefs']).toBeUndefined();
-    expect((result.current as Record<string, unknown>)['setState']).toBeUndefined();
+    expect((result.current as unknown as Record<string, unknown>)['setPrefs']).toBeUndefined();
+    expect((result.current as unknown as Record<string, unknown>)['setState']).toBeUndefined();
   });
 });

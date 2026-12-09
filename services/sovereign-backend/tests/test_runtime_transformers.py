@@ -3,7 +3,11 @@ import json
 import pytest
 from unittest.mock import patch, MagicMock
 from pathlib import Path
-from sovereign_backend.runtime.adapters.transformers import TransformersAdapter
+from sovereign_backend.runtime.adapters.transformers import (
+    TransformersAdapter,
+    _tokenization_options,
+)
+from sovereign_backend.runtime.models import RuntimeProfileOptions
 
 
 def test_probe_missing_torch_returns_not_installed():
@@ -131,3 +135,12 @@ def test_no_sys_path_mutation():
     from sovereign_backend.runtime.adapters import transformers as tf
     src = inspect.getsource(tf)
     assert "sys.path.append" not in src; assert "sys.path.insert" not in src
+
+
+def test_profile_context_bounds_transformers_tokenization():
+    options = RuntimeProfileOptions(context_size=8192)
+    assert _tokenization_options(options) == {
+        "return_tensors": "pt",
+        "truncation": True,
+        "max_length": 8192,
+    }

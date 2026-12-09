@@ -37,12 +37,18 @@ __all__ = ["JobManager"]
 
 
 class JobManager:
-    def __init__(self, registry: Any, broker: "EventBroker | None" = None) -> None:
+    def __init__(
+        self,
+        registry: Any,
+        broker: "EventBroker | None" = None,
+        runtime_coordinator: Any = None,
+    ) -> None:
         self._registry = registry
         self._store = JobStore()
         self._queue: asyncio.Queue[JobRecord] = asyncio.Queue(maxsize=MAX_QUEUE_SIZE)
         self._shutting_down = False
         self._broker = broker
+        self._runtime_coordinator = runtime_coordinator
         # Per-job cancellation handles
         self._cancellation_handles: dict[str, CancellationHandle] = {}
 
@@ -194,6 +200,7 @@ class JobManager:
             task_version=record.task_version,
             cancellation=handle,
             progress_reporter=progress_reporter,
+            runtime_coordinator=self._runtime_coordinator,
         )
 
         # Determine if handler accepts ctx

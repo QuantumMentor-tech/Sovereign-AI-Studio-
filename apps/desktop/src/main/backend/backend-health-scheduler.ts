@@ -18,11 +18,15 @@ export interface HealthSchedulerCallbacks {
   onResult: (gen: Generation, result: HealthCheckResult, consecutiveFailures: number) => void;
 }
 
+type TimerHandle = ReturnType<typeof globalThis.setTimeout>;
+type SetTimer = (callback: (...args: any[]) => void, delay?: number, ...args: any[]) => TimerHandle;
+type ClearTimer = (handle: TimerHandle) => void;
+
 export interface HealthSchedulerDeps {
-  setInterval?: typeof globalThis.setInterval;
-  clearInterval?: typeof globalThis.clearInterval;
-  setTimeout?: typeof globalThis.setTimeout;
-  clearTimeout?: typeof globalThis.clearTimeout;
+  setInterval?: SetTimer;
+  clearInterval?: ClearTimer;
+  setTimeout?: SetTimer;
+  clearTimeout?: ClearTimer;
 }
 
 export class BackendHealthScheduler {

@@ -26,6 +26,14 @@ import { BackupRecoveryIpcChannels } from '../shared/backup-recovery-ipc-channel
 import { HardwareIpcChannels } from '../shared/hardware-ipc-channels.js';
 import { ModelDiscoveryIpcChannels } from '../shared/model-discovery-ipc-channels.js';
 import { RuntimeIpcChannels } from '../shared/runtime-ipc-channels.js';
+import { ModelProfileIpcChannels } from '../shared/model-profile-ipc-channels.js';
+import type {
+  MemoryEstimate, ModelFamily, ModelFamilyCreateRequest, ModelFamilyUpdateRequest,
+  ModelProfile, ModelProfileBridgeResult, ModelVariant, ModelVariantUpdateRequest,
+  ProfileCompatibilityResult, ProfileCreateRequest, ProfileDefaultResult,
+  ProfileRecommendation, ProfileStatusResult, ProfileTestQueuedResult,
+  ProfileUpdateRequest as ModelProfileUpdateRequest, VariantAssignmentResult,
+} from '../shared/model-profile-contracts.js';
 import type { AppRuntimeInfo } from '../shared/contracts/app-runtime-info.js';
 import type { BackendStatusSnapshot, BackendRestartResult } from '../shared/backend-contracts.js';
 import type { TaskCatalogResponse, JobSnapshot, JobSubmitRequest, JobListQuery, JobListResponse } from '../shared/task-contracts.js';
@@ -278,5 +286,45 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(RuntimeIpcChannels.STOP),
     getStatus: (): Promise<unknown> =>
       ipcRenderer.invoke(RuntimeIpcChannels.GET_STATUS),
+  }),
+  modelProfiles: Object.freeze({
+    list: (modelId: string, includeArchived = false): Promise<ModelProfileBridgeResult<ModelProfile[]>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.LIST, modelId, includeArchived),
+    create: (modelId: string, request: ProfileCreateRequest): Promise<ModelProfileBridgeResult<ModelProfile>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.CREATE, modelId, request),
+    get: (profileId: string): Promise<ModelProfileBridgeResult<ModelProfile>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.GET, profileId),
+    update: (profileId: string, request: ModelProfileUpdateRequest): Promise<ModelProfileBridgeResult<ModelProfile>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.UPDATE, profileId, request),
+    duplicate: (profileId: string, newName: string): Promise<ModelProfileBridgeResult<ModelProfile>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.DUPLICATE, profileId, newName),
+    archive: (profileId: string): Promise<ModelProfileBridgeResult<ProfileStatusResult>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.ARCHIVE, profileId),
+    restore: (profileId: string): Promise<ModelProfileBridgeResult<ProfileStatusResult>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.RESTORE, profileId),
+    setDefault: (profileId: string, expectedRevision: number): Promise<ModelProfileBridgeResult<ProfileDefaultResult>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.SET_DEFAULT, profileId, expectedRevision),
+    getCompatibility: (profileId: string): Promise<ModelProfileBridgeResult<ProfileCompatibilityResult>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.GET_COMPATIBILITY, profileId),
+    recommend: (modelId: string): Promise<ModelProfileBridgeResult<ProfileRecommendation>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.RECOMMEND, modelId),
+    test: (profileId: string): Promise<ModelProfileBridgeResult<ProfileTestQueuedResult>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.TEST, profileId),
+    getVariant: (modelId: string): Promise<ModelProfileBridgeResult<ModelVariant>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.GET_VARIANT, modelId),
+    updateVariant: (modelId: string, request: ModelVariantUpdateRequest): Promise<ModelProfileBridgeResult<ModelVariant>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.UPDATE_VARIANT, modelId, request),
+    listFamilies: (projectId: string): Promise<ModelProfileBridgeResult<ModelFamily[]>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.LIST_FAMILIES, projectId),
+    createFamily: (request: ModelFamilyCreateRequest): Promise<ModelProfileBridgeResult<ModelFamily>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.CREATE_FAMILY, request),
+    getFamily: (familyId: string): Promise<ModelProfileBridgeResult<ModelFamily>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.GET_FAMILY, familyId),
+    updateFamily: (familyId: string, request: ModelFamilyUpdateRequest): Promise<ModelProfileBridgeResult<ModelFamily>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.UPDATE_FAMILY, familyId, request),
+    assignVariant: (familyId: string, modelId: string): Promise<ModelProfileBridgeResult<VariantAssignmentResult>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.ASSIGN_VARIANT, familyId, modelId),
+    getMemoryEstimate: (modelId: string, contextSize: number): Promise<ModelProfileBridgeResult<MemoryEstimate>> =>
+      ipcRenderer.invoke(ModelProfileIpcChannels.GET_MEMORY_ESTIMATE, modelId, contextSize),
   }),
 });

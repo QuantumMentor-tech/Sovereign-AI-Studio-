@@ -113,10 +113,25 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.model_service = model_service
         app.state.dataset_service = dataset_service
         app.state.artifact_service = artifact_service
+
+        # ── Runtime coordinator ───────────────────────────────────────────
+        from sovereign_backend.runtime.coordinator import RuntimeCoordinator
+        runtime_db_path = db_config.db_path if db_manager is not None else None
+        runtime_coordinator = RuntimeCoordinator(
+            db_path=runtime_db_path,
+            busy_timeout_ms=db_config.busy_timeout_ms if db_manager is not None else 5000,
+        )
+        app.state.runtime_coordinator = runtime_coordinator
+        logger.info('{"event": "runtime_coordinator_initialized"}')
+
         event_broker = EventBroker()
         app.state.event_broker = event_broker
         registry = build_production_registry()
-        job_manager = JobManager(registry, broker=event_broker)
+        job_manager = JobManager(
+            registry,
+            broker=event_broker,
+            runtime_coordinator=runtime_coordinator,
+        )
         worker_pool = WorkerPool(job_manager)
         app.state.job_manager = job_manager
         app.state.worker_pool = worker_pool
@@ -134,16 +149,6 @@ def make_lifespan(settings: "BackendSettings"):
         hw_service = HardwareService(data_dir=data_dir_path, cache=hw_cache)
         app.state.hardware_service = hw_service
         logger.info('{"event": "hardware_service_initialized"}')
-
-        # ── Runtime coordinator ───────────────────────────────────────────────
-        from sovereign_backend.runtime.coordinator import RuntimeCoordinator
-        runtime_db_path = db_config.db_path if db_manager is not None else None
-        runtime_coordinator = RuntimeCoordinator(
-            db_path=runtime_db_path,
-            busy_timeout_ms=db_config.busy_timeout_ms if db_manager is not None else 5000,
-        )
-        app.state.runtime_coordinator = runtime_coordinator
-        logger.info('{"event": "runtime_coordinator_initialized"}')
 
         logger.info('{"event": "service_lifespan_ready", "service": "sovereign-backend"}')
         yield

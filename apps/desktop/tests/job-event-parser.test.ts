@@ -14,7 +14,7 @@ describe('SseLineParser', () => {
   it('parses a complete SSE event', () => {
     const results = parser.feed('id: 1\nevent: job.created\ndata: {"hello":"world"}\n\n');
     expect(results).toHaveLength(1);
-    const evt = results[0];
+    const evt = results[0]!;
     expect(evt).not.toBe('heartbeat');
     if (evt !== 'heartbeat') {
       expect(evt.id).toBe('1');
@@ -38,8 +38,9 @@ describe('SseLineParser', () => {
   it('handles CRLF line endings', () => {
     const results = parser.feed('id: 2\r\ndata: hello\r\n\r\n');
     expect(results).toHaveLength(1);
-    if (results[0] !== 'heartbeat') {
-      expect(results[0].data).toBe('hello');
+    const event = results[0]!;
+    if (event !== 'heartbeat') {
+      expect(event.data).toBe('hello');
     }
   });
 

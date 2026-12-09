@@ -29,11 +29,13 @@ class ExecutionContext:
         task_version: str,
         cancellation: CancellationHandle,
         progress_reporter: ProgressReporter,
+        runtime_coordinator: Any = None,
     ) -> None:
         self._job_id = job_id
         self._task_version = task_version
         self._cancellation = cancellation
         self._progress = progress_reporter
+        self._runtime_coordinator = runtime_coordinator
 
     def report_progress(
         self,
@@ -65,3 +67,7 @@ class ExecutionContext:
     @property
     def task_version(self) -> str:
         return self._task_version
+
+    @property
+    def runtime_coordinator(self) -> Any:
+        return self._runtime_coordinator

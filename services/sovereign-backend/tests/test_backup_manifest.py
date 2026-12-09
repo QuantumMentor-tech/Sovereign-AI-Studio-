@@ -11,7 +11,7 @@ from sovereign_backend.backup.manifest import (
 
 def test_backup_manifest_has_required_fields():
     m = build_backup_manifest(
-        backup_id="test-id", database_schema_version=8,
+        backup_id="test-id", database_schema_version=9,
         schema_fingerprint="a" * 64, database_checksum="b" * 64,
         database_size_bytes=1024,
     )
@@ -19,7 +19,7 @@ def test_backup_manifest_has_required_fields():
     assert m["format_version"] == BACKUP_FORMAT_VERSION
     assert m["backup_kind"] == "full-database"
     assert m["backup_id"] == "test-id"
-    assert m["database_schema_version"] == 8
+    assert m["database_schema_version"] == 9  # updated in Step 34
     assert "created_at" in m
     assert "application_version" in m
 
@@ -37,13 +37,13 @@ def test_backup_manifest_no_path():
 
 def test_parse_backup_manifest_roundtrip():
     m = build_backup_manifest(
-        backup_id="abc", database_schema_version=8,
+        backup_id="abc", database_schema_version=9,
         schema_fingerprint="c" * 64, database_checksum="d" * 64,
         database_size_bytes=500,
     )
     parsed = parse_backup_manifest(json.dumps(m))
     assert parsed["backup_id"] == "abc"
-    assert parsed["database_schema_version"] == 8
+    assert parsed["database_schema_version"] == 9  # updated in Step 34
 
 
 def test_parse_backup_manifest_wrong_format():
@@ -72,18 +72,18 @@ def test_parse_backup_manifest_invalid_json():
 
 def test_export_manifest_has_required_fields():
     m = build_export_manifest(
-        export_id="exp-1", source_schema_version=8,
+        export_id="exp-1", source_schema_version=9,
         record_counts={"projects": 2}, data_checksums={"data/profile.json": "e" * 64},
     )
     assert m["format"] == EXPORT_FORMAT
     assert m["format_version"] == EXPORT_FORMAT_VERSION
     assert m["export_id"] == "exp-1"
-    assert m["source_schema_version"] == 8  # updated in Step 32
+    assert m["source_schema_version"] == 9  # updated in Step 34
 
 
 def test_export_manifest_no_source_db_identity():
     m = build_export_manifest(
-        export_id="x", source_schema_version=8,
+        export_id="x", source_schema_version=9,
         record_counts={}, data_checksums={},
     )
     serialized = json.dumps(m)
@@ -94,7 +94,7 @@ def test_export_manifest_no_source_db_identity():
 
 def test_parse_export_manifest_wrong_format():
     m = build_export_manifest(
-        export_id="y", source_schema_version=8,
+        export_id="y", source_schema_version=9,
         record_counts={}, data_checksums={},
     )
     m["format"] = "bad"

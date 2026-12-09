@@ -26,7 +26,7 @@
     "visual:desktop:update": "pnpm --filter @sovereign/desktop visual:update",
     "verify:phase3": "pnpm --filter @sovereign/desktop verify:phase3",
     "backend:doctor": "uv run --project services/sovereign-backend python -m sovereign_backend doctor",
-    "backend:test": "uv run --project services/sovereign-backend pytest -p no:cacheprovider services/sovereign-backend/tests",
+    "backend:test": "uv run --project services/sovereign-backend pytest --asyncio-mode=auto -p no:cacheprovider services/sovereign-backend/tests",
     "backend:smoke": "uv run --project services/sovereign-backend python services/sovereign-backend/scripts/smoke_backend.py",
     "backend:verify": "uv run --project services/sovereign-backend python services/sovereign-backend/scripts/verify_backend.py",
     "backend:serve": "uv run --project services/sovereign-backend python -m sovereign_backend serve",
@@ -48,6 +48,8 @@
     "backend:test:step27": "uv run --project services/sovereign-backend pytest --asyncio-mode=auto -p no:cacheprovider services/sovereign-backend/tests",
     "verify:step27": "pnpm --filter @sovereign/desktop verify:step27",
     "backend:test:step28": "uv run --project services/sovereign-backend pytest --asyncio-mode=auto -p no:cacheprovider services/sovereign-backend/tests",
-    "verify:step28": "pnpm --filter @sovereign/desktop verify:step28"
+    "verify:step28": "pnpm --filter @sovereign/desktop verify:step28",
+    "backend:test:step34": "uv run --project services/sovereign-backend pytest --asyncio-mode=auto -p no:cacheprovider services/sovereign-backend/tests",
+    "verify:step34": "pnpm backend:test:step34 && pnpm --filter @sovereign/desktop verify:step34"
   }
 }

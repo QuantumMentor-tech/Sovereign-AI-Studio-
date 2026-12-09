@@ -24,7 +24,7 @@
     "visual:verify": "node scripts/ui-audit-controller.mjs visual",
     "visual:update": "node scripts/ui-audit-controller.mjs visual --update-baselines",
     "verify:phase3": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs && node scripts/ui-audit-controller.mjs accessibility && node scripts/ui-audit-controller.mjs responsive && node scripts/ui-audit-controller.mjs visual",
-    "test:backend-integration": "cross-env RUN_BACKEND_INTEGRATION=true vitest run tests/backend-process-integration.test.ts",
+    "test:backend-integration": "node scripts/test-backend-integration.mjs",
     "smoke:backend-lifecycle": "node scripts/smoke-backend-lifecycle.mjs",
     "verify:step20": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
     "test:backend-lifecycle": "vitest run tests/backend-lifecycle-transitions.test.ts tests/backend-lifecycle-invariants.test.ts tests/backend-generation.test.ts tests/backend-operation-gate.test.ts tests/backend-restart-budget.test.ts tests/backend-health-scheduler.test.ts tests/backend-power-events.test.ts tests/backend-lifecycle-history.test.ts tests/backend-stale-events.test.ts tests/backend-lifecycle-races.test.ts tests/backend-lifecycle-stress.test.ts tests/backend-listener-cleanup.test.ts tests/backend-timer-cleanup.test.ts tests/backend-window-recreation.test.ts tests/backend-development-signals.test.ts",
@@ -47,7 +47,9 @@
     "verify:step32": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
     "test:step32": "vitest run tests/model-discovery-contracts.test.ts tests/step-32-desktop-contract.test.ts",
     "verify:step33": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
-    "test:step33": "vitest run tests/runtime-contracts.test.ts tests/step-33-desktop-contract.test.ts"
+    "test:step33": "vitest run tests/runtime-contracts.test.ts tests/step-33-desktop-contract.test.ts",
+    "verify:step34": "npm run typecheck && npm run test && npm run build && node scripts/verify-build.mjs",
+    "test:step34": "vitest run tests/model-profile-contracts.test.ts tests/model-profile-validation.test.ts tests/model-profile-panels.test.tsx tests/step-34-desktop-contract.test.ts"
   },
   "dependencies": {
     "@sovereign/design-system": "workspace:*",

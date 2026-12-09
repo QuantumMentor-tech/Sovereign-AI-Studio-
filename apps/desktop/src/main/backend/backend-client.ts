@@ -12,6 +12,8 @@ const MAX_RESPONSE_BYTES = 256 * 1024;
 
 /** Default timeout for each request (3 seconds). */
 const DEFAULT_TIMEOUT_MS = 3_000;
+const READINESS_ATTEMPTS = 10;
+const READINESS_RETRY_DELAY_MS = 50;
 
 /** API paths (must match backend constants). */
 const PATHS = {
@@ -129,6 +131,19 @@ export class BackendClient {
 
   /** Check the authenticated readiness endpoint. Throws on failure. */
   async checkReadiness(): Promise<void> {
+    for (let attempt = 1; attempt <= READINESS_ATTEMPTS; attempt += 1) {
+      try {
+        await this._checkReadinessOnce();
+        return;
+      } catch (error) {
+        const isTransient = error instanceof Error && error.message === 'backend_readiness_failed';
+        if (!isTransient || attempt === READINESS_ATTEMPTS) throw error;
+        await new Promise(resolve => setTimeout(resolve, READINESS_RETRY_DELAY_MS));
+      }
+    }
+  }
+
+  private async _checkReadinessOnce(): Promise<void> {
     const result = await httpGet(
       this._port,
       PATHS.READINESS,

@@ -6,6 +6,8 @@ import { Card, Stack, Button } from '@sovereign/design-system';
 import type { RegistryEntityKind } from '../../shared/registry-contracts.js';
 import { AvailabilityBadge } from './availability-badge.js';
 import { RegistryArchiveControl } from './archive-control.js';
+import { ModelQuantizationPanel } from './model-quantization-panel.js';
+import { ModelProfilesPanel } from './model-profiles-panel.js';
 
 interface RegistryDetailProps {
   readonly kind: RegistryEntityKind;
@@ -23,6 +25,7 @@ export function RegistryDetail({ kind, item, onRefreshed, onArchived }: Registry
   const sourceName = item['source_name'] as string | null;
   const sizeBytes = item['size_bytes'] as number | null;
   const sourceMode = item['source_mode'] as string;
+  const projectId = item['project_id'] as string;
 
   const handleRefresh = async () => {
     await window.sovereign?.registry?.refresh(kind, id);
@@ -30,6 +33,7 @@ export function RegistryDetail({ kind, item, onRefreshed, onArchived }: Registry
   };
 
   return (
+    <Stack gap={5}>
     <Card variant="outlined" padding="md">
       <Card.Header>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -62,10 +66,17 @@ export function RegistryDetail({ kind, item, onRefreshed, onArchived }: Registry
                 Refresh Availability
               </Button>
             )}
-            <RegistryArchiveControl kind={kind} item={item} onDone={onArchived} />
+            <RegistryArchiveControl
+              kind={kind}
+              item={item}
+              {...(onArchived !== undefined ? { onDone: onArchived } : {})}
+            />
           </div>
         </Stack>
       </Card.Body>
     </Card>
+    {kind === 'model' && <ModelQuantizationPanel modelId={id} projectId={projectId} />}
+    {kind === 'model' && <ModelProfilesPanel modelId={id} />}
+    </Stack>
   );
 }

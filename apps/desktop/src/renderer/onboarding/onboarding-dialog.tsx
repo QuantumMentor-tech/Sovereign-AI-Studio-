@@ -61,7 +61,9 @@ export function OnboardingDialog(): ReactElement {
       open={isOpen}
       onOpenChange={(open) => { if (!open) closeOnboarding(); }}
       title={currentStep?.title ?? 'Getting Started'}
-      description={currentStep?.description ?? undefined}
+      {...(currentStep?.description !== undefined
+        ? { description: currentStep.description }
+        : {})}
       size="md"
       closeLabel="Close"
       allowEscapeClose={true}

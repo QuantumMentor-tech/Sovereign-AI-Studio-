@@ -36,7 +36,7 @@ export function ProjectDetailPanel({ project, onArchived }: ProjectDetailPanelPr
             status={project.status as 'active' | 'archived'}
             revision={project.revision}
             id={project.project_id}
-            onDone={onArchived}
+            {...(onArchived !== undefined ? { onDone: onArchived } : {})}
           />
         </Stack>
       </Card.Body>

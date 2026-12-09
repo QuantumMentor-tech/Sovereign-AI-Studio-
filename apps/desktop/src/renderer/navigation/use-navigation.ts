@@ -69,7 +69,11 @@ export function useNavigation(): UseNavigationResult {
 
   const navigateTo = useCallback(
     (routeId: NavigationRouteId, source?: 'click' | 'keyboard') => {
-      dispatch({ type: 'NAVIGATE', routeId, source });
+      dispatch({
+        type: 'NAVIGATE',
+        routeId,
+        ...(source !== undefined ? { source } : {}),
+      });
     },
     []
   );

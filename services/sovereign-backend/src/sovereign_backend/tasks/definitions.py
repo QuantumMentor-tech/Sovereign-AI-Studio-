@@ -10,8 +10,8 @@ from typing import Any, Callable, Coroutine
 
 __all__ = ["TaskDefinition"]
 
-# Maximum allowed task timeout in Step 22
-MAX_TASK_TIMEOUT_SECONDS: int = 300
+# Maximum profile execution is 600 seconds; reserve bounded orchestration overhead.
+MAX_TASK_TIMEOUT_SECONDS: int = 630
 
 @dataclass(frozen=True)
 class TaskDefinition:

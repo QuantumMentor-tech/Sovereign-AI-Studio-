@@ -47,7 +47,8 @@
 | Phase 6 Step 31 — Hardware capability detection | ✅ Complete |
 | Phase 6 Step 32 — Local model registry and discovery | ✅ Complete |
 | Phase 6 Step 33 — Local inference runtime adapters | ✅ Complete |
-| Phase 6 Step 34+ — Advanced runtime features | ❌ Not started |
+| Phase 6 Step 34 — Quantization and model profile management | ✅ Complete |
+| Phase 6 Step 35+ — Advanced features | ❌ Not started |
 
 ---
 
@@ -718,3 +719,23 @@ All agents must follow these runtime adapter rules:
 - **GenerateOnceResult must never echo the prompt.**
 - **No chat sessions, no token streaming in Step 33.** Those belong to Steps 35–36.
 - **Do not begin Step 34 automatically.** Step 34 requires explicit project-owner instruction.
+
+---
+
+## 35. Phase 6 Model Profile Rules (Step 34+)
+
+All agents must follow these model profile rules:
+
+- **Never quantize model files.** Step 34 detects and records existing quantization — never modifies files.
+- **Never convert model formats.** No format conversion tools, no format conversion commands.
+- **Quantization confidence must be accurate.** verified=GGUF header, reported=manifest, inferred=filename, unknown=insufficient data.
+- **One active default profile per model.** Enforced in a single transaction. Archiving the default requires selecting another first.
+- **No hard deletion of profiles.** Archive only. `delete_profile` must not exist.
+- **Profile recommendations are advisory only.** User must explicitly approve before applying as a new profile.
+- **No hardware fingerprint from recommendations.** Do not hash or persist stable hardware identity.
+- **Recommendations expire after 24 hours.** Maximum 5 recommendations per model.
+- **Profile fields must not include:** prompt, system_prompt, executable_path, command, env, or shell arguments.
+- **Profile test uses fixed smoke-test prompt only.** No user-editable test prompts.
+- **No quantization execution tools.** No subprocess calls to quantization binaries.
+- **No auto-apply of recommendations.** User must explicitly create profile from recommendation.
+- **Do not begin Step 35 automatically.** Step 35 requires explicit project-owner instruction.

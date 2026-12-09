@@ -1,4 +1,4 @@
-import { app } from 'electron';
+import { app, ipcMain } from 'electron';
 import { registerSecurityHandlers } from './security-policy.js';
 import { registerAppIpc } from './register-app-ipc.js';
 import { createMainWindow } from './create-main-window.js';
@@ -12,6 +12,9 @@ import { HealthStore, HealthMonitor, registerHealthIpc } from './health/index.js
 import { registerProfileIpc } from './profile/index.js';
 import { registerProjectWorkspaceIpc } from './workspaces/index.js';
 import { registerRegistryIpc, clearAllTokens } from './registry/index.js';
+import { registerModelDiscoveryIpc, consumeDiscoveryToken, clearDiscoveryTokens } from './model-discovery/index.js';
+import { registerRuntimeIpc } from './runtime/index.js';
+import { registerModelProfileIpc } from './model-profiles/index.js';
 import { initLogWriter, writeMainLog } from './observability/log-writer.js';
 import { resolveTrustedDataDir, ensureTrustedDataDir } from './database/database-data-directory.js';
 import type { BrowserWindow } from 'electron';
@@ -66,6 +69,7 @@ function init(): void {
     cleanupProfileIpc?.();
     cleanupProjectWorkspaceIpc?.();
     clearAllTokens();
+    clearDiscoveryTokens();
     cleanupRegistryIpc?.();
     healthStore?.reset();
   });
@@ -85,6 +89,10 @@ app.whenReady().then(() => {
     cleanupProfileIpc = registerProfileIpc(backendManager!);
     cleanupProjectWorkspaceIpc = registerProjectWorkspaceIpc(backendManager!);
     cleanupRegistryIpc = registerRegistryIpc(backendManager!);
+    const getBackendConfig = () => backendManager!.getReadyConnectionConfig();
+    registerModelDiscoveryIpc(ipcMain, () => mainWindow, getBackendConfig, consumeDiscoveryToken);
+    registerRuntimeIpc(ipcMain, getBackendConfig);
+    registerModelProfileIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

@@ -23,7 +23,7 @@ from sovereign_backend.runtime.limits import (
 )
 from sovereign_backend.runtime.models import (
     AdapterInfo, AdapterProbeResult, ModelCompatibilityResult,
-    GenerateOnceRequest, GenerateOnceResult,
+    GenerateOnceRequest, GenerateOnceResult, RuntimeProfileOptions,
 )
 from sovereign_backend.runtime.resource_guard import check_resource_advisory
 
@@ -48,6 +48,18 @@ def _safe_import_version(module_name: str) -> Optional[str]:
         return None
     except Exception:
         return None
+
+
+def _tokenization_options(
+    profile_options: Optional[RuntimeProfileOptions],
+) -> dict[str, object]:
+    options: dict[str, object] = {"return_tensors": "pt"}
+    if profile_options is not None:
+        options.update({
+            "truncation": True,
+            "max_length": profile_options.context_size,
+        })
+    return options
 
 
 class TransformersAdapter(BaseRuntimeAdapter):
@@ -244,6 +256,7 @@ class TransformersAdapter(BaseRuntimeAdapter):
         request: GenerateOnceRequest,
         model_source_path: str,
         ctx: Optional["ExecutionContext"] = None,
+        profile_options: Optional[RuntimeProfileOptions] = None,
     ) -> GenerateOnceResult:
         """Not used directly — see _generate_once_internal."""
         raise NotImplementedError("Use _generate_once_internal")
@@ -277,9 +290,14 @@ class TransformersAdapter(BaseRuntimeAdapter):
         start = time.monotonic()
         tokenizer = None
         model = None
+        previous_threads = None
         try:
             import torch  # type: ignore[import]
             from transformers import AutoTokenizer, AutoModelForCausalLM  # type: ignore[import]
+
+            if profile_options is not None:
+                previous_threads = torch.get_num_threads()
+                torch.set_num_threads(profile_options.cpu_threads)
 
             if ctx and ctx.is_cancellation_requested():
                 return GenerateOnceResult(
@@ -303,10 +321,19 @@ class TransformersAdapter(BaseRuntimeAdapter):
 
             # Select device
             device = "cpu"
-            if self._cuda_available:
-                device = "cuda"
-            elif self._mps_available:
-                device = "mps"
+            compute_mode = profile_options.compute_mode if profile_options else "automatic"
+            if compute_mode != "cpu":
+                if self._cuda_available:
+                    device = "cuda"
+                elif self._mps_available:
+                    device = "mps"
+                elif compute_mode == "accelerator-preferred":
+                    return GenerateOnceResult(
+                        job_id=job_id, model_id=request.model_id, adapter_id=self.ADAPTER_ID,
+                        text="", finish_reason="runtime-error",
+                        duration_ms=round((time.monotonic() - start) * 1000, 1),
+                        runtime_warnings=["Accelerator-preferred mode requested but no accelerator is available."],
+                    )
 
             model = model.to(device)
 
@@ -318,7 +345,7 @@ class TransformersAdapter(BaseRuntimeAdapter):
                     runtime_warnings=[],
                 )
 
-            inputs = tokenizer(prompt, return_tensors="pt").to(device)
+            inputs = tokenizer(prompt, **_tokenization_options(profile_options)).to(device)
             with torch.no_grad():
                 outputs = model.generate(
                     **inputs,
@@ -341,6 +368,12 @@ class TransformersAdapter(BaseRuntimeAdapter):
                     finish_reason = "maximum-tokens"
 
             duration_ms = round((time.monotonic() - start) * 1000, 1)
+            if profile_options is not None and duration_ms > profile_options.execution_timeout_seconds * 1000:
+                return GenerateOnceResult(
+                    job_id=job_id, model_id=request.model_id, adapter_id=self.ADAPTER_ID,
+                    text="", finish_reason="timeout", duration_ms=duration_ms,
+                    runtime_warnings=["Execution exceeded the profile timeout."],
+                )
             logger.info(
                 '{"event": "transformers_generation_complete", "finish_reason": "%s", '
                 '"duration_ms": %.1f}', finish_reason, duration_ms,
@@ -365,6 +398,12 @@ class TransformersAdapter(BaseRuntimeAdapter):
                 runtime_warnings=[f"Execution error: {type(exc).__name__}"],
             )
         finally:
+            if previous_threads is not None:
+                try:
+                    import torch  # type: ignore[import]
+                    torch.set_num_threads(previous_threads)
+                except Exception:
+                    pass
             # Dispose model references
             if model is not None:
                 try:

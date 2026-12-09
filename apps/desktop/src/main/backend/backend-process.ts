@@ -56,7 +56,9 @@ export class BackendProcessWrapper {
     this._child = child;
     backendLog.processSpawned();
 
-    const parser = new BackendStartupParser(child.pid);
+    // The fixed development command starts Python through `uv`, so on Windows
+    // the descriptor PID belongs to uv's child rather than this wrapper process.
+    const parser = new BackendStartupParser();
     parser.startTimeout(startupTimeoutMs);
 
     // Pipe stdout to parser

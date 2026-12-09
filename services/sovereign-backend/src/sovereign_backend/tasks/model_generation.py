@@ -81,14 +81,13 @@ async def generate_once(
     if ctx and ctx.is_cancellation_requested():
         return {"status": "cancelled"}
 
-    # Get coordinator from app state via job parameters
-    coordinator_ref = parameters.get("_coordinator_ref")
+    coordinator_ref = ctx.runtime_coordinator if ctx else None
     if coordinator_ref is None:
         return {"status": "failed", "error": "Runtime coordinator not available"}
 
     try:
         result = coordinator_ref.generate_once_sync(
-            job_id=parameters.get("job_id", "unknown"),
+            job_id=ctx.job_id if ctx else "unknown",
             request=request,
             adapter_id=adapter_id,
             ctx=ctx,

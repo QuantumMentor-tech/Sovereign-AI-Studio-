@@ -134,6 +134,58 @@ def test_fixed_command_arguments_no_shell(tmp_path):
     assert "-e" not in cmd
 
 
+def test_profile_options_use_allowlisted_flags_and_timeout(tmp_path):
+    adapter = LlamaCppAdapter()
+    adapter._executable = str(tmp_path / "llama-cli")
+    (tmp_path / "llama-cli").write_bytes(b"stub")
+
+    from sovereign_backend.runtime.models import GenerateOnceRequest, RuntimeProfileOptions
+    request = GenerateOnceRequest(model_id="m1", prompt="Hello")
+    options = RuntimeProfileOptions(
+        compute_mode="accelerator-preferred", context_size=4096,
+        cpu_threads=6, batch_size=256, gpu_offload_layers=12,
+        memory_map_enabled=False, memory_lock_enabled=True,
+        execution_timeout_seconds=45,
+    )
+    process = MagicMock()
+    process.communicate.return_value = (b"READY", b"")
+    process.returncode = 0
+
+    with patch("subprocess.Popen", return_value=process) as popen:
+        adapter._generate_once_internal(
+            "job-1", request, str(tmp_path / "model.gguf"),
+            profile_options=options,
+        )
+
+    command = popen.call_args.args[0]
+    assert command[command.index("--ctx-size") + 1] == "4096"
+    assert command[command.index("--threads") + 1] == "6"
+    assert command[command.index("--batch-size") + 1] == "256"
+    assert command[command.index("--n-gpu-layers") + 1] == "12"
+    assert "--no-mmap" in command
+    assert "--mlock" in command
+    process.communicate.assert_called_once_with(timeout=45.0)
+
+
+def test_cpu_profile_forces_zero_gpu_layers(tmp_path):
+    adapter = LlamaCppAdapter()
+    adapter._executable = "/fake/llama-cli"
+    from sovereign_backend.runtime.models import GenerateOnceRequest, RuntimeProfileOptions
+    process = MagicMock()
+    process.communicate.return_value = (b"READY", b"")
+    process.returncode = 0
+    with patch("subprocess.Popen", return_value=process) as popen:
+        adapter._generate_once_internal(
+            "job-1", GenerateOnceRequest(model_id="m1", prompt="Hello"),
+            str(tmp_path / "model.gguf"),
+            profile_options=RuntimeProfileOptions(
+                compute_mode="cpu", gpu_offload_layers=99,
+            ),
+        )
+    command = popen.call_args.args[0]
+    assert command[command.index("--n-gpu-layers") + 1] == "0"
+
+
 def test_no_prompt_in_logs_or_output():
     """Verify no logging of prompt content."""
     import inspect

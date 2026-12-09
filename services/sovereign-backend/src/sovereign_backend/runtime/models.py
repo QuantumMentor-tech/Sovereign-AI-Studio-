@@ -4,13 +4,13 @@ No paths. No prompts. No raw stderr. No process IDs.
 """
 from __future__ import annotations
 from typing import Literal, Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 __all__ = [
     "RuntimeState", "AdapterSupportState", "CompatibilityState",
     "ResourceAdvisoryState", "FinishReason",
     "AdapterInfo", "AdapterProbeResult", "ModelCompatibilityResult",
-    "GenerateOnceRequest", "GenerateOnceResult", "RuntimeStatus",
+    "GenerateOnceRequest", "GenerateOnceResult", "RuntimeProfileOptions", "RuntimeStatus",
 ]
 
 RuntimeState = Literal[
@@ -71,6 +71,20 @@ class GenerateOnceRequest(BaseModel):
     maximum_new_tokens: int = 32
     temperature: float = 0.7
     seed: Optional[int] = None
+
+
+class RuntimeProfileOptions(BaseModel):
+    """Validated internal runtime settings. Never accepts paths, flags, or environment values."""
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    compute_mode: Literal["cpu", "automatic", "accelerator-preferred"] = "automatic"
+    context_size: int = Field(default=2048, ge=256, le=131_072)
+    cpu_threads: int = Field(default=4, ge=1, le=256)
+    batch_size: int = Field(default=512, ge=1, le=4_096)
+    gpu_offload_layers: int = Field(default=0, ge=0, le=1_024)
+    memory_map_enabled: bool = True
+    memory_lock_enabled: bool = False
+    execution_timeout_seconds: int = Field(default=120, ge=10, le=600)
 
 
 class GenerateOnceResult(BaseModel):

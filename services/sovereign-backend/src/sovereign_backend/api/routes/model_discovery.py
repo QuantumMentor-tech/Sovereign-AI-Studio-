@@ -97,7 +97,8 @@ async def start_discovery(
     job_manager = getattr(request.app.state, "job_manager", None)
     if job_manager is not None:
         try:
-            job = job_manager.submit_job(
+            job = job_manager.submit(
+                client_request_id=f"discovery-{run_id[:8]}",
                 task_type="models.discover-local",
                 task_version="1.0",
                 parameters={
@@ -106,9 +107,8 @@ async def start_discovery(
                     "source_kind": body.source_kind,
                     "db_path": str(db._config.db_path),
                 },
-                client_request_id=f"discovery-{run_id[:8]}",
             )
-            job_id = job.job_id
+            job_id = job["job_id"]
             # Update run with job ID
             repo.update_run_status(run_id, "queued", failure_code=None)
         except Exception:

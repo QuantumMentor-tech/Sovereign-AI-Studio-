@@ -1,3 +1,90 @@
+.model-profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--sov-space-3);
+  align-items: end;
+}
+
+.model-profile-section-heading,
+.model-profile-actions,
+.model-profile-switches {
+  display: flex;
+  align-items: center;
+  gap: var(--sov-space-3);
+  flex-wrap: wrap;
+}
+
+.model-profile-section-heading {
+  justify-content: space-between;
+  margin-bottom: var(--sov-space-3);
+}
+
+.model-profile-section-heading h3,
+.model-profile-section-heading h4 {
+  margin: 0;
+  color: var(--sov-color-text-primary);
+}
+
+.model-profile-section-heading p,
+.model-profile-item > p,
+.model-profile-memory p,
+.model-profile-empty {
+  margin: var(--sov-space-1) 0 0;
+  color: var(--sov-color-text-secondary);
+  font-size: var(--sov-font-size-200);
+  overflow-wrap: anywhere;
+}
+
+.model-profile-editor,
+.model-profile-memory {
+  padding: var(--sov-space-4) 0;
+  border-bottom: 1px solid var(--sov-color-border-subtle);
+}
+
+.model-profile-memory {
+  display: grid;
+  grid-template-columns: minmax(12rem, 20rem) auto minmax(12rem, 1fr);
+  gap: var(--sov-space-3);
+  align-items: end;
+}
+
+.model-profile-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--sov-space-4) 0 0;
+}
+
+.model-profile-item {
+  padding: var(--sov-space-4) 0;
+  border-bottom: 1px solid var(--sov-color-border-subtle);
+}
+
+.model-profile-item:last-child {
+  border-bottom: 0;
+}
+
+.model-profile-item .model-profile-actions {
+  margin-top: var(--sov-space-3);
+}
+
+.model-profile-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .model-profile-memory {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
 /**
  * Sovereign AI Studio — Renderer Global Reset
  * Uses @sovereign/design-system tokens.

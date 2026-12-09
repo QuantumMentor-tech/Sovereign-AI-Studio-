@@ -46,7 +46,7 @@ export function validateProjectUpdate(raw: unknown): ProjectUpdateRequest {
   if (typeof raw !== 'object' || raw === null) throw new Error('Request must be an object');
   const r = raw as Record<string, unknown>;
   return {
-    name: 'name' in r ? (r['name'] === null ? null : validateName(r['name'], 'name')) : undefined,
+    ...('name' in r ? { name: r['name'] === null ? null : validateName(r['name'], 'name') } : {}),
     description: validateDescription(r['description']),
     expected_revision: validateRevision(r['expected_revision']),
   };
@@ -74,7 +74,7 @@ export function validateWorkspaceUpdate(raw: unknown): WorkspaceUpdateRequest {
   if (typeof raw !== 'object' || raw === null) throw new Error('Request must be an object');
   const r = raw as Record<string, unknown>;
   return {
-    name: 'name' in r ? (r['name'] === null ? null : validateName(r['name'], 'name')) : undefined,
+    ...('name' in r ? { name: r['name'] === null ? null : validateName(r['name'], 'name') } : {}),
     description: validateDescription(r['description']),
     expected_revision: validateRevision(r['expected_revision']),
   };
@@ -90,9 +90,9 @@ export function validateWorkspaceListParams(raw: unknown): { projectId: string; 
   if (typeof r['projectId'] !== 'string' || !r['projectId']) throw new Error('projectId is required');
   return {
     projectId: r['projectId'] as string,
-    status: r['status'] as string | undefined,
-    q: r['q'] as string | undefined,
-    limit: r['limit'] as number | undefined,
+    ...(r['status'] !== undefined ? { status: r['status'] as string } : {}),
+    ...(r['q'] !== undefined ? { q: r['q'] as string } : {}),
+    ...(r['limit'] !== undefined ? { limit: r['limit'] as number } : {}),
   };
 }
 

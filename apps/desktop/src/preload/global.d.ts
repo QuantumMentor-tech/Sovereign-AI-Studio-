@@ -80,6 +80,74 @@ declare global {
         changeStatus(kind: import('../shared/registry-contracts.js').RegistryEntityKind, id: string, operation: import('../shared/registry-contracts.js').RegistryStatusOperation, expected_revision: number): Promise<unknown>;
         refresh(kind: import('../shared/registry-contracts.js').RegistryEntityKind, id: string): Promise<unknown>;
       };
+      readonly backup?: {
+        selectOutput(): Promise<unknown>;
+        create(token: string, overwriteConfirmed: boolean): Promise<unknown>;
+        selectInput(): Promise<unknown>;
+        validate(token: string): Promise<unknown>;
+      };
+      readonly export?: {
+        selectOutput(): Promise<unknown>;
+        create(token: string): Promise<unknown>;
+      };
+      readonly import?: {
+        selectInput(): Promise<unknown>;
+        plan(token: string): Promise<unknown>;
+        apply(token: string, conflictResolutions: unknown[]): Promise<unknown>;
+      };
+      readonly recovery?: {
+        selectBackup(): Promise<unknown>;
+        validate(token: string): Promise<unknown>;
+        restore(token: string, confirmed: boolean): Promise<unknown>;
+        getHistory(): Promise<unknown[]>;
+      };
+      readonly hardware?: {
+        get(): Promise<unknown>;
+        refresh(): Promise<unknown>;
+      };
+      readonly models?: {
+        discovery: {
+          selectSource(sourceKind: string): Promise<unknown>;
+          start(token: string, projectId: string, workspaceId: string | null): Promise<unknown>;
+          listRuns(projectId: string): Promise<unknown[]>;
+          getRun(runId: string): Promise<unknown>;
+          listCandidates(runId: string): Promise<unknown[]>;
+          registerCandidate(candidateId: string, projectId: string, workspaceId: string | null, displayName: string | null): Promise<unknown>;
+          ignoreCandidate(candidateId: string): Promise<unknown>;
+          refreshSource(modelId: string): Promise<unknown>;
+          getMetadata(modelId: string): Promise<unknown>;
+        };
+      };
+      readonly runtime?: {
+        listAdapters(): Promise<unknown>;
+        probeAdapters(): Promise<unknown>;
+        getCompatibility(modelId: string, adapterId?: string): Promise<unknown>;
+        prepareModel(modelId: string, adapterId: string): Promise<unknown>;
+        generateOnce(request: unknown): Promise<unknown>;
+        stop(): Promise<unknown>;
+        getStatus(): Promise<unknown>;
+      };
+      readonly modelProfiles?: {
+        list(modelId: string, includeArchived?: boolean): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelProfile[]>>;
+        create(modelId: string, request: import('../shared/model-profile-contracts.js').ProfileCreateRequest): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelProfile>>;
+        get(profileId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelProfile>>;
+        update(profileId: string, request: import('../shared/model-profile-contracts.js').ProfileUpdateRequest): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelProfile>>;
+        duplicate(profileId: string, newName: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelProfile>>;
+        archive(profileId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ProfileStatusResult>>;
+        restore(profileId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ProfileStatusResult>>;
+        setDefault(profileId: string, expectedRevision: number): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ProfileDefaultResult>>;
+        getCompatibility(profileId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ProfileCompatibilityResult>>;
+        recommend(modelId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ProfileRecommendation>>;
+        test(profileId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ProfileTestQueuedResult>>;
+        getVariant(modelId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelVariant>>;
+        updateVariant(modelId: string, request: import('../shared/model-profile-contracts.js').ModelVariantUpdateRequest): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelVariant>>;
+        listFamilies(projectId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelFamily[]>>;
+        createFamily(request: import('../shared/model-profile-contracts.js').ModelFamilyCreateRequest): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelFamily>>;
+        getFamily(familyId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelFamily>>;
+        updateFamily(familyId: string, request: import('../shared/model-profile-contracts.js').ModelFamilyUpdateRequest): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').ModelFamily>>;
+        assignVariant(familyId: string, modelId: string): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').VariantAssignmentResult>>;
+        getMemoryEstimate(modelId: string, contextSize: number): Promise<import('../shared/model-profile-contracts.js').ModelProfileBridgeResult<import('../shared/model-profile-contracts.js').MemoryEstimate>>;
+      };
     };
   }
 }

@@ -51,15 +51,19 @@ const RESTART_COOLDOWN_MS = 5_000;
 /** Delay before automatic restart (500ms). */
 const AUTO_RESTART_DELAY_MS = 500;
 
+type TimerHandle = ReturnType<typeof globalThis.setTimeout>;
+type SetTimer = (callback: (...args: any[]) => void, delay?: number, ...args: any[]) => TimerHandle;
+type ClearTimer = (handle: TimerHandle) => void;
+
 export interface LifecycleManagerDeps {
   generateToken?: () => string;
   resolveCommand?: typeof resolveBackendCommand;
   createProcess?: () => BackendProcessWrapper;
   createClient?: (port: number, token: string) => BackendClient;
-  setInterval?: typeof globalThis.setInterval;
-  clearInterval?: typeof globalThis.clearInterval;
-  setTimeout?: typeof globalThis.setTimeout;
-  clearTimeout?: typeof globalThis.clearTimeout;
+  setInterval?: SetTimer;
+  clearInterval?: ClearTimer;
+  setTimeout?: SetTimer;
+  clearTimeout?: ClearTimer;
   powerMonitorAdapter?: PowerMonitorAdapter;
 }
 
@@ -77,6 +81,7 @@ export class BackendLifecycleManager extends EventEmitter {
   private _process: BackendProcessWrapper | null = null;
   private _client: BackendClient | null = null;
   private _token: string | null = null;
+  private _connectionConfig: { port: number; token: string } | null = null;
   private _restartDelayTimer: ReturnType<typeof setTimeout> | null = null;
   private _dataDir: string | null = null;  // Step 25: trusted data directory
 
@@ -152,8 +157,10 @@ export class BackendLifecycleManager extends EventEmitter {
     if (this._state === 'ready' || this._state === 'degraded') return;
 
     backendLog.startRequested();
-    this._transition('starting');
-    this._statusStore.transition('starting', { canRetry: false, canRestart: false });
+    if (this._state !== 'restarting') {
+      this._transition('starting');
+      this._statusStore.transition('starting', { canRetry: false, canRestart: false });
+    }
 
     const gen = this._generation.next();
     this._record('start_requested', gen);
@@ -176,7 +183,10 @@ export class BackendLifecycleManager extends EventEmitter {
     // Generate fresh token for this generation
     const token = this._deps.generateToken();
     this._token = token;
-    const env = buildBackendChildEnv({ token, dataDir: this._dataDir ?? undefined });
+    const env = buildBackendChildEnv({
+      token,
+      ...(this._dataDir !== null ? { dataDir: this._dataDir } : {}),
+    });
 
     // Spawn child
     const proc = this._deps.createProcess();
@@ -217,6 +227,7 @@ export class BackendLifecycleManager extends EventEmitter {
     // Create client
     const client = this._deps.createClient(descriptor.port, token);
     this._client = client;
+    this._connectionConfig = { port: descriptor.port, token };
 
     // Authenticated readiness
     try {
@@ -360,6 +371,7 @@ export class BackendLifecycleManager extends EventEmitter {
       this._budget.consumeAutoRestart();
       backendLog.autoRestartRequested(this._budget.automaticUsed);
       this._token = null;
+      this._connectionConfig = null;
       this._process = null;
       this._transition('restarting');
       this._statusStore.transition('restarting', { canRestart: false, canRetry: false });
@@ -376,6 +388,7 @@ export class BackendLifecycleManager extends EventEmitter {
       this._restartDelayTimer = timer;
     } else {
       this._token = null;
+      this._connectionConfig = null;
       this._process = null;
       this._transition('failed');
       this._statusStore.transition('failed', {
@@ -430,6 +443,7 @@ export class BackendLifecycleManager extends EventEmitter {
     this._generation.invalidate(); // Stale all previous callbacks
     await this._stopCurrentProcess();
     this._token = null;
+    this._connectionConfig = null;
     this._process = null;
     this._client = null;
     this._transition('restarting');
@@ -463,6 +477,7 @@ export class BackendLifecycleManager extends EventEmitter {
     await this._stopCurrentProcess();
 
     this._token = null;
+    this._connectionConfig = null;
     this._client = null;
     this._transition('stopped');
     this._statusStore.transition('stopped', { canRetry: false, canRestart: false });
@@ -531,6 +546,7 @@ export class BackendLifecycleManager extends EventEmitter {
 
   private _disposeCurrentProcess(): void {
     this._token = null;
+    this._connectionConfig = null;
     this._process = null;
     this._client = null;
   }
@@ -570,6 +586,12 @@ export class BackendLifecycleManager extends EventEmitter {
   /** Main-only access to lifecycle history for testing/diagnostics. */
   _getHistorySnapshot() {
     return this._history.snapshot();
+  }
+
+  /** Main-process-only access for typed backend IPC clients. */
+  getReadyConnectionConfig(): { port: number; token: string } | null {
+    if (this._state !== 'ready' && this._state !== 'degraded') return null;
+    return this._connectionConfig ? { ...this._connectionConfig } : null;
   }
 
   /**

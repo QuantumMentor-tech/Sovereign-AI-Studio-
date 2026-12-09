@@ -28,7 +28,7 @@ describe('ingestBackendLogLine', () => {
   it('parses valid JSON lines', () => {
     ingestBackendLogLine('{"event":"test","level":"INFO"}');
     expect(writeBackendLog).toHaveBeenCalledOnce();
-    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0]![0];
     expect(arg['event']).toBe('test');
   });
 
@@ -39,19 +39,19 @@ describe('ingestBackendLogLine', () => {
 
   it('strips pid field from backend records', () => {
     ingestBackendLogLine('{"event":"test","pid":1234}');
-    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0]![0];
     expect(arg['pid']).toBeUndefined();
   });
 
   it('strips token field from backend records', () => {
     ingestBackendLogLine('{"event":"test","token":"secret-value"}');
-    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0]![0];
     expect(arg['token']).toBeUndefined();
   });
 
   it('adds _source and _ingested_at metadata', () => {
     ingestBackendLogLine('{"event":"test"}');
-    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0]![0];
     expect(arg['_source']).toBe('backend-stderr');
     expect(typeof arg['_ingested_at']).toBe('string');
   });
@@ -59,7 +59,7 @@ describe('ingestBackendLogLine', () => {
   it('truncates oversized lines', () => {
     const huge = 'x'.repeat(40_000);
     ingestBackendLogLine(huge);
-    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    const arg = (writeBackendLog as ReturnType<typeof vi.fn>).mock.calls[0]![0];
     const eventStr = String(arg['event'] ?? '');
     expect(eventStr.length).toBeLessThan(35_000);
   });

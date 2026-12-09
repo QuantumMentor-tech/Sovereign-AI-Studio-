@@ -22,7 +22,7 @@ describe('WorkspacesPage', () => {
     const { container } = render(<Wrapper />);
     const h2 = container.querySelectorAll('h2');
     expect(h2).toHaveLength(1);
-    expect(h2[0].textContent).toContain('Workspaces');
+    expect(h2[0]!.textContent).toContain('Workspaces');
   });
 
   it('has search input', () => {

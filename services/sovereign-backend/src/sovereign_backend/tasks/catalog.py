@@ -1,6 +1,6 @@
 """
 Production task catalog builder.
-Registers exactly three production tasks after Step 33.
+Registers exactly four production tasks after Step 34.
 Test-only tasks are never registered here.
 """
 from __future__ import annotations
@@ -10,6 +10,7 @@ from sovereign_backend.tasks.registry import TaskRegistry
 from sovereign_backend.tasks.diagnostics import backend_self_check
 from sovereign_backend.tasks.model_discovery import discover_local_models
 from sovereign_backend.tasks.model_generation import generate_once
+from sovereign_backend.tasks.model_profile_test import test_profile
 
 __all__ = ["build_production_registry"]
 
@@ -78,6 +79,27 @@ def build_production_registry() -> TaskRegistry:
             },
             "required": ["model_id", "adapter_id", "prompt"],
             "additional_properties": True,
+        },
+    ))
+
+    registry.register(TaskDefinition(
+        task_type="models.test-profile",
+        task_version="1.0",
+        display_name="Test Model Profile",
+        description="Run a bounded smoke test on a model profile using a fixed prompt. "
+                    "Prompt not persisted. Output not persisted.",
+        timeout_seconds=630,
+        handler=test_profile,
+        enabled=True,
+        parameter_schema={
+            "type": "object",
+            "properties": {
+                "profile_id": {"type": "string"},
+                "db_path": {"type": "string"},
+                "job_id": {"type": "string"},
+            },
+            "required": ["profile_id", "db_path"],
+            "additional_properties": False,
         },
     ))
 

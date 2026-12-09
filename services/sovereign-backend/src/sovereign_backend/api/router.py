@@ -1,4 +1,4 @@
-"""Aggregates all API routers — Step 33 (updated)."""
+"""Aggregates all API routers — Step 34 (updated)."""
 from fastapi import FastAPI
 from sovereign_backend.api.routes.health import liveness_router, readiness_router
 from sovereign_backend.api.routes.metadata import metadata_router
@@ -18,6 +18,7 @@ from sovereign_backend.api.routes.backup_recovery import backup_recovery_router
 from sovereign_backend.api.routes.hardware import hardware_router
 from sovereign_backend.api.routes.model_discovery import model_discovery_router
 from sovereign_backend.api.routes.runtime import runtime_router
+from sovereign_backend.api.routes.model_profiles import model_profiles_router
 
 __all__ = ["register_routers"]
 
@@ -42,3 +43,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(hardware_router)
     app.include_router(model_discovery_router)
     app.include_router(runtime_router)
+    app.include_router(model_profiles_router)

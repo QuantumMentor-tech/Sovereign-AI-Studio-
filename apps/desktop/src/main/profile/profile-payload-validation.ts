@@ -74,19 +74,19 @@ export function validatePreferencesPatchRequest(raw: unknown): PreferencesPatchR
     throw new Error('expected_revision must be a positive integer');
   }
 
-  const result: Partial<PreferencesPatchRequest> = { expected_revision };
+  let result: PreferencesPatchRequest = { expected_revision };
 
   if ('onboarding_completed' in r) {
     if (typeof r['onboarding_completed'] !== 'boolean') throw new Error('onboarding_completed must be boolean');
-    result.onboarding_completed = r['onboarding_completed'] as boolean;
+    result = { ...result, onboarding_completed: r['onboarding_completed'] as boolean };
   }
   if ('sidebar_collapsed' in r) {
     if (typeof r['sidebar_collapsed'] !== 'boolean') throw new Error('sidebar_collapsed must be boolean');
-    result.sidebar_collapsed = r['sidebar_collapsed'] as boolean;
+    result = { ...result, sidebar_collapsed: r['sidebar_collapsed'] as boolean };
   }
   if ('restore_last_route' in r) {
     if (typeof r['restore_last_route'] !== 'boolean') throw new Error('restore_last_route must be boolean');
-    result.restore_last_route = r['restore_last_route'] as boolean;
+    result = { ...result, restore_last_route: r['restore_last_route'] as boolean };
   }
   if ('last_route_id' in r) {
     const route = r['last_route_id'];
@@ -94,15 +94,15 @@ export function validatePreferencesPatchRequest(raw: unknown): PreferencesPatchR
     if (typeof route === 'string' && !APPROVED_ROUTE_IDS.has(route)) {
       throw new Error(`last_route_id must be a known route ID, got: ${route}`);
     }
-    result.last_route_id = route as string | null;
+    result = { ...result, last_route_id: route as string | null };
   }
   if ('motion_preference' in r) {
     const motion = r['motion_preference'];
     if (!APPROVED_MOTION_VALUES.includes(motion as MotionPreference)) {
       throw new Error(`motion_preference must be one of ${APPROVED_MOTION_VALUES.join(', ')}`);
     }
-    result.motion_preference = motion as MotionPreference;
+    result = { ...result, motion_preference: motion as MotionPreference };
   }
 
-  return result as PreferencesPatchRequest;
+  return result;
 }
