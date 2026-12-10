@@ -26,7 +26,7 @@ from sovereign_backend.providers.models import (
     ProviderStreamEvent,
     ProviderUsageRecord,
 )
-from sovereign_backend.providers.registry import ProviderRegistry
+from sovereign_backend.providers.registry import ProviderRegistry, build_default_provider_registry
 from sovereign_backend.providers.repository import ProviderRepository
 from sovereign_backend.providers.retry import compute_retry_delay
 
@@ -53,7 +53,7 @@ class ProviderGatewayService:
     ) -> None:
         self._db_path = db_path
         self._repo = ProviderRepository(db_path, busy_timeout_ms=busy_timeout_ms)
-        self._registry = registry or ProviderRegistry()
+        self._registry = registry or build_default_provider_registry()
         self._credentials = credential_store or SessionCredentialStore()
         self._active_lock = threading.Lock()
         self._active_cancellations: dict[str, ProviderCancellationToken] = {}

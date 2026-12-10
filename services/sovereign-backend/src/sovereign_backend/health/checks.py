@@ -330,6 +330,8 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "benchmark-service", "sovereign_benchmark_runs"),
         _check_step35_component(app, "resource-observers"),
         _check_step35_component(app, "resource-calibration", "sovereign_resource_calibrations"),
+        _check_step35_component(app, "openai-provider", "sovereign_external_providers"),
+        _check_step35_component(app, "anthropic-provider", "sovereign_external_providers"),
     ]
 
     components = [
