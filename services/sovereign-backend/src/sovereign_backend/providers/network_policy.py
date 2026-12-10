@@ -7,11 +7,21 @@ from __future__ import annotations
 import ipaddress
 import socket
 from typing import Iterable
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from sovereign_backend.providers.models import ProviderError
 
 __all__ = ["validate_provider_url"]
+
+_FORBIDDEN_QUERY_PARAMS = frozenset({
+    "key",
+    "token",
+    "api_key",
+    "apikey",
+    "secret",
+    "access_token",
+    "x-goog-api-key",
+})
 
 
 def validate_provider_url(
@@ -25,8 +35,8 @@ def validate_provider_url(
     if parsed.username or parsed.password:
         raise ProviderError("provider-invalid-request", "URL userinfo is forbidden.")
     if parsed.query:
-        lower_q = parsed.query.lower()
-        if any(k in lower_q for k in ("key=", "token=", "api_key=", "secret=")):
+        query_keys = {k.lower() for k in parse_qs(parsed.query, keep_blank_values=True).keys()}
+        if query_keys & _FORBIDDEN_QUERY_PARAMS:
             raise ProviderError("provider-invalid-request", "Credentials in query strings are forbidden.")
 
     origin = f"{parsed.scheme}://{parsed.netloc}".lower()

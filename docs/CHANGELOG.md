@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Google Gemini Provider Integration (Phase 7 Step 41)
+
+- Added `providers/gemini/` (`models.py`, `transport.py`, `error_mapping.py`, `content_safety.py`, `message_mapping.py`, `parameter_mapping.py`, `model_catalog.py`, `streaming.py`, `adapter.py`) implementing `BaseProviderAdapter` (`provider_id="google-gemini"`, `https://generativelanguage.googleapis.com`, `v1beta`, `x-goog-api-key` header, paginated `GET /v1beta/models` 15-min cache with stale fallback, `generateContent` & `streamGenerateContent?alt=sse`, `systemInstruction`, `usageMetadata`, and `promptFeedback`/`SAFETY` content-block normalization).
+- Registered `GoogleGeminiProviderAdapter` in `build_default_provider_registry()`, added `google-gemini-provider`, `google-gemini-model-catalog`, and `google-gemini-streaming` health checks, and added the Google Gemini external-data warning to `ExternalProvidersPanel`.
+- Added deterministic fake-server tests (`tests/test_gemini_provider.py`), desktop UI tests (`tests/gemini-provider-ui.test.tsx`), and 10 engineering docs under `docs/sovereign/engineering/providers/gemini/`.
+
 ### Sovereign AI Studio Anthropic Provider Integration (Phase 7 Step 40)
 
 - Added `providers/anthropic/` (`transport.py`, `mapping.py`, `adapter.py`) implementing `BaseProviderAdapter` (`provider_id="anthropic"`, `https://api.anthropic.com`, `anthropic-version: 2023-06-01`, `x-api-key` header, `GET /v1/models` 15-min cache with stale fallback, `POST /v1/messages` with top-level `system` mapping, SSE streaming, refusal/content-block handling, `thinking` exclusion, and `request-id` tracking).
