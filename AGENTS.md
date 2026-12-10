@@ -52,7 +52,8 @@
 | Phase 6 Step 36 — Streaming generation and cancellation controls | ✅ Complete |
 | Phase 6 Step 37 — Model benchmarking and resource estimation | ✅ Complete |
 | Phase 7 Step 38 — Unified LLM provider abstraction | ✅ Complete |
-| Phase 7 Step 39+ — External providers & advanced features | ❌ Not started |
+| Phase 7 Step 39 — OpenAI provider integration | ✅ Complete |
+| Phase 7 Step 40+ — Anthropic & Gemini providers | ❌ Not started |
 
 ---
 

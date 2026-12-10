@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio OpenAI Provider Integration (Phase 7 Step 39)
+
+- Added `providers/openai/` (`transport.py`, `mapping.py`, `adapter.py`) implementing `BaseProviderAdapter` (`provider_id="openai"`, `https://api.openai.com`, `v1`, `Authorization: Bearer` header, `GET /v1/models` 15-min cache with stale fallback, `POST /v1/chat/completions` text generation & SSE streaming with `include_usage`, `X-Request-Id` tracking, and content-filter/refusal normalization).
+- Registered `OpenAIProviderAdapter` in `build_default_provider_registry()` and added `openai-provider` health check.
+- Added deterministic fake-server integration tests in `tests/test_openai_provider.py`.
+
 ### Sovereign AI Studio Unified LLM Provider Abstraction (Phase 7 Step 38)
 
 - Added migration v13 (`unified-llm-provider-abstraction`): creates `sovereign_external_providers` and `sovereign_provider_usage_records`. **LATEST_VERSION** advanced to **13**.

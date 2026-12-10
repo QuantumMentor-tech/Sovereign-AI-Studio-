@@ -30,7 +30,21 @@ def collect_py_files(base):
 @pytest.mark.parametrize("py_file", collect_py_files(BACKEND_SRC))
 def test_no_external_urls(py_file: pathlib.Path):
     source = py_file.read_text(encoding="utf-8")
+    rel = py_file.relative_to(BACKEND_SRC).as_posix()
+    # Phase 7: approved provider transport modules may declare their official HTTPS origin.
+    is_approved_provider_transport = rel in {
+        "providers/openai/transport.py",
+        "providers/anthropic/transport.py",
+        "providers/gemini/transport.py",
+    }
     for pattern in FORBIDDEN_URL_PATTERNS:
+        if is_approved_provider_transport and pattern.pattern in (
+            r"https?://(?!127\.0\.0\.1)",
+            r"openai\.com",
+            r"anthropic\.com",
+            r"googleapis\.com",
+        ):
+            continue
         matches = pattern.findall(source)
         assert not matches, (
             f"{py_file.name} contains forbidden URL/pattern: {matches}"

@@ -7,7 +7,7 @@ from typing import Optional
 
 from sovereign_backend.providers.base import BaseProviderAdapter
 
-__all__ = ["ProviderRegistry"]
+__all__ = ["ProviderRegistry", "build_default_provider_registry"]
 
 
 class ProviderRegistry:
@@ -30,3 +30,12 @@ class ProviderRegistry:
     @property
     def count(self) -> int:
         return len(self._adapters)
+
+
+def build_default_provider_registry() -> ProviderRegistry:
+    """Build the canonical external provider registry."""
+    from sovereign_backend.providers.openai import OpenAIProviderAdapter
+
+    registry = ProviderRegistry()
+    registry.register(OpenAIProviderAdapter())
+    return registry
