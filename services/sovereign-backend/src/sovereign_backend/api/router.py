@@ -19,6 +19,12 @@ from sovereign_backend.api.routes.hardware import hardware_router
 from sovereign_backend.api.routes.model_discovery import model_discovery_router
 from sovereign_backend.api.routes.runtime import runtime_router
 from sovereign_backend.api.routes.model_profiles import model_profiles_router
+from sovereign_backend.api.routes.prompt_templates import prompt_templates_router
+from sovereign_backend.api.routes.generation_presets import generation_presets_router
+from sovereign_backend.api.routes.generation_sessions import generation_sessions_router
+from sovereign_backend.api.routes.generation_streaming import generation_streaming_router
+from sovereign_backend.api.routes.benchmarking import benchmarking_router
+from sovereign_backend.api.routes.providers import providers_router
 
 __all__ = ["register_routers"]
 
@@ -44,3 +50,9 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(model_discovery_router)
     app.include_router(runtime_router)
     app.include_router(model_profiles_router)
+    app.include_router(prompt_templates_router)
+    app.include_router(generation_presets_router)
+    app.include_router(generation_sessions_router)
+    app.include_router(generation_streaming_router)
+    app.include_router(benchmarking_router)
+    app.include_router(providers_router)

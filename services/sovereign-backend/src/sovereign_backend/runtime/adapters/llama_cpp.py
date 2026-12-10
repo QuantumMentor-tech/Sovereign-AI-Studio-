@@ -401,6 +401,165 @@ class LlamaCppAdapter(BaseRuntimeAdapter):
                 except Exception:
                     pass
 
+    def generate_stream(
+        self,
+        request: GenerateOnceRequest,
+        model_source_path: str,
+        on_delta,
+        cancellation_context=None,
+        profile_options: Optional[RuntimeProfileOptions] = None,
+    ) -> GenerateOnceResult:
+        """
+        Execute bounded streaming llama.cpp inference.
+        Incremental UTF-8 stdout decoding, bounded output (256 KiB),
+        separate stderr handling, and child termination on cancellation.
+        """
+        import codecs
+        import subprocess
+        import time
+
+        max_output_bytes = 256 * 1024
+        if self._executable is None:
+            return GenerateOnceResult(
+                job_id=getattr(cancellation_context, "job_id", "stream"),
+                model_id=request.model_id,
+                adapter_id=self.ADAPTER_ID,
+                text="",
+                finish_reason="runtime-error",
+                runtime_warnings=["llama.cpp not available."],
+            )
+
+        start = time.monotonic()
+        timeout_s = min(
+            profile_options.execution_timeout_seconds if profile_options else 120,
+            600,
+        )
+        max_tokens = min(max(1, request.maximum_new_tokens), 2048)
+        cmd = [
+            self._executable,
+            "-m", model_source_path,
+            "-p", request.prompt,
+            "-n", str(max_tokens),
+            "--temp", str(request.temperature),
+            "--no-display-prompt",
+        ]
+        if request.seed is not None:
+            cmd.extend(["-s", str(request.seed)])
+        if profile_options is not None:
+            cmd.extend(["-c", str(profile_options.context_size), "-t", str(profile_options.cpu_threads)])
+
+        proc = None
+        decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+        assembled_parts: list[str] = []
+        total_bytes = 0
+        output_limit_hit = False
+        cancelled = False
+        timed_out = False
+
+        try:
+            proc = subprocess.Popen(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                shell=False,
+            )
+            assert proc.stdout is not None
+            while True:
+                if cancellation_context and cancellation_context.is_cancellation_requested():
+                    cancelled = True
+                    proc.terminate()
+                    break
+                if (time.monotonic() - start) > timeout_s:
+                    timed_out = True
+                    proc.terminate()
+                    break
+                chunk = proc.stdout.read(256)
+                if not chunk:
+                    break
+                remaining = max_output_bytes - total_bytes
+                if remaining <= 0:
+                    output_limit_hit = True
+                    proc.terminate()
+                    break
+                if len(chunk) > remaining:
+                    chunk = chunk[:remaining]
+                    output_limit_hit = True
+                total_bytes += len(chunk)
+                text_delta = decoder.decode(chunk, final=False)
+                if text_delta:
+                    assembled_parts.append(text_delta)
+                    on_delta(text_delta)
+                if output_limit_hit:
+                    proc.terminate()
+                    break
+
+            tail = decoder.decode(b"", final=True)
+            if tail and not cancelled and not timed_out:
+                assembled_parts.append(tail)
+                on_delta(tail)
+
+            try:
+                proc.wait(timeout=3)
+            except Exception:
+                proc.kill()
+                proc.wait(timeout=2)
+
+            duration_ms = round((time.monotonic() - start) * 1000, 1)
+            full_text = "".join(assembled_parts)
+            if cancelled:
+                return GenerateOnceResult(
+                    job_id=getattr(cancellation_context, "job_id", "stream"),
+                    model_id=request.model_id,
+                    adapter_id=self.ADAPTER_ID,
+                    text=full_text,
+                    finish_reason="cancelled",
+                    duration_ms=duration_ms,
+                )
+            if timed_out:
+                return GenerateOnceResult(
+                    job_id=getattr(cancellation_context, "job_id", "stream"),
+                    model_id=request.model_id,
+                    adapter_id=self.ADAPTER_ID,
+                    text=full_text,
+                    finish_reason="timeout",
+                    duration_ms=duration_ms,
+                )
+            if output_limit_hit:
+                return GenerateOnceResult(
+                    job_id=getattr(cancellation_context, "job_id", "stream"),
+                    model_id=request.model_id,
+                    adapter_id=self.ADAPTER_ID,
+                    text=full_text,
+                    finish_reason="output-limit",
+                    duration_ms=duration_ms,
+                    runtime_warnings=["Output stopped at 256 KiB hard limit."],
+                )
+            finish_reason = "completed" if proc.returncode == 0 else "runtime-error"
+            return GenerateOnceResult(
+                job_id=getattr(cancellation_context, "job_id", "stream"),
+                model_id=request.model_id,
+                adapter_id=self.ADAPTER_ID,
+                text=full_text,
+                finish_reason=finish_reason,
+                duration_ms=duration_ms,
+            )
+        except Exception as exc:
+            if proc is not None and proc.poll() is None:
+                try:
+                    proc.kill()
+                    proc.wait(timeout=2)
+                except Exception:
+                    pass
+            return GenerateOnceResult(
+                job_id=getattr(cancellation_context, "job_id", "stream"),
+                model_id=request.model_id,
+                adapter_id=self.ADAPTER_ID,
+                text="".join(assembled_parts),
+                finish_reason="runtime-error",
+                duration_ms=round((time.monotonic() - start) * 1000, 1),
+                runtime_warnings=[f"Execution error: {type(exc).__name__}"],
+            )
+
     def dispose(self) -> None:
         pass  # No persistent resources for llama.cpp CLI adapter
 

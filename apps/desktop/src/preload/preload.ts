@@ -27,6 +27,53 @@ import { HardwareIpcChannels } from '../shared/hardware-ipc-channels.js';
 import { ModelDiscoveryIpcChannels } from '../shared/model-discovery-ipc-channels.js';
 import { RuntimeIpcChannels } from '../shared/runtime-ipc-channels.js';
 import { ModelProfileIpcChannels } from '../shared/model-profile-ipc-channels.js';
+import { SessionIpcChannels } from '../shared/session-ipc-channels.js';
+import { GenerationIpcChannels } from '../shared/generation-ipc-channels.js';
+import { BenchmarkIpcChannels } from '../shared/benchmark-ipc-channels.js';
+import { ProviderIpcChannels } from '../shared/provider-ipc-channels.js';
+import type {
+  NormalizedProviderModel,
+  ProviderBridgeResult,
+  ProviderGenerateRequestInput,
+  ProviderGenerateResponse,
+  ProviderProbeResult,
+  ProviderRecord,
+  ProviderUsageRecord,
+} from '../shared/provider-contracts.js';
+import type {
+  BenchmarkBridgeResult,
+  BenchmarkComparisonResponse,
+  BenchmarkListQuery,
+  BenchmarkRunDetailResponse,
+  BenchmarkRunRecord,
+  BenchmarkStartResponse,
+  BenchmarkSuiteDefinition,
+  BenchmarkSuiteId,
+  ProfileBenchmarkSummary,
+  RefreshedResourceEstimateResponse,
+  ResourceCalibrationRecord,
+} from '../shared/benchmark-contracts.js';
+import {
+  validateGenerationEventEnvelope,
+  type GenerationBridgeResult, type GenerationEventEnvelope,
+  type GenerationSnapshot, type GenerationStartRequest,
+} from '../shared/generation-contracts.js';
+import type {
+  PromptTemplate, PromptTemplateCreateRequest, PromptTemplateListFilter,
+  PromptTemplateListResponse, PromptTemplateUpdateRequest,
+} from '../shared/prompt-template-contracts.js';
+import type {
+  GenerationPreset, GenerationPresetCreateRequest, GenerationPresetListFilter,
+  GenerationPresetListResponse, GenerationPresetUpdateRequest,
+  PresetCompatibilityRequest, PresetCompatibilityResult,
+} from '../shared/generation-preset-contracts.js';
+import type {
+  ContextPlanResult, ContextPreviewRequest, GenerationSession,
+  GenerationSessionCreateRequest, GenerationSessionListFilter,
+  GenerationSessionListResponse, GenerationSessionUpdateRequest,
+  SessionBridgeResult, SessionGenerateQueuedResult, SessionGenerateRequest,
+  SessionMessageListResponse,
+} from '../shared/session-contracts.js';
 import type {
   MemoryEstimate, ModelFamily, ModelFamilyCreateRequest, ModelFamilyUpdateRequest,
   ModelProfile, ModelProfileBridgeResult, ModelVariant, ModelVariantUpdateRequest,
@@ -326,5 +373,113 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(ModelProfileIpcChannels.ASSIGN_VARIANT, familyId, modelId),
     getMemoryEstimate: (modelId: string, contextSize: number): Promise<ModelProfileBridgeResult<MemoryEstimate>> =>
       ipcRenderer.invoke(ModelProfileIpcChannels.GET_MEMORY_ESTIMATE, modelId, contextSize),
+  }),
+  promptTemplates: Object.freeze({
+    list: (filter?: PromptTemplateListFilter): Promise<SessionBridgeResult<PromptTemplateListResponse>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_LIST, filter),
+    create: (request: PromptTemplateCreateRequest): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_CREATE, request),
+    get: (templateId: string): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_GET, templateId),
+    update: (templateId: string, request: PromptTemplateUpdateRequest): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_UPDATE, templateId, request),
+    archive: (templateId: string, expectedRevision: number): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_ARCHIVE, templateId, expectedRevision),
+    restore: (templateId: string, expectedRevision: number): Promise<SessionBridgeResult<PromptTemplate>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PROMPT_TEMPLATE_RESTORE, templateId, expectedRevision),
+  }),
+  generationPresets: Object.freeze({
+    list: (filter?: GenerationPresetListFilter): Promise<SessionBridgeResult<GenerationPresetListResponse>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_LIST, filter),
+    create: (request: GenerationPresetCreateRequest): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_CREATE, request),
+    get: (presetId: string): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_GET, presetId),
+    update: (presetId: string, request: GenerationPresetUpdateRequest): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_UPDATE, presetId, request),
+    archive: (presetId: string, expectedRevision: number): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_ARCHIVE, presetId, expectedRevision),
+    restore: (presetId: string, expectedRevision: number): Promise<SessionBridgeResult<GenerationPreset>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_RESTORE, presetId, expectedRevision),
+    checkCompatibility: (presetId: string, request: PresetCompatibilityRequest): Promise<SessionBridgeResult<PresetCompatibilityResult>> =>
+      ipcRenderer.invoke(SessionIpcChannels.PRESET_COMPATIBILITY, presetId, request),
+  }),
+  sessions: Object.freeze({
+    list: (filter?: GenerationSessionListFilter): Promise<SessionBridgeResult<GenerationSessionListResponse>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_LIST, filter),
+    create: (request: GenerationSessionCreateRequest): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_CREATE, request),
+    get: (sessionId: string): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_GET, sessionId),
+    update: (sessionId: string, request: GenerationSessionUpdateRequest): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_UPDATE, sessionId, request),
+    archive: (sessionId: string, expectedRevision: number): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_ARCHIVE, sessionId, expectedRevision),
+    restore: (sessionId: string, expectedRevision: number): Promise<SessionBridgeResult<GenerationSession>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_RESTORE, sessionId, expectedRevision),
+    listMessages: (sessionId: string): Promise<SessionBridgeResult<SessionMessageListResponse>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_LIST_MESSAGES, sessionId),
+    previewContext: (sessionId: string, request?: ContextPreviewRequest): Promise<SessionBridgeResult<ContextPlanResult>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_CONTEXT_PREVIEW, sessionId, request),
+    generate: (sessionId: string, request: SessionGenerateRequest): Promise<SessionBridgeResult<SessionGenerateQueuedResult>> =>
+      ipcRenderer.invoke(SessionIpcChannels.SESSION_GENERATE, sessionId, request),
+  }),
+  generation: Object.freeze({
+    start: (sessionId: string, request: GenerationStartRequest): Promise<GenerationBridgeResult<GenerationSnapshot>> =>
+      ipcRenderer.invoke(GenerationIpcChannels.START_STREAM, sessionId, request),
+    get: (generationRunId: string): Promise<GenerationBridgeResult<GenerationSnapshot>> =>
+      ipcRenderer.invoke(GenerationIpcChannels.GET, generationRunId),
+    cancel: (generationRunId: string): Promise<GenerationBridgeResult<GenerationSnapshot>> =>
+      ipcRenderer.invoke(GenerationIpcChannels.CANCEL, generationRunId),
+    onEvent: (listener: (event: GenerationEventEnvelope) => void): (() => void) => {
+      const handler = (_event: Electron.IpcRendererEvent, raw: unknown) => {
+        const validated = validateGenerationEventEnvelope(raw);
+        if (validated) listener(validated);
+      };
+      ipcRenderer.on(GenerationIpcChannels.EVENT, handler);
+      return () => {
+        ipcRenderer.removeListener(GenerationIpcChannels.EVENT, handler);
+      };
+    },
+  }),
+  benchmarks: Object.freeze({
+    listSuites: (): Promise<BenchmarkBridgeResult<{ suites: BenchmarkSuiteDefinition[] }>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.LIST_SUITES),
+    start: (profileId: string, suite: BenchmarkSuiteId): Promise<BenchmarkBridgeResult<BenchmarkStartResponse>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.START, profileId, suite),
+    list: (query?: BenchmarkListQuery): Promise<BenchmarkBridgeResult<{ runs: BenchmarkRunRecord[]; count: number }>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.LIST, query),
+    get: (runId: string): Promise<BenchmarkBridgeResult<BenchmarkRunDetailResponse>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.GET, runId),
+    cancel: (runId: string): Promise<BenchmarkBridgeResult<{ benchmark_run: BenchmarkRunRecord }>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.CANCEL, runId),
+    getProfileSummary: (profileId: string): Promise<BenchmarkBridgeResult<ProfileBenchmarkSummary>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.GET_PROFILE_SUMMARY, profileId),
+    getCalibrations: (profileId: string): Promise<BenchmarkBridgeResult<{ model_profile_id: string; calibrations: ResourceCalibrationRecord[] }>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.GET_CALIBRATIONS, profileId),
+    refreshEstimate: (profileId: string): Promise<BenchmarkBridgeResult<RefreshedResourceEstimateResponse>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.REFRESH_ESTIMATE, profileId),
+    compare: (runIds: string[], allowVariantComparison?: boolean): Promise<BenchmarkBridgeResult<BenchmarkComparisonResponse>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.COMPARE, runIds, allowVariantComparison),
+  }),
+  providers: Object.freeze({
+    list: (): Promise<ProviderBridgeResult<{ providers: ProviderRecord[] }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.LIST),
+    setEnabled: (providerId: string, enabled: boolean): Promise<ProviderBridgeResult<{ provider: ProviderRecord }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.SET_ENABLED, providerId, enabled),
+    setCredential: (providerId: string, credential: string | null): Promise<ProviderBridgeResult<{ provider: ProviderRecord }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.SET_CREDENTIAL, providerId, credential),
+    probe: (providerId: string): Promise<ProviderBridgeResult<{ probe: ProviderProbeResult }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.PROBE, providerId),
+    listModels: (providerId: string): Promise<ProviderBridgeResult<{ models: NormalizedProviderModel[] }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.LIST_MODELS, providerId),
+    refreshModels: (providerId: string): Promise<ProviderBridgeResult<{ models: NormalizedProviderModel[] }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.REFRESH_MODELS, providerId),
+    generate: (providerId: string, payload: ProviderGenerateRequestInput): Promise<ProviderBridgeResult<{ response: ProviderGenerateResponse }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.GENERATE, providerId, payload),
+    cancel: (providerId: string, requestId: string): Promise<ProviderBridgeResult<{ cancelled: boolean }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.CANCEL, providerId, requestId),
+    listUsage: (providerId?: string, limit?: number): Promise<ProviderBridgeResult<{ usage: ProviderUsageRecord[] }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.LIST_USAGE, providerId, limit),
   }),
 });

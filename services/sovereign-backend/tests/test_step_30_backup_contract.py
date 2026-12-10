@@ -1,4 +1,4 @@
-"""Step 30 backup and recovery contract verification."""
+﻿"""Step 30 backup and recovery contract verification."""
 import pathlib
 import pytest
 
@@ -75,12 +75,12 @@ def test_verify_script_exists():
 
 def test_latest_version_is_6():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 9  # updated in Step 34
+    assert LATEST_VERSION == 13  # updated in Step 38
 
 
 def test_all_migrations_has_6():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 9  # updated in Step 34
+    assert len(ALL_MIGRATIONS) == 13  # updated in Step 38
 
 
 def test_migration_v6_version():

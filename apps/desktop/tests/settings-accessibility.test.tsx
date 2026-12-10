@@ -15,7 +15,7 @@ describe('Settings accessibility', () => {
   it('tabs have correct roles', () => {
     render(wrapper({ children: <SettingsPage runtimeInfo={null} /> }));
     expect(screen.getByRole('tablist')).toBeInTheDocument();
-    expect(screen.getAllByRole('tab').length).toBe(5);
+    expect(screen.getAllByRole('tab').length).toBe(6);
   });
 
   it('privacy invariants are not interactive controls', () => {

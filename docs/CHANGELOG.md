@@ -6,6 +6,41 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Unified LLM Provider Abstraction (Phase 7 Step 38)
+
+- Added migration v13 (`unified-llm-provider-abstraction`): creates `sovereign_external_providers` and `sovereign_provider_usage_records`. **LATEST_VERSION** advanced to **13**.
+- **Unified provider package (`providers/`)**: canonical `ProviderRegistry`, normalized request/response/stream/model/usage/error models, `SessionCredentialStore` (in-memory only), `validate_provider_url` network policy, bounded retries (`250 ms`, `750 ms`), cooperative cancellation, and `ProviderGatewayService` enforcing `explicit_user_confirmed=True` and explicit provider enablement.
+- **9 authenticated endpoints** under `/api/v1/providers*` and `providers` health check integration.
+- **Electron IPC & Settings UI**: added `apps/desktop/src/main/providers/*`, exposed `window.sovereign.providers.*`, and added `External Providers` tab to Settings.
+
+### Sovereign AI Studio Model Benchmarking and Resource Estimation (Phase 6 Step 37)
+
+- Added migration v12 (`model-benchmarking-resource-estimation`): creates `sovereign_benchmark_runs`, `sovereign_benchmark_results`, and `sovereign_resource_calibrations`. **LATEST_VERSION** advanced to **12**.
+- **Static benchmark suites & fixed prompts (`benchmarking/`)**: `quick` (1 warmup / 1 measured / 32 tokens / 3 min), `standard` (1 warmup / 3 measured / 64 tokens / 10 min), and `extended` (2 warmup / 5 measured / 128 tokens / 20 min) using fixed non-sensitive prompts stored in code. Never persists or logs prompts or generated outputs.
+- **Owned-process resource observers (`resource_observers/`)**: Windows (`ctypes`), Linux (`/proc/<owned-pid>`), macOS (`resource.getrusage` / fixed `ps`), and optional accelerator observer with bounded `250 ms` polling (max `4,800` samples) and clean thread shutdown.
+- **Statistical summaries, calibration & recommendations**: Python stdlib `statistics` summaries, profile-specific memory calibration (max 5 per profile), explainable advisory recommendations, and comparison eligibility without quality scores or leaderboards.
+- **Production task `models.benchmark-profile` v1.0** (6 total production tasks) and **9 new authenticated endpoints** under `/api/v1/benchmark-suites`, `/api/v1/benchmarks*`, and `/api/v1/model-profiles/{profile_id}/*`.
+- **Electron IPC & Benchmarking UI**: added `apps/desktop/src/main/benchmarking/*`, exposed `window.sovereign.benchmarks.*`, and added the accessible `Benchmarking and Resource Estimates` panel to the Models detail view.
+
+### Sovereign AI Studio Streaming Generation and Cancellation Controls (Phase 6 Step 36)
+
+- Added migration v11 (`streaming-generation-controls`): extends `sovereign_session_generation_runs` with safe telemetry columns and creates `sovereign_generation_stream_metadata`. **LATEST_VERSION** advanced to **11**.
+- **Runtime adapter streaming**: extended `BaseRuntimeAdapter`, `LlamaCppAdapter`, and `TransformersAdapter` with `generate_stream(...)`, `output-limit` finish reason, bounded 256 KiB / 2,048-token limits, child termination, and `trust_remote_code=False` worker-thread stopping criteria.
+- **Private generation streaming (`generation_streaming/`)**: 8 generation states, 10 event types, 50 ms / 20 events/sec / 4 KiB delta coalescing, memory-only bounded retention (512 events / 1 MiB / 5 min TTL), `Last-Event-ID` replay, `generation.snapshot` gap recovery, and `generation.stream-reset` on backend restart.
+- **4 new authenticated endpoints**: `GET /api/v1/generations/events` (SSE), `GET /api/v1/generations/{generation_run_id}`, `POST /api/v1/generation-sessions/{session_id}/generate-stream`, `POST /api/v1/generations/{generation_run_id}/cancel`.
+- **Electron main stream client & preload**: added `apps/desktop/src/main/generation/*` with bounded SSE parser (`16 KiB` line / `128 KiB` event / `256 KiB` buffer) and exposed `window.sovereign.generation.{start,get,cancel,onEvent}`.
+- **Streaming Session UI**: replaced one-shot Send with streaming Send, `Stop Generation` control, temporary `Not saved` cancelled output handling, live metrics, and backend-restart interruption recovery.
+
+### Sovereign AI Studio Prompt, Context, and Session Management (Phase 6 Step 35)
+
+- Added migration v10 (`prompt-context-session-management`): creates `sovereign_prompt_templates`, `sovereign_generation_presets`, `sovereign_generation_sessions`, `sovereign_session_messages`, `sovereign_session_generation_runs`. **LATEST_VERSION** advanced to **10**.
+- **Prompt templates**: `system`, `instruction`, `user` plain-text fragments (1–16,000 chars, no executable expressions), optimistic revisions, soft archive/restore.
+- **Generation presets**: bounded parameters (`temperature`, `top_p`, `top_k`, `repetition_penalty`, `maximum_new_tokens`, `seed`, `stop_sequences`) with adapter-aware compatibility evaluation (`supported`, `partially-supported`, `unsupported`, `unknown`) without mutating saved presets.
+- **Local sessions & messages**: persistent local sessions bound to project/workspace/model/profile, committed `user` and `assistant` messages, 500-message / 4 MiB session limits, deterministic context-window planner (`automatic-window`, `recent-messages`, `manual-selection`) with 5% safety reserve, and local-only token estimation (`ceil(utf8_bytes / 3)` heuristic fallback marked `inferred`).
+- **One-shot session generation**: `models.generate-session-response` v1.0 (5 total production tasks). Persists user message before inference, never persists partial output or logs prompt/response content, and has no token streaming.
+- **22 new API endpoints** and **22 typed IPC channels** exposed via `window.sovereign.promptTemplates.*`, `window.sovereign.generationPresets.*`, and `window.sovereign.sessions.*`.
+- Added **Local Sessions** section inside the Models route with session list/search/archive, editor, context preview, message history, memory-only draft protection, prompt-template manager, generation-preset manager, and explicit local-persistence privacy notice.
+
 ### Sovereign AI Studio Quantization and Model Profile Management (Phase 6 Step 34)
 
 - Added migration v9 (`quantization-and-model-profiles`): creates `sovereign_model_families`, `sovereign_model_variants`, `sovereign_model_profiles`, `sovereign_model_profile_recommendations`. **LATEST_VERSION** advanced to **9**.

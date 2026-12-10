@@ -422,6 +422,172 @@ class TransformersAdapter(BaseRuntimeAdapter):
             except Exception:
                 pass
 
+    def generate_stream(
+        self,
+        request: GenerateOnceRequest,
+        model_source_path: str,
+        on_delta,
+        cancellation_context=None,
+        profile_options: Optional[RuntimeProfileOptions] = None,
+    ) -> GenerateOnceResult:
+        """
+        Execute bounded streaming Transformers inference on an owned worker thread.
+        Local files only (trust_remote_code=False). Respects cancellation stopping criteria.
+        """
+        import threading
+        import time
+
+        if not self._available:
+            return GenerateOnceResult(
+                job_id=getattr(cancellation_context, "job_id", "stream"),
+                model_id=request.model_id,
+                adapter_id=self.ADAPTER_ID,
+                text="",
+                finish_reason="runtime-error",
+                runtime_warnings=["Transformers runtime not available."],
+            )
+
+        start = time.monotonic()
+        max_output_bytes = 256 * 1024
+        max_tokens = min(max(1, request.maximum_new_tokens), 2048)
+        timeout_s = min(
+            profile_options.execution_timeout_seconds if profile_options else 120,
+            600,
+        )
+        model = None
+        tokenizer = None
+        worker: Optional[threading.Thread] = None
+        assembled: list[str] = []
+        total_bytes = 0
+        output_limit_hit = False
+        worker_error: list[str] = []
+
+        try:
+            import torch  # type: ignore[import]
+            from transformers import (  # type: ignore[import]
+                AutoModelForCausalLM,
+                AutoTokenizer,
+                StoppingCriteria,
+                StoppingCriteriaList,
+                TextIteratorStreamer,
+            )
+
+            class _CancelCriteria(StoppingCriteria):
+                def __call__(self, input_ids, scores, **kwargs) -> bool:
+                    if cancellation_context and cancellation_context.is_cancellation_requested():
+                        return True
+                    if (time.monotonic() - start) > timeout_s:
+                        return True
+                    return False
+
+            tokenizer = AutoTokenizer.from_pretrained(
+                model_source_path, local_files_only=True, trust_remote_code=False
+            )
+            model = AutoModelForCausalLM.from_pretrained(
+                model_source_path, local_files_only=True, trust_remote_code=False
+            )
+            inputs = tokenizer(request.prompt, return_tensors="pt")
+            streamer = TextIteratorStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)
+
+            def _run() -> None:
+                try:
+                    with torch.no_grad():
+                        model.generate(
+                            **inputs,
+                            max_new_tokens=max_tokens,
+                            do_sample=request.temperature > 0.0,
+                            temperature=max(request.temperature, 1e-5) if request.temperature > 0.0 else None,
+                            streamer=streamer,
+                            stopping_criteria=StoppingCriteriaList([_CancelCriteria()]),
+                        )
+                except Exception as exc:
+                    worker_error.append(type(exc).__name__)
+
+            worker = threading.Thread(target=_run, daemon=True)
+            worker.start()
+
+            for delta in streamer:
+                if cancellation_context and cancellation_context.is_cancellation_requested():
+                    break
+                if (time.monotonic() - start) > timeout_s:
+                    break
+                if not delta:
+                    continue
+                delta_bytes = len(delta.encode("utf-8"))
+                if total_bytes + delta_bytes > max_output_bytes:
+                    output_limit_hit = True
+                    break
+                total_bytes += delta_bytes
+                assembled.append(delta)
+                on_delta(delta)
+
+            worker.join(timeout=5.0)
+            duration_ms = round((time.monotonic() - start) * 1000, 1)
+            full_text = "".join(assembled)
+
+            if cancellation_context and cancellation_context.is_cancellation_requested():
+                return GenerateOnceResult(
+                    job_id=getattr(cancellation_context, "job_id", "stream"),
+                    model_id=request.model_id,
+                    adapter_id=self.ADAPTER_ID,
+                    text=full_text,
+                    finish_reason="cancelled",
+                    duration_ms=duration_ms,
+                )
+            if (time.monotonic() - start) > timeout_s:
+                return GenerateOnceResult(
+                    job_id=getattr(cancellation_context, "job_id", "stream"),
+                    model_id=request.model_id,
+                    adapter_id=self.ADAPTER_ID,
+                    text=full_text,
+                    finish_reason="timeout",
+                    duration_ms=duration_ms,
+                )
+            if output_limit_hit:
+                return GenerateOnceResult(
+                    job_id=getattr(cancellation_context, "job_id", "stream"),
+                    model_id=request.model_id,
+                    adapter_id=self.ADAPTER_ID,
+                    text=full_text,
+                    finish_reason="output-limit",
+                    duration_ms=duration_ms,
+                )
+            if worker_error:
+                return GenerateOnceResult(
+                    job_id=getattr(cancellation_context, "job_id", "stream"),
+                    model_id=request.model_id,
+                    adapter_id=self.ADAPTER_ID,
+                    text=full_text,
+                    finish_reason="runtime-error",
+                    duration_ms=duration_ms,
+                    runtime_warnings=[f"Execution error: {worker_error[0]}"],
+                )
+            return GenerateOnceResult(
+                job_id=getattr(cancellation_context, "job_id", "stream"),
+                model_id=request.model_id,
+                adapter_id=self.ADAPTER_ID,
+                text=full_text,
+                finish_reason="completed",
+                duration_ms=duration_ms,
+            )
+        except Exception as exc:
+            return GenerateOnceResult(
+                job_id=getattr(cancellation_context, "job_id", "stream"),
+                model_id=request.model_id,
+                adapter_id=self.ADAPTER_ID,
+                text="".join(assembled),
+                finish_reason="runtime-error",
+                duration_ms=round((time.monotonic() - start) * 1000, 1),
+                runtime_warnings=[f"Execution error: {type(exc).__name__}"],
+            )
+        finally:
+            if worker is not None and worker.is_alive():
+                worker.join(timeout=2.0)
+            if model is not None:
+                del model
+            if tokenizer is not None:
+                del tokenizer
+
     def dispose(self) -> None:
         pass
 

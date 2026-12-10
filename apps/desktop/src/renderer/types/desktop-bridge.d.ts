@@ -163,6 +163,62 @@ interface SovereignBridge {
     changeStatus(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, id: string, operation: string, expected_revision: number): Promise<unknown>;
     refresh(kind: import('../../shared/registry-contracts.js').RegistryEntityKind, id: string): Promise<unknown>;
   };
+  readonly promptTemplates?: {
+    list(filter?: import('../../shared/prompt-template-contracts.js').PromptTemplateListFilter): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/prompt-template-contracts.js').PromptTemplateListResponse>>;
+    create(request: import('../../shared/prompt-template-contracts.js').PromptTemplateCreateRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/prompt-template-contracts.js').PromptTemplate>>;
+    get(templateId: string): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/prompt-template-contracts.js').PromptTemplate>>;
+    update(templateId: string, request: import('../../shared/prompt-template-contracts.js').PromptTemplateUpdateRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/prompt-template-contracts.js').PromptTemplate>>;
+    archive(templateId: string, expectedRevision: number): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/prompt-template-contracts.js').PromptTemplate>>;
+    restore(templateId: string, expectedRevision: number): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/prompt-template-contracts.js').PromptTemplate>>;
+  };
+  readonly generationPresets?: {
+    list(filter?: import('../../shared/generation-preset-contracts.js').GenerationPresetListFilter): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/generation-preset-contracts.js').GenerationPresetListResponse>>;
+    create(request: import('../../shared/generation-preset-contracts.js').GenerationPresetCreateRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/generation-preset-contracts.js').GenerationPreset>>;
+    get(presetId: string): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/generation-preset-contracts.js').GenerationPreset>>;
+    update(presetId: string, request: import('../../shared/generation-preset-contracts.js').GenerationPresetUpdateRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/generation-preset-contracts.js').GenerationPreset>>;
+    archive(presetId: string, expectedRevision: number): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/generation-preset-contracts.js').GenerationPreset>>;
+    restore(presetId: string, expectedRevision: number): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/generation-preset-contracts.js').GenerationPreset>>;
+    checkCompatibility(presetId: string, request: import('../../shared/generation-preset-contracts.js').PresetCompatibilityRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/generation-preset-contracts.js').PresetCompatibilityResult>>;
+  };
+  readonly sessions?: {
+    list(filter?: import('../../shared/session-contracts.js').GenerationSessionListFilter): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').GenerationSessionListResponse>>;
+    create(request: import('../../shared/session-contracts.js').GenerationSessionCreateRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').GenerationSession>>;
+    get(sessionId: string): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').GenerationSession>>;
+    update(sessionId: string, request: import('../../shared/session-contracts.js').GenerationSessionUpdateRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').GenerationSession>>;
+    archive(sessionId: string, expectedRevision: number): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').GenerationSession>>;
+    restore(sessionId: string, expectedRevision: number): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').GenerationSession>>;
+    listMessages(sessionId: string): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').SessionMessageListResponse>>;
+    previewContext(sessionId: string, request?: import('../../shared/session-contracts.js').ContextPreviewRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').ContextPlanResult>>;
+    generate(sessionId: string, request: import('../../shared/session-contracts.js').SessionGenerateRequest): Promise<import('../../shared/session-contracts.js').SessionBridgeResult<import('../../shared/session-contracts.js').SessionGenerateQueuedResult>>;
+  };
+  readonly generation?: {
+    start(sessionId: string, request: import('../../shared/generation-contracts.js').GenerationStartRequest): Promise<import('../../shared/generation-contracts.js').GenerationBridgeResult<import('../../shared/generation-contracts.js').GenerationSnapshot>>;
+    get(generationRunId: string): Promise<import('../../shared/generation-contracts.js').GenerationBridgeResult<import('../../shared/generation-contracts.js').GenerationSnapshot>>;
+    cancel(generationRunId: string): Promise<import('../../shared/generation-contracts.js').GenerationBridgeResult<import('../../shared/generation-contracts.js').GenerationSnapshot>>;
+    onEvent(listener: (event: import('../../shared/generation-contracts.js').GenerationEventEnvelope) => void): () => void;
+  };
+  readonly benchmarks?: {
+    listSuites(): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<{ suites: import('../../shared/benchmark-contracts.js').BenchmarkSuiteDefinition[] }>>;
+    start(profileId: string, suite: import('../../shared/benchmark-contracts.js').BenchmarkSuiteId): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../../shared/benchmark-contracts.js').BenchmarkStartResponse>>;
+    list(query?: import('../../shared/benchmark-contracts.js').BenchmarkListQuery): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<{ runs: import('../../shared/benchmark-contracts.js').BenchmarkRunRecord[]; count: number }>>;
+    get(runId: string): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../../shared/benchmark-contracts.js').BenchmarkRunDetailResponse>>;
+    cancel(runId: string): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<{ benchmark_run: import('../../shared/benchmark-contracts.js').BenchmarkRunRecord }>>;
+    getProfileSummary(profileId: string): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../../shared/benchmark-contracts.js').ProfileBenchmarkSummary>>;
+    getCalibrations(profileId: string): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<{ model_profile_id: string; calibrations: import('../../shared/benchmark-contracts.js').ResourceCalibrationRecord[] }>>;
+    refreshEstimate(profileId: string): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../../shared/benchmark-contracts.js').RefreshedResourceEstimateResponse>>;
+    compare(runIds: string[], allowVariantComparison?: boolean): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../../shared/benchmark-contracts.js').BenchmarkComparisonResponse>>;
+  };
+  readonly providers?: {
+    list(): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ providers: import('../../shared/provider-contracts.js').ProviderRecord[] }>>;
+    setEnabled(providerId: string, enabled: boolean): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ provider: import('../../shared/provider-contracts.js').ProviderRecord }>>;
+    setCredential(providerId: string, credential: string | null): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ provider: import('../../shared/provider-contracts.js').ProviderRecord }>>;
+    probe(providerId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ probe: import('../../shared/provider-contracts.js').ProviderProbeResult }>>;
+    listModels(providerId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ models: import('../../shared/provider-contracts.js').NormalizedProviderModel[] }>>;
+    refreshModels(providerId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ models: import('../../shared/provider-contracts.js').NormalizedProviderModel[] }>>;
+    generate(providerId: string, payload: import('../../shared/provider-contracts.js').ProviderGenerateRequestInput): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ response: import('../../shared/provider-contracts.js').ProviderGenerateResponse }>>;
+    cancel(providerId: string, requestId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ cancelled: boolean }>>;
+    listUsage(providerId?: string, limit?: number): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ usage: import('../../shared/provider-contracts.js').ProviderUsageRecord[] }>>;
+  };
 }
 
 declare global {

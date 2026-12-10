@@ -1,4 +1,4 @@
-"""Migration v6 tests — Step 30."""
+﻿"""Migration v6 tests — Step 30."""
 import pytest
 from sovereign_backend.database.migration_definitions.v0006_backup_recovery_history import MIGRATION_V0006
 from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
@@ -6,11 +6,11 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_6():
-    assert LATEST_VERSION == 9  # updated in Step 34
+    assert LATEST_VERSION == 13  # updated in Step 38
 
 
 def test_all_migrations_has_6_entries():
-    assert len(ALL_MIGRATIONS) == 9  # updated in Step 34
+    assert len(ALL_MIGRATIONS) == 13  # updated in Step 38
 
 
 def test_v0006_version_is_6():
@@ -74,4 +74,4 @@ async def test_schema_version_is_6_after_bootstrap(tmp_path):
     cfg = DatabaseConfig(data_dir=tmp_path)
     mgr = DatabaseManager(cfg)
     await mgr.initialize()
-    assert mgr.schema_version == 9  # updated in Step 34
+    assert mgr.schema_version == 13  # updated in Step 38

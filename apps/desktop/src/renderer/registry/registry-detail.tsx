@@ -8,6 +8,7 @@ import { AvailabilityBadge } from './availability-badge.js';
 import { RegistryArchiveControl } from './archive-control.js';
 import { ModelQuantizationPanel } from './model-quantization-panel.js';
 import { ModelProfilesPanel } from './model-profiles-panel.js';
+import { ModelBenchmarkingPanel } from '../benchmarking/index.js';
 
 interface RegistryDetailProps {
   readonly kind: RegistryEntityKind;
@@ -77,6 +78,7 @@ export function RegistryDetail({ kind, item, onRefreshed, onArchived }: Registry
     </Card>
     {kind === 'model' && <ModelQuantizationPanel modelId={id} projectId={projectId} />}
     {kind === 'model' && <ModelProfilesPanel modelId={id} />}
+    {kind === 'model' && <ModelBenchmarkingPanel modelId={id} />}
     </Stack>
   );
 }
