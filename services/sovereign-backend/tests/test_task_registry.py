@@ -51,7 +51,7 @@ def test_catalog_excludes_handler():
 
 def test_production_registry_has_four_tasks():
     r = build_production_registry()
-    assert r.count == 6  # updated in Step 42  # updated in Step 35
+    assert r.count == 6  # updated in Step 43  # updated in Step 35
     assert r.resolve("diagnostics.backend-self-check", "1.0") is not None
 
 

@@ -353,6 +353,11 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "deepseek-model-catalog", "sovereign_external_providers"),
         _check_step35_component(app, "compatible-provider-registry", "sovereign_compatible_provider_endpoints"),
         _check_step35_component(app, "compatible-provider-network-policy"),
+        _check_step35_component(app, "provider-credential-broker", "sovereign_provider_credential_metadata"),
+        _check_step35_component(app, "provider-privacy-policy", "sovereign_provider_privacy_consents"),
+        _check_step35_component(app, "provider-usage-ledger", "sovereign_provider_usage_events"),
+        _check_step35_component(app, "provider-budget-policy", "sovereign_provider_budget_policies"),
+        _check_step35_component(app, "provider-emergency-stop", "sovereign_external_gateway_state"),
     ]
 
     components = [

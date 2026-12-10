@@ -10,6 +10,7 @@ import type {
   ProviderRecord,
 } from '../../shared/provider-contracts.js';
 import type { CompatibleProviderRecord } from '../../shared/compatible-provider-contracts.js';
+import { ProviderSecurityPanel } from './provider-security-panel.js';
 
 export function ExternalProvidersPanel(): ReactElement {
   const [providers, setProviders] = useState<ProviderRecord[]>([]);
@@ -289,6 +290,8 @@ export function ExternalProvidersPanel(): ReactElement {
           </Stack>
         </Card.Body>
       </Card>
+
+      <ProviderSecurityPanel />
     </Stack>
   );
 }

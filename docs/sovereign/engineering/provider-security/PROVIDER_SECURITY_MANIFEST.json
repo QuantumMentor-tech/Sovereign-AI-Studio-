@@ -1,0 +1,18 @@
+{
+  "step": 43,
+  "phase": 7,
+  "title": "API-Key Security, Privacy, Cost, and Usage Controls",
+  "schema_version": 15,
+  "electron_version": "43.1.0",
+  "vault_filename": "provider-credentials.vault",
+  "lease_ttl_seconds": 900,
+  "defaults": {
+    "external_providers_enabled": false,
+    "privacy_policy_state": "ask-before-external",
+    "max_concurrent_global": 2,
+    "max_concurrent_per_provider": 1,
+    "max_queued_requests": 20
+  },
+  "lockfiles_unchanged": true,
+  "forgemind_unchanged": true
+}

@@ -26,6 +26,7 @@ from sovereign_backend.api.routes.generation_streaming import generation_streami
 from sovereign_backend.api.routes.benchmarking import benchmarking_router
 from sovereign_backend.api.routes.providers import providers_router
 from sovereign_backend.api.routes.compatible_providers import compatible_providers_router
+from sovereign_backend.api.routes.provider_security import provider_security_router
 
 __all__ = ["register_routers"]
 
@@ -58,3 +59,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(benchmarking_router)
     app.include_router(providers_router)
     app.include_router(compatible_providers_router)
+    app.include_router(provider_security_router)
