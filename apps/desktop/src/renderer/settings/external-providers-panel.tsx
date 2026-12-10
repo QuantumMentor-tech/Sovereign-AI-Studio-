@@ -9,11 +9,16 @@ import type {
   NormalizedProviderModel,
   ProviderRecord,
 } from '../../shared/provider-contracts.js';
+import type { CompatibleProviderRecord } from '../../shared/compatible-provider-contracts.js';
+import { ProviderSecurityPanel } from './provider-security-panel.js';
 
 export function ExternalProvidersPanel(): ReactElement {
   const [providers, setProviders] = useState<ProviderRecord[]>([]);
+  const [compatibleProviders, setCompatibleProviders] = useState<CompatibleProviderRecord[]>([]);
   const [modelsByProvider, setModelsByProvider] = useState<Record<string, NormalizedProviderModel[]>>({});
   const [credentialInputs, setCredentialInputs] = useState<Record<string, string>>({});
+  const [compatName, setCompatName] = useState<string>('');
+  const [compatBaseUrl, setCompatBaseUrl] = useState<string>('');
   const [statusNotice, setStatusNotice] = useState<string>('');
   const [errorNotice, setErrorNotice] = useState<string | null>(null);
 
@@ -21,6 +26,10 @@ export function ExternalProvidersPanel(): ReactElement {
     const res = await window.sovereign?.providers?.list();
     if (res && !('error' in res)) {
       setProviders(res.providers);
+    }
+    const compatRes = await window.sovereign?.compatibleProviders?.list(true);
+    if (compatRes && !('error' in compatRes)) {
+      setCompatibleProviders(compatRes.compatible_providers);
     }
   }, []);
 
@@ -168,6 +177,12 @@ export function ExternalProvidersPanel(): ReactElement {
                     </p>
                   )}
 
+                  {p.provider_id === 'deepseek' && (
+                    <div style={{ fontSize: 'var(--sov-font-size-100)', color: 'var(--sov-color-text-tertiary)' }}>
+                      Thinking mode: Disabled, Provider default, or Enabled | Reasoning used: Yes or No | Reasoning-token usage: provider reported or unavailable (raw reasoning text is never displayed or stored).
+                    </div>
+                  )}
+
                   {models.length > 0 && (
                     <div style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-secondary)' }}>
                       Models ({models.length}, {models[0]?.status === 'stale' ? 'stale' : 'active'}): {models.slice(0, 5).map((m) => m.provider_model_id).join(', ')}
@@ -179,6 +194,104 @@ export function ExternalProvidersPanel(): ReactElement {
           );
         })
       )}
+
+      <Card variant="outlined" padding="md">
+        <Card.Header>
+          <h4 style={{ margin: 0, fontSize: 'var(--sov-font-size-300)' }}>Compatible Providers</h4>
+        </Card.Header>
+        <Card.Body>
+          <Stack gap={3}>
+            <p style={{ margin: 0, fontSize: 'var(--sov-font-size-100)', color: 'var(--sov-color-text-tertiary)' }}>
+              Compatible providers require external HTTPS origins, TLS verification, Bearer-only auth, fixed /v1 paths, and explicit model allowlists. Private networks, localhost, and redirects are blocked.
+            </p>
+            <div style={{ display: 'flex', gap: 'var(--sov-space-2)', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--sov-font-size-200)' }}>
+                <span>Display Name</span>
+                <input
+                  type="text"
+                  aria-label="Compatible provider display name"
+                  value={compatName}
+                  onChange={(e) => setCompatName(e.target.value)}
+                  placeholder="My Compatible Provider"
+                />
+              </label>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--sov-font-size-200)' }}>
+                <span>HTTPS Base URL</span>
+                <input
+                  type="url"
+                  aria-label="Compatible provider HTTPS base URL"
+                  value={compatBaseUrl}
+                  onChange={(e) => setCompatBaseUrl(e.target.value)}
+                  placeholder="https://provider.example.com"
+                />
+              </label>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  void (async () => {
+                    setErrorNotice(null);
+                    const res = await window.sovereign?.compatibleProviders?.create({
+                      display_name: compatName,
+                      base_url: compatBaseUrl,
+                    });
+                    if (!res || 'error' in res) {
+                      setErrorNotice(res && 'error' in res ? res.error : 'Unable to add compatible provider.');
+                      return;
+                    }
+                    setCompatName('');
+                    setCompatBaseUrl('');
+                    setStatusNotice(`Added compatible provider ${res.compatible_provider.display_name}.`);
+                    void loadProviders();
+                  })();
+                }}
+              >
+                Add Compatible Provider
+              </Button>
+            </div>
+
+            {compatibleProviders.map((cp) => (
+              <div key={cp.compatible_provider_id} style={{ padding: '8px 0', borderTop: '1px solid var(--sov-color-border-subtle, #333)' }}>
+                <div style={{ fontSize: 'var(--sov-font-size-200)' }}>
+                  <strong>{cp.display_name}</strong> ({cp.hostname}) | {cp.status} | {cp.enabled ? 'Enabled' : 'Disabled'} | {cp.availability_state}
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      void (async () => {
+                        if (cp.status === 'archived') {
+                          await window.sovereign?.compatibleProviders?.restore(cp.compatible_provider_id);
+                        } else {
+                          await window.sovereign?.compatibleProviders?.archive(cp.compatible_provider_id);
+                        }
+                        void loadProviders();
+                      })();
+                    }}
+                  >
+                    {cp.status === 'archived' ? 'Restore' : 'Archive'}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      void (async () => {
+                        await window.sovereign?.compatibleProviders?.test(cp.compatible_provider_id);
+                        void loadProviders();
+                      })();
+                    }}
+                  >
+                    Test Connection
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </Stack>
+        </Card.Body>
+      </Card>
+
+      <ProviderSecurityPanel />
     </Stack>
   );
 }

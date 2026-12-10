@@ -1,4 +1,4 @@
-import { app, ipcMain } from 'electron';
+import { app, ipcMain, safeStorage } from 'electron';
 import { registerSecurityHandlers } from './security-policy.js';
 import { registerAppIpc } from './register-app-ipc.js';
 import { createMainWindow } from './create-main-window.js';
@@ -18,7 +18,11 @@ import { registerModelProfileIpc } from './model-profiles/index.js';
 import { registerSessionIpc } from './sessions/index.js';
 import { registerGenerationIpc } from './generation/index.js';
 import { registerBenchmarkIpc } from './benchmarking/index.js';
-import { registerProviderIpc } from './providers/index.js';
+import { registerProviderIpc, registerCompatibleProviderIpc } from './providers/index.js';
+import { registerProviderSecurityIpc } from './providers/provider-policy-ipc.js';
+import { ProviderSecureStorage } from './security/provider-secure-storage.js';
+import { ProviderCredentialVault } from './security/provider-credential-vault.js';
+import { ProviderCredentialService } from './security/provider-credential-service.js';
 import { initLogWriter, writeMainLog } from './observability/log-writer.js';
 import { resolveTrustedDataDir, ensureTrustedDataDir } from './database/database-data-directory.js';
 import type { BrowserWindow } from 'electron';
@@ -38,6 +42,7 @@ let cleanupProfileIpc: (() => void) | null = null;
 let cleanupProjectWorkspaceIpc: (() => void) | null = null;
 let cleanupRegistryIpc: (() => void) | null = null;
 let backendManager: BackendLifecycleManager | null = null;
+let providerVault: ProviderCredentialVault | null = null;
 let healthStore: HealthStore | null = null;
 let healthMonitor: HealthMonitor | null = null;
 
@@ -75,6 +80,7 @@ function init(): void {
     clearAllTokens();
     clearDiscoveryTokens();
     cleanupRegistryIpc?.();
+    providerVault?.clearSessionOnlyEntries();
     healthStore?.reset();
   });
 }
@@ -106,6 +112,11 @@ app.whenReady().then(() => {
     );
     registerBenchmarkIpc(ipcMain, getBackendConfig);
     registerProviderIpc(ipcMain, getBackendConfig);
+    registerCompatibleProviderIpc(ipcMain, getBackendConfig);
+    const secureStorage = new ProviderSecureStorage(safeStorage);
+    providerVault = new ProviderCredentialVault(app.getPath('userData'), secureStorage);
+    const providerCredentialService = new ProviderCredentialService(providerVault, getBackendConfig);
+    registerProviderSecurityIpc(ipcMain, providerCredentialService, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

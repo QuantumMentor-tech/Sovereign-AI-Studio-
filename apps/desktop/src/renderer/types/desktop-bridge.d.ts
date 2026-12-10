@@ -219,6 +219,40 @@ interface SovereignBridge {
     cancel(providerId: string, requestId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ cancelled: boolean }>>;
     listUsage(providerId?: string, limit?: number): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ usage: import('../../shared/provider-contracts.js').ProviderUsageRecord[] }>>;
   };
+  readonly compatibleProviders?: {
+    list(includeArchived?: boolean): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_providers: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord[] }>>;
+    create(body: import('../../shared/compatible-provider-contracts.js').CompatibleProviderCreateRequest): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    get(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    update(id: string, body: import('../../shared/compatible-provider-contracts.js').CompatibleProviderUpdateRequest): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    archive(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    restore(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    setCredential(id: string, credential: string | null): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    test(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    refreshModels(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ models: import('../../shared/provider-contracts.js').NormalizedProviderModel[] }>>;
+    setAllowlist(id: string, enabledModelIds: string[]): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+  };
+  readonly providerSecurity?: {
+    getStorageStatus(): Promise<{ ok: boolean; data?: import('../../shared/provider-credential-contracts.js').SecureStorageStatus; error?: string }>;
+    listCredentialMetadata(): Promise<{ ok: boolean; data?: { items: import('../../shared/provider-credential-contracts.js').ProviderCredentialMetadata[] }; error?: string }>;
+    saveCredential(input: import('../../shared/provider-credential-contracts.js').SaveProviderCredentialInput): Promise<{ ok: boolean; data?: import('../../shared/provider-credential-contracts.js').SaveProviderCredentialResult; error?: string }>;
+    revokeCredential(providerId: string): Promise<{ ok: boolean; data?: { revoked: boolean }; error?: string }>;
+    deleteCredential(providerId: string): Promise<{ ok: boolean; data?: { deleted: boolean }; error?: string }>;
+    rehydrateVault(): Promise<{ ok: boolean; data?: { activatedCount: number }; error?: string }>;
+    getGatewayState(): Promise<{ ok: boolean; data?: import('../../shared/provider-privacy-contracts.js').GatewaySecurityStateResponse; error?: string }>;
+    updateGatewayState(body: { external_providers_enabled?: boolean; privacy_policy_state?: import('../../shared/provider-privacy-contracts.js').PrivacyPolicyState; max_concurrent_global?: number; max_concurrent_per_provider?: number; max_queued_requests?: number }): Promise<{ ok: boolean; data?: import('../../shared/provider-privacy-contracts.js').GatewaySecurityStateResponse; error?: string }>;
+    emergencyStop(): Promise<{ ok: boolean; data?: { state: import('../../shared/provider-privacy-contracts.js').ExternalGatewayState; cleared_leases: number; cancelled_requests: number }; error?: string }>;
+    listConsents(providerId?: string): Promise<{ ok: boolean; data?: { items: import('../../shared/provider-privacy-contracts.js').PrivacyConsentRecord[] }; error?: string }>;
+    grantConsent(body: { provider_id: string; scope: import('../../shared/provider-privacy-contracts.js').ConsentScope; session_id?: string | null; data_categories?: string[] }): Promise<{ ok: boolean; data?: { consent: import('../../shared/provider-privacy-contracts.js').PrivacyConsentRecord }; error?: string }>;
+    revokeConsent(consentId: string): Promise<{ ok: boolean; data?: { revoked: boolean }; error?: string }>;
+    previewOutbound(body: Record<string, unknown>): Promise<{ ok: boolean; data?: { preview: import('../../shared/provider-privacy-contracts.js').OutboundPayloadPreview }; error?: string }>;
+    listUsageEvents(providerId?: string, limit?: number): Promise<{ ok: boolean; data?: { items: import('../../shared/provider-usage-contracts.js').UsageEventRecord[] }; error?: string }>;
+    getUsageSummary(): Promise<{ ok: boolean; data?: { summary: import('../../shared/provider-usage-contracts.js').UsageSummary }; error?: string }>;
+    listPricingProfiles(): Promise<{ ok: boolean; data?: { items: import('../../shared/provider-usage-contracts.js').PricingProfileRecord[] }; error?: string }>;
+    upsertPricingProfile(body: Record<string, unknown>): Promise<{ ok: boolean; data?: { profile: import('../../shared/provider-usage-contracts.js').PricingProfileRecord }; error?: string }>;
+    listBudgetPolicies(): Promise<{ ok: boolean; data?: { items: import('../../shared/provider-budget-contracts.js').BudgetPolicyRecord[] }; error?: string }>;
+    upsertBudgetPolicy(body: import('../../shared/provider-budget-contracts.js').BudgetPolicyUpsertInput): Promise<{ ok: boolean; data?: { policy: import('../../shared/provider-budget-contracts.js').BudgetPolicyRecord }; error?: string }>;
+    listAuditEvents(limit?: number): Promise<{ ok: boolean; data?: { items: import('../../shared/provider-privacy-contracts.js').PolicyAuditEventRecord[] }; error?: string }>;
+  };
 }
 
 declare global {

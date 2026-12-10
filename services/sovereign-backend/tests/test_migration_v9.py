@@ -6,11 +6,11 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_9():
-    assert LATEST_VERSION == 13  # updated in Step 38
+    assert LATEST_VERSION == 15  # updated in Step 43
 
 
 def test_all_migrations_has_9():
-    assert len(ALL_MIGRATIONS) == 13  # updated in Step 38
+    assert len(ALL_MIGRATIONS) == 15  # updated in Step 43
 
 
 def test_v0009_version():
@@ -49,4 +49,4 @@ async def test_v0009_tables_after_bootstrap(tmp_path):
                 "SELECT name FROM sqlite_master WHERE type='table' AND name=?", (tbl,)
             ).fetchone()
             assert row is not None, f"Missing table: {tbl}"
-    assert mgr.schema_version == 13  # updated in Step 38
+    assert mgr.schema_version == 15  # updated in Step 43

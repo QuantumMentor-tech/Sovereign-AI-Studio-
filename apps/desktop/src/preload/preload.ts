@@ -31,6 +31,13 @@ import { SessionIpcChannels } from '../shared/session-ipc-channels.js';
 import { GenerationIpcChannels } from '../shared/generation-ipc-channels.js';
 import { BenchmarkIpcChannels } from '../shared/benchmark-ipc-channels.js';
 import { ProviderIpcChannels } from '../shared/provider-ipc-channels.js';
+import { CompatibleProviderIpcChannels } from '../shared/compatible-provider-ipc-channels.js';
+import { PROVIDER_SECURITY_IPC_CHANNELS } from '../shared/provider-security-ipc-channels.js';
+import type {
+  CompatibleProviderCreateRequest,
+  CompatibleProviderRecord,
+  CompatibleProviderUpdateRequest,
+} from '../shared/compatible-provider-contracts.js';
 import type {
   NormalizedProviderModel,
   ProviderBridgeResult,
@@ -481,5 +488,69 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(ProviderIpcChannels.CANCEL, providerId, requestId),
     listUsage: (providerId?: string, limit?: number): Promise<ProviderBridgeResult<{ usage: ProviderUsageRecord[] }>> =>
       ipcRenderer.invoke(ProviderIpcChannels.LIST_USAGE, providerId, limit),
+  }),
+  compatibleProviders: Object.freeze({
+    list: (includeArchived?: boolean): Promise<ProviderBridgeResult<{ compatible_providers: CompatibleProviderRecord[] }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.LIST, includeArchived),
+    create: (body: CompatibleProviderCreateRequest): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.CREATE, body),
+    get: (id: string): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.GET, id),
+    update: (id: string, body: CompatibleProviderUpdateRequest): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.UPDATE, id, body),
+    archive: (id: string): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.ARCHIVE, id),
+    restore: (id: string): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.RESTORE, id),
+    setCredential: (id: string, credential: string | null): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.SET_CREDENTIAL, id, credential),
+    test: (id: string): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.TEST, id),
+    refreshModels: (id: string): Promise<ProviderBridgeResult<{ models: NormalizedProviderModel[] }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.REFRESH_MODELS, id),
+    setAllowlist: (id: string, enabledModelIds: string[]): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.SET_ALLOWLIST, id, enabledModelIds),
+  }),
+  providerSecurity: Object.freeze({
+    getStorageStatus: (): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.GET_STORAGE_STATUS),
+    listCredentialMetadata: (): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.LIST_CREDENTIAL_METADATA),
+    saveCredential: (input: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.SAVE_CREDENTIAL, input),
+    revokeCredential: (providerId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.REVOKE_CREDENTIAL, providerId),
+    deleteCredential: (providerId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.DELETE_CREDENTIAL, providerId),
+    rehydrateVault: (): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.REHYDRATE_VAULT),
+    getGatewayState: (): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.GET_GATEWAY_STATE),
+    updateGatewayState: (body: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.UPDATE_GATEWAY_STATE, body),
+    emergencyStop: (): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.EMERGENCY_STOP),
+    listConsents: (providerId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.LIST_CONSENTS, providerId),
+    grantConsent: (body: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.GRANT_CONSENT, body),
+    revokeConsent: (consentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.REVOKE_CONSENT, consentId),
+    previewOutbound: (body: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.PREVIEW_OUTBOUND, body),
+    listUsageEvents: (providerId?: string, limit?: number): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.LIST_USAGE_EVENTS, providerId, limit),
+    getUsageSummary: (): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.GET_USAGE_SUMMARY),
+    listPricingProfiles: (): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.LIST_PRICING_PROFILES),
+    upsertPricingProfile: (body: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.UPSERT_PRICING_PROFILE, body),
+    listBudgetPolicies: (): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.LIST_BUDGET_POLICIES),
+    upsertBudgetPolicy: (body: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.UPSERT_BUDGET_POLICY, body),
+    listAuditEvents: (limit?: number): Promise<unknown> =>
+      ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.LIST_AUDIT_EVENTS, limit),
   }),
 });

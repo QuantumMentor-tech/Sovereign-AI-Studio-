@@ -36,6 +36,7 @@ def test_no_external_urls(py_file: pathlib.Path):
         "providers/openai/transport.py",
         "providers/anthropic/transport.py",
         "providers/gemini/transport.py",
+        "providers/deepseek/transport.py",
     }
     for pattern in FORBIDDEN_URL_PATTERNS:
         if is_approved_provider_transport and pattern.pattern in (

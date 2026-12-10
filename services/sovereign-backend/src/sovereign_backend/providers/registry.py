@@ -37,9 +37,11 @@ def build_default_provider_registry() -> ProviderRegistry:
     from sovereign_backend.providers.openai import OpenAIProviderAdapter
     from sovereign_backend.providers.anthropic import AnthropicProviderAdapter
     from sovereign_backend.providers.gemini import GoogleGeminiProviderAdapter
+    from sovereign_backend.providers.deepseek import DeepSeekProviderAdapter
 
     registry = ProviderRegistry()
     registry.register(OpenAIProviderAdapter())
     registry.register(AnthropicProviderAdapter())
     registry.register(GoogleGeminiProviderAdapter())
+    registry.register(DeepSeekProviderAdapter())
     return registry
