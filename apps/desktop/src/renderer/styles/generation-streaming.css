@@ -1,0 +1,35 @@
+/* Streaming Generation and Cancellation Controls — Step 36 */
+
+.sov-stream-panel {
+  padding: var(--sov-space-3);
+  border: 1px solid var(--sov-color-border-default);
+  border-radius: var(--sov-radius-md);
+  background: var(--sov-color-surface-raised);
+}
+
+.sov-stream-output {
+  margin-top: var(--sov-space-2);
+  max-height: 280px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding: var(--sov-space-2);
+  border: 1px solid var(--sov-color-border-default);
+  border-radius: var(--sov-radius-sm);
+  background: var(--sov-color-surface-canvas);
+}
+
+.sov-stream-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sov-space-2);
+  font-size: var(--sov-font-size-100, 0.75rem);
+  color: var(--sov-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sov-stream-output {
+    scroll-behavior: auto;
+  }
+}

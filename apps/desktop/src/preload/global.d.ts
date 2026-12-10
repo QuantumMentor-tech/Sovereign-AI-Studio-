@@ -176,6 +176,12 @@ declare global {
         previewContext(sessionId: string, request?: import('../shared/session-contracts.js').ContextPreviewRequest): Promise<import('../shared/session-contracts.js').SessionBridgeResult<import('../shared/session-contracts.js').ContextPlanResult>>;
         generate(sessionId: string, request: import('../shared/session-contracts.js').SessionGenerateRequest): Promise<import('../shared/session-contracts.js').SessionBridgeResult<import('../shared/session-contracts.js').SessionGenerateQueuedResult>>;
       };
+      readonly generation?: {
+        start(sessionId: string, request: import('../shared/generation-contracts.js').GenerationStartRequest): Promise<import('../shared/generation-contracts.js').GenerationBridgeResult<import('../shared/generation-contracts.js').GenerationSnapshot>>;
+        get(generationRunId: string): Promise<import('../shared/generation-contracts.js').GenerationBridgeResult<import('../shared/generation-contracts.js').GenerationSnapshot>>;
+        cancel(generationRunId: string): Promise<import('../shared/generation-contracts.js').GenerationBridgeResult<import('../shared/generation-contracts.js').GenerationSnapshot>>;
+        onEvent(listener: (event: import('../shared/generation-contracts.js').GenerationEventEnvelope) => void): () => void;
+      };
     };
   }
 }

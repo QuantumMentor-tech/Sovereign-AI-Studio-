@@ -1,4 +1,4 @@
-"""Migration v8 tests — Step 33."""
+﻿"""Migration v8 tests — Step 33."""
 import pytest
 from sovereign_backend.database.migration_definitions.v0008_local_runtime_adapters import MIGRATION_V0008
 from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
@@ -6,11 +6,11 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_8():
-    assert LATEST_VERSION == 10  # updated in Step 35
+    assert LATEST_VERSION == 11  # updated in Step 36
 
 
 def test_all_migrations_has_8():
-    assert len(ALL_MIGRATIONS) == 10  # updated in Step 35
+    assert len(ALL_MIGRATIONS) == 11  # updated in Step 36
 
 
 def test_v0008_version_is_8():
@@ -73,4 +73,4 @@ async def test_schema_version_8_after_bootstrap(tmp_path):
     cfg = DatabaseConfig(data_dir=tmp_path)
     mgr = DatabaseManager(cfg)
     await mgr.initialize()
-    assert mgr.schema_version == 10  # updated in Step 35
+    assert mgr.schema_version == 11  # updated in Step 36

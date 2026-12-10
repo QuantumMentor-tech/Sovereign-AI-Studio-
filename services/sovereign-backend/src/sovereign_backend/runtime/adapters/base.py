@@ -68,6 +68,20 @@ class BaseRuntimeAdapter(ABC):
         """Execute one bounded inference. Synchronous. Must respect limits."""
         ...
 
+    def generate_stream(
+        self,
+        request: GenerateOnceRequest,
+        model_source_path: str,
+        on_delta,
+        cancellation_context=None,
+        profile_options=None,
+    ) -> GenerateOnceResult:
+        """Stream ordered UTF-8 text deltas through on_delta(text_delta)."""
+        result = self.generate_once(request, model_source_path, cancellation_context)
+        if result.text:
+            on_delta(result.text)
+        return result
+
     def dispose(self) -> None:
         """Release any held resources. Called after generation or on error."""
         pass

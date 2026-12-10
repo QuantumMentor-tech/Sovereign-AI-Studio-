@@ -1,4 +1,4 @@
-"""Portable export service tests — Step 30."""
+﻿"""Portable export service tests — Step 30."""
 import json
 import zipfile
 import pytest
@@ -25,7 +25,7 @@ async def test_export_creates_archive(tmp_path, ready_db):
     summary = svc.create_export(out)
     assert out.exists()
     assert summary.export_id
-    assert summary.source_schema_version == 10  # updated in Step 35
+    assert summary.source_schema_version == 11  # updated in Step 36
 
 
 @pytest.mark.asyncio

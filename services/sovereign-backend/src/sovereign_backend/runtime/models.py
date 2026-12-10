@@ -25,7 +25,7 @@ CompatibilityState = Literal[
 ]
 ResourceAdvisoryState = Literal["safe", "warning", "blocked", "unknown"]
 FinishReason = Literal[
-    "completed", "maximum-tokens", "cancelled", "timeout", "runtime-error",
+    "completed", "maximum-tokens", "output-limit", "cancelled", "timeout", "runtime-error",
 ]
 
 

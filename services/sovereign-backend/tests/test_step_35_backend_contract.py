@@ -1,4 +1,4 @@
-"""Step 35 backend contract verification."""
+﻿"""Step 35 backend contract verification."""
 import inspect
 import pathlib
 
@@ -37,7 +37,7 @@ def test_step_35_packages_and_files_exist():
 
 def test_latest_version_is_10():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 10
+    assert LATEST_VERSION == 11  # updated in Step 36
 
 
 def test_production_registry_has_5_tasks():

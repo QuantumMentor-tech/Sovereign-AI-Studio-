@@ -49,7 +49,8 @@
 | Phase 6 Step 33 — Local inference runtime adapters | ✅ Complete |
 | Phase 6 Step 34 — Quantization and model profile management | ✅ Complete |
 | Phase 6 Step 35 — Prompt, context, and session management | ✅ Complete |
-| Phase 6 Step 36+ — Advanced features | ❌ Not started |
+| Phase 6 Step 36 — Streaming generation and cancellation controls | ✅ Complete |
+| Phase 6 Step 37+ — Advanced features | ❌ Not started |
 
 ---
 

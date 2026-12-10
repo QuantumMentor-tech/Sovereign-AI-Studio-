@@ -145,6 +145,16 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.runtime_coordinator = runtime_coordinator
         logger.info('{"event": "runtime_coordinator_initialized"}')
 
+        streaming_coord = None
+        if db_manager is not None and db_manager.status == "ready":
+            from sovereign_backend.generation_streaming.coordinator import StreamingGenerationCoordinator
+            streaming_coord = StreamingGenerationCoordinator(
+                db_path=db_config.db_path,
+                busy_timeout_ms=db_config.busy_timeout_ms,
+                runtime_coordinator=runtime_coordinator,
+            )
+        app.state.streaming_generation_coordinator = streaming_coord
+
         event_broker = EventBroker()
         app.state.event_broker = event_broker
         registry = build_production_registry()
@@ -195,6 +205,11 @@ def make_lifespan(settings: "BackendSettings"):
         if hw_svc is not None:
             hw_svc.clear_cache()
         app.state.hardware_service = None
+        # Shutdown streaming generation coordinator
+        stream_coord = getattr(app.state, "streaming_generation_coordinator", None)
+        if stream_coord is not None:
+            await stream_coord.shutdown()
+        app.state.streaming_generation_coordinator = None
         # Shutdown runtime coordinator
         rt_coord = getattr(app.state, "runtime_coordinator", None)
         if rt_coord is not None:

@@ -323,6 +323,10 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "generation-session-repository", "sovereign_generation_sessions"),
         _check_step35_component(app, "context-planner"),
         _check_step35_component(app, "token-estimator"),
+        _check_step35_component(app, "generation-stream-broker"),
+        _check_step35_component(app, "generation-coordinator"),
+        _check_step35_component(app, "generation-sse"),
+        _check_step35_component(app, "runtime-streaming-adapters"),
     ]
 
     components = [

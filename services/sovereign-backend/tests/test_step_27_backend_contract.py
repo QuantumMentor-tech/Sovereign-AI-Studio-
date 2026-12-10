@@ -1,4 +1,4 @@
-"""Step 27 backend contract verification."""
+﻿"""Step 27 backend contract verification."""
 import pytest
 import pathlib
 
@@ -23,7 +23,7 @@ def test_migration_v3_exists():
 
 def test_latest_schema_version_is_3():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 10  # updated in Step 35
+    assert LATEST_VERSION == 11  # updated in Step 36
 
 
 def test_no_hard_delete():

@@ -1,4 +1,4 @@
-"""Migration v10 tests — Step 35."""
+﻿"""Migration v10 tests — Step 35."""
 import asyncio
 from sovereign_backend.database.config import DatabaseConfig
 from sovereign_backend.database.connection import open_connection
@@ -9,11 +9,11 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_10():
-    assert LATEST_VERSION == 10
+    assert LATEST_VERSION == 11  # updated in Step 36
 
 
 def test_all_migrations_has_10_entries():
-    assert len(ALL_MIGRATIONS) == 10
+    assert len(ALL_MIGRATIONS) == 11  # updated in Step 36
 
 
 def test_v0010_metadata():

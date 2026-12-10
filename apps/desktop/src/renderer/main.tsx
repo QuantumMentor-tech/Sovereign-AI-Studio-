@@ -15,6 +15,7 @@ import './styles/settings.css';
 import './styles/backend-status.css';
 import './styles/activity.css';
 import './styles/sessions.css';
+import './styles/generation-streaming.css';
 import { App } from './app.js';
 import { ErrorBoundary } from './error-boundary.js';
 

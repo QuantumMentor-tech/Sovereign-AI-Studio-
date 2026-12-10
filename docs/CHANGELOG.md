@@ -6,6 +6,15 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Streaming Generation and Cancellation Controls (Phase 6 Step 36)
+
+- Added migration v11 (`streaming-generation-controls`): extends `sovereign_session_generation_runs` with safe telemetry columns and creates `sovereign_generation_stream_metadata`. **LATEST_VERSION** advanced to **11**.
+- **Runtime adapter streaming**: extended `BaseRuntimeAdapter`, `LlamaCppAdapter`, and `TransformersAdapter` with `generate_stream(...)`, `output-limit` finish reason, bounded 256 KiB / 2,048-token limits, child termination, and `trust_remote_code=False` worker-thread stopping criteria.
+- **Private generation streaming (`generation_streaming/`)**: 8 generation states, 10 event types, 50 ms / 20 events/sec / 4 KiB delta coalescing, memory-only bounded retention (512 events / 1 MiB / 5 min TTL), `Last-Event-ID` replay, `generation.snapshot` gap recovery, and `generation.stream-reset` on backend restart.
+- **4 new authenticated endpoints**: `GET /api/v1/generations/events` (SSE), `GET /api/v1/generations/{generation_run_id}`, `POST /api/v1/generation-sessions/{session_id}/generate-stream`, `POST /api/v1/generations/{generation_run_id}/cancel`.
+- **Electron main stream client & preload**: added `apps/desktop/src/main/generation/*` with bounded SSE parser (`16 KiB` line / `128 KiB` event / `256 KiB` buffer) and exposed `window.sovereign.generation.{start,get,cancel,onEvent}`.
+- **Streaming Session UI**: replaced one-shot Send with streaming Send, `Stop Generation` control, temporary `Not saved` cancelled output handling, live metrics, and backend-restart interruption recovery.
+
 ### Sovereign AI Studio Prompt, Context, and Session Management (Phase 6 Step 35)
 
 - Added migration v10 (`prompt-context-session-management`): creates `sovereign_prompt_templates`, `sovereign_generation_presets`, `sovereign_generation_sessions`, `sovereign_session_messages`, `sovereign_session_generation_runs`. **LATEST_VERSION** advanced to **10**.

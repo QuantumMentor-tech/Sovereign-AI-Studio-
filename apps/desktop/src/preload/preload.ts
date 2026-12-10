@@ -28,6 +28,12 @@ import { ModelDiscoveryIpcChannels } from '../shared/model-discovery-ipc-channel
 import { RuntimeIpcChannels } from '../shared/runtime-ipc-channels.js';
 import { ModelProfileIpcChannels } from '../shared/model-profile-ipc-channels.js';
 import { SessionIpcChannels } from '../shared/session-ipc-channels.js';
+import { GenerationIpcChannels } from '../shared/generation-ipc-channels.js';
+import {
+  validateGenerationEventEnvelope,
+  type GenerationBridgeResult, type GenerationEventEnvelope,
+  type GenerationSnapshot, type GenerationStartRequest,
+} from '../shared/generation-contracts.js';
 import type {
   PromptTemplate, PromptTemplateCreateRequest, PromptTemplateListFilter,
   PromptTemplateListResponse, PromptTemplateUpdateRequest,
@@ -393,5 +399,23 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(SessionIpcChannels.SESSION_CONTEXT_PREVIEW, sessionId, request),
     generate: (sessionId: string, request: SessionGenerateRequest): Promise<SessionBridgeResult<SessionGenerateQueuedResult>> =>
       ipcRenderer.invoke(SessionIpcChannels.SESSION_GENERATE, sessionId, request),
+  }),
+  generation: Object.freeze({
+    start: (sessionId: string, request: GenerationStartRequest): Promise<GenerationBridgeResult<GenerationSnapshot>> =>
+      ipcRenderer.invoke(GenerationIpcChannels.START_STREAM, sessionId, request),
+    get: (generationRunId: string): Promise<GenerationBridgeResult<GenerationSnapshot>> =>
+      ipcRenderer.invoke(GenerationIpcChannels.GET, generationRunId),
+    cancel: (generationRunId: string): Promise<GenerationBridgeResult<GenerationSnapshot>> =>
+      ipcRenderer.invoke(GenerationIpcChannels.CANCEL, generationRunId),
+    onEvent: (listener: (event: GenerationEventEnvelope) => void): (() => void) => {
+      const handler = (_event: Electron.IpcRendererEvent, raw: unknown) => {
+        const validated = validateGenerationEventEnvelope(raw);
+        if (validated) listener(validated);
+      };
+      ipcRenderer.on(GenerationIpcChannels.EVENT, handler);
+      return () => {
+        ipcRenderer.removeListener(GenerationIpcChannels.EVENT, handler);
+      };
+    },
   }),
 });

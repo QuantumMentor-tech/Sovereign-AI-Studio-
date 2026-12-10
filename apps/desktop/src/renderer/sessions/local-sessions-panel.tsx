@@ -10,6 +10,8 @@ import { ContextPreviewPanel } from './context-preview-panel.js';
 import { SessionComposer } from './session-composer.js';
 import { PromptTemplateManager } from './prompt-template-manager.js';
 import { GenerationPresetManager } from './generation-preset-manager.js';
+import { GenerationProvider, useGeneration } from '../generation/generation-context.js';
+import { StreamedResponse } from '../generation/streamed-response.js';
 
 export interface LocalSessionsPanelProps {
   readonly projectId: string;
@@ -29,10 +31,18 @@ function LocalSessionsContent({
     contextPreview, presetCompatibility, draftsBySession, isLoading, isGenerating,
     error, announcement,
     loadAll, selectSession, setDraft, createSession, updateSession,
-    archiveSession, restoreSession, previewContext, sendMessage,
+    archiveSession, restoreSession, loadMessages, previewContext, sendMessage,
     createTemplate, archiveTemplate, restoreTemplate,
     createPreset, archivePreset, restorePreset, checkPresetCompatibility, clearError,
   } = useSessions();
+  const {
+    activeBySession,
+    connectionState,
+    announcement: streamAnnouncement,
+    startStream,
+    cancelGeneration,
+    refreshSnapshot,
+  } = useGeneration();
 
   const [activeTab, setActiveTab] = useState<SessionViewTab>('sessions');
   const [search, setSearch] = useState('');
@@ -68,9 +78,19 @@ function LocalSessionsContent({
     }
   };
 
+  const activeStream = selectedSessionId ? activeBySession[selectedSessionId] : undefined;
+  const isStreamActive = Boolean(
+    activeStream && (
+      activeStream.state === 'queued' ||
+      activeStream.state === 'preparing' ||
+      activeStream.state === 'streaming' ||
+      activeStream.state === 'cancelling'
+    ),
+  );
+
   return (
     <section aria-labelledby="local-sessions-heading" className="sov-sessions-section" data-testid="local-sessions-section">
-      <AccessibilityLiveRegion id="sessions-announcer" message={announcement} />
+      <AccessibilityLiveRegion id="sessions-announcer" message={streamAnnouncement || announcement} />
       <Stack gap={4}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--sov-space-2)' }}>
           <div id="local-sessions-heading" style={{ fontSize: 'var(--sov-font-size-500)', fontWeight: 600, color: 'var(--sov-color-text-primary)' }}>
@@ -207,12 +227,34 @@ function LocalSessionsContent({
                     includedMessageIds={contextPreview?.included_message_ids}
                     excludedMessageIds={contextPreview?.excluded_message_ids}
                   />
+                  {activeStream && activeStream.state !== 'completed' && (
+                    <StreamedResponse
+                      view={activeStream}
+                      connectionState={connectionState}
+                      onStop={() => void cancelGeneration(activeStream.generationRunId)}
+                      onRefresh={() => {
+                        void refreshSnapshot(activeStream.generationRunId);
+                        void loadMessages(selectedSession.session_id);
+                      }}
+                    />
+                  )}
                   <SessionComposer
                     draft={currentDraft}
-                    isGenerating={isGenerating}
+                    isGenerating={isGenerating || isStreamActive}
                     disabled={selectedSession.status === 'archived'}
                     onDraftChange={(val) => setDraft(selectedSession.session_id, val)}
                     onSend={async () => {
+                      if (window.sovereign?.generation) {
+                        const snap = await startStream(selectedSession.session_id, {
+                          content: currentDraft,
+                          expected_revision: selectedSession.revision,
+                        });
+                        if (snap) {
+                          setDraft(selectedSession.session_id, '');
+                          await loadMessages(selectedSession.session_id);
+                        }
+                        return;
+                      }
                       await sendMessage(selectedSession.session_id, {
                         content: currentDraft,
                         expected_revision: selectedSession.revision,
@@ -229,10 +271,19 @@ function LocalSessionsContent({
   );
 }
 
+function LocalSessionsWithGeneration(props: LocalSessionsPanelProps): ReactElement {
+  const { loadMessages } = useSessions();
+  return (
+    <GenerationProvider onGenerationCompleted={(sid) => { void loadMessages(sid); }}>
+      <LocalSessionsContent {...props} />
+    </GenerationProvider>
+  );
+}
+
 export function LocalSessionsPanel(props: LocalSessionsPanelProps): ReactElement {
   return (
     <SessionProvider>
-      <LocalSessionsContent {...props} />
+      <LocalSessionsWithGeneration {...props} />
     </SessionProvider>
   );
 }

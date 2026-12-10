@@ -16,6 +16,7 @@ import { registerModelDiscoveryIpc, consumeDiscoveryToken, clearDiscoveryTokens 
 import { registerRuntimeIpc } from './runtime/index.js';
 import { registerModelProfileIpc } from './model-profiles/index.js';
 import { registerSessionIpc } from './sessions/index.js';
+import { registerGenerationIpc } from './generation/index.js';
 import { initLogWriter, writeMainLog } from './observability/log-writer.js';
 import { resolveTrustedDataDir, ensureTrustedDataDir } from './database/database-data-directory.js';
 import type { BrowserWindow } from 'electron';
@@ -95,6 +96,12 @@ app.whenReady().then(() => {
     registerRuntimeIpc(ipcMain, getBackendConfig);
     registerModelProfileIpc(ipcMain, getBackendConfig);
     registerSessionIpc(ipcMain, getBackendConfig);
+    registerGenerationIpc(
+      ipcMain,
+      getBackendConfig,
+      () => mainWindow?.webContents && !mainWindow.webContents.isDestroyed()
+        ? [mainWindow.webContents] : [],
+    );
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,
