@@ -37,13 +37,13 @@ def test_step_35_packages_and_files_exist():
 
 def test_latest_version_is_10():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 11  # updated in Step 36
+    assert LATEST_VERSION == 12  # updated in Step 37
 
 
 def test_production_registry_has_5_tasks():
     from sovereign_backend.tasks.catalog import build_production_registry
     registry = build_production_registry()
-    assert registry.count == 5
+    assert registry.count == 6  # updated in Step 37
     assert registry.resolve("models.generate-session-response", "1.0") is not None
 
 

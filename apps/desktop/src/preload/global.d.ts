@@ -182,6 +182,17 @@ declare global {
         cancel(generationRunId: string): Promise<import('../shared/generation-contracts.js').GenerationBridgeResult<import('../shared/generation-contracts.js').GenerationSnapshot>>;
         onEvent(listener: (event: import('../shared/generation-contracts.js').GenerationEventEnvelope) => void): () => void;
       };
+      readonly benchmarks?: {
+        listSuites(): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<{ suites: import('../shared/benchmark-contracts.js').BenchmarkSuiteDefinition[] }>>;
+        start(profileId: string, suite: import('../shared/benchmark-contracts.js').BenchmarkSuiteId): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../shared/benchmark-contracts.js').BenchmarkStartResponse>>;
+        list(query?: import('../shared/benchmark-contracts.js').BenchmarkListQuery): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<{ runs: import('../shared/benchmark-contracts.js').BenchmarkRunRecord[]; count: number }>>;
+        get(runId: string): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../shared/benchmark-contracts.js').BenchmarkRunDetailResponse>>;
+        cancel(runId: string): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<{ benchmark_run: import('../shared/benchmark-contracts.js').BenchmarkRunRecord }>>;
+        getProfileSummary(profileId: string): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../shared/benchmark-contracts.js').ProfileBenchmarkSummary>>;
+        getCalibrations(profileId: string): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<{ model_profile_id: string; calibrations: import('../shared/benchmark-contracts.js').ResourceCalibrationRecord[] }>>;
+        refreshEstimate(profileId: string): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../shared/benchmark-contracts.js').RefreshedResourceEstimateResponse>>;
+        compare(runIds: string[], allowVariantComparison?: boolean): Promise<import('../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../shared/benchmark-contracts.js').BenchmarkComparisonResponse>>;
+      };
     };
   }
 }

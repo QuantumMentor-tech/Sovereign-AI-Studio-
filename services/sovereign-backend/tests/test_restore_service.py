@@ -62,7 +62,7 @@ async def test_restore_succeeds_on_valid_backup(tmp_path, ready_db):
     result = restore_svc.apply_restore(out, confirmed=True)
     assert result.success is True
     assert result.rolled_back is False
-    assert result.new_schema_version == 11  # updated in Step 36
+    assert result.new_schema_version == 12  # updated in Step 37
 
 
 @pytest.mark.asyncio

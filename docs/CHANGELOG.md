@@ -6,6 +6,15 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Model Benchmarking and Resource Estimation (Phase 6 Step 37)
+
+- Added migration v12 (`model-benchmarking-resource-estimation`): creates `sovereign_benchmark_runs`, `sovereign_benchmark_results`, and `sovereign_resource_calibrations`. **LATEST_VERSION** advanced to **12**.
+- **Static benchmark suites & fixed prompts (`benchmarking/`)**: `quick` (1 warmup / 1 measured / 32 tokens / 3 min), `standard` (1 warmup / 3 measured / 64 tokens / 10 min), and `extended` (2 warmup / 5 measured / 128 tokens / 20 min) using fixed non-sensitive prompts stored in code. Never persists or logs prompts or generated outputs.
+- **Owned-process resource observers (`resource_observers/`)**: Windows (`ctypes`), Linux (`/proc/<owned-pid>`), macOS (`resource.getrusage` / fixed `ps`), and optional accelerator observer with bounded `250 ms` polling (max `4,800` samples) and clean thread shutdown.
+- **Statistical summaries, calibration & recommendations**: Python stdlib `statistics` summaries, profile-specific memory calibration (max 5 per profile), explainable advisory recommendations, and comparison eligibility without quality scores or leaderboards.
+- **Production task `models.benchmark-profile` v1.0** (6 total production tasks) and **9 new authenticated endpoints** under `/api/v1/benchmark-suites`, `/api/v1/benchmarks*`, and `/api/v1/model-profiles/{profile_id}/*`.
+- **Electron IPC & Benchmarking UI**: added `apps/desktop/src/main/benchmarking/*`, exposed `window.sovereign.benchmarks.*`, and added the accessible `Benchmarking and Resource Estimates` panel to the Models detail view.
+
 ### Sovereign AI Studio Streaming Generation and Cancellation Controls (Phase 6 Step 36)
 
 - Added migration v11 (`streaming-generation-controls`): extends `sovereign_session_generation_runs` with safe telemetry columns and creates `sovereign_generation_stream_metadata`. **LATEST_VERSION** advanced to **11**.

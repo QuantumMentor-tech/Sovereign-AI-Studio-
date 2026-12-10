@@ -29,6 +29,20 @@ import { RuntimeIpcChannels } from '../shared/runtime-ipc-channels.js';
 import { ModelProfileIpcChannels } from '../shared/model-profile-ipc-channels.js';
 import { SessionIpcChannels } from '../shared/session-ipc-channels.js';
 import { GenerationIpcChannels } from '../shared/generation-ipc-channels.js';
+import { BenchmarkIpcChannels } from '../shared/benchmark-ipc-channels.js';
+import type {
+  BenchmarkBridgeResult,
+  BenchmarkComparisonResponse,
+  BenchmarkListQuery,
+  BenchmarkRunDetailResponse,
+  BenchmarkRunRecord,
+  BenchmarkStartResponse,
+  BenchmarkSuiteDefinition,
+  BenchmarkSuiteId,
+  ProfileBenchmarkSummary,
+  RefreshedResourceEstimateResponse,
+  ResourceCalibrationRecord,
+} from '../shared/benchmark-contracts.js';
 import {
   validateGenerationEventEnvelope,
   type GenerationBridgeResult, type GenerationEventEnvelope,
@@ -417,5 +431,25 @@ contextBridge.exposeInMainWorld('sovereign', {
         ipcRenderer.removeListener(GenerationIpcChannels.EVENT, handler);
       };
     },
+  }),
+  benchmarks: Object.freeze({
+    listSuites: (): Promise<BenchmarkBridgeResult<{ suites: BenchmarkSuiteDefinition[] }>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.LIST_SUITES),
+    start: (profileId: string, suite: BenchmarkSuiteId): Promise<BenchmarkBridgeResult<BenchmarkStartResponse>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.START, profileId, suite),
+    list: (query?: BenchmarkListQuery): Promise<BenchmarkBridgeResult<{ runs: BenchmarkRunRecord[]; count: number }>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.LIST, query),
+    get: (runId: string): Promise<BenchmarkBridgeResult<BenchmarkRunDetailResponse>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.GET, runId),
+    cancel: (runId: string): Promise<BenchmarkBridgeResult<{ benchmark_run: BenchmarkRunRecord }>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.CANCEL, runId),
+    getProfileSummary: (profileId: string): Promise<BenchmarkBridgeResult<ProfileBenchmarkSummary>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.GET_PROFILE_SUMMARY, profileId),
+    getCalibrations: (profileId: string): Promise<BenchmarkBridgeResult<{ model_profile_id: string; calibrations: ResourceCalibrationRecord[] }>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.GET_CALIBRATIONS, profileId),
+    refreshEstimate: (profileId: string): Promise<BenchmarkBridgeResult<RefreshedResourceEstimateResponse>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.REFRESH_ESTIMATE, profileId),
+    compare: (runIds: string[], allowVariantComparison?: boolean): Promise<BenchmarkBridgeResult<BenchmarkComparisonResponse>> =>
+      ipcRenderer.invoke(BenchmarkIpcChannels.COMPARE, runIds, allowVariantComparison),
   }),
 });

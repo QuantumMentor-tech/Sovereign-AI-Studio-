@@ -9,11 +9,11 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_10():
-    assert LATEST_VERSION == 11  # updated in Step 36
+    assert LATEST_VERSION == 12  # updated in Step 37
 
 
 def test_all_migrations_has_10_entries():
-    assert len(ALL_MIGRATIONS) == 11  # updated in Step 36
+    assert len(ALL_MIGRATIONS) == 12  # updated in Step 37
 
 
 def test_v0010_metadata():
