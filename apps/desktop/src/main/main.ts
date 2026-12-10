@@ -18,7 +18,7 @@ import { registerModelProfileIpc } from './model-profiles/index.js';
 import { registerSessionIpc } from './sessions/index.js';
 import { registerGenerationIpc } from './generation/index.js';
 import { registerBenchmarkIpc } from './benchmarking/index.js';
-import { registerProviderIpc } from './providers/index.js';
+import { registerProviderIpc, registerCompatibleProviderIpc } from './providers/index.js';
 import { initLogWriter, writeMainLog } from './observability/log-writer.js';
 import { resolveTrustedDataDir, ensureTrustedDataDir } from './database/database-data-directory.js';
 import type { BrowserWindow } from 'electron';
@@ -106,6 +106,7 @@ app.whenReady().then(() => {
     );
     registerBenchmarkIpc(ipcMain, getBackendConfig);
     registerProviderIpc(ipcMain, getBackendConfig);
+    registerCompatibleProviderIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

@@ -24,7 +24,7 @@ def test_migration_v2_exists():
 def test_latest_schema_version_is_2():
     from sovereign_backend.database.migrations import LATEST_VERSION
     # Step 27 added v3 — latest is now 3
-    assert LATEST_VERSION == 13  # updated in Step 38
+    assert LATEST_VERSION == 14  # updated in Step 42
 
 
 def test_profile_endpoint_not_404(client, auth_header):

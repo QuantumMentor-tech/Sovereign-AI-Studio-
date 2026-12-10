@@ -219,6 +219,18 @@ interface SovereignBridge {
     cancel(providerId: string, requestId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ cancelled: boolean }>>;
     listUsage(providerId?: string, limit?: number): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ usage: import('../../shared/provider-contracts.js').ProviderUsageRecord[] }>>;
   };
+  readonly compatibleProviders?: {
+    list(includeArchived?: boolean): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_providers: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord[] }>>;
+    create(body: import('../../shared/compatible-provider-contracts.js').CompatibleProviderCreateRequest): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    get(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    update(id: string, body: import('../../shared/compatible-provider-contracts.js').CompatibleProviderUpdateRequest): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    archive(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    restore(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    setCredential(id: string, credential: string | null): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    test(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+    refreshModels(id: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ models: import('../../shared/provider-contracts.js').NormalizedProviderModel[] }>>;
+    setAllowlist(id: string, enabledModelIds: string[]): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ compatible_provider: import('../../shared/compatible-provider-contracts.js').CompatibleProviderRecord }>>;
+  };
 }
 
 declare global {

@@ -31,6 +31,12 @@ import { SessionIpcChannels } from '../shared/session-ipc-channels.js';
 import { GenerationIpcChannels } from '../shared/generation-ipc-channels.js';
 import { BenchmarkIpcChannels } from '../shared/benchmark-ipc-channels.js';
 import { ProviderIpcChannels } from '../shared/provider-ipc-channels.js';
+import { CompatibleProviderIpcChannels } from '../shared/compatible-provider-ipc-channels.js';
+import type {
+  CompatibleProviderCreateRequest,
+  CompatibleProviderRecord,
+  CompatibleProviderUpdateRequest,
+} from '../shared/compatible-provider-contracts.js';
 import type {
   NormalizedProviderModel,
   ProviderBridgeResult,
@@ -481,5 +487,27 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(ProviderIpcChannels.CANCEL, providerId, requestId),
     listUsage: (providerId?: string, limit?: number): Promise<ProviderBridgeResult<{ usage: ProviderUsageRecord[] }>> =>
       ipcRenderer.invoke(ProviderIpcChannels.LIST_USAGE, providerId, limit),
+  }),
+  compatibleProviders: Object.freeze({
+    list: (includeArchived?: boolean): Promise<ProviderBridgeResult<{ compatible_providers: CompatibleProviderRecord[] }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.LIST, includeArchived),
+    create: (body: CompatibleProviderCreateRequest): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.CREATE, body),
+    get: (id: string): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.GET, id),
+    update: (id: string, body: CompatibleProviderUpdateRequest): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.UPDATE, id, body),
+    archive: (id: string): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.ARCHIVE, id),
+    restore: (id: string): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.RESTORE, id),
+    setCredential: (id: string, credential: string | null): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.SET_CREDENTIAL, id, credential),
+    test: (id: string): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.TEST, id),
+    refreshModels: (id: string): Promise<ProviderBridgeResult<{ models: NormalizedProviderModel[] }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.REFRESH_MODELS, id),
+    setAllowlist: (id: string, enabledModelIds: string[]): Promise<ProviderBridgeResult<{ compatible_provider: CompatibleProviderRecord }>> =>
+      ipcRenderer.invoke(CompatibleProviderIpcChannels.SET_ALLOWLIST, id, enabledModelIds),
   }),
 });

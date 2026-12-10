@@ -349,6 +349,10 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_gemini_component(app, "google-gemini-provider"),
         _check_gemini_component(app, "google-gemini-model-catalog"),
         _check_gemini_component(app, "google-gemini-streaming"),
+        _check_step35_component(app, "deepseek-provider", "sovereign_external_providers"),
+        _check_step35_component(app, "deepseek-model-catalog", "sovereign_external_providers"),
+        _check_step35_component(app, "compatible-provider-registry", "sovereign_compatible_provider_endpoints"),
+        _check_step35_component(app, "compatible-provider-network-policy"),
     ]
 
     components = [

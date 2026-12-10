@@ -6,6 +6,13 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio DeepSeek and Compatible Provider Integration (Phase 7 Step 42)
+
+- Added migration v14 (`deepseek-compatible-provider-integration`): creates `sovereign_compatible_provider_endpoints` and `sovereign_compatible_provider_model_allowlists`. **LATEST_VERSION** advanced to **14**.
+- **DeepSeek adapter (`providers/deepseek/`)**: fixed `https://api.deepseek.com` origin, Bearer auth, dynamic `/v1/models` 15-min cache with stale fallback, thinking-mode mapping (`disabled`, `provider-default`, `enabled` with `high`/`maximum` effort and sampling-parameter omission), `reasoning_tokens` tracking, and strict `reasoning_content` discard (never displayed, persisted, or logged).
+- **Constrained OpenAI-compatible gateway (`providers/compatible/`)**: HTTPS-only base URL validation, pre-connection DNS-rebinding & SSRF IP-blocklist defense (`CompatibleNetworkGuard`), TLS verification, redirect blocking (`provider-redirect-rejected`), Bearer-only auth, fixed `/v1/models` and `/v1/chat/completions` paths, explicit model allowlists, soft archive/restore, and 10 authenticated endpoints + 10 typed IPC channels (`window.sovereign.compatibleProviders.*`).
+- Added `deepseek-provider`, `deepseek-model-catalog`, `compatible-provider-registry`, and `compatible-provider-network-policy` health checks, Settings UI controls, fake-server & SSRF tests, and 11 engineering docs.
+
 ### Sovereign AI Studio Google Gemini Provider Integration (Phase 7 Step 41)
 
 - Added `providers/gemini/` (`models.py`, `transport.py`, `error_mapping.py`, `content_safety.py`, `message_mapping.py`, `parameter_mapping.py`, `model_catalog.py`, `streaming.py`, `adapter.py`) implementing `BaseProviderAdapter` (`provider_id="google-gemini"`, `https://generativelanguage.googleapis.com`, `v1beta`, `x-goog-api-key` header, paginated `GET /v1beta/models` 15-min cache with stale fallback, `generateContent` & `streamGenerateContent?alt=sse`, `systemInstruction`, `usageMetadata`, and `promptFeedback`/`SAFETY` content-block normalization).

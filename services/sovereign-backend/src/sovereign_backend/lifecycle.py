@@ -156,13 +156,20 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.streaming_generation_coordinator = streaming_coord
 
         provider_gateway = None
+        compatible_service = None
         if db_manager is not None and db_manager.status == "ready":
             from sovereign_backend.providers.gateway import ProviderGatewayService
+            from sovereign_backend.providers.compatible.service import CompatibleProviderService
             provider_gateway = ProviderGatewayService(
                 db_config.db_path,
                 busy_timeout_ms=db_config.busy_timeout_ms,
             )
+            compatible_service = CompatibleProviderService(
+                db_config.db_path,
+                busy_timeout_ms=db_config.busy_timeout_ms,
+            )
         app.state.provider_gateway_service = provider_gateway
+        app.state.compatible_provider_service = compatible_service
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker
@@ -214,6 +221,10 @@ def make_lifespan(settings: "BackendSettings"):
         if provider_gw is not None:
             provider_gw.shutdown()
             app.state.provider_gateway_service = None
+        compat_svc = getattr(app.state, "compatible_provider_service", None)
+        if compat_svc is not None:
+            compat_svc.credentials.clear_all()
+            app.state.compatible_provider_service = None
         hw_svc = getattr(app.state, "hardware_service", None)
         if hw_svc is not None:
             hw_svc.clear_cache()
