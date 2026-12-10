@@ -30,6 +30,16 @@ import { ModelProfileIpcChannels } from '../shared/model-profile-ipc-channels.js
 import { SessionIpcChannels } from '../shared/session-ipc-channels.js';
 import { GenerationIpcChannels } from '../shared/generation-ipc-channels.js';
 import { BenchmarkIpcChannels } from '../shared/benchmark-ipc-channels.js';
+import { ProviderIpcChannels } from '../shared/provider-ipc-channels.js';
+import type {
+  NormalizedProviderModel,
+  ProviderBridgeResult,
+  ProviderGenerateRequestInput,
+  ProviderGenerateResponse,
+  ProviderProbeResult,
+  ProviderRecord,
+  ProviderUsageRecord,
+} from '../shared/provider-contracts.js';
 import type {
   BenchmarkBridgeResult,
   BenchmarkComparisonResponse,
@@ -451,5 +461,25 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(BenchmarkIpcChannels.REFRESH_ESTIMATE, profileId),
     compare: (runIds: string[], allowVariantComparison?: boolean): Promise<BenchmarkBridgeResult<BenchmarkComparisonResponse>> =>
       ipcRenderer.invoke(BenchmarkIpcChannels.COMPARE, runIds, allowVariantComparison),
+  }),
+  providers: Object.freeze({
+    list: (): Promise<ProviderBridgeResult<{ providers: ProviderRecord[] }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.LIST),
+    setEnabled: (providerId: string, enabled: boolean): Promise<ProviderBridgeResult<{ provider: ProviderRecord }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.SET_ENABLED, providerId, enabled),
+    setCredential: (providerId: string, credential: string | null): Promise<ProviderBridgeResult<{ provider: ProviderRecord }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.SET_CREDENTIAL, providerId, credential),
+    probe: (providerId: string): Promise<ProviderBridgeResult<{ probe: ProviderProbeResult }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.PROBE, providerId),
+    listModels: (providerId: string): Promise<ProviderBridgeResult<{ models: NormalizedProviderModel[] }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.LIST_MODELS, providerId),
+    refreshModels: (providerId: string): Promise<ProviderBridgeResult<{ models: NormalizedProviderModel[] }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.REFRESH_MODELS, providerId),
+    generate: (providerId: string, payload: ProviderGenerateRequestInput): Promise<ProviderBridgeResult<{ response: ProviderGenerateResponse }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.GENERATE, providerId, payload),
+    cancel: (providerId: string, requestId: string): Promise<ProviderBridgeResult<{ cancelled: boolean }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.CANCEL, providerId, requestId),
+    listUsage: (providerId?: string, limit?: number): Promise<ProviderBridgeResult<{ usage: ProviderUsageRecord[] }>> =>
+      ipcRenderer.invoke(ProviderIpcChannels.LIST_USAGE, providerId, limit),
   }),
 });

@@ -6,6 +6,7 @@ import { AccessibilitySettingsPanel } from './accessibility-settings-panel.js';
 import { PrivacySettingsPanel } from './privacy-settings-panel.js';
 import { SystemSettingsPanel } from './system-settings-panel.js';
 import { BackupSettingsPanel } from './backup-settings-panel.js';
+import { ExternalProvidersPanel } from './external-providers-panel.js';
 
 interface SettingsPageProps {
   readonly runtimeInfo: AppRuntimeInfo | null;
@@ -44,6 +45,11 @@ export function SettingsPage({ runtimeInfo }: SettingsPageProps): ReactElement {
             id: 'backup',
             label: 'Backup & Recovery',
             content: <BackupSettingsPanel />,
+          },
+          {
+            id: 'external-providers',
+            label: 'External Providers',
+            content: <ExternalProvidersPanel />,
           },
         ]}
       />

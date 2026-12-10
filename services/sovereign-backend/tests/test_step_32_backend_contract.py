@@ -1,4 +1,4 @@
-﻿"""Step 32 backend contract verification."""
+"""Step 32 backend contract verification."""
 import pathlib
 import pytest
 
@@ -61,18 +61,18 @@ def test_discovery_route_exists():
 
 def test_latest_version_is_7():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 12  # updated in Step 37
+    assert LATEST_VERSION == 13  # updated in Step 38
 
 
 def test_all_migrations_has_7():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 12  # updated in Step 37
+    assert len(ALL_MIGRATIONS) == 13  # updated in Step 38
 
 
 def test_production_registry_has_4_tasks():
     from sovereign_backend.tasks.catalog import build_production_registry
     registry = build_production_registry()
-    assert registry.count == 6  # updated in Step 37
+    assert registry.count == 6  # updated in Step 38
 
 
 def test_discovery_task_registered():

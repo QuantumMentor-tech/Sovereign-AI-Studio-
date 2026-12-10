@@ -208,6 +208,17 @@ interface SovereignBridge {
     refreshEstimate(profileId: string): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../../shared/benchmark-contracts.js').RefreshedResourceEstimateResponse>>;
     compare(runIds: string[], allowVariantComparison?: boolean): Promise<import('../../shared/benchmark-contracts.js').BenchmarkBridgeResult<import('../../shared/benchmark-contracts.js').BenchmarkComparisonResponse>>;
   };
+  readonly providers?: {
+    list(): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ providers: import('../../shared/provider-contracts.js').ProviderRecord[] }>>;
+    setEnabled(providerId: string, enabled: boolean): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ provider: import('../../shared/provider-contracts.js').ProviderRecord }>>;
+    setCredential(providerId: string, credential: string | null): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ provider: import('../../shared/provider-contracts.js').ProviderRecord }>>;
+    probe(providerId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ probe: import('../../shared/provider-contracts.js').ProviderProbeResult }>>;
+    listModels(providerId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ models: import('../../shared/provider-contracts.js').NormalizedProviderModel[] }>>;
+    refreshModels(providerId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ models: import('../../shared/provider-contracts.js').NormalizedProviderModel[] }>>;
+    generate(providerId: string, payload: import('../../shared/provider-contracts.js').ProviderGenerateRequestInput): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ response: import('../../shared/provider-contracts.js').ProviderGenerateResponse }>>;
+    cancel(providerId: string, requestId: string): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ cancelled: boolean }>>;
+    listUsage(providerId?: string, limit?: number): Promise<import('../../shared/provider-contracts.js').ProviderBridgeResult<{ usage: import('../../shared/provider-contracts.js').ProviderUsageRecord[] }>>;
+  };
 }
 
 declare global {

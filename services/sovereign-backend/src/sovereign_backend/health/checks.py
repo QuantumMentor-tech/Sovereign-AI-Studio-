@@ -312,7 +312,7 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_workspaces_repository(app),
         _check_workspace_selection(app),
         _not_configured("models"),
-        _not_configured("providers"),
+        _check_step35_component(app, "providers", "sovereign_external_providers"),
         _not_configured("agents"),
         _not_configured("tools"),
         _not_configured("memory"),

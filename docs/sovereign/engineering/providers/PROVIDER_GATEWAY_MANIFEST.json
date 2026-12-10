@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "phase": 7,
+  "step": 38,
+  "database_schema_version": 13,
+  "unified_provider_abstraction_created": true,
+  "canonical_registry_created": true,
+  "session_only_credentials": true,
+  "plaintext_credential_persistence": false,
+  "renderer_performs_provider_http": false,
+  "explicit_user_confirmation_required": true,
+  "automatic_provider_routing": false,
+  "forge_mind_integrated": false,
+  "new_dependencies_added": false,
+  "pnpm_lockfile_changed": false,
+  "uv_lockfile_changed": false
+}

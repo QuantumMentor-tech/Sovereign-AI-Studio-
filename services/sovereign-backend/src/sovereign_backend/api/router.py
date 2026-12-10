@@ -24,6 +24,7 @@ from sovereign_backend.api.routes.generation_presets import generation_presets_r
 from sovereign_backend.api.routes.generation_sessions import generation_sessions_router
 from sovereign_backend.api.routes.generation_streaming import generation_streaming_router
 from sovereign_backend.api.routes.benchmarking import benchmarking_router
+from sovereign_backend.api.routes.providers import providers_router
 
 __all__ = ["register_routers"]
 
@@ -54,3 +55,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(generation_sessions_router)
     app.include_router(generation_streaming_router)
     app.include_router(benchmarking_router)
+    app.include_router(providers_router)

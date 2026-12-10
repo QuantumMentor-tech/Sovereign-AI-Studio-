@@ -155,6 +155,15 @@ def make_lifespan(settings: "BackendSettings"):
             )
         app.state.streaming_generation_coordinator = streaming_coord
 
+        provider_gateway = None
+        if db_manager is not None and db_manager.status == "ready":
+            from sovereign_backend.providers.gateway import ProviderGatewayService
+            provider_gateway = ProviderGatewayService(
+                db_config.db_path,
+                busy_timeout_ms=db_config.busy_timeout_ms,
+            )
+        app.state.provider_gateway_service = provider_gateway
+
         event_broker = EventBroker()
         app.state.event_broker = event_broker
         registry = build_production_registry()
@@ -201,6 +210,10 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.dataset_service = None
         app.state.artifact_service = None
         # Clear hardware cache on shutdown — never persisted
+        provider_gw = getattr(app.state, "provider_gateway_service", None)
+        if provider_gw is not None:
+            provider_gw.shutdown()
+            app.state.provider_gateway_service = None
         hw_svc = getattr(app.state, "hardware_service", None)
         if hw_svc is not None:
             hw_svc.clear_cache()

@@ -11,9 +11,11 @@ from sovereign_backend.database.migration_definitions.v0009_quantization_model_p
 from sovereign_backend.database.migration_definitions.v0010_prompt_context_sessions import MIGRATION_V0010
 from sovereign_backend.database.migration_definitions.v0011_streaming_generation_controls import MIGRATION_V0011
 from sovereign_backend.database.migration_definitions.v0012_model_benchmarking import MIGRATION_V0012
+from sovereign_backend.database.migration_definitions.v0013_unified_provider_abstraction import MIGRATION_V0013
 
 ALL_MIGRATIONS = [
     MIGRATION_V0001, MIGRATION_V0002, MIGRATION_V0003, MIGRATION_V0004,
     MIGRATION_V0005, MIGRATION_V0006, MIGRATION_V0007, MIGRATION_V0008,
     MIGRATION_V0009, MIGRATION_V0010, MIGRATION_V0011, MIGRATION_V0012,
+    MIGRATION_V0013,
 ]

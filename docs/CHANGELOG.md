@@ -6,6 +6,13 @@ All notable changes to this project will be documented in this file.
 
 ## 0.1.0 - Local Development Preview
 
+### Sovereign AI Studio Unified LLM Provider Abstraction (Phase 7 Step 38)
+
+- Added migration v13 (`unified-llm-provider-abstraction`): creates `sovereign_external_providers` and `sovereign_provider_usage_records`. **LATEST_VERSION** advanced to **13**.
+- **Unified provider package (`providers/`)**: canonical `ProviderRegistry`, normalized request/response/stream/model/usage/error models, `SessionCredentialStore` (in-memory only), `validate_provider_url` network policy, bounded retries (`250 ms`, `750 ms`), cooperative cancellation, and `ProviderGatewayService` enforcing `explicit_user_confirmed=True` and explicit provider enablement.
+- **9 authenticated endpoints** under `/api/v1/providers*` and `providers` health check integration.
+- **Electron IPC & Settings UI**: added `apps/desktop/src/main/providers/*`, exposed `window.sovereign.providers.*`, and added `External Providers` tab to Settings.
+
 ### Sovereign AI Studio Model Benchmarking and Resource Estimation (Phase 6 Step 37)
 
 - Added migration v12 (`model-benchmarking-resource-estimation`): creates `sovereign_benchmark_runs`, `sovereign_benchmark_results`, and `sovereign_resource_calibrations`. **LATEST_VERSION** advanced to **12**.
