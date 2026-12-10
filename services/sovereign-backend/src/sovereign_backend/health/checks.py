@@ -247,6 +247,20 @@ def _check_preferences(app: FastAPI) -> ComponentHealth:
         return ComponentHealth(name="preferences", status="degraded", message="Read probe failed")
 
 
+def _check_gemini_component(app: FastAPI, name: str) -> ComponentHealth:
+    gw = getattr(app.state, "provider_gateway_service", None)
+    if gw is None:
+        return ComponentHealth(name=name, status="not-configured")
+    rec = gw.get_provider("google-gemini")
+    if rec is None or not rec.credential_configured:
+        return ComponentHealth(name=name, status="not-configured")
+    if rec.availability_state == "unavailable":
+        return ComponentHealth(name=name, status="unavailable", message=rec.last_probe_error_code)
+    if rec.availability_state in ("available", "unknown"):
+        return ComponentHealth(name=name, status="healthy")
+    return ComponentHealth(name=name, status="degraded", message=rec.availability_state)
+
+
 def _check_step35_component(app: FastAPI, name: str, table: str | None = None) -> ComponentHealth:
     """Lightweight Step 35 component probe. Never exposes prompt or message content."""
     db_manager = getattr(app.state, "db_manager", None)
@@ -332,6 +346,9 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "resource-calibration", "sovereign_resource_calibrations"),
         _check_step35_component(app, "openai-provider", "sovereign_external_providers"),
         _check_step35_component(app, "anthropic-provider", "sovereign_external_providers"),
+        _check_gemini_component(app, "google-gemini-provider"),
+        _check_gemini_component(app, "google-gemini-model-catalog"),
+        _check_gemini_component(app, "google-gemini-streaming"),
     ]
 
     components = [

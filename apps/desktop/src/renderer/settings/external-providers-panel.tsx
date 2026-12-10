@@ -162,9 +162,15 @@ export function ExternalProvidersPanel(): ReactElement {
                     </Button>
                   </div>
 
+                  {p.provider_id === 'google-gemini' && (
+                    <p style={{ margin: 0, fontSize: 'var(--sov-font-size-100)', color: 'var(--sov-color-text-tertiary)' }}>
+                      This request will send the selected prompt and context to Google Gemini. Local file paths, credentials, hidden application metadata, and unrelated session data are not included.
+                    </p>
+                  )}
+
                   {models.length > 0 && (
                     <div style={{ fontSize: 'var(--sov-font-size-200)', color: 'var(--sov-color-text-secondary)' }}>
-                      Models ({models.length}): {models.slice(0, 5).map((m) => m.provider_model_id).join(', ')}
+                      Models ({models.length}, {models[0]?.status === 'stale' ? 'stale' : 'active'}): {models.slice(0, 5).map((m) => m.provider_model_id).join(', ')}
                     </div>
                   )}
                 </Stack>
