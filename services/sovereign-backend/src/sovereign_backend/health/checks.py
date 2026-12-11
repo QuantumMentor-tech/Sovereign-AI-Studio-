@@ -358,6 +358,19 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "provider-usage-ledger", "sovereign_provider_usage_events"),
         _check_step35_component(app, "provider-budget-policy", "sovereign_provider_budget_policies"),
         _check_step35_component(app, "provider-emergency-stop", "sovereign_external_gateway_state"),
+        _check_step35_component(app, "intent-classifier", "sovereign_task_classifications"),
+        _check_step35_component(app, "routing-policy-engine", "sovereign_routing_policy_evaluations"),
+        _check_step35_component(app, "routing-candidate-evaluator", "sovereign_routing_candidates"),
+        _check_step35_component(app, "planning-template-registry"),
+        _check_step35_component(app, "planning-engine", "sovereign_execution_plans"),
+        _check_step35_component(app, "dependency-validator", "sovereign_execution_plan_dependencies"),
+        _check_step35_component(app, "plan-policy-validator", "sovereign_execution_plan_validations"),
+        _check_step35_component(app, "agent-manifest-registry", "sovereign_agent_definitions"),
+        _check_step35_component(app, "skill-manifest-registry", "sovereign_skill_definitions"),
+        _check_step35_component(app, "agent-skill-compatibility", "sovereign_agent_skill_assignments"),
+        _check_step35_component(app, "model-selection-engine", "sovereign_model_selection_decisions"),
+        _check_step35_component(app, "selection-confidence-evaluator", "sovereign_model_selection_evidence"),
+        _check_step35_component(app, "fallback-routing-engine", "sovereign_fallback_routes"),
     ]
 
     components = [

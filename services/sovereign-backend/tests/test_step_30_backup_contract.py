@@ -75,12 +75,12 @@ def test_verify_script_exists():
 
 def test_latest_version_is_6():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 15  # updated in Step 43
+    assert LATEST_VERSION == 19  # updated in Step 47
 
 
 def test_all_migrations_has_6():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 15  # updated in Step 43
+    assert len(ALL_MIGRATIONS) == 19  # updated in Step 47
 
 
 def test_migration_v6_version():

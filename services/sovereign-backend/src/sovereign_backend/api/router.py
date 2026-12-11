@@ -27,6 +27,11 @@ from sovereign_backend.api.routes.benchmarking import benchmarking_router
 from sovereign_backend.api.routes.providers import providers_router
 from sovereign_backend.api.routes.compatible_providers import compatible_providers_router
 from sovereign_backend.api.routes.provider_security import provider_security_router
+from sovereign_backend.api.routes.task_routing import task_routing_router
+from sovereign_backend.api.routes.planning import planning_router
+from sovereign_backend.api.routes.agents import agents_router
+from sovereign_backend.api.routes.skills import skills_router
+from sovereign_backend.api.routes.model_selection import model_selection_router
 
 __all__ = ["register_routers"]
 
@@ -60,3 +65,8 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(providers_router)
     app.include_router(compatible_providers_router)
     app.include_router(provider_security_router)
+    app.include_router(task_routing_router)
+    app.include_router(planning_router)
+    app.include_router(agents_router)
+    app.include_router(skills_router)
+    app.include_router(model_selection_router)

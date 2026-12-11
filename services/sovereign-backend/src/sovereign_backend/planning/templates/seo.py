@@ -1,0 +1,47 @@
+"""Deterministic SEO marketing planning template (Step 45)."""
+from __future__ import annotations
+
+SEO_TEMPLATE_STEPS: list[dict[str, object]] = [
+    {
+        "key": "keywords",
+        "title": "Analyze target keywords and intent",
+        "description": "Organize target keywords and search-intent clusters.",
+        "step_kind": "analysis",
+        "capabilities": ["natural-language-generation"],
+        "risk_level": "low",
+        "requires_human_confirmation": False,
+        "requires_human_review": False,
+        "effort": "small",
+        "depends_on": [],
+        "output_key": "keyword_plan",
+        "output_kind": "structured-data",
+    },
+    {
+        "key": "copy",
+        "title": "Draft SEO copy and metadata",
+        "description": "Draft headings, body copy, and meta description.",
+        "step_kind": "content-generation",
+        "capabilities": ["natural-language-generation"],
+        "risk_level": "moderate",
+        "requires_human_confirmation": False,
+        "requires_human_review": False,
+        "effort": "medium",
+        "depends_on": ["keywords"],
+        "output_key": "seo_copy",
+        "output_kind": "document",
+    },
+    {
+        "key": "review",
+        "title": "Human review before publishing",
+        "description": "Human checkpoint before publication.",
+        "step_kind": "human-review",
+        "capabilities": ["user-confirmation"],
+        "risk_level": "low",
+        "requires_human_confirmation": True,
+        "requires_human_review": True,
+        "effort": "small",
+        "depends_on": ["copy"],
+        "output_key": "publish_approval",
+        "output_kind": "decision",
+    },
+]

@@ -253,6 +253,60 @@ interface SovereignBridge {
     upsertBudgetPolicy(body: import('../../shared/provider-budget-contracts.js').BudgetPolicyUpsertInput): Promise<{ ok: boolean; data?: { policy: import('../../shared/provider-budget-contracts.js').BudgetPolicyRecord }; error?: string }>;
     listAuditEvents(limit?: number): Promise<{ ok: boolean; data?: { items: import('../../shared/provider-privacy-contracts.js').PolicyAuditEventRecord[] }; error?: string }>;
   };
+  readonly routing?: {
+    createTaskRequest(request: import('../../shared/task-request-contracts.js').TaskRequestCreateInput): Promise<{ ok: boolean; data?: { task_request: import('../../shared/task-request-contracts.js').TaskRequestRecord }; error?: string }>;
+    listTaskRequests(query?: { project_id?: string; status?: string; limit?: number }): Promise<{ ok: boolean; data?: { items: import('../../shared/task-request-contracts.js').TaskRequestRecord[] }; error?: string }>;
+    getTaskRequest(id: string): Promise<{ ok: boolean; data?: { task_request: import('../../shared/task-request-contracts.js').TaskRequestRecord }; error?: string }>;
+    classify(id: string): Promise<{ ok: boolean; data?: { classification: import('../../shared/intent-classification-contracts.js').TaskClassificationRecord }; error?: string }>;
+    route(id: string): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+    getDecision(id: string): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+    approve(id: string, expectedRevision: number): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+    reject(id: string, expectedRevision: number): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+    refresh(id: string): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+  };
+  readonly planning?: {
+    createPlan(taskRequestId: string, strategy?: import('../../shared/plan-contracts.js').PlanningStrategy): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    listPlans(taskRequestId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/plan-contracts.js').ExecutionPlanRecord[] }; error?: string }>;
+    getPlan(planId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    validatePlan(planId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord; validation_result: import('../../shared/plan-validation-contracts.js').ValidationResultStatus }; error?: string }>;
+    simulatePlan(planId: string): Promise<{ ok: boolean; data?: { simulation: import('../../shared/plan-validation-contracts.js').PlanSimulationReport }; error?: string }>;
+    approvePlan(planId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    rejectPlan(planId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    revisePlan(planId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    addStep(planId: string, request: import('../../shared/plan-contracts.js').PlanStepAddRequest): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    updateStep(planId: string, stepId: string, request: import('../../shared/plan-contracts.js').PlanStepUpdateRequest): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    removeStep(planId: string, stepId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    addDependency(planId: string, request: import('../../shared/plan-contracts.js').PlanDependencyAddRequest): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    removeDependency(planId: string, dependencyId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+  };
+  readonly agents?: {
+    list(): Promise<{ ok: boolean; data?: { items: import('../../shared/agent-registry-contracts.js').AgentDefinitionRecord[] }; error?: string }>;
+    get(agentId: string): Promise<{ ok: boolean; data?: { agent: import('../../shared/agent-registry-contracts.js').AgentDefinitionRecord }; error?: string }>;
+    listVersions(agentId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/agent-registry-contracts.js').AgentVersionRecord[] }; error?: string }>;
+    getCompatibility(agentId: string): Promise<{ ok: boolean; data?: { compatibility: import('../../shared/agent-registry-contracts.js').CompatibilityEvaluationRecord }; error?: string }>;
+    enable(agentId: string, confirmHighRisk?: boolean): Promise<{ ok: boolean; data?: { agent: import('../../shared/agent-registry-contracts.js').AgentDefinitionRecord }; error?: string }>;
+    disable(agentId: string): Promise<{ ok: boolean; data?: { agent: import('../../shared/agent-registry-contracts.js').AgentDefinitionRecord }; error?: string }>;
+    listSkills(agentId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/agent-registry-contracts.js').AgentSkillAssignmentRecord[] }; error?: string }>;
+    assignSkill(agentId: string, skillId: string, assignmentType?: import('../../shared/agent-registry-contracts.js').AssignmentType): Promise<{ ok: boolean; data?: { assignment: import('../../shared/agent-registry-contracts.js').AgentSkillAssignmentRecord }; error?: string }>;
+    unassignSkill(agentId: string, skillId: string): Promise<{ ok: boolean; data?: { removed: boolean }; error?: string }>;
+  };
+  readonly skills?: {
+    list(): Promise<{ ok: boolean; data?: { items: import('../../shared/skill-manifest-contracts.js').SkillDefinitionRecord[] }; error?: string }>;
+    get(skillId: string): Promise<{ ok: boolean; data?: { skill: import('../../shared/skill-manifest-contracts.js').SkillDefinitionRecord }; error?: string }>;
+    listVersions(skillId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/skill-manifest-contracts.js').SkillVersionRecord[] }; error?: string }>;
+    getCompatibility(skillId: string): Promise<{ ok: boolean; data?: { compatibility: import('../../shared/agent-registry-contracts.js').CompatibilityEvaluationRecord }; error?: string }>;
+  };
+  readonly selection?: {
+    create(planStepId: string, body: import('../../shared/model-selection-contracts.js').CreateSelectionRequestInput): Promise<{ ok: boolean; data?: { selection_request: import('../../shared/model-selection-contracts.js').ModelSelectionRequestRecord }; error?: string }>;
+    getRequest(selectionRequestId: string): Promise<{ ok: boolean; data?: { selection_request: import('../../shared/model-selection-contracts.js').ModelSelectionRequestRecord }; error?: string }>;
+    evaluate(selectionRequestId: string): Promise<{ ok: boolean; data?: { selection_decision: import('../../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+    getDecision(selectionDecisionId: string): Promise<{ ok: boolean; data?: { selection_decision: import('../../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+    listCandidates(selectionDecisionId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/model-selection-contracts.js').SelectionCandidateRecord[] }; error?: string }>;
+    getFallbackRoute(selectionDecisionId: string): Promise<{ ok: boolean; data?: { fallback_route: import('../../shared/fallback-routing-contracts.js').FallbackRouteRecord | null }; error?: string }>;
+    refresh(selectionDecisionId: string): Promise<{ ok: boolean; data?: { selection_decision: import('../../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+    acceptForGating(selectionDecisionId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { selection_decision: import('../../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+    reject(selectionDecisionId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { selection_decision: import('../../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+  };
 }
 
 declare global {

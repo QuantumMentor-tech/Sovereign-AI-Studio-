@@ -1,0 +1,47 @@
+"""Deterministic model-development planning template (Step 45)."""
+from __future__ import annotations
+
+MODEL_DEV_TEMPLATE_STEPS: list[dict[str, object]] = [
+    {
+        "key": "inspect",
+        "title": "Inspect model profile and hardware limits",
+        "description": "Review registered model variant, quantization, and hardware compatibility.",
+        "step_kind": "analysis",
+        "capabilities": ["model-registry-read"],
+        "risk_level": "low",
+        "requires_human_confirmation": False,
+        "requires_human_review": False,
+        "effort": "small",
+        "depends_on": [],
+        "output_key": "model_audit",
+        "output_kind": "structured-data",
+    },
+    {
+        "key": "configure",
+        "title": "Propose runtime profile adjustments",
+        "description": "Draft safe context, batch, and thread configuration recommendations.",
+        "step_kind": "configuration",
+        "capabilities": ["model-registry-read"],
+        "risk_level": "moderate",
+        "requires_human_confirmation": True,
+        "requires_human_review": False,
+        "effort": "medium",
+        "depends_on": ["inspect"],
+        "output_key": "profile_proposal",
+        "output_kind": "configuration-proposal",
+    },
+    {
+        "key": "verify",
+        "title": "Validate profile and benchmark readiness",
+        "description": "Confirm profile compatibility and human sign-off.",
+        "step_kind": "human-review",
+        "capabilities": ["user-confirmation"],
+        "risk_level": "low",
+        "requires_human_confirmation": True,
+        "requires_human_review": True,
+        "effort": "small",
+        "depends_on": ["configure"],
+        "output_key": "profile_approval",
+        "output_kind": "decision",
+    },
+]

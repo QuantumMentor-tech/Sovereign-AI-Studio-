@@ -1,0 +1,27 @@
+{
+  "agent_id": "seo-marketing-agent",
+  "display_name": "SEO and Marketing Agent",
+  "description": "Declarative specialist definition for SEO metadata, title/description generation, and keyword structuring.",
+  "agent_category": "marketing",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "status": "disabled",
+  "capabilities": [
+    { "name": "natural-language-generation", "state": "declared" },
+    { "name": "structured-output", "state": "declared" },
+    { "name": "local-model-access", "state": "declared" }
+  ],
+  "required_skills": ["seo.generate-title", "seo.generate-description", "seo.generate-keywords"],
+  "optional_skills": ["seo.generate-metadata", "writing.edit"],
+  "input_contract": { "type": "object", "required": ["prompt"], "properties": { "prompt": { "type": "string", "minLength": 1, "maxLength": 32000 } } },
+  "output_contract": { "output_kind": "structured-data", "requires_human_review": true, "persistable": true, "external_sendable": false },
+  "local_model_preferences": { "preferred_local_capabilities": ["natural-language-generation", "structured-output"], "preferred_local_model_families": [], "minimum_context_size": 4096 },
+  "external_provider_preferences": { "preferred_external_providers": [], "preferred_external_capabilities": ["natural-language-generation"] },
+  "privacy_policy": "local-first",
+  "risk_level": "moderate",
+  "human_review_policy": "before-publication",
+  "permission_profile": ["project-read", "local-model-use"],
+  "supported_intents": ["seo-marketing"],
+  "supported_plan_step_kinds": ["analysis", "content-generation", "human-review"],
+  "created_by": "sovereign-built-in"
+}

@@ -1,0 +1,47 @@
+"""Deterministic business communication & planning template (Step 45)."""
+from __future__ import annotations
+
+BUSINESS_TEMPLATE_STEPS: list[dict[str, object]] = [
+    {
+        "key": "frame",
+        "title": "Frame business objectives and audience",
+        "description": "Identify stakeholders, key decisions, and constraints.",
+        "step_kind": "analysis",
+        "capabilities": ["natural-language-generation"],
+        "risk_level": "low",
+        "requires_human_confirmation": False,
+        "requires_human_review": False,
+        "effort": "small",
+        "depends_on": [],
+        "output_key": "stakeholder_brief",
+        "output_kind": "structured-data",
+    },
+    {
+        "key": "draft",
+        "title": "Draft business communication",
+        "description": "Prepare structured executive summary or communication draft.",
+        "step_kind": "content-generation",
+        "capabilities": ["natural-language-generation"],
+        "risk_level": "moderate",
+        "requires_human_confirmation": False,
+        "requires_human_review": False,
+        "effort": "medium",
+        "depends_on": ["frame"],
+        "output_key": "communication_draft",
+        "output_kind": "document",
+    },
+    {
+        "key": "review",
+        "title": "Human review before external sending",
+        "description": "Mandatory human checkpoint before sending user-authored communications.",
+        "step_kind": "human-review",
+        "capabilities": ["user-confirmation"],
+        "risk_level": "moderate",
+        "requires_human_confirmation": True,
+        "requires_human_review": True,
+        "effort": "small",
+        "depends_on": ["draft"],
+        "output_key": "send_approval",
+        "output_kind": "decision",
+    },
+]

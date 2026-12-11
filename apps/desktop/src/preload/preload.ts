@@ -33,6 +33,10 @@ import { BenchmarkIpcChannels } from '../shared/benchmark-ipc-channels.js';
 import { ProviderIpcChannels } from '../shared/provider-ipc-channels.js';
 import { CompatibleProviderIpcChannels } from '../shared/compatible-provider-ipc-channels.js';
 import { PROVIDER_SECURITY_IPC_CHANNELS } from '../shared/provider-security-ipc-channels.js';
+import { TASK_ROUTING_IPC_CHANNELS } from '../shared/task-routing-ipc-channels.js';
+import { PLANNING_IPC_CHANNELS } from '../shared/planning-ipc-channels.js';
+import { AGENT_REGISTRY_IPC_CHANNELS } from '../shared/agent-registry-ipc-channels.js';
+import { MODEL_SELECTION_IPC_CHANNELS } from '../shared/model-selection-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -552,5 +556,103 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.UPSERT_BUDGET_POLICY, body),
     listAuditEvents: (limit?: number): Promise<unknown> =>
       ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.LIST_AUDIT_EVENTS, limit),
+  }),
+  routing: Object.freeze({
+    createTaskRequest: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.CREATE_TASK_REQUEST, request),
+    listTaskRequests: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.LIST_TASK_REQUESTS, query),
+    getTaskRequest: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.GET_TASK_REQUEST, id),
+    classify: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.CLASSIFY_TASK, id),
+    route: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.ROUTE_TASK, id),
+    getDecision: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.GET_DECISION, id),
+    approve: (id: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.APPROVE_DECISION, id, expectedRevision),
+    reject: (id: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.REJECT_DECISION, id, expectedRevision),
+    refresh: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.REFRESH_DECISION, id),
+  }),
+  planning: Object.freeze({
+    createPlan: (taskRequestId: string, strategy?: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.CREATE_PLAN, taskRequestId, strategy),
+    listPlans: (taskRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.LIST_PLANS, taskRequestId),
+    getPlan: (planId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.GET_PLAN, planId),
+    validatePlan: (planId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.VALIDATE_PLAN, planId),
+    simulatePlan: (planId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.SIMULATE_PLAN, planId),
+    approvePlan: (planId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.APPROVE_PLAN, planId, expectedRevision),
+    rejectPlan: (planId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REJECT_PLAN, planId, expectedRevision),
+    revisePlan: (planId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REVISE_PLAN, planId),
+    addStep: (planId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.ADD_STEP, planId, request),
+    updateStep: (planId: string, stepId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.UPDATE_STEP, planId, stepId, request),
+    removeStep: (planId: string, stepId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REMOVE_STEP, planId, stepId),
+    addDependency: (planId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.ADD_DEPENDENCY, planId, request),
+    removeDependency: (planId: string, dependencyId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REMOVE_DEPENDENCY, planId, dependencyId),
+  }),
+  agents: Object.freeze({
+    list: (): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_AGENTS),
+    get: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_AGENT, agentId),
+    listVersions: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_AGENT_VERSIONS, agentId),
+    getCompatibility: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_AGENT_COMPATIBILITY, agentId),
+    enable: (agentId: string, confirmHighRisk?: boolean): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.ENABLE_AGENT, agentId, confirmHighRisk),
+    disable: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.DISABLE_AGENT, agentId),
+    listSkills: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_AGENT_SKILLS, agentId),
+    assignSkill: (agentId: string, skillId: string, assignmentType?: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.ASSIGN_SKILL, agentId, skillId, assignmentType),
+    unassignSkill: (agentId: string, skillId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.UNASSIGN_SKILL, agentId, skillId),
+  }),
+  skills: Object.freeze({
+    list: (): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_SKILLS),
+    get: (skillId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_SKILL, skillId),
+    listVersions: (skillId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_SKILL_VERSIONS, skillId),
+    getCompatibility: (skillId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_SKILL_COMPATIBILITY, skillId),
+  }),
+  selection: Object.freeze({
+    create: (planStepId: string, body: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.CREATE, planStepId, body),
+    getRequest: (selectionRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.GET_REQUEST, selectionRequestId),
+    evaluate: (selectionRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.EVALUATE, selectionRequestId),
+    getDecision: (selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.GET_DECISION, selectionDecisionId),
+    listCandidates: (selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.LIST_CANDIDATES, selectionDecisionId),
+    getFallbackRoute: (selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.GET_FALLBACK_ROUTE, selectionDecisionId),
+    refresh: (selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.REFRESH, selectionDecisionId),
+    acceptForGating: (selectionDecisionId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.ACCEPT_FOR_GATING, selectionDecisionId, expectedRevision),
+    reject: (selectionDecisionId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.REJECT, selectionDecisionId, expectedRevision),
   }),
 });

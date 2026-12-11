@@ -1,0 +1,29 @@
+{
+  "agent_id": "research-agent",
+  "display_name": "Research Agent",
+  "description": "Declarative specialist definition for structured research planning, synthesis, and comparison.",
+  "agent_category": "research",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "status": "disabled",
+  "capabilities": [
+    { "name": "natural-language-generation", "state": "declared" },
+    { "name": "structured-output", "state": "declared" },
+    { "name": "web-research", "state": "future" },
+    { "name": "future-tool-use", "state": "future" },
+    { "name": "provider-access", "state": "declared" }
+  ],
+  "required_skills": ["research.plan", "research.synthesize"],
+  "optional_skills": ["research.compare", "text.summarize"],
+  "input_contract": { "type": "object", "required": ["prompt"], "properties": { "prompt": { "type": "string", "minLength": 1, "maxLength": 32000 } } },
+  "output_contract": { "output_kind": "research-notes", "requires_human_review": true, "persistable": true, "external_sendable": false },
+  "local_model_preferences": { "preferred_local_capabilities": ["natural-language-generation"], "preferred_local_model_families": [], "minimum_context_size": 8192 },
+  "external_provider_preferences": { "preferred_external_providers": [], "preferred_external_capabilities": ["natural-language-generation"] },
+  "privacy_policy": "local-first",
+  "risk_level": "moderate",
+  "human_review_policy": "before-external-action",
+  "permission_profile": ["project-read", "local-model-use", "future-network-research"],
+  "supported_intents": ["research"],
+  "supported_plan_step_kinds": ["analysis", "information-gathering", "content-generation", "human-review"],
+  "created_by": "sovereign-built-in"
+}

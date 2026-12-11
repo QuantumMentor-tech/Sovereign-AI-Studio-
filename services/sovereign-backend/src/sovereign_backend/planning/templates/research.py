@@ -1,0 +1,47 @@
+"""Deterministic research planning template (Step 45)."""
+from __future__ import annotations
+
+RESEARCH_TEMPLATE_STEPS: list[dict[str, object]] = [
+    {
+        "key": "scope",
+        "title": "Define research questions",
+        "description": "Clarify scope, comparison criteria, and evidence requirements.",
+        "step_kind": "analysis",
+        "capabilities": ["natural-language-generation"],
+        "risk_level": "low",
+        "requires_human_confirmation": False,
+        "requires_human_review": False,
+        "effort": "small",
+        "depends_on": [],
+        "output_key": "research_scope",
+        "output_kind": "structured-data",
+    },
+    {
+        "key": "gather",
+        "title": "Gather local and approved sources",
+        "description": "Collect relevant notes and source references.",
+        "step_kind": "information-gathering",
+        "capabilities": ["web-research"],
+        "risk_level": "moderate",
+        "requires_human_confirmation": True,
+        "requires_human_review": False,
+        "effort": "medium",
+        "depends_on": ["scope"],
+        "output_key": "source_notes",
+        "output_kind": "research-notes",
+    },
+    {
+        "key": "synthesize",
+        "title": "Synthesize findings",
+        "description": "Compare alternatives and summarize key takeaways.",
+        "step_kind": "content-generation",
+        "capabilities": ["natural-language-generation"],
+        "risk_level": "low",
+        "requires_human_confirmation": False,
+        "requires_human_review": True,
+        "effort": "medium",
+        "depends_on": ["gather"],
+        "output_key": "research_summary",
+        "output_kind": "document",
+    },
+]
