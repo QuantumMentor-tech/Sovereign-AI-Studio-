@@ -1,0 +1,43 @@
+.sov-plan-step-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sov-plan-step-item {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sov-color-border-subtle, #333);
+  border-radius: 6px;
+}
+
+.sov-plan-risk {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--sov-color-border-subtle, #555);
+}
+
+.sov-plan-checkpoint {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  border: 1px solid var(--sov-color-warning, #b26a00);
+}
+
+.sov-plan-dep-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.sov-plan-dep-table th,
+.sov-plan-dep-table td {
+  text-align: left;
+  padding: 0.375rem 0.5rem;
+  border-bottom: 1px solid var(--sov-color-border-subtle, #333);
+}

@@ -264,6 +264,21 @@ interface SovereignBridge {
     reject(id: string, expectedRevision: number): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
     refresh(id: string): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
   };
+  readonly planning?: {
+    createPlan(taskRequestId: string, strategy?: import('../../shared/plan-contracts.js').PlanningStrategy): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    listPlans(taskRequestId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/plan-contracts.js').ExecutionPlanRecord[] }; error?: string }>;
+    getPlan(planId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    validatePlan(planId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord; validation_result: import('../../shared/plan-validation-contracts.js').ValidationResultStatus }; error?: string }>;
+    simulatePlan(planId: string): Promise<{ ok: boolean; data?: { simulation: import('../../shared/plan-validation-contracts.js').PlanSimulationReport }; error?: string }>;
+    approvePlan(planId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    rejectPlan(planId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    revisePlan(planId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    addStep(planId: string, request: import('../../shared/plan-contracts.js').PlanStepAddRequest): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    updateStep(planId: string, stepId: string, request: import('../../shared/plan-contracts.js').PlanStepUpdateRequest): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    removeStep(planId: string, stepId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    addDependency(planId: string, request: import('../../shared/plan-contracts.js').PlanDependencyAddRequest): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+    removeDependency(planId: string, dependencyId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
+  };
 }
 
 declare global {

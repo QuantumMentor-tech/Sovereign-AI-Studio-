@@ -34,6 +34,7 @@ import { ProviderIpcChannels } from '../shared/provider-ipc-channels.js';
 import { CompatibleProviderIpcChannels } from '../shared/compatible-provider-ipc-channels.js';
 import { PROVIDER_SECURITY_IPC_CHANNELS } from '../shared/provider-security-ipc-channels.js';
 import { TASK_ROUTING_IPC_CHANNELS } from '../shared/task-routing-ipc-channels.js';
+import { PLANNING_IPC_CHANNELS } from '../shared/planning-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -573,5 +574,33 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.REJECT_DECISION, id, expectedRevision),
     refresh: (id: string): Promise<unknown> =>
       ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.REFRESH_DECISION, id),
+  }),
+  planning: Object.freeze({
+    createPlan: (taskRequestId: string, strategy?: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.CREATE_PLAN, taskRequestId, strategy),
+    listPlans: (taskRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.LIST_PLANS, taskRequestId),
+    getPlan: (planId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.GET_PLAN, planId),
+    validatePlan: (planId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.VALIDATE_PLAN, planId),
+    simulatePlan: (planId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.SIMULATE_PLAN, planId),
+    approvePlan: (planId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.APPROVE_PLAN, planId, expectedRevision),
+    rejectPlan: (planId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REJECT_PLAN, planId, expectedRevision),
+    revisePlan: (planId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REVISE_PLAN, planId),
+    addStep: (planId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.ADD_STEP, planId, request),
+    updateStep: (planId: string, stepId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.UPDATE_STEP, planId, stepId, request),
+    removeStep: (planId: string, stepId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REMOVE_STEP, planId, stepId),
+    addDependency: (planId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.ADD_DEPENDENCY, planId, request),
+    removeDependency: (planId: string, dependencyId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REMOVE_DEPENDENCY, planId, dependencyId),
   }),
 });

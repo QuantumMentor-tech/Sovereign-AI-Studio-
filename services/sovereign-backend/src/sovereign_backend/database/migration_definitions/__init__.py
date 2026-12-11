@@ -15,10 +15,12 @@ from sovereign_backend.database.migration_definitions.v0013_unified_provider_abs
 from sovereign_backend.database.migration_definitions.v0014_deepseek_compatible_providers import MIGRATION_V0014
 from sovereign_backend.database.migration_definitions.v0015_provider_security_cost_controls import MIGRATION_V0015
 from sovereign_backend.database.migration_definitions.v0016_intent_classification_task_routing import MIGRATION_V0016
+from sovereign_backend.database.migration_definitions.v0017_planning_task_decomposition import MIGRATION_V0017
 
 ALL_MIGRATIONS = [
     MIGRATION_V0001, MIGRATION_V0002, MIGRATION_V0003, MIGRATION_V0004,
     MIGRATION_V0005, MIGRATION_V0006, MIGRATION_V0007, MIGRATION_V0008,
     MIGRATION_V0009, MIGRATION_V0010, MIGRATION_V0011, MIGRATION_V0012,
     MIGRATION_V0013, MIGRATION_V0014, MIGRATION_V0015, MIGRATION_V0016,
+    MIGRATION_V0017,
 ]

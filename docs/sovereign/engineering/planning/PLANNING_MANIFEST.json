@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "phase": 8,
+  "step": 45,
+  "planning_engine_created": true,
+  "task_decomposition_created": true,
+  "deterministic_templates_created": true,
+  "local_model_planning_optional": true,
+  "external_provider_planning": false,
+  "dependency_graph_created": true,
+  "cycle_detection_created": true,
+  "human_checkpoints_created": true,
+  "plan_simulation_created": true,
+  "plan_revision_created": true,
+  "plan_approval_created": true,
+  "plan_execution_created": false,
+  "agents_invoked": false,
+  "tools_invoked": false,
+  "hidden_reasoning_persisted": false,
+  "forge_mind_integrated": false
+}

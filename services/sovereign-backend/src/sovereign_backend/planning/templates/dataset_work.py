@@ -1,0 +1,47 @@
+"""Deterministic dataset-work planning template (Step 45)."""
+from __future__ import annotations
+
+DATASET_WORK_TEMPLATE_STEPS: list[dict[str, object]] = [
+    {
+        "key": "profile",
+        "title": "Inspect dataset schema and quality",
+        "description": "Review registered dataset metadata and quality constraints.",
+        "step_kind": "analysis",
+        "capabilities": ["dataset-registry-read"],
+        "risk_level": "low",
+        "requires_human_confirmation": False,
+        "requires_human_review": False,
+        "effort": "small",
+        "depends_on": [],
+        "output_key": "dataset_profile",
+        "output_kind": "structured-data",
+    },
+    {
+        "key": "transform",
+        "title": "Design cleaning and deduplication rules",
+        "description": "Specify non-destructive transformation rules.",
+        "step_kind": "data-transformation",
+        "capabilities": ["dataset-registry-read"],
+        "risk_level": "moderate",
+        "requires_human_confirmation": False,
+        "requires_human_review": False,
+        "effort": "medium",
+        "depends_on": ["profile"],
+        "output_key": "cleaning_spec",
+        "output_kind": "configuration-proposal",
+    },
+    {
+        "key": "review",
+        "title": "Human review before dataset modification",
+        "description": "Mandatory human checkpoint before any persistent dataset change.",
+        "step_kind": "human-review",
+        "capabilities": ["user-confirmation"],
+        "risk_level": "moderate",
+        "requires_human_confirmation": True,
+        "requires_human_review": True,
+        "effort": "small",
+        "depends_on": ["transform"],
+        "output_key": "dataset_approval",
+        "output_kind": "decision",
+    },
+]

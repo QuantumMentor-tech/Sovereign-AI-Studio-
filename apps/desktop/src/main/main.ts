@@ -21,6 +21,7 @@ import { registerBenchmarkIpc } from './benchmarking/index.js';
 import { registerProviderIpc, registerCompatibleProviderIpc } from './providers/index.js';
 import { registerProviderSecurityIpc } from './providers/provider-policy-ipc.js';
 import { registerTaskRoutingIpc } from './orchestration/index.js';
+import { registerPlanningIpc } from './planning/index.js';
 import { ProviderSecureStorage } from './security/provider-secure-storage.js';
 import { ProviderCredentialVault } from './security/provider-credential-vault.js';
 import { ProviderCredentialService } from './security/provider-credential-service.js';
@@ -119,6 +120,7 @@ app.whenReady().then(() => {
     const providerCredentialService = new ProviderCredentialService(providerVault, getBackendConfig);
     registerProviderSecurityIpc(ipcMain, providerCredentialService, getBackendConfig);
     registerTaskRoutingIpc(ipcMain, getBackendConfig);
+    registerPlanningIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,
