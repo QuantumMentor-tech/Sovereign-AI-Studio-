@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "phase": 8,
+  "step": 48,
+  "deny_by_default_created": true,
+  "least_privilege_created": true,
+  "resource_scopes_created": true,
+  "permission_registry_created": true,
+  "human_approval_gates_created": true,
+  "external_provider_gate_created": true,
+  "fallback_gate_created": true,
+  "persistent_change_gate_created": true,
+  "critical_risk_approvable": false,
+  "future_permissions_grantable": false,
+  "single_use_grants_created": true,
+  "grant_expiration_created": true,
+  "grant_revocation_created": true,
+  "automatic_external_approval": false,
+  "plan_execution_created": false,
+  "agent_execution_created": false,
+  "skill_execution_created": false,
+  "forge_mind_integrated": false
+}
