@@ -33,6 +33,7 @@ import { BenchmarkIpcChannels } from '../shared/benchmark-ipc-channels.js';
 import { ProviderIpcChannels } from '../shared/provider-ipc-channels.js';
 import { CompatibleProviderIpcChannels } from '../shared/compatible-provider-ipc-channels.js';
 import { PROVIDER_SECURITY_IPC_CHANNELS } from '../shared/provider-security-ipc-channels.js';
+import { TASK_ROUTING_IPC_CHANNELS } from '../shared/task-routing-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -552,5 +553,25 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.UPSERT_BUDGET_POLICY, body),
     listAuditEvents: (limit?: number): Promise<unknown> =>
       ipcRenderer.invoke(PROVIDER_SECURITY_IPC_CHANNELS.LIST_AUDIT_EVENTS, limit),
+  }),
+  routing: Object.freeze({
+    createTaskRequest: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.CREATE_TASK_REQUEST, request),
+    listTaskRequests: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.LIST_TASK_REQUESTS, query),
+    getTaskRequest: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.GET_TASK_REQUEST, id),
+    classify: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.CLASSIFY_TASK, id),
+    route: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.ROUTE_TASK, id),
+    getDecision: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.GET_DECISION, id),
+    approve: (id: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.APPROVE_DECISION, id, expectedRevision),
+    reject: (id: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.REJECT_DECISION, id, expectedRevision),
+    refresh: (id: string): Promise<unknown> =>
+      ipcRenderer.invoke(TASK_ROUTING_IPC_CHANNELS.REFRESH_DECISION, id),
   }),
 });

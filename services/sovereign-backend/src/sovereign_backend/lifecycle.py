@@ -158,10 +158,12 @@ def make_lifespan(settings: "BackendSettings"):
         provider_gateway = None
         compatible_service = None
         provider_security_svc = None
+        task_routing_svc = None
         if db_manager is not None and db_manager.status == "ready":
             from sovereign_backend.providers.gateway import ProviderGatewayService
             from sovereign_backend.providers.compatible.service import CompatibleProviderService
             from sovereign_backend.provider_security import ProviderSecurityService
+            from sovereign_backend.orchestration import TaskRoutingService
             provider_gateway = ProviderGatewayService(
                 db_config.db_path,
                 busy_timeout_ms=db_config.busy_timeout_ms,
@@ -174,9 +176,15 @@ def make_lifespan(settings: "BackendSettings"):
                 db_config.db_path,
                 busy_timeout_ms=db_config.busy_timeout_ms,
             )
+            task_routing_svc = TaskRoutingService(
+                db_config.db_path,
+                busy_timeout_ms=db_config.busy_timeout_ms,
+                provider_security=provider_security_svc,
+            )
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
+        app.state.task_routing_service = task_routing_svc
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker
@@ -236,6 +244,7 @@ def make_lifespan(settings: "BackendSettings"):
         if prov_sec_svc is not None:
             prov_sec_svc.shutdown()
             app.state.provider_security_service = None
+        app.state.task_routing_service = None
         hw_svc = getattr(app.state, "hardware_service", None)
         if hw_svc is not None:
             hw_svc.clear_cache()

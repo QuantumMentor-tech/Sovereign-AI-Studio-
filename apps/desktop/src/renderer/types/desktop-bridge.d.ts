@@ -253,6 +253,17 @@ interface SovereignBridge {
     upsertBudgetPolicy(body: import('../../shared/provider-budget-contracts.js').BudgetPolicyUpsertInput): Promise<{ ok: boolean; data?: { policy: import('../../shared/provider-budget-contracts.js').BudgetPolicyRecord }; error?: string }>;
     listAuditEvents(limit?: number): Promise<{ ok: boolean; data?: { items: import('../../shared/provider-privacy-contracts.js').PolicyAuditEventRecord[] }; error?: string }>;
   };
+  readonly routing?: {
+    createTaskRequest(request: import('../../shared/task-request-contracts.js').TaskRequestCreateInput): Promise<{ ok: boolean; data?: { task_request: import('../../shared/task-request-contracts.js').TaskRequestRecord }; error?: string }>;
+    listTaskRequests(query?: { project_id?: string; status?: string; limit?: number }): Promise<{ ok: boolean; data?: { items: import('../../shared/task-request-contracts.js').TaskRequestRecord[] }; error?: string }>;
+    getTaskRequest(id: string): Promise<{ ok: boolean; data?: { task_request: import('../../shared/task-request-contracts.js').TaskRequestRecord }; error?: string }>;
+    classify(id: string): Promise<{ ok: boolean; data?: { classification: import('../../shared/intent-classification-contracts.js').TaskClassificationRecord }; error?: string }>;
+    route(id: string): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+    getDecision(id: string): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+    approve(id: string, expectedRevision: number): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+    reject(id: string, expectedRevision: number): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+    refresh(id: string): Promise<{ ok: boolean; data?: { routing_decision: import('../../shared/task-routing-contracts.js').RoutingDecisionRecord }; error?: string }>;
+  };
 }
 
 declare global {

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "phase": 8,
+  "step": 44,
+  "intent_classification_created": true,
+  "capability_assessment_created": true,
+  "sensitivity_assessment_created": true,
+  "local_first_routing_created": true,
+  "routing_candidates_created": true,
+  "routing_scores_created": true,
+  "routing_explanations_created": true,
+  "human_approval_created": true,
+  "external_classifier_used": false,
+  "automatic_external_execution": false,
+  "autonomous_agents_created": false,
+  "task_planning_created": false,
+  "hidden_reasoning_persisted": false,
+  "forge_mind_integrated": false
+}
