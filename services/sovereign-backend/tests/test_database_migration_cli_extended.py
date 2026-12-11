@@ -103,7 +103,7 @@ def test_status_command_shows_ready_db(bootstrapped_db_env, capsys):
     result = _cmd_database_status(args)
     assert result == 0
     captured = capsys.readouterr()
-    assert "19" in captured.out  # updated in Step 47
+    assert "20" in captured.out  # updated in Step 48
 
 
 def test_verify_command_passes(bootstrapped_db_env):

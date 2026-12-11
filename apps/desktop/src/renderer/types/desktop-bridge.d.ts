@@ -307,6 +307,18 @@ interface SovereignBridge {
     acceptForGating(selectionDecisionId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { selection_decision: import('../../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
     reject(selectionDecisionId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { selection_decision: import('../../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
   };
+  readonly authorization?: {
+    create(planStepId: string, selectionDecisionId: string): Promise<{ ok: boolean; data?: { authorization: import('../../shared/authorization-contracts.js').AuthorizationDecisionRecord }; error?: string }>;
+    listApprovals(query?: { status?: string; gate_kind?: string; plan_id?: string; agent_id?: string; limit?: number }): Promise<{ ok: boolean; data?: { items: import('../../shared/approval-contracts.js').ApprovalRequestRecord[] }; error?: string }>;
+    getApproval(approvalRequestId: string): Promise<{ ok: boolean; data?: { approval_request: import('../../shared/approval-contracts.js').ApprovalRequestRecord }; error?: string }>;
+    approve(approvalRequestId: string, request: import('../../shared/approval-contracts.js').ApproveApprovalInput): Promise<{ ok: boolean; data?: { approval_request: import('../../shared/approval-contracts.js').ApprovalRequestRecord }; error?: string }>;
+    deny(approvalRequestId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { approval_request: import('../../shared/approval-contracts.js').ApprovalRequestRecord }; error?: string }>;
+    revokeApproval(approvalRequestId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { approval_request: import('../../shared/approval-contracts.js').ApprovalRequestRecord }; error?: string }>;
+    getGrant(authorizationGrantId: string): Promise<{ ok: boolean; data?: { grant: import('../../shared/authorization-contracts.js').AuthorizationGrantRecord }; error?: string }>;
+    revokeGrant(authorizationGrantId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { grant: import('../../shared/authorization-contracts.js').AuthorizationGrantRecord }; error?: string }>;
+    refreshGrant(authorizationGrantId: string): Promise<{ ok: boolean; data?: { authorization: import('../../shared/authorization-contracts.js').AuthorizationDecisionRecord }; error?: string }>;
+    getPolicies(): Promise<{ ok: boolean; data?: { policies: import('../../shared/permission-contracts.js').AuthorizationPolicyVersions }; error?: string }>;
+  };
 }
 
 declare global {

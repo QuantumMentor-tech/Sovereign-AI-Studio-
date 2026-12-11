@@ -32,6 +32,7 @@ from sovereign_backend.api.routes.planning import planning_router
 from sovereign_backend.api.routes.agents import agents_router
 from sovereign_backend.api.routes.skills import skills_router
 from sovereign_backend.api.routes.model_selection import model_selection_router
+from sovereign_backend.api.routes.authorization import authorization_router
 
 __all__ = ["register_routers"]
 
@@ -70,3 +71,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(agents_router)
     app.include_router(skills_router)
     app.include_router(model_selection_router)
+    app.include_router(authorization_router)

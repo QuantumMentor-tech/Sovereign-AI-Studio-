@@ -37,6 +37,7 @@ import { TASK_ROUTING_IPC_CHANNELS } from '../shared/task-routing-ipc-channels.j
 import { PLANNING_IPC_CHANNELS } from '../shared/planning-ipc-channels.js';
 import { AGENT_REGISTRY_IPC_CHANNELS } from '../shared/agent-registry-ipc-channels.js';
 import { MODEL_SELECTION_IPC_CHANNELS } from '../shared/model-selection-ipc-channels.js';
+import { AUTHORIZATION_IPC_CHANNELS } from '../shared/authorization-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -654,5 +655,27 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.ACCEPT_FOR_GATING, selectionDecisionId, expectedRevision),
     reject: (selectionDecisionId: string, expectedRevision: number): Promise<unknown> =>
       ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.REJECT, selectionDecisionId, expectedRevision),
+  }),
+  authorization: Object.freeze({
+    create: (planStepId: string, selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.CREATE, planStepId, selectionDecisionId),
+    listApprovals: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.LIST_APPROVALS, query),
+    getApproval: (approvalRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.GET_APPROVAL, approvalRequestId),
+    approve: (approvalRequestId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.APPROVE, approvalRequestId, request),
+    deny: (approvalRequestId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.DENY, approvalRequestId, expectedRevision),
+    revokeApproval: (approvalRequestId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.REVOKE_APPROVAL, approvalRequestId, expectedRevision),
+    getGrant: (authorizationGrantId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.GET_GRANT, authorizationGrantId),
+    revokeGrant: (authorizationGrantId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.REVOKE_GRANT, authorizationGrantId, expectedRevision),
+    refreshGrant: (authorizationGrantId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.REFRESH_GRANT, authorizationGrantId),
+    getPolicies: (): Promise<unknown> =>
+      ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.GET_POLICIES),
   }),
 });
