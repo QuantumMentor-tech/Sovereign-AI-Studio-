@@ -36,6 +36,7 @@ import { PROVIDER_SECURITY_IPC_CHANNELS } from '../shared/provider-security-ipc-
 import { TASK_ROUTING_IPC_CHANNELS } from '../shared/task-routing-ipc-channels.js';
 import { PLANNING_IPC_CHANNELS } from '../shared/planning-ipc-channels.js';
 import { AGENT_REGISTRY_IPC_CHANNELS } from '../shared/agent-registry-ipc-channels.js';
+import { MODEL_SELECTION_IPC_CHANNELS } from '../shared/model-selection-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -633,5 +634,25 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_SKILL_VERSIONS, skillId),
     getCompatibility: (skillId: string): Promise<unknown> =>
       ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_SKILL_COMPATIBILITY, skillId),
+  }),
+  selection: Object.freeze({
+    create: (planStepId: string, body: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.CREATE, planStepId, body),
+    getRequest: (selectionRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.GET_REQUEST, selectionRequestId),
+    evaluate: (selectionRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.EVALUATE, selectionRequestId),
+    getDecision: (selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.GET_DECISION, selectionDecisionId),
+    listCandidates: (selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.LIST_CANDIDATES, selectionDecisionId),
+    getFallbackRoute: (selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.GET_FALLBACK_ROUTE, selectionDecisionId),
+    refresh: (selectionDecisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.REFRESH, selectionDecisionId),
+    acceptForGating: (selectionDecisionId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.ACCEPT_FOR_GATING, selectionDecisionId, expectedRevision),
+    reject: (selectionDecisionId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(MODEL_SELECTION_IPC_CHANNELS.REJECT, selectionDecisionId, expectedRevision),
   }),
 });

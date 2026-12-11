@@ -281,6 +281,17 @@ declare global {
         listVersions(skillId: string): Promise<{ ok: boolean; data?: { items: import('../shared/skill-manifest-contracts.js').SkillVersionRecord[] }; error?: string }>;
         getCompatibility(skillId: string): Promise<{ ok: boolean; data?: { compatibility: import('../shared/agent-registry-contracts.js').CompatibilityEvaluationRecord }; error?: string }>;
       };
+      readonly selection?: {
+        create(planStepId: string, body: import('../shared/model-selection-contracts.js').CreateSelectionRequestInput): Promise<{ ok: boolean; data?: { selection_request: import('../shared/model-selection-contracts.js').ModelSelectionRequestRecord }; error?: string }>;
+        getRequest(selectionRequestId: string): Promise<{ ok: boolean; data?: { selection_request: import('../shared/model-selection-contracts.js').ModelSelectionRequestRecord }; error?: string }>;
+        evaluate(selectionRequestId: string): Promise<{ ok: boolean; data?: { selection_decision: import('../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+        getDecision(selectionDecisionId: string): Promise<{ ok: boolean; data?: { selection_decision: import('../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+        listCandidates(selectionDecisionId: string): Promise<{ ok: boolean; data?: { items: import('../shared/model-selection-contracts.js').SelectionCandidateRecord[] }; error?: string }>;
+        getFallbackRoute(selectionDecisionId: string): Promise<{ ok: boolean; data?: { fallback_route: import('../shared/fallback-routing-contracts.js').FallbackRouteRecord | null }; error?: string }>;
+        refresh(selectionDecisionId: string): Promise<{ ok: boolean; data?: { selection_decision: import('../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+        acceptForGating(selectionDecisionId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { selection_decision: import('../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+        reject(selectionDecisionId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { selection_decision: import('../shared/model-selection-contracts.js').ModelSelectionDecisionRecord }; error?: string }>;
+      };
     };
   }
 }

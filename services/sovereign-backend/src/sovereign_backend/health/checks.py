@@ -368,6 +368,9 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "agent-manifest-registry", "sovereign_agent_definitions"),
         _check_step35_component(app, "skill-manifest-registry", "sovereign_skill_definitions"),
         _check_step35_component(app, "agent-skill-compatibility", "sovereign_agent_skill_assignments"),
+        _check_step35_component(app, "model-selection-engine", "sovereign_model_selection_decisions"),
+        _check_step35_component(app, "selection-confidence-evaluator", "sovereign_model_selection_evidence"),
+        _check_step35_component(app, "fallback-routing-engine", "sovereign_fallback_routes"),
     ]
 
     components = [

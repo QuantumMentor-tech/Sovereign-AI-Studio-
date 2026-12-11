@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "phase": 8,
+  "step": 47,
+  "model_selection_created": true,
+  "candidate_eligibility_created": true,
+  "confidence_evaluation_created": true,
+  "candidate_scoring_created": true,
+  "local_first_selection": true,
+  "fallback_routing_created": true,
+  "maximum_fallback_targets": 4,
+  "external_fallback_requires_approval": true,
+  "policy_overridden_by_score": false,
+  "target_execution_created": false,
+  "agent_execution_created": false,
+  "skill_execution_created": false,
+  "hidden_reasoning_persisted": false,
+  "credentials_persisted": false,
+  "private_paths_persisted": false,
+  "forge_mind_integrated": false
+}

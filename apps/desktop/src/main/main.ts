@@ -23,6 +23,7 @@ import { registerProviderSecurityIpc } from './providers/provider-policy-ipc.js'
 import { registerTaskRoutingIpc } from './orchestration/index.js';
 import { registerPlanningIpc } from './planning/index.js';
 import { registerAgentRegistryIpc } from './agents/index.js';
+import { registerModelSelectionIpc } from './selection/index.js';
 import { ProviderSecureStorage } from './security/provider-secure-storage.js';
 import { ProviderCredentialVault } from './security/provider-credential-vault.js';
 import { ProviderCredentialService } from './security/provider-credential-service.js';
@@ -123,6 +124,7 @@ app.whenReady().then(() => {
     registerTaskRoutingIpc(ipcMain, getBackendConfig);
     registerPlanningIpc(ipcMain, getBackendConfig);
     registerAgentRegistryIpc(ipcMain, getBackendConfig);
+    registerModelSelectionIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

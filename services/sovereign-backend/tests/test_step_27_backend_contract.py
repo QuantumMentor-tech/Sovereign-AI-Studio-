@@ -23,7 +23,7 @@ def test_migration_v3_exists():
 
 def test_latest_schema_version_is_3():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 18  # updated in Step 46
+    assert LATEST_VERSION == 19  # updated in Step 47
 
 
 def test_no_hard_delete():
