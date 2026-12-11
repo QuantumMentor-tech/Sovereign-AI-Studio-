@@ -100,7 +100,7 @@ async def test_plan_has_correct_structure(tmp_path, ready_db):
     planner = ImportPlanner(ready_db._config.db_path, ready_db._config.busy_timeout_ms)
     plan = planner.build_plan(out)
     assert plan.export_id
-    assert plan.source_schema_version == 17  # updated in Step 45
+    assert plan.source_schema_version == 18  # updated in Step 46
     assert isinstance(plan.entries, list)
     assert isinstance(plan.counts, dict)
     assert isinstance(plan.has_conflicts, bool)

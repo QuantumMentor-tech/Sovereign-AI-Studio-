@@ -1,0 +1,53 @@
+{
+  "skill_id": "research.plan",
+  "display_name": "Plan Research",
+  "description": "Declarative skill manifest for plan research.",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "status": "future",
+  "skill_category": "research",
+  "capabilities": [
+    "structured-output"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "input"
+    ],
+    "properties": {
+      "input": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16000
+      }
+    }
+  },
+  "output_schema": {
+    "output_kind": "text",
+    "required_fields": [
+      "output"
+    ],
+    "max_text_length": 32000,
+    "max_array_items": 50,
+    "requires_human_review": true,
+    "persistable": true,
+    "external_sendable": false
+  },
+  "required_permissions": [
+    "local-model-use"
+  ],
+  "optional_permissions": [],
+  "risk_level": "low",
+  "human_review_policy": "before-external-action",
+  "execution_kind": "future-local-model",
+  "supported_route_types": [
+    "local-model"
+  ],
+  "supported_agent_categories": [
+    "research"
+  ],
+  "policy_requirements": [
+    "local-first"
+  ],
+  "created_by": "sovereign-built-in"
+}

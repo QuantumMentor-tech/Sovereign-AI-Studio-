@@ -11,6 +11,7 @@ import { SettingsPage } from '../settings/settings-page.js';
 import { ActivityPage } from '../activity/activity-page.js';
 import { WorkspacesPage } from '../workspaces/workspaces-page.js';
 import { RegistryPage } from '../registry/registry-page.js';
+import { AgentRegistryPage } from '../agents/agent-registry-page.js';
 
 interface RouteContentProps {
   readonly activeRouteId: NavigationRouteId;
@@ -57,6 +58,8 @@ export function RouteContent({
       return <RegistryPage />;
 
     case 'agents':
+      return <AgentRegistryPage />;
+
     case 'models':
     case 'knowledge':
     case 'tools':

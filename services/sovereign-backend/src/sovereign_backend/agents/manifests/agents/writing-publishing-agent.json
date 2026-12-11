@@ -1,0 +1,27 @@
+{
+  "agent_id": "writing-publishing-agent",
+  "display_name": "Writing and Publishing Agent",
+  "description": "Declarative specialist definition for structured outlining, drafting, and editing workflows.",
+  "agent_category": "writing",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "status": "disabled",
+  "capabilities": [
+    { "name": "natural-language-generation", "state": "declared" },
+    { "name": "local-model-access", "state": "declared" },
+    { "name": "project-read", "state": "declared" }
+  ],
+  "required_skills": ["writing.outline", "writing.draft", "writing.edit"],
+  "optional_skills": ["text.summarize", "text.rewrite"],
+  "input_contract": { "type": "object", "required": ["prompt"], "properties": { "prompt": { "type": "string", "minLength": 1, "maxLength": 32000 } } },
+  "output_contract": { "output_kind": "document", "requires_human_review": true, "persistable": true, "external_sendable": false },
+  "local_model_preferences": { "preferred_local_capabilities": ["natural-language-generation"], "preferred_local_model_families": [], "minimum_context_size": 8192 },
+  "external_provider_preferences": { "preferred_external_providers": [], "preferred_external_capabilities": ["natural-language-generation"] },
+  "privacy_policy": "local-first",
+  "risk_level": "moderate",
+  "human_review_policy": "before-publication",
+  "permission_profile": ["project-read", "session-read", "local-model-use"],
+  "supported_intents": ["writing", "editing", "summarization"],
+  "supported_plan_step_kinds": ["analysis", "content-generation", "content-editing", "human-review"],
+  "created_by": "sovereign-built-in"
+}

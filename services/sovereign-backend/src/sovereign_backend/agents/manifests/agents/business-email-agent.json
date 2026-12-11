@@ -1,0 +1,27 @@
+{
+  "agent_id": "business-email-agent",
+  "display_name": "Business and Email Agent",
+  "description": "Declarative specialist definition for business communications, executive summaries, and email drafting.",
+  "agent_category": "business",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "status": "disabled",
+  "capabilities": [
+    { "name": "natural-language-generation", "state": "declared" },
+    { "name": "structured-output", "state": "declared" },
+    { "name": "local-model-access", "state": "declared" }
+  ],
+  "required_skills": ["email.compose", "email.reply"],
+  "optional_skills": ["email.polish", "text.summarize"],
+  "input_contract": { "type": "object", "required": ["prompt"], "properties": { "prompt": { "type": "string", "minLength": 1, "maxLength": 32000 } } },
+  "output_contract": { "output_kind": "document", "requires_human_review": true, "persistable": true, "external_sendable": false },
+  "local_model_preferences": { "preferred_local_capabilities": ["natural-language-generation"], "preferred_local_model_families": [], "minimum_context_size": 4096 },
+  "external_provider_preferences": { "preferred_external_providers": [], "preferred_external_capabilities": ["natural-language-generation"] },
+  "privacy_policy": "local-first",
+  "risk_level": "moderate",
+  "human_review_policy": "before-send",
+  "permission_profile": ["project-read", "session-read", "local-model-use"],
+  "supported_intents": ["business-communication", "email-assistance"],
+  "supported_plan_step_kinds": ["analysis", "content-generation", "content-editing", "human-review"],
+  "created_by": "sovereign-built-in"
+}

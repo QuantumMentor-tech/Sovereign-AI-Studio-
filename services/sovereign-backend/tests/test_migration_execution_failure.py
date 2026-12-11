@@ -111,6 +111,7 @@ async def test_runner_failure_recorded_in_history(tmp_path):
         conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=15")
         conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=16")
         conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=17")
+        conn.execute("DELETE FROM sovereign_schema_migrations WHERE version=18")
         conn.execute("COMMIT")
 
     # Inject a bad migration that will fail
@@ -120,7 +121,7 @@ async def test_runner_failure_recorded_in_history(tmp_path):
     original_preflight = preflight_mod.ALL_MIGRATIONS[:]
 
     class _BadMigration:
-        version = 18
+        version = 19
         name = "bad-migration"
         checksum = "f" * 64
         risk_classification = "additive"

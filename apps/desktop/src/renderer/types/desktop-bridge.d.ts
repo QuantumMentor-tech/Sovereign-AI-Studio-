@@ -279,6 +279,23 @@ interface SovereignBridge {
     addDependency(planId: string, request: import('../../shared/plan-contracts.js').PlanDependencyAddRequest): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
     removeDependency(planId: string, dependencyId: string): Promise<{ ok: boolean; data?: { plan: import('../../shared/plan-contracts.js').ExecutionPlanRecord }; error?: string }>;
   };
+  readonly agents?: {
+    list(): Promise<{ ok: boolean; data?: { items: import('../../shared/agent-registry-contracts.js').AgentDefinitionRecord[] }; error?: string }>;
+    get(agentId: string): Promise<{ ok: boolean; data?: { agent: import('../../shared/agent-registry-contracts.js').AgentDefinitionRecord }; error?: string }>;
+    listVersions(agentId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/agent-registry-contracts.js').AgentVersionRecord[] }; error?: string }>;
+    getCompatibility(agentId: string): Promise<{ ok: boolean; data?: { compatibility: import('../../shared/agent-registry-contracts.js').CompatibilityEvaluationRecord }; error?: string }>;
+    enable(agentId: string, confirmHighRisk?: boolean): Promise<{ ok: boolean; data?: { agent: import('../../shared/agent-registry-contracts.js').AgentDefinitionRecord }; error?: string }>;
+    disable(agentId: string): Promise<{ ok: boolean; data?: { agent: import('../../shared/agent-registry-contracts.js').AgentDefinitionRecord }; error?: string }>;
+    listSkills(agentId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/agent-registry-contracts.js').AgentSkillAssignmentRecord[] }; error?: string }>;
+    assignSkill(agentId: string, skillId: string, assignmentType?: import('../../shared/agent-registry-contracts.js').AssignmentType): Promise<{ ok: boolean; data?: { assignment: import('../../shared/agent-registry-contracts.js').AgentSkillAssignmentRecord }; error?: string }>;
+    unassignSkill(agentId: string, skillId: string): Promise<{ ok: boolean; data?: { removed: boolean }; error?: string }>;
+  };
+  readonly skills?: {
+    list(): Promise<{ ok: boolean; data?: { items: import('../../shared/skill-manifest-contracts.js').SkillDefinitionRecord[] }; error?: string }>;
+    get(skillId: string): Promise<{ ok: boolean; data?: { skill: import('../../shared/skill-manifest-contracts.js').SkillDefinitionRecord }; error?: string }>;
+    listVersions(skillId: string): Promise<{ ok: boolean; data?: { items: import('../../shared/skill-manifest-contracts.js').SkillVersionRecord[] }; error?: string }>;
+    getCompatibility(skillId: string): Promise<{ ok: boolean; data?: { compatibility: import('../../shared/agent-registry-contracts.js').CompatibilityEvaluationRecord }; error?: string }>;
+  };
 }
 
 declare global {

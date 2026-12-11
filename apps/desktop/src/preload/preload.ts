@@ -35,6 +35,7 @@ import { CompatibleProviderIpcChannels } from '../shared/compatible-provider-ipc
 import { PROVIDER_SECURITY_IPC_CHANNELS } from '../shared/provider-security-ipc-channels.js';
 import { TASK_ROUTING_IPC_CHANNELS } from '../shared/task-routing-ipc-channels.js';
 import { PLANNING_IPC_CHANNELS } from '../shared/planning-ipc-channels.js';
+import { AGENT_REGISTRY_IPC_CHANNELS } from '../shared/agent-registry-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -602,5 +603,35 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(PLANNING_IPC_CHANNELS.ADD_DEPENDENCY, planId, request),
     removeDependency: (planId: string, dependencyId: string): Promise<unknown> =>
       ipcRenderer.invoke(PLANNING_IPC_CHANNELS.REMOVE_DEPENDENCY, planId, dependencyId),
+  }),
+  agents: Object.freeze({
+    list: (): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_AGENTS),
+    get: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_AGENT, agentId),
+    listVersions: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_AGENT_VERSIONS, agentId),
+    getCompatibility: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_AGENT_COMPATIBILITY, agentId),
+    enable: (agentId: string, confirmHighRisk?: boolean): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.ENABLE_AGENT, agentId, confirmHighRisk),
+    disable: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.DISABLE_AGENT, agentId),
+    listSkills: (agentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_AGENT_SKILLS, agentId),
+    assignSkill: (agentId: string, skillId: string, assignmentType?: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.ASSIGN_SKILL, agentId, skillId, assignmentType),
+    unassignSkill: (agentId: string, skillId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.UNASSIGN_SKILL, agentId, skillId),
+  }),
+  skills: Object.freeze({
+    list: (): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_SKILLS),
+    get: (skillId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_SKILL, skillId),
+    listVersions: (skillId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.LIST_SKILL_VERSIONS, skillId),
+    getCompatibility: (skillId: string): Promise<unknown> =>
+      ipcRenderer.invoke(AGENT_REGISTRY_IPC_CHANNELS.GET_SKILL_COMPATIBILITY, skillId),
   }),
 });

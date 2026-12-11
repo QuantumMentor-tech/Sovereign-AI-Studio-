@@ -1,0 +1,30 @@
+{
+  "agent_id": "coding-agent",
+  "display_name": "Coding Agent",
+  "description": "Declarative specialist definition for code analysis, generation, review, and debugging plans.",
+  "agent_category": "development",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "status": "disabled",
+  "capabilities": [
+    { "name": "code-generation", "state": "declared" },
+    { "name": "code-analysis", "state": "declared" },
+    { "name": "structured-output", "state": "declared" },
+    { "name": "project-read", "state": "declared" },
+    { "name": "workspace-read", "state": "declared" },
+    { "name": "future-tool-use", "state": "future" }
+  ],
+  "required_skills": ["code.explain", "code.review", "code.generate"],
+  "optional_skills": ["code.debug-plan", "project.inspect-metadata"],
+  "input_contract": { "type": "object", "required": ["prompt"], "properties": { "prompt": { "type": "string", "minLength": 1, "maxLength": 32000 } } },
+  "output_contract": { "output_kind": "code", "requires_human_review": true, "persistable": true, "external_sendable": false },
+  "local_model_preferences": { "preferred_local_capabilities": ["code-generation", "code-analysis"], "preferred_local_model_families": [], "minimum_context_size": 8192 },
+  "external_provider_preferences": { "preferred_external_providers": [], "preferred_external_capabilities": ["code-generation"] },
+  "privacy_policy": "local-first",
+  "risk_level": "high",
+  "human_review_policy": "before-persistent-change",
+  "permission_profile": ["project-read", "workspace-read", "local-model-use", "future-tool-invoke"],
+  "supported_intents": ["coding"],
+  "supported_plan_step_kinds": ["analysis", "code-generation", "code-review", "validation", "human-review"],
+  "created_by": "sovereign-built-in"
+}

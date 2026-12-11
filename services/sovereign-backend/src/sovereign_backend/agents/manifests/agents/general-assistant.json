@@ -1,0 +1,30 @@
+{
+  "agent_id": "general-assistant",
+  "display_name": "General Assistant",
+  "description": "Local-first general-purpose assistant for conversation, Q&A, summarization, and structured responses.",
+  "agent_category": "general",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "status": "disabled",
+  "capabilities": [
+    { "name": "natural-language-generation", "state": "declared" },
+    { "name": "structured-output", "state": "declared" },
+    { "name": "local-model-access", "state": "declared" },
+    { "name": "provider-access", "state": "declared" },
+    { "name": "project-read", "state": "declared" },
+    { "name": "workspace-read", "state": "declared" }
+  ],
+  "required_skills": ["text.answer", "text.summarize"],
+  "optional_skills": ["text.rewrite", "text.translate", "text.structure", "project.inspect-metadata", "workspace.summarize"],
+  "input_contract": { "type": "object", "required": ["prompt"], "properties": { "prompt": { "type": "string", "minLength": 1, "maxLength": 32000 } } },
+  "output_contract": { "output_kind": "text", "requires_human_review": false, "persistable": true, "external_sendable": false },
+  "local_model_preferences": { "preferred_local_capabilities": ["natural-language-generation"], "preferred_local_model_families": [], "minimum_context_size": 4096 },
+  "external_provider_preferences": { "preferred_external_providers": [], "preferred_external_capabilities": ["natural-language-generation"] },
+  "privacy_policy": "local-first",
+  "risk_level": "moderate",
+  "human_review_policy": "risk-based",
+  "permission_profile": ["project-read", "workspace-read", "session-read", "local-model-use"],
+  "supported_intents": ["general-conversation", "question-answering", "summarization", "translation"],
+  "supported_plan_step_kinds": ["analysis", "content-generation", "decision"],
+  "created_by": "sovereign-built-in"
+}
