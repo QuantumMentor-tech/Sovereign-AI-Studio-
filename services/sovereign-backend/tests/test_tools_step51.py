@@ -127,7 +127,7 @@ def tools_env(tmp_path):
 
 def test_migration_v23_tables_and_production_registry_init(tools_env):
     cfg, _, registry, *_ = tools_env
-    assert LATEST_VERSION == 23
+    assert LATEST_VERSION >= 23
     with open_connection(cfg.db_path) as conn:
         rows = conn.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'sovereign_tool_%'"
@@ -145,10 +145,10 @@ def test_migration_v23_tables_and_production_registry_init(tools_env):
     assert expected.issubset(names)
 
     tools = registry.list_tools()
-    assert len(tools) == 1
-    assert tools[0]["tool_id"] == "system.tool-registry-status"
-    assert tools[0]["enabled"] is False
-    assert tools[0]["status"] == "disabled"
+    by_id = {t["tool_id"]: t for t in tools}
+    assert "system.tool-registry-status" in by_id
+    assert by_id["system.tool-registry-status"]["enabled"] is False
+    assert by_id["system.tool-registry-status"]["status"] == "disabled"
 
 
 def test_protocol_version_and_identifier_validation():

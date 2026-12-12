@@ -1,0 +1,72 @@
+{
+  "tool_id": "workspace.read-text",
+  "display_name": "Read UTF-8 Text File",
+  "description": "Sandboxed read utf-8 text file operation within user-selected workspace root.",
+  "tool_protocol_version": "1.0",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "category": "workspace",
+  "status": "disabled",
+  "capabilities": [
+    "workspace-read"
+  ],
+  "required_permissions": [
+    "workspace.root.read",
+    "workspace.file.read",
+    "tool.invoke"
+  ],
+  "optional_permissions": [],
+  "risk_level": "moderate",
+  "side_effect_class": "read-only",
+  "sandbox_profile": "workspace-read",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "workspace_root_id"
+    ],
+    "properties": {
+      "workspace_root_id": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "relative_path": {
+        "type": "string",
+        "maxLength": 1024
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "allowUserContent": true,
+    "allowPersistence": false,
+    "requiresRedaction": true,
+    "allowExternalTransmission": false,
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "maxLength": 64
+      }
+    }
+  },
+  "timeout_policy": {
+    "default_timeout_seconds": 15,
+    "maximum_timeout_seconds": 60,
+    "inactivity_timeout_seconds": 15
+  },
+  "cancellation_policy": "cooperative",
+  "idempotency": "idempotent",
+  "rollback_support": "not-required",
+  "audit_policy": {
+    "audit_invocations": true
+  },
+  "observability_policy": {
+    "emit_spans": true
+  },
+  "executor_kind": "built-in-python",
+  "created_by": "sovereign-built-in"
+}

@@ -22,6 +22,7 @@ from sovereign_backend.database.migration_definitions.v0020_permission_human_app
 from sovereign_backend.database.migration_definitions.v0021_execution_retry_recovery_rollback import MIGRATION_V0021
 from sovereign_backend.database.migration_definitions.v0022_task_history_observability_decision_tracing import MIGRATION_V0022
 from sovereign_backend.database.migration_definitions.v0023_unified_tool_protocol_registry import MIGRATION_V0023
+from sovereign_backend.database.migration_definitions.v0024_safe_file_workspace_tools import MIGRATION_V0024
 
 ALL_MIGRATIONS = [
     MIGRATION_V0001, MIGRATION_V0002, MIGRATION_V0003, MIGRATION_V0004,
@@ -29,5 +30,5 @@ ALL_MIGRATIONS = [
     MIGRATION_V0009, MIGRATION_V0010, MIGRATION_V0011, MIGRATION_V0012,
     MIGRATION_V0013, MIGRATION_V0014, MIGRATION_V0015, MIGRATION_V0016,
     MIGRATION_V0017, MIGRATION_V0018, MIGRATION_V0019, MIGRATION_V0020,
-    MIGRATION_V0021, MIGRATION_V0022, MIGRATION_V0023,
+    MIGRATION_V0021, MIGRATION_V0022, MIGRATION_V0023, MIGRATION_V0024,
 ]

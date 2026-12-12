@@ -28,6 +28,7 @@ import { registerAuthorizationIpc } from './authorization/index.js';
 import { registerExecutionIpc } from './execution/index.js';
 import { registerObservabilityIpc } from './observability/index.js';
 import { registerToolIpc } from './tools/index.js';
+import { registerWorkspaceToolIpc } from './workspaces/index.js';
 import { ProviderSecureStorage } from './security/provider-secure-storage.js';
 import { ProviderCredentialVault } from './security/provider-credential-vault.js';
 import { ProviderCredentialService } from './security/provider-credential-service.js';
@@ -133,6 +134,7 @@ app.whenReady().then(() => {
     registerExecutionIpc(ipcMain, getBackendConfig);
     registerObservabilityIpc(ipcMain, getBackendConfig);
     registerToolIpc(ipcMain, getBackendConfig);
+    registerWorkspaceToolIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

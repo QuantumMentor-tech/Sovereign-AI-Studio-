@@ -347,6 +347,21 @@ declare global {
         getRegistryHealth(): Promise<{ ok: boolean; data?: { health: import('../shared/tool-contracts.js').ToolRegistryHealth }; error?: string }>;
         getInvocation(invocationId: string): Promise<{ ok: boolean; data?: { invocation: import('../shared/tool-contracts.js').ToolInvocationRecord }; error?: string }>;
       };
+      workspaceTools: {
+        selectRoot(): Promise<{ ok: boolean; data?: import('../shared/workspace-root-contracts.js').WorkspaceRootSelectionToken; cancelled?: boolean; error?: string }>;
+        registerRoot(request: import('../shared/workspace-root-contracts.js').RegisterWorkspaceRootRequest): Promise<{ ok: boolean; data?: { workspace_root: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord }; error?: string }>;
+        listRoots(query?: { project_id?: string; workspace_id?: string }): Promise<{ ok: boolean; data?: { workspace_roots: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord[] }; error?: string }>;
+        getRoot(rootId: string): Promise<{ ok: boolean; data?: { workspace_root: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord }; error?: string }>;
+        validateRoot(rootId: string): Promise<{ ok: boolean; data?: { workspace_root: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord }; error?: string }>;
+        revokeRoot(rootId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { workspace_root: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord }; error?: string }>;
+        listProposals(query?: { workspace_root_id?: string; state?: string }): Promise<{ ok: boolean; data?: { proposals: import('../shared/workspace-change-contracts.js').ChangeProposalRecord[] }; error?: string }>;
+        getProposal(proposalId: string): Promise<{ ok: boolean; data?: { proposal: import('../shared/workspace-change-contracts.js').ChangeProposalRecord }; error?: string }>;
+        approveProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../shared/workspace-change-contracts.js').ChangeProposalRecord }; error?: string }>;
+        rejectProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../shared/workspace-change-contracts.js').ChangeProposalRecord }; error?: string }>;
+        listOperations(rootId?: string): Promise<{ ok: boolean; data?: { operations: import('../shared/workspace-change-contracts.js').ChangeOperationRecord[] }; error?: string }>;
+        getOperation(operationId: string): Promise<{ ok: boolean; data?: { operation: import('../shared/workspace-change-contracts.js').ChangeOperationRecord }; error?: string }>;
+        listQuarantine(rootId?: string): Promise<{ ok: boolean; data?: { quarantine_items: import('../shared/workspace-tool-contracts.js').WorkspaceQuarantineItemRecord[] }; error?: string }>;
+      };
     };
   }
 }

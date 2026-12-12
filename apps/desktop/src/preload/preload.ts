@@ -41,6 +41,7 @@ import { AUTHORIZATION_IPC_CHANNELS } from '../shared/authorization-ipc-channels
 import { EXECUTION_IPC_CHANNELS } from '../shared/execution-ipc-channels.js';
 import { OBSERVABILITY_IPC_CHANNELS } from '../shared/observability-ipc-channels.js';
 import { TOOL_IPC_CHANNELS } from '../shared/tool-ipc-channels.js';
+import { WORKSPACE_TOOL_IPC_CHANNELS } from '../shared/workspace-tool-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -759,5 +760,33 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_REGISTRY_HEALTH),
     getInvocation: (invocationId: string): Promise<unknown> =>
       ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_INVOCATION, invocationId),
+  }),
+  workspaceTools: Object.freeze({
+    selectRoot: (): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.SELECT_ROOT),
+    registerRoot: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.REGISTER_ROOT, request),
+    listRoots: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_ROOTS, query),
+    getRoot: (rootId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.GET_ROOT, rootId),
+    validateRoot: (rootId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.VALIDATE_ROOT, rootId),
+    revokeRoot: (rootId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.REVOKE_ROOT, rootId, expectedRevision),
+    listProposals: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_PROPOSALS, query),
+    getProposal: (proposalId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.GET_PROPOSAL, proposalId),
+    approveProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.APPROVE_PROPOSAL, proposalId, expectedRevision),
+    rejectProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.REJECT_PROPOSAL, proposalId, expectedRevision),
+    listOperations: (rootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_OPERATIONS, rootId),
+    getOperation: (operationId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.GET_OPERATION, operationId),
+    listQuarantine: (rootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_QUARANTINE, rootId),
   }),
 });
