@@ -1,0 +1,68 @@
+{
+  "tool_id": "terminal.execute-approved-command",
+  "display_name": "Execute Approved Command",
+  "description": "Sandboxed terminal tool: execute approved command.",
+  "tool_protocol_version": "1.0",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "category": "terminal",
+  "status": "disabled",
+  "capabilities": [
+    "terminal-execute"
+  ],
+  "required_permissions": [
+    "terminal.execute",
+    "tool.invoke"
+  ],
+  "optional_permissions": [],
+  "risk_level": "high",
+  "side_effect_class": "reversible-write",
+  "sandbox_profile": "terminal-sandbox",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "workspace_root_id": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "execution_id": {
+        "type": "string",
+        "maxLength": 120
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "allowUserContent": false,
+    "allowPersistence": false,
+    "requiresRedaction": true,
+    "allowExternalTransmission": false,
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "maxLength": 64
+      }
+    }
+  },
+  "timeout_policy": {
+    "default_timeout_seconds": 30,
+    "maximum_timeout_seconds": 600,
+    "inactivity_timeout_seconds": 30
+  },
+  "cancellation_policy": "cooperative",
+  "idempotency": "non-idempotent",
+  "rollback_support": "supported",
+  "audit_policy": {
+    "audit_invocations": true
+  },
+  "observability_policy": {
+    "emit_spans": true
+  },
+  "executor_kind": "built-in-python",
+  "created_by": "sovereign-built-in"
+}

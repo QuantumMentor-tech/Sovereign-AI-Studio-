@@ -37,6 +37,7 @@ from sovereign_backend.api.routes.execution import execution_router
 from sovereign_backend.api.routes.observability import observability_router
 from sovereign_backend.api.routes.tools import tools_router
 from sovereign_backend.api.routes.workspace_tools import workspace_tools_router
+from sovereign_backend.api.routes.terminal_tools import terminal_tools_router
 
 __all__ = ["register_routers"]
 
@@ -80,3 +81,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(observability_router)
     app.include_router(tools_router)
     app.include_router(workspace_tools_router)
+    app.include_router(terminal_tools_router)

@@ -42,6 +42,7 @@ import { EXECUTION_IPC_CHANNELS } from '../shared/execution-ipc-channels.js';
 import { OBSERVABILITY_IPC_CHANNELS } from '../shared/observability-ipc-channels.js';
 import { TOOL_IPC_CHANNELS } from '../shared/tool-ipc-channels.js';
 import { WORKSPACE_TOOL_IPC_CHANNELS } from '../shared/workspace-tool-ipc-channels.js';
+import { TERMINAL_IPC_CHANNELS } from '../shared/terminal-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -788,5 +789,35 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.GET_OPERATION, operationId),
     listQuarantine: (rootId?: string): Promise<unknown> =>
       ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_QUARANTINE, rootId),
+  }),
+  terminal: Object.freeze({
+    listSandboxBackends: (): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.LIST_SANDBOX_BACKENDS),
+    probeSandboxBackends: (): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.PROBE_SANDBOX_BACKENDS),
+    listCommandProfiles: (): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.LIST_COMMAND_PROFILES),
+    getCommandProfile: (profileId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_COMMAND_PROFILE, profileId),
+    createProposal: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.CREATE_PROPOSAL, request),
+    listProposals: (rootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.LIST_PROPOSALS, rootId),
+    getProposal: (proposalId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_PROPOSAL, proposalId),
+    approveProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.APPROVE_PROPOSAL, proposalId, expectedRevision),
+    rejectProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.REJECT_PROPOSAL, proposalId, expectedRevision),
+    listExecutions: (rootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.LIST_EXECUTIONS, rootId),
+    getExecution: (executionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_EXECUTION, executionId),
+    cancelExecution: (executionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.CANCEL_EXECUTION, executionId),
+    getChanges: (executionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_CHANGES, executionId),
+    proposeImport: (executionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.PROPOSE_IMPORT, executionId),
   }),
 });

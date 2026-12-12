@@ -377,6 +377,22 @@ interface SovereignBridge {
     getOperation(operationId: string): Promise<{ ok: boolean; data?: { operation: import('../../shared/workspace-change-contracts.js').ChangeOperationRecord }; error?: string }>;
     listQuarantine(rootId?: string): Promise<{ ok: boolean; data?: { quarantine_items: import('../../shared/workspace-tool-contracts.js').WorkspaceQuarantineItemRecord[] }; error?: string }>;
   };
+  terminal: {
+    listSandboxBackends(): Promise<{ ok: boolean; data?: { backends: import('../../shared/sandbox-contracts.js').SandboxBackendRecord[] }; error?: string }>;
+    probeSandboxBackends(): Promise<{ ok: boolean; data?: { backends: import('../../shared/sandbox-contracts.js').SandboxBackendRecord[] }; error?: string }>;
+    listCommandProfiles(): Promise<{ ok: boolean; data?: { profiles: import('../../shared/command-profile-contracts.js').CommandProfileRecord[] }; error?: string }>;
+    getCommandProfile(profileId: string): Promise<{ ok: boolean; data?: { profile: import('../../shared/command-profile-contracts.js').CommandProfileRecord }; error?: string }>;
+    createProposal(request: import('../../shared/terminal-contracts.js').CreateCommandProposalRequest): Promise<{ ok: boolean; data?: { proposal: import('../../shared/terminal-contracts.js').CommandProposalRecord }; error?: string }>;
+    listProposals(rootId?: string): Promise<{ ok: boolean; data?: { proposals: import('../../shared/terminal-contracts.js').CommandProposalRecord[] }; error?: string }>;
+    getProposal(proposalId: string): Promise<{ ok: boolean; data?: { proposal: import('../../shared/terminal-contracts.js').CommandProposalRecord }; error?: string }>;
+    approveProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../../shared/terminal-contracts.js').CommandProposalRecord }; error?: string }>;
+    rejectProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../../shared/terminal-contracts.js').CommandProposalRecord }; error?: string }>;
+    listExecutions(rootId?: string): Promise<{ ok: boolean; data?: { executions: import('../../shared/terminal-contracts.js').TerminalExecutionRecord[] }; error?: string }>;
+    getExecution(executionId: string): Promise<{ ok: boolean; data?: { execution: import('../../shared/terminal-contracts.js').TerminalExecutionRecord }; error?: string }>;
+    cancelExecution(executionId: string): Promise<{ ok: boolean; data?: { execution: import('../../shared/terminal-contracts.js').TerminalExecutionRecord }; error?: string }>;
+    getChanges(executionId: string): Promise<{ ok: boolean; data?: { changes: import('../../shared/terminal-contracts.js').SandboxDetectedChange[]; imported_proposal_id: string | null }; error?: string }>;
+    proposeImport(executionId: string): Promise<{ ok: boolean; data?: { imported_proposals: unknown[] }; error?: string }>;
+  };
 }
 
 declare global {

@@ -1,0 +1,17 @@
+export const TERMINAL_IPC_CHANNELS = {
+  LIST_SANDBOX_BACKENDS: "sovereign:terminal:list-sandbox-backends",
+  PROBE_SANDBOX_BACKENDS: "sovereign:terminal:probe-sandbox-backends",
+  LIST_COMMAND_PROFILES: "sovereign:terminal:list-command-profiles",
+  GET_COMMAND_PROFILE: "sovereign:terminal:get-command-profile",
+  CREATE_PROPOSAL: "sovereign:terminal:create-proposal",
+  LIST_PROPOSALS: "sovereign:terminal:list-proposals",
+  GET_PROPOSAL: "sovereign:terminal:get-proposal",
+  APPROVE_PROPOSAL: "sovereign:terminal:approve-proposal",
+  REJECT_PROPOSAL: "sovereign:terminal:reject-proposal",
+  LIST_EXECUTIONS: "sovereign:terminal:list-executions",
+  GET_EXECUTION: "sovereign:terminal:get-execution",
+  CANCEL_EXECUTION: "sovereign:terminal:cancel-execution",
+  GET_CHANGES: "sovereign:terminal:get-changes",
+  PROPOSE_IMPORT: "sovereign:terminal:propose-import",
+  EVENT: "sovereign:terminal:event",
+} as const;
