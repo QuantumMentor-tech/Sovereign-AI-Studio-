@@ -221,6 +221,8 @@ def make_lifespan(settings: "BackendSettings"):
                 provider_security=provider_security_svc,
             )
             execution_coord.recover_orphaned_runs_on_startup()
+            from sovereign_backend.observability import ObservabilityService
+            observability_svc = ObservabilityService(db_config.db_path)
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -230,6 +232,7 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.model_selection_service = model_selection_svc
         app.state.authorization_service = authorization_svc
         app.state.execution_coordinator = execution_coord if db_manager is not None else None
+        app.state.observability_service = observability_svc if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker
@@ -295,6 +298,7 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.model_selection_service = None
         app.state.authorization_service = None
         app.state.execution_coordinator = None
+        app.state.observability_service = None
         hw_svc = getattr(app.state, "hardware_service", None)
         if hw_svc is not None:
             hw_svc.clear_cache()

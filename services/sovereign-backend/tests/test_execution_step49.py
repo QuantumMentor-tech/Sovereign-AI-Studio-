@@ -200,7 +200,7 @@ def exec_env(tmp_path):
 
 def test_migration_v21_tables_exist(exec_env):
     cfg, *_ = exec_env
-    assert LATEST_VERSION == 21
+    assert LATEST_VERSION >= 21
     with open_connection(cfg.db_path) as conn:
         rows = conn.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'sovereign_execution_%'"

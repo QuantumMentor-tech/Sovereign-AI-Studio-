@@ -1,21 +1,142 @@
-/**
- * Activity page styles — Step 22.
- */
+.act-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  color: #f3f4f6;
+  background: #0f1115;
+  height: 100%;
+  overflow-y: auto;
+}
 
-.sov-activity-catalog {
+.act-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.act-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.act-tab {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #2d3343;
+  background: #161922;
+  color: inherit;
+  cursor: pointer;
+}
+
+.act-tab.is-active {
+  border-color: #60a5fa;
+  background: #1e293b;
+}
+
+.act-split {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--sov-space-4);
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
 }
 
-@media (max-width: 600px) {
-  .sov-activity-catalog {
-    grid-template-columns: 1fr;
-  }
+.act-history-list,
+.act-timeline,
+.act-card {
+  background: #161922;
+  border: 1px solid #262b38;
+  border-radius: 8px;
+  padding: 14px;
 }
 
-@media (forced-colors: active) {
-  .sov-activity-catalog {
-    forced-color-adjust: none;
-  }
+.act-list,
+.act-timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.act-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #2d3343;
+  background: #1d212d;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.act-item.is-selected {
+  border-color: #60a5fa;
+}
+
+.act-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.act-table th,
+.act-table td {
+  border-bottom: 1px solid #262b38;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.act-badge {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #272c3a;
+  margin-right: 6px;
+}
+
+.act-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #f9fafb;
+  cursor: pointer;
+}
+
+.act-btn-primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+
+.act-actions {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.act-input {
+  background: #161922;
+  color: #f3f4f6;
+  border: 1px solid #374151;
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-left: 6px;
+}
+
+.act-muted {
+  color: #9ca3af;
+}
+
+.act-error {
+  color: #fca5a5;
+}
+
+.act-warning {
+  color: #fcd34d;
 }

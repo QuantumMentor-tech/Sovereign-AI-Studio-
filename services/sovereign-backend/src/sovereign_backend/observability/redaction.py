@@ -1,80 +1,90 @@
 """
-Secret redaction — Step 24 (updated).
-Case-insensitive key matching + active-token string scanning.
-Applied before in-memory retention, file serialization, and IPC forwarding.
+Central content redaction and rejection service for Step 50 observability.
+Detects and blocks credentials, authorization headers, private keys, local paths,
+prompt/response/reasoning content fields, env vars, and raw stack traces.
 """
 from __future__ import annotations
+
 import re
-import threading
-from typing import Any
+from dataclasses import dataclass
+from typing import Any, Literal
 
-__all__ = ["redact_value", "redact_dict", "redact_string", "register_active_token", "REDACTED"]
+RedactionOutcome = Literal["accepted", "accepted-with-redaction", "rejected"]
 
-REDACTED = "[REDACTED]"
-_MAX_SAFE_LENGTH = 512
+FORBIDDEN_FIELD_KEYS: frozenset[str] = frozenset({
+    "prompt",
+    "prompt_text",
+    "request_text",
+    "response",
+    "response_text",
+    "output_text",
+    "reasoning",
+    "reasoning_content",
+    "thinking",
+    "chain_of_thought",
+    "api_key",
+    "authorization",
+    "auth_header",
+    "bearer_token",
+    "password",
+    "secret",
+    "private_key",
+    "raw_sql",
+    "command",
+    "command_line",
+    "env",
+    "environment_variables",
+    "stack_trace",
+    "traceback",
+    "provider_response_body",
+    "file_path",
+    "db_path",
+    "vault_path",
+})
 
-_SENSITIVE_KEYS = re.compile(
-    r"(authorization|token|secret|password|api_key|apikey|credential|cookie|session)",
+_SECRET_REGEX = re.compile(
+    r"(sk-[A-Za-z0-9]{16,}|AIza[0-9A-Za-z\-_]{16,}|Bearer\s+[A-Za-z0-9\-._~+/]+=*|-----BEGIN [A-Z ]*PRIVATE KEY-----)",
     re.IGNORECASE,
 )
-
-# Thread-safe registry of active tokens for string-level scanning
-_token_lock = threading.Lock()
-_active_tokens: list[str] = []
-
-
-def register_active_token(token: str) -> None:
-    """Register an active token for string-level scanning. Call on backend startup."""
-    if not token or len(token) < 16:
-        return
-    with _token_lock:
-        if token not in _active_tokens:
-            _active_tokens.append(token)
-        # Keep bounded
-        if len(_active_tokens) > 8:
-            _active_tokens.pop(0)
+_PATH_REGEX = re.compile(
+    r"([A-Za-z]:\\[^\s\"']+|/(?:Users|home|var|etc|tmp|opt)/[^\s\"']+)"
+)
 
 
-def clear_active_tokens() -> None:
-    """Remove all registered tokens (call on backend shutdown)."""
-    with _token_lock:
-        _active_tokens.clear()
+class RedactionRejectedError(ValueError):
+    """Raised when observability payload contains forbidden content or secrets."""
 
 
-def _is_sensitive_key(key: str) -> bool:
-    return bool(_SENSITIVE_KEYS.search(str(key)))
+@dataclass(frozen=True)
+class RedactionResult:
+    outcome: RedactionOutcome
+    sanitized_text: str
+    reason_codes: tuple[str, ...] = ()
 
 
-def redact_string(value: str) -> str:
-    """Scan a string for active tokens and redact them."""
-    with _token_lock:
-        tokens = list(_active_tokens)
-    for tok in tokens:
-        if tok in value:
-            value = value.replace(tok, REDACTED)
-    if len(value) > _MAX_SAFE_LENGTH:
-        value = value[:_MAX_SAFE_LENGTH] + "...[truncated]"
-    return value
+def inspect_and_redact_text(text: str, *, reject_on_secret: bool = True) -> RedactionResult:
+    reasons: list[str] = []
+    if _SECRET_REGEX.search(text):
+        if reject_on_secret:
+            raise RedactionRejectedError("secret_material_detected")
+        reasons.append("secret_redacted")
+        text = _SECRET_REGEX.sub("[REDACTED]", text)
+    if _PATH_REGEX.search(text):
+        if reject_on_secret:
+            raise RedactionRejectedError("private_path_detected")
+        reasons.append("path_redacted")
+        text = _PATH_REGEX.sub("[REDACTED_PATH]", text)
+    if reasons:
+        return RedactionResult(outcome="accepted-with-redaction", sanitized_text=text, reason_codes=tuple(reasons))
+    return RedactionResult(outcome="accepted", sanitized_text=text)
 
 
-def redact_value(key: str, value: Any) -> Any:
-    if _is_sensitive_key(key):
-        return REDACTED
-    if isinstance(value, str):
-        return redact_string(value)
-    return value
-
-
-def redact_dict(data: Any, _depth: int = 0) -> Any:
-    if _depth > 8:
-        return data
-    if isinstance(data, dict):
-        return {
-            k: (REDACTED if _is_sensitive_key(str(k)) else redact_dict(v, _depth + 1))
-            for k, v in data.items()
-        }
-    if isinstance(data, list):
-        return [redact_dict(item, _depth + 1) for item in data]
-    if isinstance(data, str):
-        return redact_string(data)
-    return data
+def reject_forbidden_keys(payload: dict[str, Any]) -> None:
+    for k, v in payload.items():
+        lk = str(k).lower()
+        if lk in FORBIDDEN_FIELD_KEYS:
+            raise RedactionRejectedError(f"forbidden_field:{lk}")
+        if isinstance(v, str):
+            inspect_and_redact_text(v, reject_on_secret=True)
+        elif isinstance(v, dict):
+            reject_forbidden_keys(v)

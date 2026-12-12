@@ -334,6 +334,22 @@ interface SovereignBridge {
     rejectCheckpoint(checkpointId: string, note?: string): Promise<{ ok: boolean; data?: { execution_run: import('../../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
     requestRevisionCheckpoint(checkpointId: string, note?: string): Promise<{ ok: boolean; data?: { execution_run: import('../../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
   };
+  observability: {
+    listTaskHistory(query?: import('../../shared/task-history-contracts.js').TaskHistoryQuery): Promise<{ ok: boolean; data?: { items: import('../../shared/task-history-contracts.js').TaskHistoryItem[] }; error?: string }>;
+    getTaskHistory(taskRequestId: string): Promise<{ ok: boolean; data?: { task_history: import('../../shared/task-history-contracts.js').TaskHistoryItem }; error?: string }>;
+    getTrace(traceId: string): Promise<{ ok: boolean; data?: { trace: import('../../shared/task-history-contracts.js').TaskHistoryItem }; error?: string }>;
+    listEvents(traceId: string, query?: { limit?: number }): Promise<{ ok: boolean; data?: { events: import('../../shared/trace-contracts.js').ObservabilityEventRecord[] }; error?: string }>;
+    listSpans(traceId: string): Promise<{ ok: boolean; data?: { spans: import('../../shared/trace-contracts.js').TraceSpanRecord[] }; error?: string }>;
+    listDecisions(traceId: string): Promise<{ ok: boolean; data?: { decisions: import('../../shared/decision-trace-contracts.js').DecisionTraceRecord[] }; error?: string }>;
+    listTransitions(traceId: string): Promise<{ ok: boolean; data?: { transitions: import('../../shared/trace-contracts.js').StateTransitionRecord[] }; error?: string }>;
+    getPerformanceSummary(query?: { metric_name?: string }): Promise<{ ok: boolean; data?: import('../../shared/observability-contracts.js').PerformanceSummaryResponse; error?: string }>;
+    listAuditEvents(query?: { limit?: number }): Promise<{ ok: boolean; data?: { audit_events: import('../../shared/observability-contracts.js').SecurityAuditEventRecord[] }; error?: string }>;
+    getRetentionPolicy(): Promise<{ ok: boolean; data?: { retention_policy: import('../../shared/observability-contracts.js').RetentionPolicyRecord }; error?: string }>;
+    updateRetentionPolicy(request: import('../../shared/observability-contracts.js').UpdateRetentionPolicyRequest): Promise<{ ok: boolean; data?: { retention_policy: import('../../shared/observability-contracts.js').RetentionPolicyRecord }; error?: string }>;
+    runRetention(): Promise<{ ok: boolean; data?: { retention_run: import('../../shared/observability-contracts.js').RetentionRunRecord }; error?: string }>;
+    exportDiagnostics(request?: import('../../shared/observability-contracts.js').DiagnosticExportRequest): Promise<{ ok: boolean; data?: { export: import('../../shared/observability-contracts.js').DiagnosticExportRecord; saved: boolean; cancelled: boolean }; error?: string }>;
+    listDiagnosticExports(): Promise<{ ok: boolean; data?: { exports: import('../../shared/observability-contracts.js').DiagnosticExportRecord[] }; error?: string }>;
+  };
 }
 
 declare global {

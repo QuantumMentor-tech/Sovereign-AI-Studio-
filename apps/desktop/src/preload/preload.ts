@@ -39,6 +39,7 @@ import { AGENT_REGISTRY_IPC_CHANNELS } from '../shared/agent-registry-ipc-channe
 import { MODEL_SELECTION_IPC_CHANNELS } from '../shared/model-selection-ipc-channels.js';
 import { AUTHORIZATION_IPC_CHANNELS } from '../shared/authorization-ipc-channels.js';
 import { EXECUTION_IPC_CHANNELS } from '../shared/execution-ipc-channels.js';
+import { OBSERVABILITY_IPC_CHANNELS } from '../shared/observability-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -706,5 +707,35 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.REJECT_CHECKPOINT, checkpointId, note),
     requestRevisionCheckpoint: (checkpointId: string, note?: string): Promise<unknown> =>
       ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.REQUEST_REVISION_CHECKPOINT, checkpointId, note),
+  }),
+  observability: Object.freeze({
+    listTaskHistory: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_TASK_HISTORY, query),
+    getTaskHistory: (taskRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.GET_TASK_HISTORY, taskRequestId),
+    getTrace: (traceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.GET_TRACE, traceId),
+    listEvents: (traceId: string, query?: { limit?: number }): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_EVENTS, traceId, query),
+    listSpans: (traceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_SPANS, traceId),
+    listDecisions: (traceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_DECISIONS, traceId),
+    listTransitions: (traceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_TRANSITIONS, traceId),
+    getPerformanceSummary: (query?: { metric_name?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.GET_PERFORMANCE_SUMMARY, query),
+    listAuditEvents: (query?: { limit?: number }): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_AUDIT_EVENTS, query),
+    getRetentionPolicy: (): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.GET_RETENTION_POLICY),
+    updateRetentionPolicy: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.UPDATE_RETENTION_POLICY, request),
+    runRetention: (): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.RUN_RETENTION),
+    exportDiagnostics: (request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.EXPORT_DIAGNOSTICS, request),
+    listDiagnosticExports: (): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_DIAGNOSTIC_EXPORTS),
   }),
 });
