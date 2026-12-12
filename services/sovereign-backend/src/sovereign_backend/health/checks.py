@@ -374,6 +374,11 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "permission-policy-registry", "sovereign_permission_policy_versions"),
         _check_step35_component(app, "approval-gate-engine", "sovereign_approval_requests"),
         _check_step35_component(app, "authorization-grant-service", "sovereign_authorization_grants"),
+        _check_step35_component(app, "execution-coordinator", "sovereign_execution_runs"),
+        _check_step35_component(app, "execution-state-machine", "sovereign_execution_run_steps"),
+        _check_step35_component(app, "retry-engine", "sovereign_execution_retry_decisions"),
+        _check_step35_component(app, "recovery-engine", "sovereign_execution_recovery_checkpoints"),
+        _check_step35_component(app, "rollback-engine", "sovereign_execution_rollbacks"),
     ]
 
     components = [

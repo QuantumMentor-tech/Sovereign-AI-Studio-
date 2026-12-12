@@ -1,0 +1,155 @@
+.exec-console {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  height: 100%;
+  min-height: 480px;
+  color: #f3f4f6;
+  background: #0f1115;
+  padding: 16px;
+}
+
+.exec-run-list,
+.exec-main {
+  overflow-y: auto;
+  background: #161922;
+  border: 1px solid #262b38;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.exec-section-title {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.exec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exec-run-item,
+.exec-step-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #2d3343;
+  background: #1d212d;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.exec-run-item.is-selected,
+.exec-step-item.is-selected {
+  border-color: #60a5fa;
+  background: #1e293b;
+}
+
+.exec-run-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.exec-header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.exec-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #272c3a;
+}
+
+.exec-progress-bar {
+  height: 8px;
+  background: #272c3a;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.exec-progress-fill {
+  height: 100%;
+  background: #3b82f6;
+}
+
+.exec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.exec-output-card,
+.exec-checkpoint-card {
+  border: 1px solid #2d3343;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #12151c;
+}
+
+.exec-output-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 8px 0 0 0;
+  font-size: 0.85rem;
+}
+
+.exec-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #f9fafb;
+  cursor: pointer;
+}
+
+.exec-btn-primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+
+.exec-btn-warn {
+  background: #b45309;
+  border-color: #d97706;
+}
+
+.exec-btn-danger {
+  background: #991b1b;
+  border-color: #dc2626;
+}
+
+.exec-input {
+  background: #0f1115;
+  color: #f3f4f6;
+  border: 1px solid #374151;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.exec-muted {
+  color: #9ca3af;
+}
+
+.exec-warning,
+.exec-error-banner,
+.exec-error {
+  color: #fca5a5;
+}

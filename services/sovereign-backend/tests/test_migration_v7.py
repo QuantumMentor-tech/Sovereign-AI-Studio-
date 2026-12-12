@@ -1,4 +1,4 @@
-﻿"""Migration v7 tests — Step 32."""
+"""Migration v7 tests � Step 32."""
 import pytest
 from sovereign_backend.database.migration_definitions.v0007_local_model_discovery import MIGRATION_V0007
 from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
@@ -6,11 +6,11 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_7():
-    assert LATEST_VERSION == 20  # updated in Step 48
+    assert LATEST_VERSION == 21  # updated in Step 49
 
 
 def test_all_migrations_has_7_entries():
-    assert len(ALL_MIGRATIONS) == 20  # updated in Step 48
+    assert len(ALL_MIGRATIONS) == 21  # updated in Step 49
 
 
 def test_v0007_version_is_7():
@@ -86,4 +86,4 @@ async def test_schema_version_is_7_after_bootstrap(tmp_path):
     cfg = DatabaseConfig(data_dir=tmp_path)
     mgr = DatabaseManager(cfg)
     await mgr.initialize()
-    assert mgr.schema_version == 20  # updated in Step 48
+    assert mgr.schema_version == 21  # updated in Step 49

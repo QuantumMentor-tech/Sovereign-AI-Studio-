@@ -210,6 +210,17 @@ def make_lifespan(settings: "BackendSettings"):
                 provider_security=provider_security_svc,
                 agent_registry=agent_registry_svc,
             )
+            from sovereign_backend.execution import ExecutionCoordinator, ExecutionRepository
+            execution_repo = ExecutionRepository(db_config.db_path)
+            execution_coord = ExecutionCoordinator(
+                repo=execution_repo,
+                planning_repo=planning_svc._repo,
+                selection_repo=model_selection_svc._repo,
+                agent_registry=agent_registry_svc,
+                auth_service=authorization_svc,
+                provider_security=provider_security_svc,
+            )
+            execution_coord.recover_orphaned_runs_on_startup()
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -218,6 +229,7 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.agent_registry_service = agent_registry_svc
         app.state.model_selection_service = model_selection_svc
         app.state.authorization_service = authorization_svc
+        app.state.execution_coordinator = execution_coord if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker
@@ -282,6 +294,7 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.agent_registry_service = None
         app.state.model_selection_service = None
         app.state.authorization_service = None
+        app.state.execution_coordinator = None
         hw_svc = getattr(app.state, "hardware_service", None)
         if hw_svc is not None:
             hw_svc.clear_cache()

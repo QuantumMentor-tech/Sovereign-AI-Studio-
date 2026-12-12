@@ -38,6 +38,7 @@ import { PLANNING_IPC_CHANNELS } from '../shared/planning-ipc-channels.js';
 import { AGENT_REGISTRY_IPC_CHANNELS } from '../shared/agent-registry-ipc-channels.js';
 import { MODEL_SELECTION_IPC_CHANNELS } from '../shared/model-selection-ipc-channels.js';
 import { AUTHORIZATION_IPC_CHANNELS } from '../shared/authorization-ipc-channels.js';
+import { EXECUTION_IPC_CHANNELS } from '../shared/execution-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -677,5 +678,33 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.REFRESH_GRANT, authorizationGrantId),
     getPolicies: (): Promise<unknown> =>
       ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.GET_POLICIES),
+  }),
+  execution: Object.freeze({
+    start: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.START, request),
+    list: (planId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.LIST, planId),
+    get: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.GET, executionRunId),
+    listSteps: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.LIST_STEPS, executionRunId),
+    listOutputs: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.LIST_OUTPUTS, executionRunId),
+    cancel: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.CANCEL, executionRunId),
+    resume: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.RESUME, executionRunId),
+    terminate: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.TERMINATE, executionRunId),
+    rollback: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.ROLLBACK, request),
+    getRecoveryOptions: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.RECOVERY_OPTIONS, executionRunId),
+    approveCheckpoint: (checkpointId: string, note?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.APPROVE_CHECKPOINT, checkpointId, note),
+    rejectCheckpoint: (checkpointId: string, note?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.REJECT_CHECKPOINT, checkpointId, note),
+    requestRevisionCheckpoint: (checkpointId: string, note?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.REQUEST_REVISION_CHECKPOINT, checkpointId, note),
   }),
 });

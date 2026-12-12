@@ -1,5 +1,5 @@
-﻿"""
-Migration descriptor tests — Step 29.
+"""
+Migration descriptor tests � Step 29.
 Verifies v0005 migration definition metadata.
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ def test_all_migrations_includes_v0005():
 
 
 def test_all_migrations_has_5_entries():
-    assert len(ALL_MIGRATIONS) == 20  # updated in Step 48
+    assert len(ALL_MIGRATIONS) == 21  # updated in Step 49
 
 
 def test_all_migrations_ordered_by_version():

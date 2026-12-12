@@ -25,6 +25,7 @@ import { registerPlanningIpc } from './planning/index.js';
 import { registerAgentRegistryIpc } from './agents/index.js';
 import { registerModelSelectionIpc } from './selection/index.js';
 import { registerAuthorizationIpc } from './authorization/index.js';
+import { registerExecutionIpc } from './execution/index.js';
 import { ProviderSecureStorage } from './security/provider-secure-storage.js';
 import { ProviderCredentialVault } from './security/provider-credential-vault.js';
 import { ProviderCredentialService } from './security/provider-credential-service.js';
@@ -127,6 +128,7 @@ app.whenReady().then(() => {
     registerAgentRegistryIpc(ipcMain, getBackendConfig);
     registerModelSelectionIpc(ipcMain, getBackendConfig);
     registerAuthorizationIpc(ipcMain, getBackendConfig);
+    registerExecutionIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

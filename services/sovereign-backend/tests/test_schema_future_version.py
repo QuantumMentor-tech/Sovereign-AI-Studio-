@@ -1,5 +1,5 @@
-﻿"""
-Schema future version tests — Step 29.
+"""
+Schema future version tests � Step 29.
 Verifies that a database with a schema version newer than supported is rejected.
 """
 from __future__ import annotations
@@ -74,7 +74,7 @@ async def test_schema_status_incompatible_for_future_schema(ready_db):
 
 def test_latest_version_is_5():
     """LATEST_VERSION constant is 5 after Step 29."""
-    assert LATEST_VERSION == 20  # updated in Step 48
+    assert LATEST_VERSION == 21  # updated in Step 49
 
 
 def test_minimum_supported_version_is_1():

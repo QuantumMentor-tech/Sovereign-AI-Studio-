@@ -304,6 +304,21 @@ declare global {
         refreshGrant(authorizationGrantId: string): Promise<{ ok: boolean; data?: { authorization: import('../shared/authorization-contracts.js').AuthorizationDecisionRecord }; error?: string }>;
         getPolicies(): Promise<{ ok: boolean; data?: { policies: import('../shared/permission-contracts.js').AuthorizationPolicyVersions }; error?: string }>;
       };
+      execution: {
+        start(request: import('../shared/execution-contracts.js').StartExecutionRequest): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord; steps: import('../shared/execution-contracts.js').ExecutionRunStepRecord[] }; error?: string }>;
+        list(planId?: string): Promise<{ ok: boolean; data?: { executions: import('../shared/execution-contracts.js').ExecutionRunRecord[] }; error?: string }>;
+        get(executionRunId: string): Promise<{ ok: boolean; data?: import('../shared/execution-contracts.js').ExecutionDetailResponse; error?: string }>;
+        listSteps(executionRunId: string): Promise<{ ok: boolean; data?: { steps: import('../shared/execution-contracts.js').ExecutionRunStepRecord[]; attempts: import('../shared/execution-contracts.js').ExecutionAttemptRecord[] }; error?: string }>;
+        listOutputs(executionRunId: string): Promise<{ ok: boolean; data?: { outputs: import('../shared/execution-contracts.js').ExecutionStepOutputRecord[] }; error?: string }>;
+        cancel(executionRunId: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+        resume(executionRunId: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord; steps: import('../shared/execution-contracts.js').ExecutionRunStepRecord[] }; error?: string }>;
+        terminate(executionRunId: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+        rollback(request: import('../shared/rollback-contracts.js').RollbackRequest): Promise<{ ok: boolean; data?: { rollback: import('../shared/rollback-contracts.js').ExecutionRollbackRecord; execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord | null }; error?: string }>;
+        getRecoveryOptions(executionRunId: string): Promise<{ ok: boolean; data?: { recovery_options: import('../shared/recovery-contracts.js').ExecutionRecoveryOptions }; error?: string }>;
+        approveCheckpoint(checkpointId: string, note?: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+        rejectCheckpoint(checkpointId: string, note?: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+        requestRevisionCheckpoint(checkpointId: string, note?: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+      };
     };
   }
 }
