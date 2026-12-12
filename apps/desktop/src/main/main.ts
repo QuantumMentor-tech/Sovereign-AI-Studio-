@@ -30,6 +30,7 @@ import { registerObservabilityIpc } from './observability/index.js';
 import { registerToolIpc } from './tools/index.js';
 import { registerWorkspaceToolIpc } from './workspaces/index.js';
 import { registerTerminalIpc } from './terminal/index.js';
+import { registerGitIpc } from './git/index.js';
 import { ProviderSecureStorage } from './security/provider-secure-storage.js';
 import { ProviderCredentialVault } from './security/provider-credential-vault.js';
 import { ProviderCredentialService } from './security/provider-credential-service.js';
@@ -137,6 +138,7 @@ app.whenReady().then(() => {
     registerToolIpc(ipcMain, getBackendConfig);
     registerWorkspaceToolIpc(ipcMain, getBackendConfig);
     registerTerminalIpc(ipcMain, getBackendConfig);
+    registerGitIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

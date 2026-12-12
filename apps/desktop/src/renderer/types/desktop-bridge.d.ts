@@ -393,6 +393,23 @@ interface SovereignBridge {
     getChanges(executionId: string): Promise<{ ok: boolean; data?: { changes: import('../../shared/terminal-contracts.js').SandboxDetectedChange[]; imported_proposal_id: string | null }; error?: string }>;
     proposeImport(executionId: string): Promise<{ ok: boolean; data?: { imported_proposals: unknown[] }; error?: string }>;
   };
+  git: {
+    discoverRepositories(workspaceRootId: string): Promise<{ ok: boolean; data?: { repositories: import('../../shared/git-repository-contracts.js').GitRepositoryRecord[] }; error?: string }>;
+    listRepositories(workspaceRootId?: string): Promise<{ ok: boolean; data?: { repositories: import('../../shared/git-repository-contracts.js').GitRepositoryRecord[] }; error?: string }>;
+    getRepository(repositoryId: string): Promise<{ ok: boolean; data?: { repository: import('../../shared/git-repository-contracts.js').GitRepositoryRecord }; error?: string }>;
+    validateRepository(repositoryId: string): Promise<{ ok: boolean; data?: { repository: import('../../shared/git-repository-contracts.js').GitRepositoryRecord }; error?: string }>;
+    revokeRepository(repositoryId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { repository: import('../../shared/git-repository-contracts.js').GitRepositoryRecord }; error?: string }>;
+    getStatus(repositoryId: string): Promise<{ ok: boolean; data?: { repository: import('../../shared/git-repository-contracts.js').GitRepositoryRecord; entries: import('../../shared/git-contracts.js').GitStatusEntry[] }; error?: string }>;
+    listChanges(repositoryId: string): Promise<{ ok: boolean; data?: { repository: import('../../shared/git-repository-contracts.js').GitRepositoryRecord; entries: import('../../shared/git-contracts.js').GitStatusEntry[] }; error?: string }>;
+    listBranches(repositoryId: string): Promise<{ ok: boolean; data?: { branches: import('../../shared/git-contracts.js').GitBranchRecord[] }; error?: string }>;
+    listHistory(repositoryId: string, query?: { limit?: number }): Promise<{ ok: boolean; data?: { commits: import('../../shared/git-contracts.js').GitCommitRecord[] }; error?: string }>;
+    listProposals(repositoryId?: string): Promise<{ ok: boolean; data?: { proposals: import('../../shared/git-proposal-contracts.js').GitProposalRecord[] }; error?: string }>;
+    getProposal(proposalId: string): Promise<{ ok: boolean; data?: { proposal: import('../../shared/git-proposal-contracts.js').GitProposalRecord }; error?: string }>;
+    approveProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../../shared/git-proposal-contracts.js').GitProposalRecord }; error?: string }>;
+    rejectProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../../shared/git-proposal-contracts.js').GitProposalRecord }; error?: string }>;
+    listOperations(repositoryId?: string): Promise<{ ok: boolean; data?: { operations: import('../../shared/git-proposal-contracts.js').GitOperationRecord[] }; error?: string }>;
+    getOperation(operationId: string): Promise<{ ok: boolean; data?: { operation: import('../../shared/git-proposal-contracts.js').GitOperationRecord }; error?: string }>;
+  };
 }
 
 declare global {

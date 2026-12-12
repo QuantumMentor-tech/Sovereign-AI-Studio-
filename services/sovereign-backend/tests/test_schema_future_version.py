@@ -74,7 +74,7 @@ async def test_schema_status_incompatible_for_future_schema(ready_db):
 
 def test_latest_version_is_5():
     """LATEST_VERSION constant is 5 after Step 29."""
-    assert LATEST_VERSION == 25  # updated in Step 53
+    assert LATEST_VERSION == 26  # updated in Step 54
 
 
 def test_minimum_supported_version_is_1():

@@ -400,6 +400,11 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "terminal-process-supervisor", "sovereign_terminal_executions"),
         _check_step35_component(app, "terminal-output-stream", "sovereign_terminal_output_metadata"),
         _check_step35_component(app, "sandbox-cleanup-service", "sovereign_sandbox_cleanup_records"),
+        _check_step35_component(app, "git-executable-adapter", "sovereign_git_policy_versions"),
+        _check_step35_component(app, "git-repository-registry", "sovereign_git_repositories"),
+        _check_step35_component(app, "git-configuration-policy", "sovereign_git_repository_validations"),
+        _check_step35_component(app, "git-operation-locks", "sovereign_git_operation_locks"),
+        _check_step35_component(app, "git-recovery-service", "sovereign_git_recovery_records"),
     ]
 
     components = [

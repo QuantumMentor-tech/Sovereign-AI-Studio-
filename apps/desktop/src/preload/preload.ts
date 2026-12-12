@@ -43,6 +43,7 @@ import { OBSERVABILITY_IPC_CHANNELS } from '../shared/observability-ipc-channels
 import { TOOL_IPC_CHANNELS } from '../shared/tool-ipc-channels.js';
 import { WORKSPACE_TOOL_IPC_CHANNELS } from '../shared/workspace-tool-ipc-channels.js';
 import { TERMINAL_IPC_CHANNELS } from '../shared/terminal-ipc-channels.js';
+import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -819,5 +820,37 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_CHANGES, executionId),
     proposeImport: (executionId: string): Promise<unknown> =>
       ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.PROPOSE_IMPORT, executionId),
+  }),
+  git: Object.freeze({
+    discoverRepositories: (workspaceRootId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.DISCOVER_REPOSITORIES, workspaceRootId),
+    listRepositories: (workspaceRootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_REPOSITORIES, workspaceRootId),
+    getRepository: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_REPOSITORY, repositoryId),
+    validateRepository: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.VALIDATE_REPOSITORY, repositoryId),
+    revokeRepository: (repositoryId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.REVOKE_REPOSITORY, repositoryId, expectedRevision),
+    getStatus: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_STATUS, repositoryId),
+    listChanges: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_CHANGES, repositoryId),
+    listBranches: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_BRANCHES, repositoryId),
+    listHistory: (repositoryId: string, query?: { limit?: number }): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_HISTORY, repositoryId, query),
+    listProposals: (repositoryId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_PROPOSALS, repositoryId),
+    getProposal: (proposalId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_PROPOSAL, proposalId),
+    approveProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.APPROVE_PROPOSAL, proposalId, expectedRevision),
+    rejectProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.REJECT_PROPOSAL, proposalId, expectedRevision),
+    listOperations: (repositoryId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_OPERATIONS, repositoryId),
+    getOperation: (operationId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_OPERATION, operationId),
   }),
 });

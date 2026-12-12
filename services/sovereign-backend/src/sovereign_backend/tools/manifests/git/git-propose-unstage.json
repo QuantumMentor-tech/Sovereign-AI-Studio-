@@ -1,0 +1,68 @@
+{
+  "tool_id": "git.propose-unstage",
+  "display_name": "Propose Unstage Files",
+  "description": "Local-only Git repository tool: propose unstage files.",
+  "tool_protocol_version": "1.0",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "category": "git",
+  "status": "disabled",
+  "capabilities": [
+    "git-read"
+  ],
+  "required_permissions": [
+    "git.read",
+    "tool.invoke"
+  ],
+  "optional_permissions": [],
+  "risk_level": "moderate",
+  "side_effect_class": "none",
+  "sandbox_profile": "backend-process",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "repository_id": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "workspace_root_id": {
+        "type": "string",
+        "maxLength": 120
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "allowUserContent": true,
+    "allowPersistence": false,
+    "requiresRedaction": true,
+    "allowExternalTransmission": false,
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "maxLength": 64
+      }
+    }
+  },
+  "timeout_policy": {
+    "default_timeout_seconds": 15,
+    "maximum_timeout_seconds": 60,
+    "inactivity_timeout_seconds": 15
+  },
+  "cancellation_policy": "cooperative",
+  "idempotency": "idempotent",
+  "rollback_support": "not-required",
+  "audit_policy": {
+    "audit_invocations": true
+  },
+  "observability_policy": {
+    "emit_spans": true
+  },
+  "executor_kind": "built-in-python",
+  "created_by": "sovereign-built-in"
+}
