@@ -1,4 +1,4 @@
-﻿"""
+"""
 Step 29 database contract verification.
 Confirms all Step 29 files and components are present and correct.
 """
@@ -12,7 +12,7 @@ DB_DIR = BASE / "database"
 API_ROUTES = BASE / "api" / "routes"
 
 
-# ── File existence ───────────────────────────────────────────────────────────
+# -- File existence -----------------------------------------------------------
 
 def test_schema_fingerprint_exists():
     assert (DB_DIR / "schema_fingerprint.py").exists()
@@ -50,11 +50,11 @@ def test_database_schema_route_exists():
     assert (API_ROUTES / "database_schema.py").exists()
 
 
-# ── Version constants ────────────────────────────────────────────────────────
+# -- Version constants --------------------------------------------------------
 
 def test_latest_schema_version_is_5():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 20  # updated in Step 48
+    assert LATEST_VERSION == 26  # updated in Step 54
 
 
 def test_minimum_supported_version_is_1():
@@ -62,11 +62,11 @@ def test_minimum_supported_version_is_1():
     assert MINIMUM_SUPPORTED_VERSION == 1
 
 
-# ── Migration registry ───────────────────────────────────────────────────────
+# -- Migration registry -------------------------------------------------------
 
 def test_all_migrations_has_9_items():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 20  # updated in Step 48
+    assert len(ALL_MIGRATIONS) == 26  # updated in Step 54
 
 
 def test_migration_v5_in_registry():
@@ -75,7 +75,7 @@ def test_migration_v5_in_registry():
     assert 5 in versions
 
 
-# ── Error codes ──────────────────────────────────────────────────────────────
+# -- Error codes --------------------------------------------------------------
 
 def test_step_29_error_codes_exported():
     from sovereign_backend.database.errors import (
@@ -96,7 +96,7 @@ def test_step_29_error_codes_exported():
     assert ERR_DATABASE_SCHEMA_FINGERPRINT_MISMATCH == "database_schema_fingerprint_mismatch"
 
 
-# ── API models ───────────────────────────────────────────────────────────────
+# -- API models ---------------------------------------------------------------
 
 def test_schema_status_response_model():
     from sovereign_backend.database.migration_models import SchemaStatusResponse
@@ -130,7 +130,7 @@ def test_migration_plan_response_model():
     assert plan.plan_state == "current"
 
 
-# ── Router registration ──────────────────────────────────────────────────────
+# -- Router registration ------------------------------------------------------
 
 def test_database_schema_router_imported():
     from sovereign_backend.api.routes.database_schema import database_schema_router
@@ -146,7 +146,7 @@ def test_database_schema_router_registered_in_app(client, auth_header):
     assert resp.status_code != 404
 
 
-# ── CLI commands ─────────────────────────────────────────────────────────────
+# -- CLI commands -------------------------------------------------------------
 
 def test_cli_has_database_plan_command():
     from sovereign_backend.cli import _cmd_database_plan
@@ -160,7 +160,7 @@ def test_cli_database_migrate_has_dry_run():
     assert "dry_run" in src
 
 
-# ── Manager integration ──────────────────────────────────────────────────────
+# -- Manager integration ------------------------------------------------------
 
 def test_manager_has_get_migration_planner():
     from sovereign_backend.database.manager import DatabaseManager

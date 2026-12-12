@@ -1,0 +1,15 @@
+export const EXECUTION_IPC_CHANNELS = {
+  START: "sovereign:execution:start",
+  LIST: "sovereign:execution:list",
+  GET: "sovereign:execution:get",
+  LIST_STEPS: "sovereign:execution:list-steps",
+  LIST_OUTPUTS: "sovereign:execution:list-outputs",
+  CANCEL: "sovereign:execution:cancel",
+  RESUME: "sovereign:execution:resume",
+  TERMINATE: "sovereign:execution:terminate",
+  ROLLBACK: "sovereign:execution:rollback",
+  RECOVERY_OPTIONS: "sovereign:execution:recovery-options",
+  APPROVE_CHECKPOINT: "sovereign:execution:approve-checkpoint",
+  REJECT_CHECKPOINT: "sovereign:execution:reject-checkpoint",
+  REQUEST_REVISION_CHECKPOINT: "sovereign:execution:request-revision-checkpoint",
+} as const;

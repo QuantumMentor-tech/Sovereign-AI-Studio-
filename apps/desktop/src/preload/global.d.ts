@@ -304,6 +304,97 @@ declare global {
         refreshGrant(authorizationGrantId: string): Promise<{ ok: boolean; data?: { authorization: import('../shared/authorization-contracts.js').AuthorizationDecisionRecord }; error?: string }>;
         getPolicies(): Promise<{ ok: boolean; data?: { policies: import('../shared/permission-contracts.js').AuthorizationPolicyVersions }; error?: string }>;
       };
+      execution: {
+        start(request: import('../shared/execution-contracts.js').StartExecutionRequest): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord; steps: import('../shared/execution-contracts.js').ExecutionRunStepRecord[] }; error?: string }>;
+        list(planId?: string): Promise<{ ok: boolean; data?: { executions: import('../shared/execution-contracts.js').ExecutionRunRecord[] }; error?: string }>;
+        get(executionRunId: string): Promise<{ ok: boolean; data?: import('../shared/execution-contracts.js').ExecutionDetailResponse; error?: string }>;
+        listSteps(executionRunId: string): Promise<{ ok: boolean; data?: { steps: import('../shared/execution-contracts.js').ExecutionRunStepRecord[]; attempts: import('../shared/execution-contracts.js').ExecutionAttemptRecord[] }; error?: string }>;
+        listOutputs(executionRunId: string): Promise<{ ok: boolean; data?: { outputs: import('../shared/execution-contracts.js').ExecutionStepOutputRecord[] }; error?: string }>;
+        cancel(executionRunId: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+        resume(executionRunId: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord; steps: import('../shared/execution-contracts.js').ExecutionRunStepRecord[] }; error?: string }>;
+        terminate(executionRunId: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+        rollback(request: import('../shared/rollback-contracts.js').RollbackRequest): Promise<{ ok: boolean; data?: { rollback: import('../shared/rollback-contracts.js').ExecutionRollbackRecord; execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord | null }; error?: string }>;
+        getRecoveryOptions(executionRunId: string): Promise<{ ok: boolean; data?: { recovery_options: import('../shared/recovery-contracts.js').ExecutionRecoveryOptions }; error?: string }>;
+        approveCheckpoint(checkpointId: string, note?: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+        rejectCheckpoint(checkpointId: string, note?: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+        requestRevisionCheckpoint(checkpointId: string, note?: string): Promise<{ ok: boolean; data?: { execution_run: import('../shared/execution-contracts.js').ExecutionRunRecord }; error?: string }>;
+      };
+      observability: {
+        listTaskHistory(query?: import('../shared/task-history-contracts.js').TaskHistoryQuery): Promise<{ ok: boolean; data?: { items: import('../shared/task-history-contracts.js').TaskHistoryItem[] }; error?: string }>;
+        getTaskHistory(taskRequestId: string): Promise<{ ok: boolean; data?: { task_history: import('../shared/task-history-contracts.js').TaskHistoryItem }; error?: string }>;
+        getTrace(traceId: string): Promise<{ ok: boolean; data?: { trace: import('../shared/task-history-contracts.js').TaskHistoryItem }; error?: string }>;
+        listEvents(traceId: string, query?: { limit?: number }): Promise<{ ok: boolean; data?: { events: import('../shared/trace-contracts.js').ObservabilityEventRecord[] }; error?: string }>;
+        listSpans(traceId: string): Promise<{ ok: boolean; data?: { spans: import('../shared/trace-contracts.js').TraceSpanRecord[] }; error?: string }>;
+        listDecisions(traceId: string): Promise<{ ok: boolean; data?: { decisions: import('../shared/decision-trace-contracts.js').DecisionTraceRecord[] }; error?: string }>;
+        listTransitions(traceId: string): Promise<{ ok: boolean; data?: { transitions: import('../shared/trace-contracts.js').StateTransitionRecord[] }; error?: string }>;
+        getPerformanceSummary(query?: { metric_name?: string }): Promise<{ ok: boolean; data?: import('../shared/observability-contracts.js').PerformanceSummaryResponse; error?: string }>;
+        listAuditEvents(query?: { limit?: number }): Promise<{ ok: boolean; data?: { audit_events: import('../shared/observability-contracts.js').SecurityAuditEventRecord[] }; error?: string }>;
+        getRetentionPolicy(): Promise<{ ok: boolean; data?: { retention_policy: import('../shared/observability-contracts.js').RetentionPolicyRecord }; error?: string }>;
+        updateRetentionPolicy(request: import('../shared/observability-contracts.js').UpdateRetentionPolicyRequest): Promise<{ ok: boolean; data?: { retention_policy: import('../shared/observability-contracts.js').RetentionPolicyRecord }; error?: string }>;
+        runRetention(): Promise<{ ok: boolean; data?: { retention_run: import('../shared/observability-contracts.js').RetentionRunRecord }; error?: string }>;
+        exportDiagnostics(request?: import('../shared/observability-contracts.js').DiagnosticExportRequest): Promise<{ ok: boolean; data?: { export: import('../shared/observability-contracts.js').DiagnosticExportRecord; saved: boolean; cancelled: boolean }; error?: string }>;
+        listDiagnosticExports(): Promise<{ ok: boolean; data?: { exports: import('../shared/observability-contracts.js').DiagnosticExportRecord[] }; error?: string }>;
+      };
+      tools: {
+        list(): Promise<{ ok: boolean; data?: { tools: import('../shared/tool-contracts.js').ToolSummary[] }; error?: string }>;
+        get(toolId: string): Promise<{ ok: boolean; data?: { tool: import('../shared/tool-contracts.js').ToolSummary }; error?: string }>;
+        listVersions(toolId: string): Promise<{ ok: boolean; data?: { versions: import('../shared/tool-manifest-contracts.js').ToolVersionRecord[] }; error?: string }>;
+        getCompatibility(toolId: string): Promise<{ ok: boolean; data?: { compatibility: import('../shared/tool-contracts.js').ToolCompatibilityRecord }; error?: string }>;
+        enable(toolId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { tool: import('../shared/tool-contracts.js').ToolSummary }; error?: string }>;
+        disable(toolId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { tool: import('../shared/tool-contracts.js').ToolSummary }; error?: string }>;
+        validate(toolId: string): Promise<{ ok: boolean; data?: { validation: import('../shared/tool-contracts.js').ToolValidationRecord }; error?: string }>;
+        getProtocol(): Promise<{ ok: boolean; data?: import('../shared/tool-protocol-contracts.js').ToolProtocolInfo; error?: string }>;
+        getRegistryHealth(): Promise<{ ok: boolean; data?: { health: import('../shared/tool-contracts.js').ToolRegistryHealth }; error?: string }>;
+        getInvocation(invocationId: string): Promise<{ ok: boolean; data?: { invocation: import('../shared/tool-contracts.js').ToolInvocationRecord }; error?: string }>;
+      };
+      workspaceTools: {
+        selectRoot(): Promise<{ ok: boolean; data?: import('../shared/workspace-root-contracts.js').WorkspaceRootSelectionToken; cancelled?: boolean; error?: string }>;
+        registerRoot(request: import('../shared/workspace-root-contracts.js').RegisterWorkspaceRootRequest): Promise<{ ok: boolean; data?: { workspace_root: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord }; error?: string }>;
+        listRoots(query?: { project_id?: string; workspace_id?: string }): Promise<{ ok: boolean; data?: { workspace_roots: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord[] }; error?: string }>;
+        getRoot(rootId: string): Promise<{ ok: boolean; data?: { workspace_root: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord }; error?: string }>;
+        validateRoot(rootId: string): Promise<{ ok: boolean; data?: { workspace_root: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord }; error?: string }>;
+        revokeRoot(rootId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { workspace_root: import('../shared/workspace-root-contracts.js').WorkspaceRootRecord }; error?: string }>;
+        listProposals(query?: { workspace_root_id?: string; state?: string }): Promise<{ ok: boolean; data?: { proposals: import('../shared/workspace-change-contracts.js').ChangeProposalRecord[] }; error?: string }>;
+        getProposal(proposalId: string): Promise<{ ok: boolean; data?: { proposal: import('../shared/workspace-change-contracts.js').ChangeProposalRecord }; error?: string }>;
+        approveProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../shared/workspace-change-contracts.js').ChangeProposalRecord }; error?: string }>;
+        rejectProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../shared/workspace-change-contracts.js').ChangeProposalRecord }; error?: string }>;
+        listOperations(rootId?: string): Promise<{ ok: boolean; data?: { operations: import('../shared/workspace-change-contracts.js').ChangeOperationRecord[] }; error?: string }>;
+        getOperation(operationId: string): Promise<{ ok: boolean; data?: { operation: import('../shared/workspace-change-contracts.js').ChangeOperationRecord }; error?: string }>;
+        listQuarantine(rootId?: string): Promise<{ ok: boolean; data?: { quarantine_items: import('../shared/workspace-tool-contracts.js').WorkspaceQuarantineItemRecord[] }; error?: string }>;
+      };
+      terminal: {
+        listSandboxBackends(): Promise<{ ok: boolean; data?: { backends: import('../shared/sandbox-contracts.js').SandboxBackendRecord[] }; error?: string }>;
+        probeSandboxBackends(): Promise<{ ok: boolean; data?: { backends: import('../shared/sandbox-contracts.js').SandboxBackendRecord[] }; error?: string }>;
+        listCommandProfiles(): Promise<{ ok: boolean; data?: { profiles: import('../shared/command-profile-contracts.js').CommandProfileRecord[] }; error?: string }>;
+        getCommandProfile(profileId: string): Promise<{ ok: boolean; data?: { profile: import('../shared/command-profile-contracts.js').CommandProfileRecord }; error?: string }>;
+        createProposal(request: import('../shared/terminal-contracts.js').CreateCommandProposalRequest): Promise<{ ok: boolean; data?: { proposal: import('../shared/terminal-contracts.js').CommandProposalRecord }; error?: string }>;
+        listProposals(rootId?: string): Promise<{ ok: boolean; data?: { proposals: import('../shared/terminal-contracts.js').CommandProposalRecord[] }; error?: string }>;
+        getProposal(proposalId: string): Promise<{ ok: boolean; data?: { proposal: import('../shared/terminal-contracts.js').CommandProposalRecord }; error?: string }>;
+        approveProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../shared/terminal-contracts.js').CommandProposalRecord }; error?: string }>;
+        rejectProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../shared/terminal-contracts.js').CommandProposalRecord }; error?: string }>;
+        listExecutions(rootId?: string): Promise<{ ok: boolean; data?: { executions: import('../shared/terminal-contracts.js').TerminalExecutionRecord[] }; error?: string }>;
+        getExecution(executionId: string): Promise<{ ok: boolean; data?: { execution: import('../shared/terminal-contracts.js').TerminalExecutionRecord }; error?: string }>;
+        cancelExecution(executionId: string): Promise<{ ok: boolean; data?: { execution: import('../shared/terminal-contracts.js').TerminalExecutionRecord }; error?: string }>;
+        getChanges(executionId: string): Promise<{ ok: boolean; data?: { changes: import('../shared/terminal-contracts.js').SandboxDetectedChange[]; imported_proposal_id: string | null }; error?: string }>;
+        proposeImport(executionId: string): Promise<{ ok: boolean; data?: { imported_proposals: unknown[] }; error?: string }>;
+      };
+      git: {
+        discoverRepositories(workspaceRootId: string): Promise<{ ok: boolean; data?: { repositories: import('../shared/git-repository-contracts.js').GitRepositoryRecord[] }; error?: string }>;
+        listRepositories(workspaceRootId?: string): Promise<{ ok: boolean; data?: { repositories: import('../shared/git-repository-contracts.js').GitRepositoryRecord[] }; error?: string }>;
+        getRepository(repositoryId: string): Promise<{ ok: boolean; data?: { repository: import('../shared/git-repository-contracts.js').GitRepositoryRecord }; error?: string }>;
+        validateRepository(repositoryId: string): Promise<{ ok: boolean; data?: { repository: import('../shared/git-repository-contracts.js').GitRepositoryRecord }; error?: string }>;
+        revokeRepository(repositoryId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { repository: import('../shared/git-repository-contracts.js').GitRepositoryRecord }; error?: string }>;
+        getStatus(repositoryId: string): Promise<{ ok: boolean; data?: { repository: import('../shared/git-repository-contracts.js').GitRepositoryRecord; entries: import('../shared/git-contracts.js').GitStatusEntry[] }; error?: string }>;
+        listChanges(repositoryId: string): Promise<{ ok: boolean; data?: { repository: import('../shared/git-repository-contracts.js').GitRepositoryRecord; entries: import('../shared/git-contracts.js').GitStatusEntry[] }; error?: string }>;
+        listBranches(repositoryId: string): Promise<{ ok: boolean; data?: { branches: import('../shared/git-contracts.js').GitBranchRecord[] }; error?: string }>;
+        listHistory(repositoryId: string, query?: { limit?: number }): Promise<{ ok: boolean; data?: { commits: import('../shared/git-contracts.js').GitCommitRecord[] }; error?: string }>;
+        listProposals(repositoryId?: string): Promise<{ ok: boolean; data?: { proposals: import('../shared/git-proposal-contracts.js').GitProposalRecord[] }; error?: string }>;
+        getProposal(proposalId: string): Promise<{ ok: boolean; data?: { proposal: import('../shared/git-proposal-contracts.js').GitProposalRecord }; error?: string }>;
+        approveProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../shared/git-proposal-contracts.js').GitProposalRecord }; error?: string }>;
+        rejectProposal(proposalId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { proposal: import('../shared/git-proposal-contracts.js').GitProposalRecord }; error?: string }>;
+        listOperations(repositoryId?: string): Promise<{ ok: boolean; data?: { operations: import('../shared/git-proposal-contracts.js').GitOperationRecord[] }; error?: string }>;
+        getOperation(operationId: string): Promise<{ ok: boolean; data?: { operation: import('../shared/git-proposal-contracts.js').GitOperationRecord }; error?: string }>;
+      };
     };
   }
 }

@@ -1,0 +1,71 @@
+{
+  "tool_id": "workspace.apply-change-proposal",
+  "display_name": "Apply Approved Change Proposal",
+  "description": "Sandboxed apply approved change proposal operation within user-selected workspace root.",
+  "tool_protocol_version": "1.0",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "category": "workspace",
+  "status": "disabled",
+  "capabilities": [
+    "workspace-write"
+  ],
+  "required_permissions": [
+    "workspace.file.write",
+    "tool.invoke"
+  ],
+  "optional_permissions": [],
+  "risk_level": "high",
+  "side_effect_class": "reversible-write",
+  "sandbox_profile": "workspace-write",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "workspace_root_id"
+    ],
+    "properties": {
+      "workspace_root_id": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "relative_path": {
+        "type": "string",
+        "maxLength": 1024
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "allowUserContent": false,
+    "allowPersistence": false,
+    "requiresRedaction": true,
+    "allowExternalTransmission": false,
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "maxLength": 64
+      }
+    }
+  },
+  "timeout_policy": {
+    "default_timeout_seconds": 15,
+    "maximum_timeout_seconds": 60,
+    "inactivity_timeout_seconds": 15
+  },
+  "cancellation_policy": "cooperative",
+  "idempotency": "non-idempotent",
+  "rollback_support": "supported",
+  "audit_policy": {
+    "audit_invocations": true
+  },
+  "observability_policy": {
+    "emit_spans": true
+  },
+  "executor_kind": "built-in-python",
+  "created_by": "sovereign-built-in"
+}

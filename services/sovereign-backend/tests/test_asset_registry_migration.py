@@ -1,4 +1,4 @@
-﻿"""Migration v4 tests — Step 28."""
+"""Migration v4 tests � Step 28."""
 import pytest
 from sovereign_backend.database.config import DatabaseConfig
 from sovereign_backend.database.manager import DatabaseManager
@@ -7,7 +7,7 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_4():
-    assert LATEST_VERSION == 20  # updated in Step 48
+    assert LATEST_VERSION == 26  # updated in Step 54
 
 
 @pytest.mark.asyncio

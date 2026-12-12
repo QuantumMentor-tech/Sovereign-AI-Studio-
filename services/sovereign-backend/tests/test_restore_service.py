@@ -1,4 +1,4 @@
-ï»¿"""Restore service tests â€” Step 30."""
+"""Restore service tests — Step 30."""
 import pytest
 from sovereign_backend.database.config import DatabaseConfig
 from sovereign_backend.database.manager import DatabaseManager
@@ -62,7 +62,7 @@ async def test_restore_succeeds_on_valid_backup(tmp_path, ready_db):
     result = restore_svc.apply_restore(out, confirmed=True)
     assert result.success is True
     assert result.rolled_back is False
-    assert result.new_schema_version == 20  # updated in Step 48
+    assert result.new_schema_version == 26  # updated in Step 54
 
 
 @pytest.mark.asyncio
@@ -99,7 +99,7 @@ async def test_restore_records_history(tmp_path, ready_db):
     )
     result = restore_svc.apply_restore(out, confirmed=True)
     assert result.operation_id  # operation ID was generated
-    # After restore, the DB has been replaced â€” just verify the restore completed
+    # After restore, the DB has been replaced — just verify the restore completed
     assert result.success is True or result.rolled_back is True
 
 

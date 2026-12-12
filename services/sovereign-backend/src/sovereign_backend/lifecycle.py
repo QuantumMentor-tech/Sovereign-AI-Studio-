@@ -210,6 +210,52 @@ def make_lifespan(settings: "BackendSettings"):
                 provider_security=provider_security_svc,
                 agent_registry=agent_registry_svc,
             )
+            from sovereign_backend.execution import ExecutionCoordinator, ExecutionRepository
+            execution_repo = ExecutionRepository(db_config.db_path)
+            execution_coord = ExecutionCoordinator(
+                repo=execution_repo,
+                planning_repo=planning_svc._repo,
+                selection_repo=model_selection_svc._repo,
+                agent_registry=agent_registry_svc,
+                auth_service=authorization_svc,
+                provider_security=provider_security_svc,
+            )
+            execution_coord.recover_orphaned_runs_on_startup()
+            from sovereign_backend.observability import ObservabilityService
+            observability_svc = ObservabilityService(db_config.db_path)
+            from sovereign_backend.tools import (
+                BuiltInPythonToolExecutor,
+                ToolInvocationCoordinator,
+                ToolRegistry,
+                ToolRepository,
+            )
+            tool_repo = ToolRepository(db_config.db_path)
+            tool_registry = ToolRegistry(tool_repo)
+            tool_registry.initialize()
+            tool_executor = BuiltInPythonToolExecutor(registry=tool_registry)
+            tool_coordinator = ToolInvocationCoordinator(
+                registry=tool_registry,
+                executor=tool_executor,
+                auth_service=authorization_svc,
+            )
+            execution_coord.tool_coordinator = tool_coordinator
+            from sovereign_backend.workspace_tools import WorkspaceToolsService
+            workspace_tools_svc = WorkspaceToolsService(
+                db_config.db_path,
+                sovereign_data_dir=db_config.data_dir,
+            )
+            from sovereign_backend.terminal_tools import TerminalToolsService
+            terminal_tools_svc = TerminalToolsService(
+                db_config.db_path,
+                workspace_tools_service=workspace_tools_svc,
+            )
+            terminal_tools_svc.recover_on_startup()
+            from sovereign_backend.git_tools import GitToolsService
+            git_tools_svc = GitToolsService(
+                db_config.db_path,
+                workspace_tools_service=workspace_tools_svc,
+            )
+            git_tools_svc.recover_on_startup()
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -218,6 +264,13 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.agent_registry_service = agent_registry_svc
         app.state.model_selection_service = model_selection_svc
         app.state.authorization_service = authorization_svc
+        app.state.execution_coordinator = execution_coord if db_manager is not None else None
+        app.state.observability_service = observability_svc if db_manager is not None else None
+        app.state.tool_registry = tool_registry if db_manager is not None else None
+        app.state.tool_invocation_coordinator = tool_coordinator if db_manager is not None else None
+        app.state.workspace_tools_service = workspace_tools_svc if db_manager is not None else None
+        app.state.terminal_tools_service = terminal_tools_svc if db_manager is not None else None
+        app.state.git_tools_service = git_tools_svc if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker
@@ -282,6 +335,13 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.agent_registry_service = None
         app.state.model_selection_service = None
         app.state.authorization_service = None
+        app.state.execution_coordinator = None
+        app.state.observability_service = None
+        app.state.tool_registry = None
+        app.state.tool_invocation_coordinator = None
+        app.state.workspace_tools_service = None
+        app.state.terminal_tools_service = None
+        app.state.git_tools_service = None
         hw_svc = getattr(app.state, "hardware_service", None)
         if hw_svc is not None:
             hw_svc.clear_cache()

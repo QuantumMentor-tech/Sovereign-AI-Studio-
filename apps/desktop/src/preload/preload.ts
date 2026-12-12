@@ -38,6 +38,12 @@ import { PLANNING_IPC_CHANNELS } from '../shared/planning-ipc-channels.js';
 import { AGENT_REGISTRY_IPC_CHANNELS } from '../shared/agent-registry-ipc-channels.js';
 import { MODEL_SELECTION_IPC_CHANNELS } from '../shared/model-selection-ipc-channels.js';
 import { AUTHORIZATION_IPC_CHANNELS } from '../shared/authorization-ipc-channels.js';
+import { EXECUTION_IPC_CHANNELS } from '../shared/execution-ipc-channels.js';
+import { OBSERVABILITY_IPC_CHANNELS } from '../shared/observability-ipc-channels.js';
+import { TOOL_IPC_CHANNELS } from '../shared/tool-ipc-channels.js';
+import { WORKSPACE_TOOL_IPC_CHANNELS } from '../shared/workspace-tool-ipc-channels.js';
+import { TERMINAL_IPC_CHANNELS } from '../shared/terminal-ipc-channels.js';
+import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -677,5 +683,174 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.REFRESH_GRANT, authorizationGrantId),
     getPolicies: (): Promise<unknown> =>
       ipcRenderer.invoke(AUTHORIZATION_IPC_CHANNELS.GET_POLICIES),
+  }),
+  execution: Object.freeze({
+    start: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.START, request),
+    list: (planId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.LIST, planId),
+    get: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.GET, executionRunId),
+    listSteps: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.LIST_STEPS, executionRunId),
+    listOutputs: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.LIST_OUTPUTS, executionRunId),
+    cancel: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.CANCEL, executionRunId),
+    resume: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.RESUME, executionRunId),
+    terminate: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.TERMINATE, executionRunId),
+    rollback: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.ROLLBACK, request),
+    getRecoveryOptions: (executionRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.RECOVERY_OPTIONS, executionRunId),
+    approveCheckpoint: (checkpointId: string, note?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.APPROVE_CHECKPOINT, checkpointId, note),
+    rejectCheckpoint: (checkpointId: string, note?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.REJECT_CHECKPOINT, checkpointId, note),
+    requestRevisionCheckpoint: (checkpointId: string, note?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXECUTION_IPC_CHANNELS.REQUEST_REVISION_CHECKPOINT, checkpointId, note),
+  }),
+  observability: Object.freeze({
+    listTaskHistory: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_TASK_HISTORY, query),
+    getTaskHistory: (taskRequestId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.GET_TASK_HISTORY, taskRequestId),
+    getTrace: (traceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.GET_TRACE, traceId),
+    listEvents: (traceId: string, query?: { limit?: number }): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_EVENTS, traceId, query),
+    listSpans: (traceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_SPANS, traceId),
+    listDecisions: (traceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_DECISIONS, traceId),
+    listTransitions: (traceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_TRANSITIONS, traceId),
+    getPerformanceSummary: (query?: { metric_name?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.GET_PERFORMANCE_SUMMARY, query),
+    listAuditEvents: (query?: { limit?: number }): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_AUDIT_EVENTS, query),
+    getRetentionPolicy: (): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.GET_RETENTION_POLICY),
+    updateRetentionPolicy: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.UPDATE_RETENTION_POLICY, request),
+    runRetention: (): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.RUN_RETENTION),
+    exportDiagnostics: (request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.EXPORT_DIAGNOSTICS, request),
+    listDiagnosticExports: (): Promise<unknown> =>
+      ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_DIAGNOSTIC_EXPORTS),
+  }),
+  tools: Object.freeze({
+    list: (): Promise<unknown> => ipcRenderer.invoke(TOOL_IPC_CHANNELS.LIST),
+    get: (toolId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET, toolId),
+    listVersions: (toolId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.LIST_VERSIONS, toolId),
+    getCompatibility: (toolId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_COMPATIBILITY, toolId),
+    enable: (toolId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.ENABLE, toolId, expectedRevision),
+    disable: (toolId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.DISABLE, toolId, expectedRevision),
+    validate: (toolId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.VALIDATE, toolId),
+    getProtocol: (): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_PROTOCOL),
+    getRegistryHealth: (): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_REGISTRY_HEALTH),
+    getInvocation: (invocationId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_INVOCATION, invocationId),
+  }),
+  workspaceTools: Object.freeze({
+    selectRoot: (): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.SELECT_ROOT),
+    registerRoot: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.REGISTER_ROOT, request),
+    listRoots: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_ROOTS, query),
+    getRoot: (rootId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.GET_ROOT, rootId),
+    validateRoot: (rootId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.VALIDATE_ROOT, rootId),
+    revokeRoot: (rootId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.REVOKE_ROOT, rootId, expectedRevision),
+    listProposals: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_PROPOSALS, query),
+    getProposal: (proposalId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.GET_PROPOSAL, proposalId),
+    approveProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.APPROVE_PROPOSAL, proposalId, expectedRevision),
+    rejectProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.REJECT_PROPOSAL, proposalId, expectedRevision),
+    listOperations: (rootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_OPERATIONS, rootId),
+    getOperation: (operationId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.GET_OPERATION, operationId),
+    listQuarantine: (rootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(WORKSPACE_TOOL_IPC_CHANNELS.LIST_QUARANTINE, rootId),
+  }),
+  terminal: Object.freeze({
+    listSandboxBackends: (): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.LIST_SANDBOX_BACKENDS),
+    probeSandboxBackends: (): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.PROBE_SANDBOX_BACKENDS),
+    listCommandProfiles: (): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.LIST_COMMAND_PROFILES),
+    getCommandProfile: (profileId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_COMMAND_PROFILE, profileId),
+    createProposal: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.CREATE_PROPOSAL, request),
+    listProposals: (rootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.LIST_PROPOSALS, rootId),
+    getProposal: (proposalId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_PROPOSAL, proposalId),
+    approveProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.APPROVE_PROPOSAL, proposalId, expectedRevision),
+    rejectProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.REJECT_PROPOSAL, proposalId, expectedRevision),
+    listExecutions: (rootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.LIST_EXECUTIONS, rootId),
+    getExecution: (executionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_EXECUTION, executionId),
+    cancelExecution: (executionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.CANCEL_EXECUTION, executionId),
+    getChanges: (executionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.GET_CHANGES, executionId),
+    proposeImport: (executionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TERMINAL_IPC_CHANNELS.PROPOSE_IMPORT, executionId),
+  }),
+  git: Object.freeze({
+    discoverRepositories: (workspaceRootId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.DISCOVER_REPOSITORIES, workspaceRootId),
+    listRepositories: (workspaceRootId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_REPOSITORIES, workspaceRootId),
+    getRepository: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_REPOSITORY, repositoryId),
+    validateRepository: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.VALIDATE_REPOSITORY, repositoryId),
+    revokeRepository: (repositoryId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.REVOKE_REPOSITORY, repositoryId, expectedRevision),
+    getStatus: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_STATUS, repositoryId),
+    listChanges: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_CHANGES, repositoryId),
+    listBranches: (repositoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_BRANCHES, repositoryId),
+    listHistory: (repositoryId: string, query?: { limit?: number }): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_HISTORY, repositoryId, query),
+    listProposals: (repositoryId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_PROPOSALS, repositoryId),
+    getProposal: (proposalId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_PROPOSAL, proposalId),
+    approveProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.APPROVE_PROPOSAL, proposalId, expectedRevision),
+    rejectProposal: (proposalId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.REJECT_PROPOSAL, proposalId, expectedRevision),
+    listOperations: (repositoryId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_OPERATIONS, repositoryId),
+    getOperation: (operationId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_OPERATION, operationId),
   }),
 });

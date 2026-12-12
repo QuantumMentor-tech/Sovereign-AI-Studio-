@@ -1,4 +1,4 @@
-ï»¿"""Step 25 database architecture contract verification."""
+"""Step 25 database architecture contract verification."""
 import pytest
 import pathlib
 
@@ -74,7 +74,7 @@ def test_no_job_tables_in_schema(tmp_path):
     asyncio.run(mgr.initialize())
     with open_connection(cfg.db_path) as conn:
         tables = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()]
-    # Profile and preferences tables added in Step 26 â€” that's expected
+    # Profile and preferences tables added in Step 26 — that's expected
     for bad in ("jobs", "job_events", "task_history", "activity_history",
                 "users", "projects", "workspaces", "models", "datasets",
                 "artifacts", "agents", "tools", "memory", "conversations"):
@@ -91,6 +91,6 @@ def test_no_external_network_in_database_package():
 
 def test_latest_schema_version_is_one():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    # Step 27 adds v3 â€” latest is now 3
-    assert LATEST_VERSION == 20  # updated in Step 48
+    # Step 27 adds v3 — latest is now 3
+    assert LATEST_VERSION == 26  # updated in Step 54
 

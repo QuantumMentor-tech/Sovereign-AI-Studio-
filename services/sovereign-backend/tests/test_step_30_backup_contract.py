@@ -1,4 +1,4 @@
-﻿"""Step 30 backup and recovery contract verification."""
+"""Step 30 backup and recovery contract verification."""
 import pathlib
 import pytest
 
@@ -75,12 +75,12 @@ def test_verify_script_exists():
 
 def test_latest_version_is_6():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 20  # updated in Step 48
+    assert LATEST_VERSION == 26  # updated in Step 54
 
 
 def test_all_migrations_has_6():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 20  # updated in Step 48
+    assert len(ALL_MIGRATIONS) == 26  # updated in Step 54
 
 
 def test_migration_v6_version():
@@ -126,7 +126,7 @@ def test_maintenance_mode_importable():
 
 def test_backup_route_registered(client, auth_header):
     resp = client.get("/api/v1/recovery/history", headers=auth_header)
-    assert resp.status_code == 503  # DB not configured — not 404
+    assert resp.status_code == 503  # DB not configured � not 404
 
 
 def test_no_path_in_backup_models():

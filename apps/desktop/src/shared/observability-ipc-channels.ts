@@ -1,0 +1,16 @@
+export const OBSERVABILITY_IPC_CHANNELS = {
+  LIST_TASK_HISTORY: "sovereign:observability:list-task-history",
+  GET_TASK_HISTORY: "sovereign:observability:get-task-history",
+  GET_TRACE: "sovereign:observability:get-trace",
+  LIST_EVENTS: "sovereign:observability:list-events",
+  LIST_SPANS: "sovereign:observability:list-spans",
+  LIST_DECISIONS: "sovereign:observability:list-decisions",
+  LIST_TRANSITIONS: "sovereign:observability:list-transitions",
+  GET_PERFORMANCE_SUMMARY: "sovereign:observability:get-performance-summary",
+  LIST_AUDIT_EVENTS: "sovereign:observability:list-audit-events",
+  GET_RETENTION_POLICY: "sovereign:observability:get-retention-policy",
+  UPDATE_RETENTION_POLICY: "sovereign:observability:update-retention-policy",
+  RUN_RETENTION: "sovereign:observability:run-retention",
+  EXPORT_DIAGNOSTICS: "sovereign:observability:export-diagnostics",
+  LIST_DIAGNOSTIC_EXPORTS: "sovereign:observability:list-diagnostic-exports",
+} as const;

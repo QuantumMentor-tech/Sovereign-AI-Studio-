@@ -1,0 +1,17 @@
+export const GIT_IPC_CHANNELS = {
+  DISCOVER_REPOSITORIES: "sovereign:git:discover-repositories",
+  LIST_REPOSITORIES: "sovereign:git:list-repositories",
+  GET_REPOSITORY: "sovereign:git:get-repository",
+  VALIDATE_REPOSITORY: "sovereign:git:validate-repository",
+  REVOKE_REPOSITORY: "sovereign:git:revoke-repository",
+  GET_STATUS: "sovereign:git:get-status",
+  LIST_CHANGES: "sovereign:git:list-changes",
+  LIST_BRANCHES: "sovereign:git:list-branches",
+  LIST_HISTORY: "sovereign:git:list-history",
+  LIST_PROPOSALS: "sovereign:git:list-proposals",
+  GET_PROPOSAL: "sovereign:git:get-proposal",
+  APPROVE_PROPOSAL: "sovereign:git:approve-proposal",
+  REJECT_PROPOSAL: "sovereign:git:reject-proposal",
+  LIST_OPERATIONS: "sovereign:git:list-operations",
+  GET_OPERATION: "sovereign:git:get-operation",
+} as const;

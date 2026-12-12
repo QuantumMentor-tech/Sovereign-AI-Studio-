@@ -1,4 +1,4 @@
-﻿"""Backup and recovery API endpoint tests — Step 30."""
+"""Backup and recovery API endpoint tests � Step 30."""
 import asyncio
 import secrets
 import pytest
@@ -81,7 +81,7 @@ def test_backup_create_endpoint(app_with_db):
     assert resp.status_code == 200
     body = resp.json()
     assert "backup_id" in body
-    assert body["database_schema_version"] == 20  # updated in Step 48
+    assert body["database_schema_version"] == 26  # updated in Step 54
 
 
 def test_backup_validate_endpoint(app_with_db):

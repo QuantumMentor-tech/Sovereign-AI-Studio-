@@ -1,0 +1,15 @@
+export const WORKSPACE_TOOL_IPC_CHANNELS = {
+  SELECT_ROOT: "sovereign:workspace-tools:select-root",
+  REGISTER_ROOT: "sovereign:workspace-tools:register-root",
+  LIST_ROOTS: "sovereign:workspace-tools:list-roots",
+  GET_ROOT: "sovereign:workspace-tools:get-root",
+  VALIDATE_ROOT: "sovereign:workspace-tools:validate-root",
+  REVOKE_ROOT: "sovereign:workspace-tools:revoke-root",
+  LIST_PROPOSALS: "sovereign:workspace-tools:list-proposals",
+  GET_PROPOSAL: "sovereign:workspace-tools:get-proposal",
+  APPROVE_PROPOSAL: "sovereign:workspace-tools:approve-proposal",
+  REJECT_PROPOSAL: "sovereign:workspace-tools:reject-proposal",
+  LIST_OPERATIONS: "sovereign:workspace-tools:list-operations",
+  GET_OPERATION: "sovereign:workspace-tools:get-operation",
+  LIST_QUARANTINE: "sovereign:workspace-tools:list-quarantine",
+} as const;
