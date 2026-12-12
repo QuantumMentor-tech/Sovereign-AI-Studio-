@@ -67,6 +67,7 @@ class ExecutionCoordinator:
         deterministic_executor: DeterministicExecutor | None = None,
         event_broker: ExecutionEventBroker | None = None,
         retry_sleep_scale: float = 0.0,
+        tool_coordinator: Any = None,
     ) -> None:
         self.repo = repo
         self.planning_repo = planning_repo
@@ -81,6 +82,7 @@ class ExecutionCoordinator:
         self.deterministic_executor = deterministic_executor or DeterministicExecutor()
         self.events = event_broker or ExecutionEventBroker()
         self._retry_sleep_scale = retry_sleep_scale
+        self.tool_coordinator = tool_coordinator
         self._cancel_requested: set[str] = set()
         self._step_overrides: dict[tuple[str, str], dict[str, Any]] = {}
 

@@ -48,6 +48,7 @@ ExecutionKind = Literal[
     "external-provider",
     "deterministic",
     "human-checkpoint",
+    "tool",
 ]
 
 FailureCategory = Literal[
@@ -68,6 +69,7 @@ SUPPORTED_EXECUTION_KINDS: frozenset[str] = frozenset({
     "external-provider",
     "deterministic",
     "human-checkpoint",
+    "tool",
 })
 
 UNSUPPORTED_EXECUTION_KINDS: frozenset[str] = frozenset({

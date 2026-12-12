@@ -35,7 +35,7 @@ def obs_env(tmp_path):
 
 def test_migration_v22_observability_tables_exist(obs_env):
     cfg, _ = obs_env
-    assert LATEST_VERSION == 22
+    assert LATEST_VERSION >= 22
     with open_connection(cfg.db_path) as conn:
         rows = conn.execute(
             "SELECT name FROM sqlite_master WHERE type='table'"

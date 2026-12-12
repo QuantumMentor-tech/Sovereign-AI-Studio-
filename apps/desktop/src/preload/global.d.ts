@@ -335,6 +335,18 @@ declare global {
         exportDiagnostics(request?: import('../shared/observability-contracts.js').DiagnosticExportRequest): Promise<{ ok: boolean; data?: { export: import('../shared/observability-contracts.js').DiagnosticExportRecord; saved: boolean; cancelled: boolean }; error?: string }>;
         listDiagnosticExports(): Promise<{ ok: boolean; data?: { exports: import('../shared/observability-contracts.js').DiagnosticExportRecord[] }; error?: string }>;
       };
+      tools: {
+        list(): Promise<{ ok: boolean; data?: { tools: import('../shared/tool-contracts.js').ToolSummary[] }; error?: string }>;
+        get(toolId: string): Promise<{ ok: boolean; data?: { tool: import('../shared/tool-contracts.js').ToolSummary }; error?: string }>;
+        listVersions(toolId: string): Promise<{ ok: boolean; data?: { versions: import('../shared/tool-manifest-contracts.js').ToolVersionRecord[] }; error?: string }>;
+        getCompatibility(toolId: string): Promise<{ ok: boolean; data?: { compatibility: import('../shared/tool-contracts.js').ToolCompatibilityRecord }; error?: string }>;
+        enable(toolId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { tool: import('../shared/tool-contracts.js').ToolSummary }; error?: string }>;
+        disable(toolId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { tool: import('../shared/tool-contracts.js').ToolSummary }; error?: string }>;
+        validate(toolId: string): Promise<{ ok: boolean; data?: { validation: import('../shared/tool-contracts.js').ToolValidationRecord }; error?: string }>;
+        getProtocol(): Promise<{ ok: boolean; data?: import('../shared/tool-protocol-contracts.js').ToolProtocolInfo; error?: string }>;
+        getRegistryHealth(): Promise<{ ok: boolean; data?: { health: import('../shared/tool-contracts.js').ToolRegistryHealth }; error?: string }>;
+        getInvocation(invocationId: string): Promise<{ ok: boolean; data?: { invocation: import('../shared/tool-contracts.js').ToolInvocationRecord }; error?: string }>;
+      };
     };
   }
 }

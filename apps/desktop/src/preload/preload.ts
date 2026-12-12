@@ -40,6 +40,7 @@ import { MODEL_SELECTION_IPC_CHANNELS } from '../shared/model-selection-ipc-chan
 import { AUTHORIZATION_IPC_CHANNELS } from '../shared/authorization-ipc-channels.js';
 import { EXECUTION_IPC_CHANNELS } from '../shared/execution-ipc-channels.js';
 import { OBSERVABILITY_IPC_CHANNELS } from '../shared/observability-ipc-channels.js';
+import { TOOL_IPC_CHANNELS } from '../shared/tool-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
   CompatibleProviderRecord,
@@ -737,5 +738,26 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.EXPORT_DIAGNOSTICS, request),
     listDiagnosticExports: (): Promise<unknown> =>
       ipcRenderer.invoke(OBSERVABILITY_IPC_CHANNELS.LIST_DIAGNOSTIC_EXPORTS),
+  }),
+  tools: Object.freeze({
+    list: (): Promise<unknown> => ipcRenderer.invoke(TOOL_IPC_CHANNELS.LIST),
+    get: (toolId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET, toolId),
+    listVersions: (toolId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.LIST_VERSIONS, toolId),
+    getCompatibility: (toolId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_COMPATIBILITY, toolId),
+    enable: (toolId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.ENABLE, toolId, expectedRevision),
+    disable: (toolId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.DISABLE, toolId, expectedRevision),
+    validate: (toolId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.VALIDATE, toolId),
+    getProtocol: (): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_PROTOCOL),
+    getRegistryHealth: (): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_REGISTRY_HEALTH),
+    getInvocation: (invocationId: string): Promise<unknown> =>
+      ipcRenderer.invoke(TOOL_IPC_CHANNELS.GET_INVOCATION, invocationId),
   }),
 });

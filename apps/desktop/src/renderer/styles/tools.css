@@ -1,0 +1,116 @@
+.tools-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: #0f1115;
+  color: #f3f4f6;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.tools-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.tools-health-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  font-size: 0.85rem;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+}
+
+.tool-list-panel,
+.tool-detail-panel {
+  background: #161922;
+  border: 1px solid #262b38;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.tool-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #2d3343;
+  background: #1d212d;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tool-item.is-selected {
+  border-color: #60a5fa;
+  background: #1e293b;
+}
+
+.tool-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tool-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tool-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #f9fafb;
+  cursor: pointer;
+}
+
+.tool-btn-primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+
+.tool-btn-warn {
+  background: #b45309;
+  border-color: #d97706;
+}
+
+.tool-manifest-pre {
+  background: #0f1115;
+  border: 1px solid #262b38;
+  border-radius: 6px;
+  padding: 10px;
+  overflow: auto;
+  max-height: 280px;
+  font-size: 0.8rem;
+}
+
+.tool-muted {
+  color: #9ca3af;
+}
+
+.tool-error {
+  color: #fca5a5;
+}

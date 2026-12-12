@@ -223,6 +223,22 @@ def make_lifespan(settings: "BackendSettings"):
             execution_coord.recover_orphaned_runs_on_startup()
             from sovereign_backend.observability import ObservabilityService
             observability_svc = ObservabilityService(db_config.db_path)
+            from sovereign_backend.tools import (
+                BuiltInPythonToolExecutor,
+                ToolInvocationCoordinator,
+                ToolRegistry,
+                ToolRepository,
+            )
+            tool_repo = ToolRepository(db_config.db_path)
+            tool_registry = ToolRegistry(tool_repo)
+            tool_registry.initialize()
+            tool_executor = BuiltInPythonToolExecutor(registry=tool_registry)
+            tool_coordinator = ToolInvocationCoordinator(
+                registry=tool_registry,
+                executor=tool_executor,
+                auth_service=authorization_svc,
+            )
+            execution_coord.tool_coordinator = tool_coordinator
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -233,6 +249,8 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.authorization_service = authorization_svc
         app.state.execution_coordinator = execution_coord if db_manager is not None else None
         app.state.observability_service = observability_svc if db_manager is not None else None
+        app.state.tool_registry = tool_registry if db_manager is not None else None
+        app.state.tool_invocation_coordinator = tool_coordinator if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker
@@ -299,6 +317,8 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.authorization_service = None
         app.state.execution_coordinator = None
         app.state.observability_service = None
+        app.state.tool_registry = None
+        app.state.tool_invocation_coordinator = None
         hw_svc = getattr(app.state, "hardware_service", None)
         if hw_svc is not None:
             hw_svc.clear_cache()

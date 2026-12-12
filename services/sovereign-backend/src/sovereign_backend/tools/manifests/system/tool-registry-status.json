@@ -1,0 +1,66 @@
+{
+  "tool_id": "system.tool-registry-status",
+  "display_name": "Tool Registry Status",
+  "description": "Returns sanitized unified tool registry health, counts, and protocol version.",
+  "tool_protocol_version": "1.0",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "category": "system",
+  "status": "disabled",
+  "capabilities": ["registry-inspection"],
+  "required_permissions": ["tool.registry.read", "tool.invoke"],
+  "optional_permissions": [],
+  "risk_level": "low",
+  "side_effect_class": "none",
+  "sandbox_profile": "backend-process",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "include_counts": {
+        "type": "boolean"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "allowUserContent": false,
+    "allowPersistence": false,
+    "requiresRedaction": false,
+    "allowExternalTransmission": false,
+    "required": [
+      "protocol_version",
+      "total_tools",
+      "enabled_tools",
+      "valid_tools",
+      "invalid_tools",
+      "health_status"
+    ],
+    "properties": {
+      "protocol_version": { "type": "string", "maxLength": 16 },
+      "total_tools": { "type": "integer", "minimum": 0 },
+      "enabled_tools": { "type": "integer", "minimum": 0 },
+      "valid_tools": { "type": "integer", "minimum": 0 },
+      "invalid_tools": { "type": "integer", "minimum": 0 },
+      "unavailable_tools": { "type": "integer", "minimum": 0 },
+      "health_status": { "type": "string", "enum": ["healthy", "degraded"] }
+    }
+  },
+  "timeout_policy": {
+    "default_timeout_seconds": 5,
+    "maximum_timeout_seconds": 10,
+    "inactivity_timeout_seconds": 5
+  },
+  "cancellation_policy": "not-needed",
+  "idempotency": "idempotent",
+  "rollback_support": "not-required",
+  "audit_policy": {
+    "audit_invocations": true
+  },
+  "observability_policy": {
+    "emit_spans": true
+  },
+  "executor_kind": "built-in-python",
+  "created_by": "sovereign-built-in"
+}
