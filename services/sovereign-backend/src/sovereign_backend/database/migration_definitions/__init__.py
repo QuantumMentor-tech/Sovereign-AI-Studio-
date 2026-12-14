@@ -25,6 +25,8 @@ from sovereign_backend.database.migration_definitions.v0023_unified_tool_protoco
 from sovereign_backend.database.migration_definitions.v0024_safe_file_workspace_tools import MIGRATION_V0024
 from sovereign_backend.database.migration_definitions.v0025_sandboxed_terminal_execution import MIGRATION_V0025
 from sovereign_backend.database.migration_definitions.v0026_git_repository_management_tools import MIGRATION_V0026
+from sovereign_backend.database.migration_definitions.v0027_browser_research_tools import MIGRATION_V0027
+from sovereign_backend.database.migration_definitions.v0028_document_spreadsheet_email_data_tools import MIGRATION_V0028
 
 ALL_MIGRATIONS = [
     MIGRATION_V0001, MIGRATION_V0002, MIGRATION_V0003, MIGRATION_V0004,
@@ -33,5 +35,5 @@ ALL_MIGRATIONS = [
     MIGRATION_V0013, MIGRATION_V0014, MIGRATION_V0015, MIGRATION_V0016,
     MIGRATION_V0017, MIGRATION_V0018, MIGRATION_V0019, MIGRATION_V0020,
     MIGRATION_V0021, MIGRATION_V0022, MIGRATION_V0023, MIGRATION_V0024,
-    MIGRATION_V0025, MIGRATION_V0026,
+    MIGRATION_V0025, MIGRATION_V0026, MIGRATION_V0027, MIGRATION_V0028,
 ]

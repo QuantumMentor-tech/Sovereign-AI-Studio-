@@ -1,0 +1,15 @@
+export const BROWSER_RESEARCH_IPC_CHANNELS = {
+  BROWSER_INSPECT_URL: "sovereign:browser:inspect-url",
+  BROWSER_LIST_SESSIONS: "sovereign:browser:list-sessions",
+  BROWSER_GET_SESSION: "sovereign:browser:get-session",
+  BROWSER_CANCEL_SESSION: "sovereign:browser:cancel-session",
+  RESEARCH_CREATE_SOURCE_SET: "sovereign:research:create-source-set",
+  RESEARCH_LIST_SOURCE_SETS: "sovereign:research:list-source-sets",
+  RESEARCH_GET_SOURCE_SET: "sovereign:research:get-source-set",
+  RESEARCH_ARCHIVE_SOURCE_SET: "sovereign:research:archive-source-set",
+  RESEARCH_LIST_SOURCES: "sovereign:research:list-sources",
+  RESEARCH_GET_SOURCE: "sovereign:research:get-source",
+  RESEARCH_LIST_EVIDENCE: "sovereign:research:list-evidence",
+  RESEARCH_LIST_CITATIONS: "sovereign:research:list-citations",
+  RESEARCH_GET_COMPARISON: "sovereign:research:get-comparison",
+} as const;

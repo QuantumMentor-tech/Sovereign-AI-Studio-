@@ -43,6 +43,8 @@ import { OBSERVABILITY_IPC_CHANNELS } from '../shared/observability-ipc-channels
 import { TOOL_IPC_CHANNELS } from '../shared/tool-ipc-channels.js';
 import { WORKSPACE_TOOL_IPC_CHANNELS } from '../shared/workspace-tool-ipc-channels.js';
 import { TERMINAL_IPC_CHANNELS } from '../shared/terminal-ipc-channels.js';
+import { BROWSER_RESEARCH_IPC_CHANNELS } from '../shared/browser-research-ipc-channels.js';
+import { PRODUCTIVITY_TOOL_IPC_CHANNELS } from '../shared/productivity-tool-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -852,5 +854,75 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(GIT_IPC_CHANNELS.LIST_OPERATIONS, repositoryId),
     getOperation: (operationId: string): Promise<unknown> =>
       ipcRenderer.invoke(GIT_IPC_CHANNELS.GET_OPERATION, operationId),
+  }),
+  browser: Object.freeze({
+    inspectUrl: (url: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.BROWSER_INSPECT_URL, url),
+    listSessions: (query?: { state?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.BROWSER_LIST_SESSIONS, query),
+    getSession: (sessionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.BROWSER_GET_SESSION, sessionId),
+    cancelSession: (sessionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.BROWSER_CANCEL_SESSION, sessionId),
+  }),
+  research: Object.freeze({
+    createSourceSet: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_CREATE_SOURCE_SET, request),
+    listSourceSets: (query?: { project_id?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_LIST_SOURCE_SETS, query),
+    getSourceSet: (sourceSetId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_GET_SOURCE_SET, sourceSetId),
+    archiveSourceSet: (sourceSetId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_ARCHIVE_SOURCE_SET, sourceSetId, expectedRevision),
+    listSources: (sourceSetId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_LIST_SOURCES, sourceSetId),
+    getSource: (sourceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_GET_SOURCE, sourceId),
+    listEvidence: (sourceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_LIST_EVIDENCE, sourceId),
+    listCitations: (sourceSetId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_LIST_CITATIONS, sourceSetId),
+    getComparison: (sourceSetId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BROWSER_RESEARCH_IPC_CHANNELS.RESEARCH_GET_COMPARISON, sourceSetId),
+  }),
+  productivity: Object.freeze({
+    listFormats: (): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.LIST_FORMATS),
+    getFormat: (formatId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.GET_FORMAT, formatId),
+    inspect: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.INSPECT, request),
+    listDocuments: (query?: { workspace_root_id?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.LIST_DOCUMENTS, query),
+    getDocument: (documentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.GET_DOCUMENT, documentId),
+    listSpreadsheets: (query?: { workspace_root_id?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.LIST_SPREADSHEETS, query),
+    getSpreadsheet: (workbookId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.GET_SPREADSHEET, workbookId),
+    listEmailMessages: (): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.LIST_EMAIL_MESSAGES),
+    getEmailMessage: (messageId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.GET_EMAIL_MESSAGE, messageId),
+    listEmailDrafts: (): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.LIST_EMAIL_DRAFTS),
+    getEmailDraft: (draftId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.GET_EMAIL_DRAFT, draftId),
+    createEmailDraft: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.CREATE_EMAIL_DRAFT, request),
+    updateEmailDraft: (draftId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.UPDATE_EMAIL_DRAFT, draftId, request),
+    listDataProfiles: (): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.LIST_DATA_PROFILES),
+    getDataProfile: (profileId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.GET_DATA_PROFILE, profileId),
+    listTransformations: (): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.LIST_TRANSFORMATIONS),
+    getTransformation: (transformationId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.GET_TRANSFORMATION, transformationId),
+    approveTransformation: (transformationId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.APPROVE_TRANSFORMATION, transformationId, request),
+    rejectTransformation: (transformationId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.REJECT_TRANSFORMATION, transformationId, expectedRevision),
   }),
 });
