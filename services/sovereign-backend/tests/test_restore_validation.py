@@ -29,7 +29,7 @@ async def test_valid_backup_validates(tmp_path, ready_db):
     result = validator.validate(out)
     assert result.valid is True
     assert result.migration_compatible is True
-    assert result.database_schema_version == 27  # updated in Step 55
+    assert result.database_schema_version == 28  # updated in Step 56
 
 
 @pytest.mark.asyncio

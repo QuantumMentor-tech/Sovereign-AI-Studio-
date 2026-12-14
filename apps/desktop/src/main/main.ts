@@ -32,6 +32,7 @@ import { registerWorkspaceToolIpc } from './workspaces/index.js';
 import { registerTerminalIpc } from './terminal/index.js';
 import { registerGitIpc } from './git/index.js';
 import { registerBrowserResearchIpc } from './browser/index.js';
+import { registerProductivityIpc } from './productivity/index.js';
 import { ProviderSecureStorage } from './security/provider-secure-storage.js';
 import { ProviderCredentialVault } from './security/provider-credential-vault.js';
 import { ProviderCredentialService } from './security/provider-credential-service.js';
@@ -141,6 +142,7 @@ app.whenReady().then(() => {
     registerTerminalIpc(ipcMain, getBackendConfig);
     registerGitIpc(ipcMain, getBackendConfig);
     registerBrowserResearchIpc(ipcMain, getBackendConfig);
+    registerProductivityIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

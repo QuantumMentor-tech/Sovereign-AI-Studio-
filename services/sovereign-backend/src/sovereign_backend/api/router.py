@@ -31,6 +31,7 @@ from sovereign_backend.api.routes.task_routing import task_routing_router
 from sovereign_backend.api.routes.git_tools import git_tools_router
 from sovereign_backend.api.routes.browser_tools import browser_tools_router
 from sovereign_backend.api.routes.research_tools import research_tools_router
+from sovereign_backend.api.routes.productivity_tools import productivity_tools_router
 from sovereign_backend.api.routes.planning import planning_router
 from sovereign_backend.api.routes.agents import agents_router
 from sovereign_backend.api.routes.skills import skills_router
@@ -88,3 +89,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(git_tools_router)
     app.include_router(browser_tools_router)
     app.include_router(research_tools_router)
+    app.include_router(productivity_tools_router)

@@ -412,6 +412,27 @@ declare global {
         listCitations(sourceSetId: string): Promise<{ ok: boolean; data?: { citations: import('../shared/citation-contracts.js').ResearchCitationRecord[] }; error?: string }>;
         getComparison(sourceSetId: string): Promise<{ ok: boolean; data?: { comparison: import('../shared/evidence-contracts.js').SourceComparisonRecord | null }; error?: string }>;
       };
+      productivity: {
+        listFormats(): Promise<{ ok: boolean; data?: { formats: import('../shared/productivity-tool-contracts.js').FormatCapabilityRecord[] }; error?: string }>;
+        getFormat(formatId: string): Promise<{ ok: boolean; data?: { format: import('../shared/productivity-tool-contracts.js').FormatCapabilityRecord }; error?: string }>;
+        inspect(request: import('../shared/productivity-tool-contracts.js').InspectProductivityRequest): Promise<{ ok: boolean; data?: { detection: unknown; category: string; record: unknown }; error?: string }>;
+        listDocuments(query?: { workspace_root_id?: string }): Promise<{ ok: boolean; data?: { documents: import('../shared/document-contracts.js').DocumentRecord[] }; error?: string }>;
+        getDocument(documentId: string): Promise<{ ok: boolean; data?: { document: import('../shared/document-contracts.js').DocumentRecord }; error?: string }>;
+        listSpreadsheets(query?: { workspace_root_id?: string }): Promise<{ ok: boolean; data?: { spreadsheets: import('../shared/spreadsheet-contracts.js').SpreadsheetRecord[] }; error?: string }>;
+        getSpreadsheet(workbookId: string): Promise<{ ok: boolean; data?: { spreadsheet: import('../shared/spreadsheet-contracts.js').SpreadsheetRecord }; error?: string }>;
+        listEmailMessages(): Promise<{ ok: boolean; data?: { messages: import('../shared/email-draft-contracts.js').EmailMessageRecord[] }; error?: string }>;
+        getEmailMessage(messageId: string): Promise<{ ok: boolean; data?: { message: import('../shared/email-draft-contracts.js').EmailMessageRecord }; error?: string }>;
+        listEmailDrafts(): Promise<{ ok: boolean; data?: { drafts: import('../shared/email-draft-contracts.js').EmailDraftRecord[] }; error?: string }>;
+        getEmailDraft(draftId: string): Promise<{ ok: boolean; data?: { draft: import('../shared/email-draft-contracts.js').EmailDraftRecord }; error?: string }>;
+        createEmailDraft(request: import('../shared/email-draft-contracts.js').CreateEmailDraftRequest): Promise<{ ok: boolean; data?: { draft: import('../shared/email-draft-contracts.js').EmailDraftRecord }; error?: string }>;
+        updateEmailDraft(draftId: string, request: import('../shared/email-draft-contracts.js').UpdateEmailDraftRequest): Promise<{ ok: boolean; data?: { draft: import('../shared/email-draft-contracts.js').EmailDraftRecord }; error?: string }>;
+        listDataProfiles(): Promise<{ ok: boolean; data?: { profiles: import('../shared/data-profile-contracts.js').DataProfileRecord[] }; error?: string }>;
+        getDataProfile(profileId: string): Promise<{ ok: boolean; data?: { profile: import('../shared/data-profile-contracts.js').DataProfileRecord }; error?: string }>;
+        listTransformations(): Promise<{ ok: boolean; data?: { transformations: import('../shared/productivity-tool-contracts.js').TransformationProposalRecord[] }; error?: string }>;
+        getTransformation(transformationId: string): Promise<{ ok: boolean; data?: { transformation: import('../shared/productivity-tool-contracts.js').TransformationProposalRecord }; error?: string }>;
+        approveTransformation(transformationId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { transformation: import('../shared/productivity-tool-contracts.js').TransformationProposalRecord }; error?: string }>;
+        rejectTransformation(transformationId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { transformation: import('../shared/productivity-tool-contracts.js').TransformationProposalRecord }; error?: string }>;
+      };
     };
   }
 }
