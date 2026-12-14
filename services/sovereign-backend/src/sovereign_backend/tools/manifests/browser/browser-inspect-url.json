@@ -1,0 +1,72 @@
+{
+  "tool_id": "browser.inspect-url",
+  "display_name": "Browser Inspect Url",
+  "description": "Secure public browser tool: browser.inspect-url.",
+  "tool_protocol_version": "1.0",
+  "manifest_version": "1.0.0",
+  "implementation_version": "1.0.0",
+  "category": "browser",
+  "status": "disabled",
+  "capabilities": [
+    "browser-read"
+  ],
+  "required_permissions": [
+    "browser.read",
+    "tool.invoke"
+  ],
+  "optional_permissions": [],
+  "risk_level": "low",
+  "side_effect_class": "read-only",
+  "sandbox_profile": "backend-process",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "url": {
+        "type": "string",
+        "maxLength": 4096
+      },
+      "source_set_id": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "source_id": {
+        "type": "string",
+        "maxLength": 120
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "allowUserContent": true,
+    "allowPersistence": false,
+    "requiresRedaction": true,
+    "allowExternalTransmission": false,
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "maxLength": 64
+      }
+    }
+  },
+  "timeout_policy": {
+    "default_timeout_seconds": 30,
+    "maximum_timeout_seconds": 60,
+    "inactivity_timeout_seconds": 30
+  },
+  "cancellation_policy": "cooperative",
+  "idempotency": "idempotent",
+  "rollback_support": "not-required",
+  "audit_policy": {
+    "audit_invocations": true
+  },
+  "observability_policy": {
+    "emit_spans": true
+  },
+  "executor_kind": "built-in-python",
+  "created_by": "sovereign-built-in"
+}

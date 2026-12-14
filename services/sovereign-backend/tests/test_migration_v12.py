@@ -43,6 +43,6 @@ async def test_migration_v12_creates_tables_without_output_table(tmp_path):
         ver = conn.execute(
             "SELECT MAX(version) FROM sovereign_schema_migrations"
         ).fetchone()[0]
-        assert ver == 26  # updated in Step 54
+        assert ver == 27  # updated in Step 55
     finally:
         conn.close()

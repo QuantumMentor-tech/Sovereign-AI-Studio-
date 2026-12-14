@@ -105,7 +105,7 @@ async def test_gateway_explicit_confirmation_credentials_retry_and_privacy(tmp_p
     conn = sqlite3.connect(str(mgr._config.db_path))
     ver = conn.execute("SELECT MAX(version) FROM sovereign_schema_migrations").fetchone()[0]
     conn.close()
-    assert ver == 26  # updated in Step 54
+    assert ver == 27  # updated in Step 55
 
     reg = ProviderRegistry()
     adapter = _DummyProviderAdapter(fail_transient_once=True)

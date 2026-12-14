@@ -256,6 +256,11 @@ def make_lifespan(settings: "BackendSettings"):
                 workspace_tools_service=workspace_tools_svc,
             )
             git_tools_svc.recover_on_startup()
+            from sovereign_backend.browser_tools import BrowserSessionService
+            browser_session_svc = BrowserSessionService(db_config.db_path)
+            browser_session_svc.recover_on_startup()
+            from sovereign_backend.research_tools import ResearchToolsService
+            research_tools_svc = ResearchToolsService(db_config.db_path)
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -271,6 +276,8 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.workspace_tools_service = workspace_tools_svc if db_manager is not None else None
         app.state.terminal_tools_service = terminal_tools_svc if db_manager is not None else None
         app.state.git_tools_service = git_tools_svc if db_manager is not None else None
+        app.state.browser_session_service = browser_session_svc if db_manager is not None else None
+        app.state.research_tools_service = research_tools_svc if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker

@@ -410,6 +410,23 @@ interface SovereignBridge {
     listOperations(repositoryId?: string): Promise<{ ok: boolean; data?: { operations: import('../../shared/git-proposal-contracts.js').GitOperationRecord[] }; error?: string }>;
     getOperation(operationId: string): Promise<{ ok: boolean; data?: { operation: import('../../shared/git-proposal-contracts.js').GitOperationRecord }; error?: string }>;
   };
+  browser: {
+    inspectUrl(url: string): Promise<{ ok: boolean; data?: import('../../shared/browser-contracts.js').UrlInspectionResult; error?: string }>;
+    listSessions(query?: { state?: string }): Promise<{ ok: boolean; data?: { sessions: import('../../shared/browser-contracts.js').BrowserSessionRecord[] }; error?: string }>;
+    getSession(sessionId: string): Promise<{ ok: boolean; data?: { session: import('../../shared/browser-contracts.js').BrowserSessionRecord }; error?: string }>;
+    cancelSession(sessionId: string): Promise<{ ok: boolean; data?: { session: import('../../shared/browser-contracts.js').BrowserSessionRecord }; error?: string }>;
+  };
+  research: {
+    createSourceSet(request: import('../../shared/research-source-contracts.js').CreateSourceSetRequest): Promise<{ ok: boolean; data?: { source_set: import('../../shared/research-source-contracts.js').SourceSetRecord }; error?: string }>;
+    listSourceSets(query?: { project_id?: string }): Promise<{ ok: boolean; data?: { source_sets: import('../../shared/research-source-contracts.js').SourceSetRecord[] }; error?: string }>;
+    getSourceSet(sourceSetId: string): Promise<{ ok: boolean; data?: { source_set: import('../../shared/research-source-contracts.js').SourceSetRecord }; error?: string }>;
+    archiveSourceSet(sourceSetId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { source_set: import('../../shared/research-source-contracts.js').SourceSetRecord }; error?: string }>;
+    listSources(sourceSetId: string): Promise<{ ok: boolean; data?: { sources: import('../../shared/research-source-contracts.js').ResearchSourceRecord[] }; error?: string }>;
+    getSource(sourceId: string): Promise<{ ok: boolean; data?: { source: import('../../shared/research-source-contracts.js').ResearchSourceRecord }; error?: string }>;
+    listEvidence(sourceId: string): Promise<{ ok: boolean; data?: { evidence: import('../../shared/evidence-contracts.js').ResearchEvidenceRecord[] }; error?: string }>;
+    listCitations(sourceSetId: string): Promise<{ ok: boolean; data?: { citations: import('../../shared/citation-contracts.js').ResearchCitationRecord[] }; error?: string }>;
+    getComparison(sourceSetId: string): Promise<{ ok: boolean; data?: { comparison: import('../../shared/evidence-contracts.js').SourceComparisonRecord | null }; error?: string }>;
+  };
 }
 
 declare global {
