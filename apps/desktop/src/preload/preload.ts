@@ -46,6 +46,7 @@ import { TERMINAL_IPC_CHANNELS } from '../shared/terminal-ipc-channels.js';
 import { BROWSER_RESEARCH_IPC_CHANNELS } from '../shared/browser-research-ipc-channels.js';
 import { PRODUCTIVITY_TOOL_IPC_CHANNELS } from '../shared/productivity-tool-ipc-channels.js';
 import { EXTENSION_IPC_CHANNELS } from '../shared/extension-ipc-channels.js';
+import { SESSION_MEMORY_IPC_CHANNELS } from '../shared/session-memory-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -983,5 +984,43 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_UNINSTALL, pluginId, request),
     getPermissions: (pluginId: string): Promise<unknown> =>
       ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_GET_PERMISSIONS, pluginId),
+  }),
+  sessionMemory: Object.freeze({
+    getSettings: (sessionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.GET_SETTINGS, sessionId),
+    updateSettings: (sessionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.UPDATE_SETTINGS, sessionId, request),
+    listItems: (sessionId: string, query?: { status?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.LIST_ITEMS, sessionId, query),
+    getItem: (sessionId: string, memoryItemId: string): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.GET_ITEM, sessionId, memoryItemId),
+    extractCandidates: (sessionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.EXTRACT_CANDIDATES, sessionId, request),
+    listCandidates: (sessionId: string, query?: { status?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.LIST_CANDIDATES, sessionId, query),
+    approveCandidate: (sessionId: string, candidateId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.APPROVE_CANDIDATE, sessionId, candidateId, request),
+    rejectCandidate: (sessionId: string, candidateId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.REJECT_CANDIDATE, sessionId, candidateId, expectedRevision),
+    updateItem: (sessionId: string, memoryItemId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.UPDATE_ITEM, sessionId, memoryItemId, request),
+    deleteItem: (sessionId: string, memoryItemId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.DELETE_ITEM, sessionId, memoryItemId, request),
+    markContradicted: (sessionId: string, memoryItemId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.MARK_CONTRADICTED, sessionId, memoryItemId, request),
+    listSummaries: (sessionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.LIST_SUMMARIES, sessionId),
+    createSummary: (sessionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.CREATE_SUMMARY, sessionId, request),
+    compact: (sessionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.COMPACT, sessionId, request),
+    previewContext: (sessionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.PREVIEW_CONTEXT, sessionId),
+    listConflicts: (sessionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.LIST_CONFLICTS, sessionId),
+    resolveConflict: (sessionId: string, conflictId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.RESOLVE_CONFLICT, sessionId, conflictId, request),
+    export: (sessionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.EXPORT, sessionId, request),
   }),
 });

@@ -465,6 +465,26 @@ declare global {
         uninstall(pluginId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { plugin: import('../shared/plugin-contracts.js').PluginPackageRecord }; error?: string }>;
         getPermissions(pluginId: string): Promise<{ ok: boolean; data?: { permissions: import('../shared/extension-permission-contracts.js').ExtensionPermissionGrantRecord[] }; error?: string }>;
       };
+      sessionMemory: {
+        getSettings(sessionId: string): Promise<{ ok: boolean; data?: { settings: import('../shared/session-memory-contracts.js').SessionMemorySettings }; error?: string }>;
+        updateSettings(sessionId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { settings: import('../shared/session-memory-contracts.js').SessionMemorySettings }; error?: string }>;
+        listItems(sessionId: string, query?: { status?: string }): Promise<{ ok: boolean; data?: { items: import('../shared/session-memory-contracts.js').SessionMemoryItemRecord[] }; error?: string }>;
+        getItem(sessionId: string, memoryItemId: string): Promise<{ ok: boolean; data?: { item: import('../shared/session-memory-contracts.js').SessionMemoryItemRecord }; error?: string }>;
+        extractCandidates(sessionId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { candidates: import('../shared/session-memory-contracts.js').SessionMemoryCandidateRecord[] }; error?: string }>;
+        listCandidates(sessionId: string, query?: { status?: string }): Promise<{ ok: boolean; data?: { candidates: import('../shared/session-memory-contracts.js').SessionMemoryCandidateRecord[] }; error?: string }>;
+        approveCandidate(sessionId: string, candidateId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { item: import('../shared/session-memory-contracts.js').SessionMemoryItemRecord }; error?: string }>;
+        rejectCandidate(sessionId: string, candidateId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { candidate: import('../shared/session-memory-contracts.js').SessionMemoryCandidateRecord }; error?: string }>;
+        updateItem(sessionId: string, memoryItemId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { item: import('../shared/session-memory-contracts.js').SessionMemoryItemRecord }; error?: string }>;
+        deleteItem(sessionId: string, memoryItemId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { item: import('../shared/session-memory-contracts.js').SessionMemoryItemRecord }; error?: string }>;
+        markContradicted(sessionId: string, memoryItemId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { item: import('../shared/session-memory-contracts.js').SessionMemoryItemRecord }; error?: string }>;
+        listSummaries(sessionId: string): Promise<{ ok: boolean; data?: { summaries: import('../shared/session-summary-contracts.js').SessionSummaryRecord[] }; error?: string }>;
+        createSummary(sessionId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { summary: import('../shared/session-summary-contracts.js').SessionSummaryRecord }; error?: string }>;
+        compact(sessionId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { compaction: unknown; summary: import('../shared/session-summary-contracts.js').SessionSummaryRecord }; error?: string }>;
+        previewContext(sessionId: string): Promise<{ ok: boolean; data?: import('../shared/session-context-contracts.js').SessionContextPreview; error?: string }>;
+        listConflicts(sessionId: string): Promise<{ ok: boolean; data?: { conflicts: import('../shared/memory-conflict-contracts.js').SessionMemoryConflictRecord[] }; error?: string }>;
+        resolveConflict(sessionId: string, conflictId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { conflict: import('../shared/memory-conflict-contracts.js').SessionMemoryConflictRecord }; error?: string }>;
+        export(sessionId: string, request: { export_format: string }): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+      };
     };
   }
 }
