@@ -418,6 +418,14 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "structured-data-adapter-registry", "sovereign_data_profiles"),
         _check_step35_component(app, "productivity-preview-service", "sovereign_document_records"),
         _check_step35_component(app, "productivity-transformation-service", "sovereign_productivity_transformations"),
+        _check_step35_component(app, "extension-registry", "sovereign_extension_audit_events"),
+        _check_step35_component(app, "mcp-server-registry", "sovereign_mcp_servers"),
+        _check_step35_component(app, "mcp-session-manager", "sovereign_mcp_sessions"),
+        _check_step35_component(app, "plugin-package-inspector", "sovereign_plugin_packages"),
+        _check_step35_component(app, "plugin-signature-verifier", "sovereign_extension_publishers"),
+        _check_step35_component(app, "extension-permission-evaluator", "sovereign_extension_permissions"),
+        _check_step35_component(app, "plugin-runtime-coordinator", "sovereign_extension_runtime_sessions"),
+        _check_step35_component(app, "extension-quarantine-service", "sovereign_extension_quarantine_records"),
     ]
 
     components = [

@@ -448,6 +448,38 @@ interface SovereignBridge {
     approveTransformation(transformationId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { transformation: import('../../shared/productivity-tool-contracts.js').TransformationProposalRecord }; error?: string }>;
     rejectTransformation(transformationId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { transformation: import('../../shared/productivity-tool-contracts.js').TransformationProposalRecord }; error?: string }>;
   };
+  extensions: {
+    getPolicies(): Promise<{ ok: boolean; data?: import('../../shared/extension-contracts.js').ExtensionPoliciesSummary; error?: string }>;
+    listAudit(query?: { limit?: number }): Promise<{ ok: boolean; data?: { events: import('../../shared/extension-audit-contracts.js').ExtensionAuditEventRecord[] }; error?: string }>;
+    listQuarantine(): Promise<{ ok: boolean; data?: { quarantine: import('../../shared/extension-audit-contracts.js').ExtensionQuarantineRecord[] }; error?: string }>;
+  };
+  mcp: {
+    listServers(): Promise<{ ok: boolean; data?: { servers: import('../../shared/mcp-contracts.js').McpServerRecord[] }; error?: string }>;
+    registerServer(request: Record<string, unknown>): Promise<{ ok: boolean; data?: { server: import('../../shared/mcp-contracts.js').McpServerRecord }; error?: string }>;
+    getServer(serverId: string): Promise<{ ok: boolean; data?: { server: import('../../shared/mcp-contracts.js').McpServerRecord }; error?: string }>;
+    validateServer(serverId: string): Promise<{ ok: boolean; data?: { server: import('../../shared/mcp-contracts.js').McpServerRecord }; error?: string }>;
+    connectServer(serverId: string): Promise<{ ok: boolean; data?: { server: import('../../shared/mcp-contracts.js').McpServerRecord }; error?: string }>;
+    disconnectServer(serverId: string): Promise<{ ok: boolean; data?: { server: import('../../shared/mcp-contracts.js').McpServerRecord }; error?: string }>;
+    enableServer(serverId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { server: import('../../shared/mcp-contracts.js').McpServerRecord }; error?: string }>;
+    disableServer(serverId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { server: import('../../shared/mcp-contracts.js').McpServerRecord }; error?: string }>;
+    listTools(serverId: string): Promise<{ ok: boolean; data?: { tools: import('../../shared/mcp-contracts.js').McpNormalizedToolRecord[] }; error?: string }>;
+    listResources(serverId: string): Promise<{ ok: boolean; data?: { resources: import('../../shared/mcp-contracts.js').McpNormalizedResourceRecord[] }; error?: string }>;
+    listPrompts(serverId: string): Promise<{ ok: boolean; data?: { prompts: import('../../shared/mcp-contracts.js').McpNormalizedPromptRecord[] }; error?: string }>;
+  };
+  plugins: {
+    selectPackage(): Promise<{ ok: boolean; data?: import('../../shared/extension-contracts.js').PluginPackageSelection; error?: string }>;
+    inspectPackage(selectionToken: string): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+    installPackage(request: { selection_token: string }): Promise<{ ok: boolean; data?: { plugin: import('../../shared/plugin-contracts.js').PluginPackageRecord }; error?: string }>;
+    list(): Promise<{ ok: boolean; data?: { plugins: import('../../shared/plugin-contracts.js').PluginPackageRecord[] }; error?: string }>;
+    get(pluginId: string): Promise<{ ok: boolean; data?: { plugin: import('../../shared/plugin-contracts.js').PluginPackageRecord }; error?: string }>;
+    listVersions(pluginId: string): Promise<{ ok: boolean; data?: { versions: import('../../shared/plugin-contracts.js').PluginVersionRecord[] }; error?: string }>;
+    enable(pluginId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { plugin: import('../../shared/plugin-contracts.js').PluginPackageRecord }; error?: string }>;
+    disable(pluginId: string, expectedRevision: number): Promise<{ ok: boolean; data?: { plugin: import('../../shared/plugin-contracts.js').PluginPackageRecord }; error?: string }>;
+    revoke(pluginId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { plugin: import('../../shared/plugin-contracts.js').PluginPackageRecord }; error?: string }>;
+    update(pluginId: string, request: { selection_token: string; approve_permission_expansion?: boolean }): Promise<{ ok: boolean; data?: { plugin: import('../../shared/plugin-contracts.js').PluginPackageRecord }; error?: string }>;
+    uninstall(pluginId: string, request: { expected_revision: number }): Promise<{ ok: boolean; data?: { plugin: import('../../shared/plugin-contracts.js').PluginPackageRecord }; error?: string }>;
+    getPermissions(pluginId: string): Promise<{ ok: boolean; data?: { permissions: import('../../shared/extension-permission-contracts.js').ExtensionPermissionGrantRecord[] }; error?: string }>;
+  };
 }
 
 declare global {

@@ -45,6 +45,7 @@ import { WORKSPACE_TOOL_IPC_CHANNELS } from '../shared/workspace-tool-ipc-channe
 import { TERMINAL_IPC_CHANNELS } from '../shared/terminal-ipc-channels.js';
 import { BROWSER_RESEARCH_IPC_CHANNELS } from '../shared/browser-research-ipc-channels.js';
 import { PRODUCTIVITY_TOOL_IPC_CHANNELS } from '../shared/productivity-tool-ipc-channels.js';
+import { EXTENSION_IPC_CHANNELS } from '../shared/extension-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -924,5 +925,63 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.APPROVE_TRANSFORMATION, transformationId, request),
     rejectTransformation: (transformationId: string, expectedRevision: number): Promise<unknown> =>
       ipcRenderer.invoke(PRODUCTIVITY_TOOL_IPC_CHANNELS.REJECT_TRANSFORMATION, transformationId, expectedRevision),
+  }),
+  extensions: Object.freeze({
+    getPolicies: (): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.GET_POLICIES),
+    listAudit: (query?: { limit?: number }): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.LIST_AUDIT, query),
+    listQuarantine: (): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.LIST_QUARANTINE),
+  }),
+  mcp: Object.freeze({
+    listServers: (): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_LIST_SERVERS),
+    registerServer: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_REGISTER_SERVER, request),
+    getServer: (serverId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_GET_SERVER, serverId),
+    validateServer: (serverId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_VALIDATE_SERVER, serverId),
+    connectServer: (serverId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_CONNECT_SERVER, serverId),
+    disconnectServer: (serverId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_DISCONNECT_SERVER, serverId),
+    enableServer: (serverId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_ENABLE_SERVER, serverId, expectedRevision),
+    disableServer: (serverId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_DISABLE_SERVER, serverId, expectedRevision),
+    listTools: (serverId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_LIST_TOOLS, serverId),
+    listResources: (serverId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_LIST_RESOURCES, serverId),
+    listPrompts: (serverId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.MCP_LIST_PROMPTS, serverId),
+  }),
+  plugins: Object.freeze({
+    selectPackage: (): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_SELECT_PACKAGE),
+    inspectPackage: (selectionToken: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_INSPECT_PACKAGE, selectionToken),
+    installPackage: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_INSTALL_PACKAGE, request),
+    list: (): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_LIST),
+    get: (pluginId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_GET, pluginId),
+    listVersions: (pluginId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_LIST_VERSIONS, pluginId),
+    enable: (pluginId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_ENABLE, pluginId, request),
+    disable: (pluginId: string, expectedRevision: number): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_DISABLE, pluginId, expectedRevision),
+    revoke: (pluginId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_REVOKE, pluginId, request),
+    update: (pluginId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_UPDATE, pluginId, request),
+    uninstall: (pluginId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_UNINSTALL, pluginId, request),
+    getPermissions: (pluginId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EXTENSION_IPC_CHANNELS.PLUGIN_GET_PERMISSIONS, pluginId),
   }),
 });

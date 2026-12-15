@@ -266,6 +266,9 @@ def make_lifespan(settings: "BackendSettings"):
                 db_config.db_path,
                 workspace_tools_service=workspace_tools_svc,
             )
+            from sovereign_backend.extensions import ExtensionsService
+            extensions_svc = ExtensionsService(db_config.db_path)
+            extensions_svc.recover_on_startup()
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -284,6 +287,7 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.browser_session_service = browser_session_svc if db_manager is not None else None
         app.state.research_tools_service = research_tools_svc if db_manager is not None else None
         app.state.productivity_tools_service = productivity_tools_svc if db_manager is not None else None
+        app.state.extensions_service = extensions_svc if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker
