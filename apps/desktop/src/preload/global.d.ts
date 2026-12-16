@@ -532,6 +532,32 @@ declare global {
         previewImport(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
         applyImport(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
       };
+      knowledge: {
+        listCollections(query?: Record<string, unknown>): Promise<{ ok: boolean; data?: { collections: import('../shared/knowledge-collection-contracts.js').KnowledgeCollectionRecord[]; count: number }; error?: string }>;
+        createCollection(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/knowledge-collection-contracts.js').KnowledgeCollectionRecord; error?: string }>;
+        getCollection(collectionId: string): Promise<{ ok: boolean; data?: import('../shared/knowledge-collection-contracts.js').KnowledgeCollectionRecord; error?: string }>;
+        updateCollection(collectionId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/knowledge-collection-contracts.js').KnowledgeCollectionRecord; error?: string }>;
+        archiveCollection(collectionId: string, expectedRevision?: number): Promise<{ ok: boolean; data?: import('../shared/knowledge-collection-contracts.js').KnowledgeCollectionRecord; error?: string }>;
+        restoreCollection(collectionId: string, expectedRevision?: number): Promise<{ ok: boolean; data?: import('../shared/knowledge-collection-contracts.js').KnowledgeCollectionRecord; error?: string }>;
+        deleteCollection(collectionId: string, request: { confirm: boolean }): Promise<{ ok: boolean; data?: import('../shared/knowledge-collection-contracts.js').KnowledgeCollectionRecord; error?: string }>;
+        selectLocalSource(): Promise<{ ok: boolean; data?: import('../shared/knowledge-source-contracts.js').LocalSourceSelectionToken | null; error?: string }>;
+        registerSource(collectionId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { source: import('../shared/knowledge-source-contracts.js').KnowledgeSourceRecord; validation: Record<string, unknown> }; error?: string }>;
+        listSources(collectionId: string, query?: Record<string, unknown>): Promise<{ ok: boolean; data?: { sources: import('../shared/knowledge-source-contracts.js').KnowledgeSourceRecord[]; count: number }; error?: string }>;
+        getSource(sourceId: string): Promise<{ ok: boolean; data?: import('../shared/knowledge-source-contracts.js').KnowledgeSourceRecord; error?: string }>;
+        validateSource(sourceId: string, request?: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+        ingestSource(sourceId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { job: import('../shared/knowledge-ingestion-contracts.js').IngestionJobRecord; revision: import('../shared/knowledge-revision-contracts.js').KnowledgeRevisionRecord | null; source: import('../shared/knowledge-source-contracts.js').KnowledgeSourceRecord }; error?: string }>;
+        reingestSource(sourceId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+        removeSource(sourceId: string, request?: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/knowledge-source-contracts.js').KnowledgeSourceRecord; error?: string }>;
+        listRevisions(sourceId: string): Promise<{ ok: boolean; data?: { revisions: import('../shared/knowledge-revision-contracts.js').KnowledgeRevisionRecord[]; count: number }; error?: string }>;
+        getRevision(revisionId: string): Promise<{ ok: boolean; data?: import('../shared/knowledge-revision-contracts.js').KnowledgeRevisionRecord; error?: string }>;
+        listSections(revisionId: string, query?: unknown): Promise<{ ok: boolean; data?: { sections: import('../shared/knowledge-revision-contracts.js').KnowledgeSectionRecord[]; count: number }; error?: string }>;
+        listTables(revisionId: string, query?: unknown): Promise<{ ok: boolean; data?: { tables: import('../shared/knowledge-revision-contracts.js').KnowledgeTableRecord[]; count: number }; error?: string }>;
+        listIngestionJobs(query?: Record<string, unknown>): Promise<{ ok: boolean; data?: { jobs: import('../shared/knowledge-ingestion-contracts.js').IngestionJobRecord[]; count: number }; error?: string }>;
+        getIngestionJob(jobId: string): Promise<{ ok: boolean; data?: import('../shared/knowledge-ingestion-contracts.js').IngestionJobRecord; error?: string }>;
+        cancelIngestion(jobId: string): Promise<{ ok: boolean; data?: import('../shared/knowledge-ingestion-contracts.js').IngestionJobRecord; error?: string }>;
+        exportCollection(collectionId: string, request?: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+        onIngestionEvent(listener: (event: unknown) => void): () => void;
+      };
     };
   }
 }

@@ -440,6 +440,10 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "project-memory-decision-service", "sovereign_project_architecture_decisions"),
         _check_step35_component(app, "project-memory-staleness-service", "sovereign_project_memory_staleness_checks"),
         _check_step35_component(app, "project-memory-selection-service", "sovereign_project_memory_use_records"),
+        _check_step35_component(app, "knowledge-collection-repository", "sovereign_knowledge_collections"),
+        _check_step35_component(app, "knowledge-source-registry", "sovereign_knowledge_sources"),
+        _check_step35_component(app, "knowledge-ingestion-coordinator", "sovereign_ingestion_jobs"),
+        _check_step35_component(app, "knowledge-section-store", "sovereign_knowledge_sections"),
     ]
 
     components = [

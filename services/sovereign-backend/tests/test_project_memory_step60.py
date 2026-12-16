@@ -49,8 +49,8 @@ def sess_svc(db_path: Path) -> SessionMemoryService:
 
 
 def test_migration_v32_tables_and_no_vectors(db_path: Path) -> None:
-    assert LATEST_VERSION == 32
-    assert len(ALL_MIGRATIONS) == 32
+    assert LATEST_VERSION >= 32
+    assert len(ALL_MIGRATIONS) >= 32
     with open_connection(db_path) as conn:
         tables = {
             row["name"]

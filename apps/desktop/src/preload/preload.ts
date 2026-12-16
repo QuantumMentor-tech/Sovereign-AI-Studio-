@@ -49,6 +49,7 @@ import { EXTENSION_IPC_CHANNELS } from '../shared/extension-ipc-channels.js';
 import { SESSION_MEMORY_IPC_CHANNELS } from '../shared/session-memory-ipc-channels.js';
 import { LONG_TERM_MEMORY_IPC_CHANNELS } from '../shared/long-term-memory-ipc-channels.js';
 import { PROJECT_MEMORY_IPC_CHANNELS } from '../shared/project-memory-ipc-channels.js';
+import { KNOWLEDGE_IPC_CHANNELS } from '../shared/knowledge-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1114,5 +1115,58 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.PREVIEW_IMPORT, projectId, request),
     applyImport: (projectId: string, request: unknown): Promise<unknown> =>
       ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.APPLY_IMPORT, projectId, request),
+  }),
+  knowledge: Object.freeze({
+    listCollections: (query?: Record<string, unknown>): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.LIST_COLLECTIONS, query),
+    createCollection: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.CREATE_COLLECTION, request),
+    getCollection: (collectionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.GET_COLLECTION, collectionId),
+    updateCollection: (collectionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.UPDATE_COLLECTION, collectionId, request),
+    archiveCollection: (collectionId: string, _expectedRevision?: number): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.ARCHIVE_COLLECTION, collectionId),
+    restoreCollection: (collectionId: string, _expectedRevision?: number): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.RESTORE_COLLECTION, collectionId),
+    deleteCollection: (collectionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.DELETE_COLLECTION, collectionId, request),
+    selectLocalSource: (): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.SELECT_LOCAL_SOURCE),
+    registerSource: (collectionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.REGISTER_SOURCE, collectionId, request),
+    listSources: (collectionId: string, query?: Record<string, unknown>): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.LIST_SOURCES, collectionId, query),
+    getSource: (sourceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.GET_SOURCE, sourceId),
+    validateSource: (sourceId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.VALIDATE_SOURCE, sourceId, request ?? {}),
+    ingestSource: (sourceId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.INGEST_SOURCE, sourceId, request),
+    reingestSource: (sourceId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.REINGEST_SOURCE, sourceId, request),
+    removeSource: (sourceId: string, _request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.REMOVE_SOURCE, sourceId),
+    listRevisions: (sourceId: string): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.LIST_REVISIONS, sourceId),
+    getRevision: (revisionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.GET_REVISION, revisionId),
+    listSections: (revisionId: string, _query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.LIST_SECTIONS, revisionId),
+    listTables: (revisionId: string, _query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.LIST_TABLES, revisionId),
+    listIngestionJobs: (query?: Record<string, unknown>): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.LIST_INGESTION_JOBS, query),
+    getIngestionJob: (jobId: string): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.GET_INGESTION_JOB, jobId),
+    cancelIngestion: (jobId: string): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.CANCEL_INGESTION, jobId),
+    exportCollection: (collectionId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(KNOWLEDGE_IPC_CHANNELS.EXPORT_COLLECTION, collectionId, request ?? {}),
+    onIngestionEvent: (listener: (event: unknown) => void): (() => void) => {
+      const handler = (_evt: unknown, payload: unknown) => listener(payload);
+      ipcRenderer.on(KNOWLEDGE_IPC_CHANNELS.INGESTION_EVENT, handler);
+      return () => ipcRenderer.removeListener(KNOWLEDGE_IPC_CHANNELS.INGESTION_EVENT, handler);
+    },
   }),
 });

@@ -275,6 +275,9 @@ def make_lifespan(settings: "BackendSettings"):
             long_term_memory_svc = LongTermMemoryService(db_config.db_path)
             from sovereign_backend.memory.project import ProjectMemoryService
             project_memory_svc = ProjectMemoryService(db_config.db_path)
+            from sovereign_backend.knowledge import KnowledgeService
+            knowledge_svc = KnowledgeService(db_config.db_path)
+            knowledge_svc.recover_on_startup()
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -297,6 +300,7 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.session_memory_service = session_memory_svc if db_manager is not None else None
         app.state.long_term_memory_service = long_term_memory_svc if db_manager is not None else None
         app.state.project_memory_service = project_memory_svc if db_manager is not None else None
+        app.state.knowledge_service = knowledge_svc if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker

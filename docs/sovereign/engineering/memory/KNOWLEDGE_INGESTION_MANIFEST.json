@@ -1,0 +1,27 @@
+{
+  "step": 61,
+  "phase": 10,
+  "title": "Local Document Ingestion and Knowledge Collections",
+  "schema_version": 33,
+  "migration": "v0033_local_document_ingestion_knowledge_collections",
+  "policy_version": "1.0.0",
+  "normalization_version": "1.0.0",
+  "max_source_bytes": 52428800,
+  "max_section_bytes": 65536,
+  "tables": [
+    "sovereign_knowledge_collections",
+    "sovereign_knowledge_collection_settings",
+    "sovereign_knowledge_sources",
+    "sovereign_knowledge_source_revisions",
+    "sovereign_normalized_documents",
+    "sovereign_knowledge_sections",
+    "sovereign_knowledge_tables",
+    "sovereign_knowledge_table_rows",
+    "sovereign_ingestion_jobs",
+    "sovereign_ingestion_job_events",
+    "sovereign_ingestion_validations",
+    "sovereign_knowledge_exports",
+    "sovereign_knowledge_imports",
+    "sovereign_knowledge_policy_versions"
+  ]
+}
