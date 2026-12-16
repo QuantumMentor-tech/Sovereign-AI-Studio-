@@ -52,6 +52,7 @@ import { PROJECT_MEMORY_IPC_CHANNELS } from '../shared/project-memory-ipc-channe
 import { KNOWLEDGE_IPC_CHANNELS } from '../shared/knowledge-ipc-channels.js';
 import { RETRIEVAL_IPC_CHANNELS } from '../shared/retrieval-ipc-channels.js';
 import { RAG_IPC_CHANNELS } from '../shared/rag-ipc-channels.js';
+import { GENERAL_ASSISTANT_IPC_CHANNELS } from '../shared/general-assistant-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1248,5 +1249,29 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.on(RAG_IPC_CHANNELS.EVENT, handler);
       return () => ipcRenderer.removeListener(RAG_IPC_CHANNELS.EVENT, handler);
     },
+  }),
+  generalAssistant: Object.freeze({
+    getStatus: (): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.GET_STATUS),
+    getSettings: (): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.GET_SETTINGS),
+    updateSettings: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.UPDATE_SETTINGS, request),
+    respond: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.RESPOND, request),
+    listSessions: (): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.LIST_SESSIONS),
+    listResponses: (sessionId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.LIST_RESPONSES, sessionId),
+    listToolProposals: (sessionId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.LIST_TOOL_PROPOSALS, sessionId),
+    approveToolProposal: (proposalId: string, reason?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.APPROVE_TOOL_PROPOSAL, proposalId, reason),
+    rejectToolProposal: (proposalId: string, reason?: string): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.REJECT_TOOL_PROPOSAL, proposalId, reason),
+    executeToolProposal: (proposalId: string): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.EXECUTE_TOOL_PROPOSAL, proposalId),
+    runEvaluation: (): Promise<unknown> =>
+      ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.RUN_EVALUATION),
   }),
 });

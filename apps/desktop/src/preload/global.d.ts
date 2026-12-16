@@ -596,6 +596,19 @@ declare global {
         exportEvidence(ragRunId: string, request?: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
         onEvent(listener: (event: unknown) => void): () => void;
       };
+      generalAssistant: {
+        getStatus: () => Promise<unknown>;
+        getSettings: () => Promise<unknown>;
+        updateSettings: (request: unknown) => Promise<unknown>;
+        respond: (request: unknown) => Promise<unknown>;
+        listSessions: () => Promise<unknown>;
+        listResponses: (sessionId?: string) => Promise<unknown>;
+        listToolProposals: (sessionId?: string) => Promise<unknown>;
+        approveToolProposal: (proposalId: string, reason?: string) => Promise<unknown>;
+        rejectToolProposal: (proposalId: string, reason?: string) => Promise<unknown>;
+        executeToolProposal: (proposalId: string) => Promise<unknown>;
+        runEvaluation: () => Promise<unknown>;
+      };
     };
   }
 }

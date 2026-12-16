@@ -1,0 +1,9 @@
+{
+  "agent_id": "sovereign.general-assistant",
+  "display_name": "Sovereign General Assistant",
+  "agent_version": "1.0.0",
+  "agent_category": "general",
+  "enabled_by_default": false,
+  "local_first": true,
+  "schema_version": 36
+}

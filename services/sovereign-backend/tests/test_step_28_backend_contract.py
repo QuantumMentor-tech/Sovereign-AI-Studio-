@@ -24,7 +24,7 @@ def test_migration_v4_exists():
 
 def test_latest_schema_version_is_4():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 35  # updated in Step 63
+    assert LATEST_VERSION == 36  # updated in Step 64
 
 
 def test_no_model_loading():

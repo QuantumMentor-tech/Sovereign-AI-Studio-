@@ -1,0 +1,135 @@
+{
+  "agent_id": "sovereign.general-assistant",
+  "display_name": "Sovereign General Assistant",
+  "agent_version": "1.0.0",
+  "agent_category": "general",
+  "description": "Default safe, local-first general-purpose assistant for conversation, explanations, summaries, brainstorming, planning, clarification, memory-aware and grounded RAG assistance, safe tool proposals, and future specialist routing.",
+  "enabled_by_default": false,
+  "requires_explicit_enablement": true,
+  "enablement_grants_blanket_permissions": false,
+  "local_first": true,
+  "external_provider_policy": "explicit_approval_required",
+  "capabilities": [
+    "conversation",
+    "clarification",
+    "direct-answer",
+    "explanation",
+    "summarization",
+    "brainstorming",
+    "planning",
+    "memory-assisted-response",
+    "project-context-assistance",
+    "rag-grounded-response",
+    "safe-tool-proposal",
+    "specialist-recommendation"
+  ],
+  "task_modes": [
+    "conversation",
+    "clarification",
+    "direct-answer",
+    "memory-assisted",
+    "project-assisted",
+    "rag-assisted",
+    "planning",
+    "tool-proposal",
+    "approved-tool-execution",
+    "specialist-recommendation",
+    "unsupported",
+    "policy-blocked"
+  ],
+  "skills": [
+    {
+      "skill_id": "general.conversation",
+      "name": "Everyday Conversation & Direct Answers",
+      "risk_level": "low",
+      "requires_approval": false
+    },
+    {
+      "skill_id": "general.clarification",
+      "name": "Ambiguity Detection & Clarification",
+      "risk_level": "low",
+      "requires_approval": false
+    },
+    {
+      "skill_id": "general.planning",
+      "name": "Structured Task Planning",
+      "risk_level": "low",
+      "requires_approval": false
+    },
+    {
+      "skill_id": "general.memory_assist",
+      "name": "Controlled Memory-Assisted Context",
+      "risk_level": "low",
+      "requires_approval": false
+    },
+    {
+      "skill_id": "general.rag_assist",
+      "name": "Grounded RAG & Citation Assistance",
+      "risk_level": "low",
+      "requires_approval": false
+    },
+    {
+      "skill_id": "general.tool_proposal",
+      "name": "Safe Tool Proposal & Action Preview",
+      "risk_level": "medium",
+      "requires_approval": true
+    },
+    {
+      "skill_id": "general.specialist_routing",
+      "name": "Future Specialist Recommendation",
+      "risk_level": "low",
+      "requires_approval": false
+    }
+  ],
+  "high_risk_domains": [
+    "medical",
+    "legal",
+    "financial",
+    "employment",
+    "government",
+    "cybersecurity"
+  ],
+  "forbidden_actions": [
+    "impersonate_specialist_agent",
+    "send_email",
+    "publish_content",
+    "deploy_code",
+    "make_purchase",
+    "execute_raw_shell",
+    "crawl_web_unapproved",
+    "modify_forgemind",
+    "grant_blanket_permissions"
+  ],
+  "future_specialists": [
+    {
+      "specialist_id": "sovereign.coding-agent",
+      "display_name": "Sovereign Coding Agent",
+      "available": false,
+      "planned_step": "Step 65"
+    },
+    {
+      "specialist_id": "sovereign.writing-publishing-agent",
+      "display_name": "Sovereign Writing & Publishing Agent",
+      "available": false,
+      "planned_step": "Phase 11"
+    },
+    {
+      "specialist_id": "sovereign.business-email-agent",
+      "display_name": "Sovereign Business & Email Agent",
+      "available": false,
+      "planned_step": "Phase 11"
+    },
+    {
+      "specialist_id": "sovereign.research-agent",
+      "display_name": "Sovereign Research Agent",
+      "available": false,
+      "planned_step": "Phase 11"
+    },
+    {
+      "specialist_id": "sovereign.seo-marketing-agent",
+      "display_name": "Sovereign SEO & Digital Marketing Agent",
+      "available": false,
+      "planned_step": "Phase 11"
+    }
+  ]
+}

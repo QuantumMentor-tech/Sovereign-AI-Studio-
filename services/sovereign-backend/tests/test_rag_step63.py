@@ -39,8 +39,8 @@ def db_path(tmp_path: Path) -> Path:
 
 
 def test_migration_v35_tables_and_settings(db_path: Path) -> None:
-    assert LATEST_VERSION == 35
-    assert len(ALL_MIGRATIONS) == 35
+    assert LATEST_VERSION >= 35
+    assert len(ALL_MIGRATIONS) >= 35
     with open_connection(db_path) as conn:
         tables = {
             row["name"]
