@@ -1,0 +1,52 @@
+"""
+Step 65: Sovereign Coding Agent package exports.
+"""
+from sovereign_backend.agents.coding_agent.models import (
+    CodingAgentSettings,
+    CodingAgentSettingsUpdate,
+    CodingChangeDecisionRequest,
+    CodingChangeItem,
+    CodingChangeOperation,
+    CodingChangeProposalInput,
+    CodingChangeStatus,
+    CodingCompletionReport,
+    CodingPlanDecisionRequest,
+    CodingPlanRecord,
+    CodingPlanRevision,
+    CodingPlanUpdateRequest,
+    CodingReviewRecord,
+    CodingRiskCategory,
+    CodingTaskRecord,
+    CodingTaskState,
+    CodingTaskType,
+    CodingTestRunRecord,
+    CreateCodingTaskRequest,
+    RepositoryBindingInput,
+    RunCodingTestsRequest,
+)
+from sovereign_backend.agents.coding_agent.service import CodingAgentService
+
+__all__ = [
+    "CodingAgentService",
+    "CodingAgentSettings",
+    "CodingAgentSettingsUpdate",
+    "CodingChangeDecisionRequest",
+    "CodingChangeItem",
+    "CodingChangeOperation",
+    "CodingChangeProposalInput",
+    "CodingChangeStatus",
+    "CodingCompletionReport",
+    "CodingPlanDecisionRequest",
+    "CodingPlanRecord",
+    "CodingPlanRevision",
+    "CodingPlanUpdateRequest",
+    "CodingReviewRecord",
+    "CodingRiskCategory",
+    "CodingTaskRecord",
+    "CodingTaskState",
+    "CodingTaskType",
+    "CodingTestRunRecord",
+    "CreateCodingTaskRequest",
+    "RepositoryBindingInput",
+    "RunCodingTestsRequest",
+]

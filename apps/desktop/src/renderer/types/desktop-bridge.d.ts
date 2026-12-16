@@ -624,6 +624,31 @@ interface SovereignBridge {
     executeToolProposal(proposalId: string): Promise<unknown>;
     runEvaluation(): Promise<unknown>;
   };
+  codingAgent: {
+    getSettings(): Promise<unknown>;
+    updateSettings(request: unknown): Promise<unknown>;
+    getStatus(): Promise<unknown>;
+    enable(request?: unknown): Promise<unknown>;
+    disable(expectedRevision?: unknown): Promise<unknown>;
+    createTask(request: unknown): Promise<unknown>;
+    listTasks(query?: unknown): Promise<unknown>;
+    getTask(taskId: string): Promise<unknown>;
+    cancelTask(taskId: string): Promise<unknown>;
+    getBaseline(taskId: string): Promise<unknown>;
+    getPlan(taskId: string): Promise<unknown>;
+    updatePlan(taskId: string, request: unknown): Promise<unknown>;
+    approvePlan(taskId: string, request?: unknown): Promise<unknown>;
+    rejectPlan(taskId: string, expectedRevision?: unknown): Promise<unknown>;
+    listChanges(taskId: string): Promise<unknown>;
+    approveChange(taskId: string, changeId: string, request?: unknown): Promise<unknown>;
+    rejectChange(taskId: string, changeId: string, expectedRevision?: unknown): Promise<unknown>;
+    listTests(taskId: string): Promise<unknown>;
+    runTests(taskId: string, request: unknown): Promise<unknown>;
+    getReview(taskId: string): Promise<unknown>;
+    listGitProposals(taskId: string): Promise<unknown>;
+    getCompletionReport(taskId: string): Promise<unknown>;
+    onEvent(listener: (event: unknown) => void): () => void;
+  };
 }
 
 declare global {

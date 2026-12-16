@@ -1,0 +1,9 @@
+{
+  "agent_id": "sovereign.coding-agent",
+  "display_name": "Sovereign Coding Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "coding",
+  "enabled_by_default": false,
+  "local_first": true,
+  "schema_version": 37
+}

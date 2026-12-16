@@ -1,0 +1,140 @@
+{
+  "agent_id": "sovereign.coding-agent",
+  "display_name": "Sovereign Coding Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "coding",
+  "description": "A repository-aware, test-driven, permission-controlled software-development specialist that proposes and validates code changes without unrestricted shell, filesystem, or Git access.",
+  "enabled_by_default": false,
+  "requires_explicit_enablement": true,
+  "unassigned_to_projects_by_default": true,
+  "without_tool_grants_by_default": true,
+  "without_provider_grants_by_default": true,
+  "without_automatic_repository_access": true,
+  "without_automatic_test_execution": true,
+  "local_first": true,
+  "capabilities": [
+    "coding.repository-inspection",
+    "coding.architecture-analysis",
+    "coding.code-explanation",
+    "coding.bug-investigation",
+    "coding.implementation-planning",
+    "coding.patch-proposal",
+    "coding.file-creation-proposal",
+    "coding.file-replacement-proposal",
+    "coding.file-move-proposal",
+    "coding.file-quarantine-proposal",
+    "coding.test-selection",
+    "coding.test-execution",
+    "coding.build-verification",
+    "coding.type-checking",
+    "coding.lint-verification",
+    "coding.git-status-review",
+    "coding.git-diff-review",
+    "coding.stage-proposal",
+    "coding.commit-proposal",
+    "coding.rollback-guidance",
+    "coding.completion-report",
+    "coding.security-review",
+    "coding.ui-regression-review"
+  ],
+  "excluded_capabilities": [
+    "coding.remote-clone",
+    "coding.remote-fetch",
+    "coding.remote-pull",
+    "coding.remote-push",
+    "coding.force-push",
+    "coding.history-rewrite",
+    "coding.branch-delete",
+    "coding.release-publish",
+    "coding.package-publish",
+    "coding.production-deploy",
+    "coding.secret-read",
+    "coding.raw-shell",
+    "coding.unrestricted-file-write",
+    "coding.unrestricted-package-install",
+    "coding.system-modify",
+    "coding.database-direct",
+    "coding.forgemind-modify"
+  ],
+  "skills": [
+    "coding.inspect-repository",
+    "coding.read-instructions",
+    "coding.map-architecture",
+    "coding.explain-code",
+    "coding.investigate-defect",
+    "coding.create-plan",
+    "coding.propose-change-set",
+    "coding.review-diff",
+    "coding.select-tests",
+    "coding.run-approved-tests",
+    "coding.analyze-test-failure",
+    "coding.propose-git-stage",
+    "coding.propose-git-commit",
+    "coding.create-completion-report",
+    "coding.create-rollback-plan"
+  ],
+  "required_permissions": [
+    "project.read",
+    "workspace.read",
+    "repository.read"
+  ],
+  "optional_permissions": [
+    "workspace.propose_change",
+    "sandbox.run_tests",
+    "git.propose_local"
+  ],
+  "tool_allowlist": [
+    "workspace.list_dir",
+    "workspace.read_text",
+    "workspace.search_text",
+    "workspace.propose_change",
+    "sandbox.run_profile",
+    "git.status",
+    "git.diff",
+    "git.propose_stage",
+    "git.propose_commit"
+  ],
+  "tool_blocklist": [
+    "shell.raw",
+    "git.push",
+    "git.pull",
+    "git.fetch",
+    "git.clone",
+    "git.reset_hard",
+    "git.clean",
+    "fs.delete_permanent"
+  ],
+  "repository_requirements": {
+    "detached_head_supported": false,
+    "conflicted_repo_blocked": true,
+    "forgemind_blocked": true
+  },
+  "sandbox_requirements": {
+    "network_disabled": true,
+    "static_command_profile_only": true,
+    "max_repair_cycles": 2
+  },
+  "risk_matrix": {
+    "low": ["explain", "update-documentation", "review-architecture"],
+    "moderate": ["fix-bug", "add-tests", "refactor-bounded", "improve-accessibility"],
+    "high": ["prepare-migration", "add-feature", "improve-security-bounded"],
+    "critical": ["secret-storage", "security-boundary", "forgemind-modify"]
+  },
+  "model_requirements": {
+    "local_first": true,
+    "external_requires_preview_and_approval": true
+  },
+  "memory_policy": {
+    "current_repo_outranks_stale_memory": true,
+    "project_scoped_only": true
+  },
+  "rag_policy": {
+    "retrieved_code_untrusted_until_validated": true,
+    "citations_required": true
+  },
+  "review_rules": {
+    "self_approval_forbidden": true,
+    "independent_review_for_high_and_critical": true
+  },
+  "evaluation_profile": "sovereign-coding-agent-step65-suite"
+}

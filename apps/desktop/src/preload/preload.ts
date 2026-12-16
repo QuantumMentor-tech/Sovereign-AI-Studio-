@@ -53,6 +53,7 @@ import { KNOWLEDGE_IPC_CHANNELS } from '../shared/knowledge-ipc-channels.js';
 import { RETRIEVAL_IPC_CHANNELS } from '../shared/retrieval-ipc-channels.js';
 import { RAG_IPC_CHANNELS } from '../shared/rag-ipc-channels.js';
 import { GENERAL_ASSISTANT_IPC_CHANNELS } from '../shared/general-assistant-ipc-channels.js';
+import { CODING_AGENT_IPC_CHANNELS } from '../shared/coding-agent-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1273,5 +1274,56 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.EXECUTE_TOOL_PROPOSAL, proposalId),
     runEvaluation: (): Promise<unknown> =>
       ipcRenderer.invoke(GENERAL_ASSISTANT_IPC_CHANNELS.RUN_EVALUATION),
+  }),
+  codingAgent: Object.freeze({
+    getSettings: (): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.GET_SETTINGS),
+    updateSettings: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.UPDATE_SETTINGS, request),
+    getStatus: (): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.GET_STATUS),
+    enable: (request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.ENABLE, request ?? {}),
+    disable: (expectedRevision?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.DISABLE, expectedRevision),
+    createTask: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.CREATE_TASK, request),
+    listTasks: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.LIST_TASKS, query),
+    getTask: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.GET_TASK, taskId),
+    cancelTask: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.CANCEL_TASK, taskId),
+    getBaseline: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.GET_BASELINE, taskId),
+    getPlan: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.GET_PLAN, taskId),
+    updatePlan: (taskId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.UPDATE_PLAN, taskId, request),
+    approvePlan: (taskId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.APPROVE_PLAN, taskId, request ?? {}),
+    rejectPlan: (taskId: string, expectedRevision?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.REJECT_PLAN, taskId, expectedRevision),
+    listChanges: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.LIST_CHANGES, taskId),
+    approveChange: (taskId: string, changeId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.APPROVE_CHANGE, taskId, changeId, request ?? {}),
+    rejectChange: (taskId: string, changeId: string, expectedRevision?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.REJECT_CHANGE, taskId, changeId, expectedRevision),
+    listTests: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.LIST_TESTS, taskId),
+    runTests: (taskId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.RUN_TESTS, taskId, request),
+    getReview: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.GET_REVIEW, taskId),
+    listGitProposals: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.LIST_GIT_PROPOSALS, taskId),
+    getCompletionReport: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(CODING_AGENT_IPC_CHANNELS.GET_COMPLETION_REPORT, taskId),
+    onEvent: (listener: (event: unknown) => void): (() => void) => {
+      const handler = (_evt: unknown, payload: unknown) => listener(payload);
+      ipcRenderer.on(CODING_AGENT_IPC_CHANNELS.EVENT, handler);
+      return () => ipcRenderer.removeListener(CODING_AGENT_IPC_CHANNELS.EVENT, handler);
+    },
   }),
 });

@@ -44,6 +44,7 @@ from sovereign_backend.api.routes.retrieval import retrieval_router
 from sovereign_backend.api.routes.retrieval_indexing import retrieval_indexing_router
 from sovereign_backend.api.routes.rag import rag_router
 from sovereign_backend.api.routes.general_assistant import general_assistant_router
+from sovereign_backend.api.routes.coding_agent import coding_agent_router
 from sovereign_backend.api.routes.planning import planning_router
 from sovereign_backend.api.routes.agents import agents_router
 from sovereign_backend.api.routes.skills import skills_router
@@ -114,3 +115,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(retrieval_indexing_router)
     app.include_router(rag_router)
     app.include_router(general_assistant_router)
+    app.include_router(coding_agent_router)

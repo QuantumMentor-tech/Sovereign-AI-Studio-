@@ -54,7 +54,7 @@ def test_database_schema_route_exists():
 
 def test_latest_schema_version_is_5():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 36  # updated in Step 64
+    assert LATEST_VERSION == 37  # updated in Step 65
 
 
 def test_minimum_supported_version_is_1():
@@ -66,7 +66,7 @@ def test_minimum_supported_version_is_1():
 
 def test_all_migrations_has_9_items():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 36  # updated in Step 64
+    assert len(ALL_MIGRATIONS) == 37  # updated in Step 65
 
 
 def test_migration_v5_in_registry():
