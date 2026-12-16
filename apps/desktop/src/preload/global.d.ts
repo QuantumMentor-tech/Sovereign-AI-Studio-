@@ -660,6 +660,33 @@ declare global {
         cancelTask: (taskId: string) => Promise<unknown>;
         onEvent: (listener: (event: unknown) => void) => () => void;
       };
+      businessAgent: {
+        getSettings: () => Promise<unknown>;
+        updateSettings: (request: unknown) => Promise<unknown>;
+        getStatus: () => Promise<unknown>;
+        enable: (request?: unknown) => Promise<unknown>;
+        disable: (expectedRevision?: unknown) => Promise<unknown>;
+        listEmailDrafts: (query?: unknown) => Promise<unknown>;
+        createEmailDraft: (request: unknown) => Promise<unknown>;
+        getEmailDraft: (draftId: string) => Promise<unknown>;
+        updateEmailDraft: (draftId: string, request: unknown) => Promise<unknown>;
+        reviewEmailDraft: (draftId: string, request?: unknown) => Promise<unknown>;
+        exportEmailDraft: (draftId: string, request: unknown) => Promise<unknown>;
+        listAgendas: (query?: unknown) => Promise<unknown>;
+        createAgenda: (request: unknown) => Promise<unknown>;
+        listMeetingNotes: (query?: unknown) => Promise<unknown>;
+        createMeetingNotes: (request: unknown) => Promise<unknown>;
+        listActionItems: (query?: unknown) => Promise<unknown>;
+        createActionItem: (request: unknown) => Promise<unknown>;
+        updateActionItem: (actionItemId: string, request: unknown) => Promise<unknown>;
+        listDocuments: (query?: unknown) => Promise<unknown>;
+        createDocument: (request: unknown) => Promise<unknown>;
+        getDocument: (documentId: string) => Promise<unknown>;
+        reviewDocument: (documentId: string, request?: unknown) => Promise<unknown>;
+        exportDocument: (documentId: string, request: unknown) => Promise<unknown>;
+        cancelTask: (taskId: string) => Promise<unknown>;
+        onEvent: (listener: (event: unknown) => void) => () => void;
+      };
     };
   }
 }

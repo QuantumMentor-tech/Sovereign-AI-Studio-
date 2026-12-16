@@ -1,0 +1,10 @@
+{
+  "agent_id": "sovereign.business-email-agent",
+  "display_name": "Sovereign Business and Email Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "business",
+  "enabled_by_default": false,
+  "local_first": true,
+  "mailbox_connected": false,
+  "schema_version": 39
+}

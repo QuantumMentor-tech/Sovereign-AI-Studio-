@@ -1,0 +1,127 @@
+{
+  "agent_id": "sovereign.business-email-agent",
+  "display_name": "Sovereign Business and Email Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "business",
+  "description": "A local-first business communication specialist for drafting, reviewing, summarizing, and preparing professional email and business documents without live mailbox access or automatic sending.",
+  "enabled_by_default": false,
+  "requires_explicit_enablement": true,
+  "local_first": true,
+  "capabilities": [
+    "business.email-draft",
+    "business.reply-draft",
+    "business.forward-draft",
+    "business.follow-up-draft",
+    "business.email-review",
+    "business.thread-summary",
+    "business.action-item-extraction",
+    "business.meeting-agenda",
+    "business.meeting-notes",
+    "business.status-update",
+    "business.internal-announcement-draft",
+    "business.client-message-draft",
+    "business.customer-support-draft",
+    "business.sales-outreach-draft",
+    "business.payment-reminder-draft",
+    "business.proposal-draft",
+    "business.statement-of-work-draft",
+    "business.project-brief",
+    "business.executive-summary",
+    "business.decision-memo",
+    "business.policy-draft",
+    "business.sop-draft",
+    "business.risk-register",
+    "business.data-summary",
+    "business.export-proposal"
+  ],
+  "excluded_capabilities": [
+    "email.send",
+    "email.mailbox.read-live",
+    "email.mailbox.write",
+    "email.delete",
+    "email.archive",
+    "email.mark-read",
+    "calendar.create",
+    "calendar.update",
+    "contacts.read",
+    "contacts.write",
+    "payment.execute",
+    "invoice-authorize",
+    "contract.sign",
+    "legal.approve",
+    "employment.decide",
+    "financial.decide",
+    "crm.write",
+    "announcement.publish"
+  ],
+  "skills": [
+    "business.create-email-draft",
+    "business.create-reply-draft",
+    "business.create-forward-draft",
+    "business.create-follow-up-draft",
+    "business.review-email-draft",
+    "business.summarize-email-thread",
+    "business.extract-action-items",
+    "business.create-meeting-agenda",
+    "business.create-meeting-notes",
+    "business.create-status-update",
+    "business.create-business-proposal",
+    "business.create-sow-draft",
+    "business.create-project-brief",
+    "business.create-executive-summary",
+    "business.create-decision-memo",
+    "business.create-policy-draft",
+    "business.create-sop-draft",
+    "business.create-risk-register",
+    "business.create-support-draft",
+    "business.create-sales-draft",
+    "business.create-payment-reminder-draft",
+    "business.summarize-data",
+    "business.export-proposal"
+  ],
+  "recipient_policy": {
+    "no_hidden_bcc": true,
+    "no_contact_directory_lookup": true,
+    "reply_all_enhanced_review": true
+  },
+  "confidentiality_policy": {
+    "restricted_local_only": true,
+    "confidential_requires_recipient_review": true
+  },
+  "attachment_policy": {
+    "metadata_only": true,
+    "block_dangerous_extensions": true,
+    "never_execute_or_send": true
+  },
+  "high_risk_policy": {
+    "block_restricted_actions": true,
+    "require_human_review_for_legal_financial_employment": true
+  },
+  "tool_allowlist": [
+    "productivity.parse_eml",
+    "productivity.create_email_draft",
+    "productivity.summarize_table",
+    "workspace.propose_change"
+  ],
+  "email_send_blocklist": [
+    "email.send",
+    "smtp.connect",
+    "imap.connect",
+    "pop3.connect",
+    "gmail.connect",
+    "outlook.connect"
+  ],
+  "model_requirements": {
+    "local_first": true,
+    "restricted_content_local_only": true
+  },
+  "memory_policy": {
+    "never_auto_store_recipients": true,
+    "never_auto_store_confidential_bodies": true
+  },
+  "review_policy": {
+    "recipient_confirmation_required": true,
+    "no_auto_send": true
+  },
+  "evaluation_profile": "sovereign-business-agent-step67-suite"
+}

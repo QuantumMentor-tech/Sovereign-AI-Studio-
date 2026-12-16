@@ -44,7 +44,7 @@ def test_all_migrations_includes_v0005():
 
 
 def test_all_migrations_has_5_entries():
-    assert len(ALL_MIGRATIONS) == 38  # updated in Step 66
+    assert len(ALL_MIGRATIONS) == 39  # updated in Step 67
 
 
 def test_all_migrations_ordered_by_version():

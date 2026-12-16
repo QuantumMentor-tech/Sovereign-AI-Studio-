@@ -8,3 +8,5 @@ export { BackendCodingAgentClient } from './backend-coding-agent-client.js';
 export { CodingAgentEventStore } from './coding-agent-event-store.js';
 export { registerWritingAgentIpc } from './writing-agent-ipc.js';
 export { BackendWritingAgentClient } from './backend-writing-agent-client.js';
+export { registerBusinessAgentIpc } from './business-agent-ipc.js';
+export { BackendBusinessAgentClient } from './backend-business-agent-client.js';

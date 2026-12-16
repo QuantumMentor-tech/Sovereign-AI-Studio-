@@ -55,6 +55,7 @@ import { RAG_IPC_CHANNELS } from '../shared/rag-ipc-channels.js';
 import { GENERAL_ASSISTANT_IPC_CHANNELS } from '../shared/general-assistant-ipc-channels.js';
 import { CODING_AGENT_IPC_CHANNELS } from '../shared/coding-agent-ipc-channels.js';
 import { WRITING_AGENT_IPC_CHANNELS } from '../shared/writing-agent-ipc-channels.js';
+import { BUSINESS_AGENT_IPC_CHANNELS } from '../shared/business-agent-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1378,6 +1379,61 @@ contextBridge.exposeInMainWorld('sovereign', {
       const handler = (_evt: unknown, payload: unknown) => listener(payload);
       ipcRenderer.on(WRITING_AGENT_IPC_CHANNELS.EVENT, handler);
       return () => ipcRenderer.removeListener(WRITING_AGENT_IPC_CHANNELS.EVENT, handler);
+    },
+  }),
+  businessAgent: Object.freeze({
+    getSettings: (): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.GET_SETTINGS),
+    updateSettings: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.UPDATE_SETTINGS, request),
+    getStatus: (): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.GET_STATUS),
+    enable: (request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.ENABLE, request ?? {}),
+    disable: (expectedRevision?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.DISABLE, expectedRevision),
+    listEmailDrafts: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.LIST_EMAIL_DRAFTS, query),
+    createEmailDraft: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.CREATE_EMAIL_DRAFT, request),
+    getEmailDraft: (draftId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.GET_EMAIL_DRAFT, draftId),
+    updateEmailDraft: (draftId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.UPDATE_EMAIL_DRAFT, draftId, request),
+    reviewEmailDraft: (draftId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.REVIEW_EMAIL_DRAFT, draftId, request ?? {}),
+    exportEmailDraft: (draftId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.EXPORT_EMAIL_DRAFT, draftId, request),
+    listAgendas: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.LIST_AGENDAS, query),
+    createAgenda: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.CREATE_AGENDA, request),
+    listMeetingNotes: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.LIST_MEETING_NOTES, query),
+    createMeetingNotes: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.CREATE_MEETING_NOTES, request),
+    listActionItems: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.LIST_ACTION_ITEMS, query),
+    createActionItem: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.CREATE_ACTION_ITEM, request),
+    updateActionItem: (actionItemId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.UPDATE_ACTION_ITEM, actionItemId, request),
+    listDocuments: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.LIST_DOCUMENTS, query),
+    createDocument: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.CREATE_DOCUMENT, request),
+    getDocument: (documentId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.GET_DOCUMENT, documentId),
+    reviewDocument: (documentId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.REVIEW_DOCUMENT, documentId, request ?? {}),
+    exportDocument: (documentId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.EXPORT_DOCUMENT, documentId, request),
+    cancelTask: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(BUSINESS_AGENT_IPC_CHANNELS.CANCEL_TASK, taskId),
+    onEvent: (listener: (event: unknown) => void): (() => void) => {
+      const handler = (_evt: unknown, payload: unknown) => listener(payload);
+      ipcRenderer.on(BUSINESS_AGENT_IPC_CHANNELS.EVENT, handler);
+      return () => ipcRenderer.removeListener(BUSINESS_AGENT_IPC_CHANNELS.EVENT, handler);
     },
   }),
 });
