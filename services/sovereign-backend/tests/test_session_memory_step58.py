@@ -50,8 +50,8 @@ def test_migration_v30_tables_and_no_vectors(mem_env):
         "sovereign_session_memory_exports",
     }
     assert expected.issubset(names)
-    # Confirm no vector, embedding, or long-term user memory tables exist
-    assert not any("vector" in n or "embedding" in n or "long_term" in n for n in names)
+    # Confirm no vector or embedding tables exist
+    assert not any("vector" in n or "embedding" in n for n in names)
 
 
 def test_default_mode_and_external_extraction_blocked(mem_env):

@@ -34,7 +34,7 @@ import { registerGitIpc } from './git/index.js';
 import { registerBrowserResearchIpc } from './browser/index.js';
 import { registerProductivityIpc } from './productivity/index.js';
 import { registerExtensionsIpc } from './extensions/index.js';
-import { registerSessionMemoryIpc } from './memory/index.js';
+import { registerSessionMemoryIpc, registerLongTermMemoryIpc } from './memory/index.js';
 import { ProviderSecureStorage } from './security/provider-secure-storage.js';
 import { ProviderCredentialVault } from './security/provider-credential-vault.js';
 import { ProviderCredentialService } from './security/provider-credential-service.js';
@@ -147,6 +147,7 @@ app.whenReady().then(() => {
     registerProductivityIpc(ipcMain, getBackendConfig);
     registerExtensionsIpc(ipcMain, getBackendConfig);
     registerSessionMemoryIpc(ipcMain, getBackendConfig);
+    registerLongTermMemoryIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

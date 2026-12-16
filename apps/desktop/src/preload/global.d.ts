@@ -485,6 +485,29 @@ declare global {
         resolveConflict(sessionId: string, conflictId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { conflict: import('../shared/memory-conflict-contracts.js').SessionMemoryConflictRecord }; error?: string }>;
         export(sessionId: string, request: { export_format: string }): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
       };
+      longTermMemory: {
+        getSettings(userProfileId?: string): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemorySettings; error?: string }>;
+        updateSettings(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemorySettings; error?: string }>;
+        listItems(userProfileId?: string, filters?: Record<string, unknown>): Promise<{ ok: boolean; data?: { items: import('../shared/long-term-memory-contracts.js').LongTermMemoryItemRecord[]; count: number }; error?: string }>;
+        createItem(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemoryItemRecord; error?: string }>;
+        getItem(longTermMemoryId: string): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemoryItemRecord; error?: string }>;
+        updateItem(longTermMemoryId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemoryItemRecord; error?: string }>;
+        archiveItem(longTermMemoryId: string, expectedRevision?: number): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemoryItemRecord; error?: string }>;
+        restoreItem(longTermMemoryId: string, expectedRevision?: number): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemoryItemRecord; error?: string }>;
+        deleteItem(longTermMemoryId: string, expectedRevision?: number): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemoryItemRecord; error?: string }>;
+        deleteAll(userProfileId: string, confirmPhrase: string): Promise<{ ok: boolean; data?: { user_profile_id: string; deleted_count: number }; error?: string }>;
+        listRevisions(longTermMemoryId: string): Promise<{ ok: boolean; data?: { revisions: import('../shared/long-term-memory-contracts.js').LongTermMemoryRevisionRecord[]; count: number }; error?: string }>;
+        listSources(longTermMemoryId: string): Promise<{ ok: boolean; data?: { sources: Array<Record<string, unknown>>; count: number }; error?: string }>;
+        promoteFromSession(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/memory-promotion-contracts.js').PromoteFromSessionResult; error?: string }>;
+        listPromotions(userProfileId?: string): Promise<{ ok: boolean; data?: { promotions: import('../shared/memory-promotion-contracts.js').LongTermMemoryPromotionRecord[]; count: number }; error?: string }>;
+        listConflicts(userProfileId?: string, resolutionState?: string): Promise<{ ok: boolean; data?: { conflicts: import('../shared/long-term-memory-contracts.js').LongTermMemoryConflictRecord[]; count: number }; error?: string }>;
+        resolveConflict(conflictId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/long-term-memory-contracts.js').LongTermMemoryConflictRecord; error?: string }>;
+        selectContext(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/memory-use-contracts.js').LongTermMemorySelectionResult; error?: string }>;
+        listUseRecords(filters?: { user_profile_id?: string; session_id?: string }): Promise<{ ok: boolean; data?: { records: import('../shared/memory-use-contracts.js').LongTermMemoryUseRecord[]; count: number }; error?: string }>;
+        exportMemories(userProfileId?: string, exportFormat?: string): Promise<{ ok: boolean; data?: { record: Record<string, unknown>; content: string }; error?: string }>;
+        previewImport(userProfileId: string, content: string, importFormat?: string): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+        commitImport(userProfileId: string, content: string, importFormat?: string): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+      };
     };
   }
 }

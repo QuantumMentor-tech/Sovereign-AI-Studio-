@@ -26,7 +26,7 @@ def test_step_36_files_exist():
 
 def test_latest_version_is_11():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 30  # updated in Step 58
+    assert LATEST_VERSION == 31  # updated in Step 59
 
 
 def test_no_network_imports_in_generation_streaming():

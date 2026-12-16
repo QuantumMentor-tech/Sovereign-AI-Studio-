@@ -6,11 +6,11 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_8():
-    assert LATEST_VERSION == 30  # updated in Step 58
+    assert LATEST_VERSION == 31  # updated in Step 59
 
 
 def test_all_migrations_has_8():
-    assert len(ALL_MIGRATIONS) == 30  # updated in Step 58
+    assert len(ALL_MIGRATIONS) == 31  # updated in Step 59
 
 
 def test_v0008_version_is_8():
@@ -73,4 +73,4 @@ async def test_schema_version_8_after_bootstrap(tmp_path):
     cfg = DatabaseConfig(data_dir=tmp_path)
     mgr = DatabaseManager(cfg)
     await mgr.initialize()
-    assert mgr.schema_version == 30  # updated in Step 58
+    assert mgr.schema_version == 31  # updated in Step 59

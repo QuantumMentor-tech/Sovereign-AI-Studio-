@@ -1,0 +1,22 @@
+{
+  "step": 59,
+  "phase": 10,
+  "title": "User Profile and Long-Term Memory",
+  "schema_version": 31,
+  "migration": "v0031_user_long_term_memory",
+  "policy_version": "1.0.0",
+  "default_budget_ratio": 0.15,
+  "hard_max_budget_ratio": 0.25,
+  "tables": [
+    "sovereign_long_term_memory_settings",
+    "sovereign_long_term_memory_items",
+    "sovereign_long_term_memory_item_revisions",
+    "sovereign_long_term_memory_sources",
+    "sovereign_long_term_memory_promotions",
+    "sovereign_long_term_memory_conflicts",
+    "sovereign_long_term_memory_use_records",
+    "sovereign_long_term_memory_exports",
+    "sovereign_long_term_memory_imports",
+    "sovereign_long_term_memory_policy_versions"
+  ]
+}

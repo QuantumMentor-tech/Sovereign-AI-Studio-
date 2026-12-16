@@ -47,6 +47,7 @@ import { BROWSER_RESEARCH_IPC_CHANNELS } from '../shared/browser-research-ipc-ch
 import { PRODUCTIVITY_TOOL_IPC_CHANNELS } from '../shared/productivity-tool-ipc-channels.js';
 import { EXTENSION_IPC_CHANNELS } from '../shared/extension-ipc-channels.js';
 import { SESSION_MEMORY_IPC_CHANNELS } from '../shared/session-memory-ipc-channels.js';
+import { LONG_TERM_MEMORY_IPC_CHANNELS } from '../shared/long-term-memory-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1022,5 +1023,49 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.RESOLVE_CONFLICT, sessionId, conflictId, request),
     export: (sessionId: string, request: unknown): Promise<unknown> =>
       ipcRenderer.invoke(SESSION_MEMORY_IPC_CHANNELS.EXPORT, sessionId, request),
+  }),
+  longTermMemory: Object.freeze({
+    getSettings: (userProfileId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.GET_SETTINGS, userProfileId),
+    updateSettings: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.UPDATE_SETTINGS, request),
+    listItems: (userProfileId?: string, filters?: Record<string, unknown>): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.LIST_ITEMS, userProfileId, filters),
+    createItem: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.CREATE_ITEM, request),
+    getItem: (longTermMemoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.GET_ITEM, longTermMemoryId),
+    updateItem: (longTermMemoryId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.UPDATE_ITEM, longTermMemoryId, request),
+    archiveItem: (longTermMemoryId: string, expectedRevision?: number): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.ARCHIVE_ITEM, longTermMemoryId, expectedRevision),
+    restoreItem: (longTermMemoryId: string, expectedRevision?: number): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.RESTORE_ITEM, longTermMemoryId, expectedRevision),
+    deleteItem: (longTermMemoryId: string, expectedRevision?: number): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.DELETE_ITEM, longTermMemoryId, expectedRevision),
+    deleteAll: (userProfileId: string, confirmPhrase: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.DELETE_ALL, userProfileId, confirmPhrase),
+    listRevisions: (longTermMemoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.LIST_REVISIONS, longTermMemoryId),
+    listSources: (longTermMemoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.LIST_SOURCES, longTermMemoryId),
+    promoteFromSession: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.PROMOTE_FROM_SESSION, request),
+    listPromotions: (userProfileId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.LIST_PROMOTIONS, userProfileId),
+    listConflicts: (userProfileId?: string, resolutionState?: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.LIST_CONFLICTS, userProfileId, resolutionState),
+    resolveConflict: (conflictId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.RESOLVE_CONFLICT, conflictId, request),
+    selectContext: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.SELECT_CONTEXT, request),
+    listUseRecords: (filters?: { user_profile_id?: string; session_id?: string }): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.LIST_USE_RECORDS, filters),
+    exportMemories: (userProfileId?: string, exportFormat?: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.EXPORT, userProfileId, exportFormat),
+    previewImport: (userProfileId: string, content: string, importFormat?: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.PREVIEW_IMPORT, userProfileId, content, importFormat),
+    commitImport: (userProfileId: string, content: string, importFormat?: string): Promise<unknown> =>
+      ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.COMMIT_IMPORT, userProfileId, content, importFormat),
   }),
 });
