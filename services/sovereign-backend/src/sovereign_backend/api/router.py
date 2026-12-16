@@ -40,6 +40,8 @@ from sovereign_backend.api.routes.long_term_memory import long_term_memory_route
 from sovereign_backend.api.routes.project_memory import project_memory_router
 from sovereign_backend.api.routes.knowledge_collections import knowledge_collections_router
 from sovereign_backend.api.routes.knowledge_ingestion import knowledge_ingestion_router
+from sovereign_backend.api.routes.retrieval import retrieval_router
+from sovereign_backend.api.routes.retrieval_indexing import retrieval_indexing_router
 from sovereign_backend.api.routes.planning import planning_router
 from sovereign_backend.api.routes.agents import agents_router
 from sovereign_backend.api.routes.skills import skills_router
@@ -106,3 +108,5 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(project_memory_router)
     app.include_router(knowledge_collections_router)
     app.include_router(knowledge_ingestion_router)
+    app.include_router(retrieval_router)
+    app.include_router(retrieval_indexing_router)

@@ -32,6 +32,7 @@ from sovereign_backend.database.migration_definitions.v0030_conversation_session
 from sovereign_backend.database.migration_definitions.v0031_user_long_term_memory import MIGRATION_V0031
 from sovereign_backend.database.migration_definitions.v0032_project_workspace_memory import MIGRATION_V0032
 from sovereign_backend.database.migration_definitions.v0033_local_document_ingestion_knowledge_collections import MIGRATION_V0033
+from sovereign_backend.database.migration_definitions.v0034_embedding_vector_keyword_hybrid_search import MIGRATION_V0034
 
 ALL_MIGRATIONS = [
     MIGRATION_V0001, MIGRATION_V0002, MIGRATION_V0003, MIGRATION_V0004,
@@ -41,5 +42,5 @@ ALL_MIGRATIONS = [
     MIGRATION_V0017, MIGRATION_V0018, MIGRATION_V0019, MIGRATION_V0020,
     MIGRATION_V0021, MIGRATION_V0022, MIGRATION_V0023, MIGRATION_V0024,
     MIGRATION_V0025, MIGRATION_V0026, MIGRATION_V0027, MIGRATION_V0028, MIGRATION_V0029,
-    MIGRATION_V0030, MIGRATION_V0031, MIGRATION_V0032, MIGRATION_V0033,
+    MIGRATION_V0030, MIGRATION_V0031, MIGRATION_V0032, MIGRATION_V0033, MIGRATION_V0034,
 ]

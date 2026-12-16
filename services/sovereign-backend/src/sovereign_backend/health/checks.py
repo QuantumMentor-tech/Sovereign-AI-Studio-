@@ -444,6 +444,14 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "knowledge-source-registry", "sovereign_knowledge_sources"),
         _check_step35_component(app, "knowledge-ingestion-coordinator", "sovereign_ingestion_jobs"),
         _check_step35_component(app, "knowledge-section-store", "sovereign_knowledge_sections"),
+        _check_step35_component(app, "retrieval-chunking-service", "sovereign_retrieval_chunks"),
+        _check_step35_component(app, "embedding-adapter-registry", "sovereign_embedding_models"),
+        _check_step35_component(app, "embedding-model-validator", "sovereign_embedding_profiles"),
+        _check_step35_component(app, "keyword-index-service", "sovereign_keyword_index_metadata"),
+        _check_step35_component(app, "vector-index-service", "sovereign_embedding_vectors"),
+        _check_step35_component(app, "hybrid-search-service", "sovereign_hybrid_search_profiles"),
+        _check_step35_component(app, "retrieval-index-coordinator", "sovereign_retrieval_index_jobs"),
+        _check_step35_component(app, "retrieval-benchmark-service", "sovereign_search_benchmarks"),
     ]
 
     components = [

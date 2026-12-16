@@ -37,7 +37,7 @@ def test_step_35_packages_and_files_exist():
 
 def test_latest_version_is_10():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 33  # updated in Step 61
+    assert LATEST_VERSION == 34  # updated in Step 62
 
 
 def test_production_registry_has_5_tasks():

@@ -47,8 +47,8 @@ def know_svc(db_path: Path) -> KnowledgeService:
 
 
 def test_migration_v33_tables_and_no_vectors(db_path: Path) -> None:
-    assert LATEST_VERSION == 33
-    assert len(ALL_MIGRATIONS) == 33
+    assert LATEST_VERSION >= 33
+    assert len(ALL_MIGRATIONS) >= 33
     with open_connection(db_path) as conn:
         tables = {
             row["name"]
@@ -71,7 +71,7 @@ def test_migration_v33_tables_and_no_vectors(db_path: Path) -> None:
         "sovereign_knowledge_policy_versions",
     }
     assert expected.issubset(tables)
-    assert not any("vector" in t or "embedding" in t for t in tables)
+    assert not any("rag_answer" in t or "cloud_vector" in t for t in tables)
 
 
 def test_collection_ownership_and_prohibited_sources(know_svc: KnowledgeService) -> None:

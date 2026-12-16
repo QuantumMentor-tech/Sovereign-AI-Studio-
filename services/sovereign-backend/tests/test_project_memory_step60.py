@@ -71,7 +71,7 @@ def test_migration_v32_tables_and_no_vectors(db_path: Path) -> None:
         "sovereign_project_memory_policy_versions",
     }
     assert expected.issubset(tables)
-    assert not any("vector" in t or "embedding" in t or "document_chunk" in t for t in tables)
+    assert not any("rag_answer" in t or "document_chunk" in t for t in tables)
 
 
 def test_ownership_isolation_and_safety_boundaries(proj_svc: ProjectMemoryService) -> None:

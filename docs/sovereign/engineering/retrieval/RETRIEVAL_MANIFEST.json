@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "phase": 10,
+  "step": 62,
+  "retrieval_chunks_created": true,
+  "format_aware_chunking_created": true,
+  "local_embedding_framework_created": true,
+  "external_embeddings_created": false,
+  "automatic_model_downloads_created": false,
+  "keyword_search_created": true,
+  "vector_search_created": true,
+  "hybrid_search_created": true,
+  "reciprocal_rank_fusion_created": true,
+  "exact_vector_baseline_created": true,
+  "cloud_vector_database_created": false,
+  "query_telemetry_created": false,
+  "query_text_logged": false,
+  "cross_collection_search_allowed": false,
+  "rag_generation_created": false,
+  "automatic_citations_created": false,
+  "forge_mind_integrated": false
+}

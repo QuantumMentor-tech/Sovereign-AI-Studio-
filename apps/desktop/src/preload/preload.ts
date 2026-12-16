@@ -50,6 +50,7 @@ import { SESSION_MEMORY_IPC_CHANNELS } from '../shared/session-memory-ipc-channe
 import { LONG_TERM_MEMORY_IPC_CHANNELS } from '../shared/long-term-memory-ipc-channels.js';
 import { PROJECT_MEMORY_IPC_CHANNELS } from '../shared/project-memory-ipc-channels.js';
 import { KNOWLEDGE_IPC_CHANNELS } from '../shared/knowledge-ipc-channels.js';
+import { RETRIEVAL_IPC_CHANNELS } from '../shared/retrieval-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1167,6 +1168,47 @@ contextBridge.exposeInMainWorld('sovereign', {
       const handler = (_evt: unknown, payload: unknown) => listener(payload);
       ipcRenderer.on(KNOWLEDGE_IPC_CHANNELS.INGESTION_EVENT, handler);
       return () => ipcRenderer.removeListener(KNOWLEDGE_IPC_CHANNELS.INGESTION_EVENT, handler);
+    },
+  }),
+  retrieval: Object.freeze({
+    listChunkingProfiles: (): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.LIST_CHUNKING_PROFILES),
+    listEmbeddingModels: (_query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.LIST_EMBEDDING_MODELS),
+    validateEmbeddingModel: (modelId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.VALIDATE_EMBEDDING_MODEL, modelId),
+    listEmbeddingProfiles: (_query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.LIST_EMBEDDING_PROFILES),
+    createEmbeddingProfile: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.CREATE_EMBEDDING_PROFILE, request),
+    updateEmbeddingProfile: (profileId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.UPDATE_EMBEDDING_PROFILE, profileId, request),
+    getCollectionIndexState: (collectionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.GET_COLLECTION_INDEX_STATE, collectionId),
+    indexCollection: (collectionId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.INDEX_COLLECTION, collectionId, request ?? {}),
+    rebuildCollection: (collectionId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.REBUILD_COLLECTION, collectionId, request ?? {}),
+    listIndexJobs: (query?: Record<string, unknown>): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.LIST_INDEX_JOBS, query),
+    getIndexJob: (jobId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.GET_INDEX_JOB, jobId),
+    cancelIndexJob: (jobId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.CANCEL_INDEX_JOB, jobId),
+    search: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.SEARCH, request),
+    listHybridProfiles: (): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.LIST_HYBRID_PROFILES),
+    listBenchmarks: (query?: Record<string, unknown>): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.LIST_BENCHMARKS, query),
+    runBenchmark: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.RUN_BENCHMARK, request),
+    getBenchmark: (benchmarkId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RETRIEVAL_IPC_CHANNELS.GET_BENCHMARK, benchmarkId),
+    onIndexEvent: (listener: (event: unknown) => void): (() => void) => {
+      const handler = (_evt: unknown, payload: unknown) => listener(payload);
+      ipcRenderer.on(RETRIEVAL_IPC_CHANNELS.INDEX_EVENT, handler);
+      return () => ipcRenderer.removeListener(RETRIEVAL_IPC_CHANNELS.INDEX_EVENT, handler);
     },
   }),
 });

@@ -36,6 +36,7 @@ import { registerProductivityIpc } from './productivity/index.js';
 import { registerExtensionsIpc } from './extensions/index.js';
 import { registerSessionMemoryIpc, registerLongTermMemoryIpc, registerProjectMemoryIpc } from './memory/index.js';
 import { registerKnowledgeIpc } from './knowledge/index.js';
+import { registerRetrievalIpc } from './retrieval/index.js';
 import { ProviderSecureStorage } from './security/provider-secure-storage.js';
 import { ProviderCredentialVault } from './security/provider-credential-vault.js';
 import { ProviderCredentialService } from './security/provider-credential-service.js';
@@ -151,6 +152,7 @@ app.whenReady().then(() => {
     registerLongTermMemoryIpc(ipcMain, getBackendConfig);
     registerProjectMemoryIpc(ipcMain, getBackendConfig);
     registerKnowledgeIpc(ipcMain, getBackendConfig);
+    registerRetrievalIpc(ipcMain, getBackendConfig);
 
     cleanupHealthIpc = registerHealthIpc(
       healthStore!,

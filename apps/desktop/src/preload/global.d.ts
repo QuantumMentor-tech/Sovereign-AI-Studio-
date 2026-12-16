@@ -558,6 +558,26 @@ declare global {
         exportCollection(collectionId: string, request?: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
         onIngestionEvent(listener: (event: unknown) => void): () => void;
       };
+      retrieval: {
+        listChunkingProfiles(): Promise<{ ok: boolean; data?: { profiles: import('../shared/retrieval-contracts.js').ChunkingProfileRecord[]; count: number }; error?: string }>;
+        listEmbeddingModels(query?: unknown): Promise<{ ok: boolean; data?: { models: import('../shared/embedding-contracts.js').EmbeddingModelRecord[]; count: number }; error?: string }>;
+        validateEmbeddingModel(modelId: string): Promise<{ ok: boolean; data?: { model: import('../shared/embedding-contracts.js').EmbeddingModelRecord; validation: Record<string, unknown> }; error?: string }>;
+        listEmbeddingProfiles(query?: unknown): Promise<{ ok: boolean; data?: { profiles: import('../shared/embedding-contracts.js').EmbeddingProfileRecord[]; count: number }; error?: string }>;
+        createEmbeddingProfile(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/embedding-contracts.js').EmbeddingProfileRecord; error?: string }>;
+        updateEmbeddingProfile(profileId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/embedding-contracts.js').EmbeddingProfileRecord; error?: string }>;
+        getCollectionIndexState(collectionId: string): Promise<{ ok: boolean; data?: import('../shared/indexing-contracts.js').CollectionIndexStateRecord; error?: string }>;
+        indexCollection(collectionId: string, request?: Record<string, unknown>): Promise<{ ok: boolean; data?: { job: import('../shared/indexing-contracts.js').RetrievalIndexJobRecord; index_state: import('../shared/indexing-contracts.js').CollectionIndexStateRecord }; error?: string }>;
+        rebuildCollection(collectionId: string, request?: Record<string, unknown>): Promise<{ ok: boolean; data?: { job: import('../shared/indexing-contracts.js').RetrievalIndexJobRecord; index_state: import('../shared/indexing-contracts.js').CollectionIndexStateRecord }; error?: string }>;
+        listIndexJobs(query?: Record<string, unknown>): Promise<{ ok: boolean; data?: { jobs: import('../shared/indexing-contracts.js').RetrievalIndexJobRecord[]; count: number }; error?: string }>;
+        getIndexJob(jobId: string): Promise<{ ok: boolean; data?: import('../shared/indexing-contracts.js').RetrievalIndexJobRecord; error?: string }>;
+        cancelIndexJob(jobId: string): Promise<{ ok: boolean; data?: import('../shared/indexing-contracts.js').RetrievalIndexJobRecord; error?: string }>;
+        search(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/search-result-contracts.js').SearchResponsePayload; error?: string }>;
+        listHybridProfiles(): Promise<{ ok: boolean; data?: { profiles: import('../shared/retrieval-contracts.js').HybridSearchProfileRecord[]; count: number }; error?: string }>;
+        listBenchmarks(query?: Record<string, unknown>): Promise<{ ok: boolean; data?: { benchmarks: import('../shared/retrieval-benchmark-contracts.js').RetrievalBenchmarkRecord[]; count: number }; error?: string }>;
+        runBenchmark(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/retrieval-benchmark-contracts.js').RetrievalBenchmarkRecord; error?: string }>;
+        getBenchmark(benchmarkId: string): Promise<{ ok: boolean; data?: import('../shared/retrieval-benchmark-contracts.js').RetrievalBenchmarkRecord; error?: string }>;
+        onIndexEvent(listener: (event: unknown) => void): () => void;
+      };
     };
   }
 }
