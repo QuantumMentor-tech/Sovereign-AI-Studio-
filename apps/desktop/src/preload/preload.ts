@@ -48,6 +48,7 @@ import { PRODUCTIVITY_TOOL_IPC_CHANNELS } from '../shared/productivity-tool-ipc-
 import { EXTENSION_IPC_CHANNELS } from '../shared/extension-ipc-channels.js';
 import { SESSION_MEMORY_IPC_CHANNELS } from '../shared/session-memory-ipc-channels.js';
 import { LONG_TERM_MEMORY_IPC_CHANNELS } from '../shared/long-term-memory-ipc-channels.js';
+import { PROJECT_MEMORY_IPC_CHANNELS } from '../shared/project-memory-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1067,5 +1068,51 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.PREVIEW_IMPORT, userProfileId, content, importFormat),
     commitImport: (userProfileId: string, content: string, importFormat?: string): Promise<unknown> =>
       ipcRenderer.invoke(LONG_TERM_MEMORY_IPC_CHANNELS.COMMIT_IMPORT, userProfileId, content, importFormat),
+  }),
+  projectMemory: Object.freeze({
+    getSettings: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.GET_SETTINGS, projectId),
+    updateSettings: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.UPDATE_SETTINGS, projectId, request),
+    listItems: (projectId: string, filters?: Record<string, unknown>): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.LIST_ITEMS, projectId, filters),
+    createItem: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.CREATE_ITEM, projectId, request),
+    getItem: (projectId: string, memoryId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.GET_ITEM, projectId, memoryId),
+    updateItem: (projectId: string, memoryId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.UPDATE_ITEM, projectId, memoryId, request),
+    deleteItem: (projectId: string, memoryId: string, expectedRevision?: number): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.DELETE_ITEM, projectId, memoryId, expectedRevision),
+    createPromotion: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.CREATE_PROMOTION, projectId, request),
+    listPromotions: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.LIST_PROMOTIONS, projectId),
+    approvePromotion: (projectId: string, promotionId: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.APPROVE_PROMOTION, projectId, promotionId),
+    rejectPromotion: (projectId: string, promotionId: string, reason?: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.REJECT_PROMOTION, projectId, promotionId, reason),
+    listDecisions: (projectId: string, status?: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.LIST_DECISIONS, projectId, status),
+    createDecision: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.CREATE_DECISION, projectId, request),
+    updateDecision: (projectId: string, decisionId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.UPDATE_DECISION, projectId, decisionId, request),
+    listConflicts: (projectId: string, resolutionState?: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.LIST_CONFLICTS, projectId, resolutionState),
+    resolveConflict: (projectId: string, conflictId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.RESOLVE_CONFLICT, projectId, conflictId, request),
+    checkStaleness: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.CHECK_STALENESS, projectId, request),
+    previewContext: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.PREVIEW_CONTEXT, projectId, request),
+    listUseRecords: (projectId: string, sessionId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.LIST_USE_RECORDS, projectId, sessionId),
+    exportProjectMemory: (projectId: string, exportFormat?: string): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.EXPORT, projectId, exportFormat),
+    previewImport: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.PREVIEW_IMPORT, projectId, request),
+    applyImport: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(PROJECT_MEMORY_IPC_CHANNELS.APPLY_IMPORT, projectId, request),
   }),
 });

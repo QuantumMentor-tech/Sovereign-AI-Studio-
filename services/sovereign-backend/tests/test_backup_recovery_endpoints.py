@@ -81,7 +81,7 @@ def test_backup_create_endpoint(app_with_db):
     assert resp.status_code == 200
     body = resp.json()
     assert "backup_id" in body
-    assert body["database_schema_version"] == 31  # updated in Step 59
+    assert body["database_schema_version"] == 32  # updated in Step 60
 
 
 def test_backup_validate_endpoint(app_with_db):

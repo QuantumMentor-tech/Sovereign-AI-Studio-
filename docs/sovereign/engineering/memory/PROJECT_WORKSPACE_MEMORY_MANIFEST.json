@@ -1,0 +1,24 @@
+{
+  "step": 60,
+  "phase": 10,
+  "title": "Project and Workspace Memory",
+  "schema_version": 32,
+  "migration": "v0032_project_workspace_memory",
+  "policy_version": "1.0.0",
+  "project_budget_ratio": 0.20,
+  "combined_budget_ratio": 0.30,
+  "tables": [
+    "sovereign_project_memory_settings",
+    "sovereign_project_memory_items",
+    "sovereign_project_memory_item_revisions",
+    "sovereign_project_memory_sources",
+    "sovereign_project_memory_promotions",
+    "sovereign_project_architecture_decisions",
+    "sovereign_project_memory_conflicts",
+    "sovereign_project_memory_staleness_checks",
+    "sovereign_project_memory_use_records",
+    "sovereign_project_memory_exports",
+    "sovereign_project_memory_imports",
+    "sovereign_project_memory_policy_versions"
+  ]
+}

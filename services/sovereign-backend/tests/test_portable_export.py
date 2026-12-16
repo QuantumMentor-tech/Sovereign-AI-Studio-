@@ -25,7 +25,7 @@ async def test_export_creates_archive(tmp_path, ready_db):
     summary = svc.create_export(out)
     assert out.exists()
     assert summary.export_id
-    assert summary.source_schema_version == 31  # updated in Step 59
+    assert summary.source_schema_version == 32  # updated in Step 60
 
 
 @pytest.mark.asyncio

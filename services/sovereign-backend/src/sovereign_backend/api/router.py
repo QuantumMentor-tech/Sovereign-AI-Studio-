@@ -37,6 +37,7 @@ from sovereign_backend.api.routes.mcp import mcp_router
 from sovereign_backend.api.routes.plugins import plugins_router
 from sovereign_backend.api.routes.session_memory import session_memory_router
 from sovereign_backend.api.routes.long_term_memory import long_term_memory_router
+from sovereign_backend.api.routes.project_memory import project_memory_router
 from sovereign_backend.api.routes.planning import planning_router
 from sovereign_backend.api.routes.agents import agents_router
 from sovereign_backend.api.routes.skills import skills_router
@@ -100,3 +101,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(plugins_router)
     app.include_router(session_memory_router)
     app.include_router(long_term_memory_router)
+    app.include_router(project_memory_router)

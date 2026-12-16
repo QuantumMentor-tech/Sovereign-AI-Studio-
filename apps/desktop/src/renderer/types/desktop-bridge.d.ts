@@ -523,6 +523,30 @@ interface SovereignBridge {
     previewImport(userProfileId: string, content: string, importFormat?: string): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
     commitImport(userProfileId: string, content: string, importFormat?: string): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
   };
+  projectMemory: {
+    getSettings(projectId: string): Promise<{ ok: boolean; data?: import('../../shared/project-memory-contracts.js').ProjectMemorySettings; error?: string }>;
+    updateSettings(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../../shared/project-memory-contracts.js').ProjectMemorySettings; error?: string }>;
+    listItems(projectId: string, filters?: Record<string, unknown>): Promise<{ ok: boolean; data?: { items: import('../../shared/project-memory-contracts.js').ProjectMemoryItemRecord[]; count: number }; error?: string }>;
+    createItem(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../../shared/project-memory-contracts.js').ProjectMemoryItemRecord; error?: string }>;
+    getItem(projectId: string, memoryId: string): Promise<{ ok: boolean; data?: import('../../shared/project-memory-contracts.js').ProjectMemoryItemRecord; error?: string }>;
+    updateItem(projectId: string, memoryId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../../shared/project-memory-contracts.js').ProjectMemoryItemRecord; error?: string }>;
+    deleteItem(projectId: string, memoryId: string, expectedRevision?: number): Promise<{ ok: boolean; data?: import('../../shared/project-memory-contracts.js').ProjectMemoryItemRecord; error?: string }>;
+    createPromotion(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+    listPromotions(projectId: string): Promise<{ ok: boolean; data?: { promotions: Array<Record<string, unknown>>; count: number }; error?: string }>;
+    approvePromotion(projectId: string, promotionId: string): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+    rejectPromotion(projectId: string, promotionId: string, reason?: string): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+    listDecisions(projectId: string, status?: string): Promise<{ ok: boolean; data?: { decisions: import('../../shared/project-decision-contracts.js').ProjectArchitectureDecisionRecord[]; count: number }; error?: string }>;
+    createDecision(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../../shared/project-decision-contracts.js').ProjectArchitectureDecisionRecord; error?: string }>;
+    updateDecision(projectId: string, decisionId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../../shared/project-decision-contracts.js').ProjectArchitectureDecisionRecord; error?: string }>;
+    listConflicts(projectId: string, resolutionState?: string): Promise<{ ok: boolean; data?: { conflicts: import('../../shared/project-memory-contracts.js').ProjectMemoryConflictRecord[]; count: number }; error?: string }>;
+    resolveConflict(projectId: string, conflictId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../../shared/project-memory-contracts.js').ProjectMemoryConflictRecord; error?: string }>;
+    checkStaleness(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: { checks: import('../../shared/project-memory-staleness-contracts.js').ProjectMemoryStalenessCheckRecord[]; count: number }; error?: string }>;
+    previewContext(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+    listUseRecords(projectId: string, sessionId?: string): Promise<{ ok: boolean; data?: { records: import('../../shared/project-memory-contracts.js').ProjectMemoryUseRecord[]; count: number }; error?: string }>;
+    exportProjectMemory(projectId: string, exportFormat?: string): Promise<{ ok: boolean; data?: { record: Record<string, unknown>; content: string }; error?: string }>;
+    previewImport(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+    applyImport(projectId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+  };
 }
 
 declare global {

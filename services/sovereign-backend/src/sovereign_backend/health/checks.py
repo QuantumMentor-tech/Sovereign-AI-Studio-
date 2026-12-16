@@ -436,6 +436,10 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "long-term-memory-promotion-service", "sovereign_long_term_memory_promotions"),
         _check_step35_component(app, "long-term-memory-selection-service", "sovereign_long_term_memory_use_records"),
         _check_step35_component(app, "long-term-memory-conflict-service", "sovereign_long_term_memory_conflicts"),
+        _check_step35_component(app, "project-memory-repository", "sovereign_project_memory_settings"),
+        _check_step35_component(app, "project-memory-decision-service", "sovereign_project_architecture_decisions"),
+        _check_step35_component(app, "project-memory-staleness-service", "sovereign_project_memory_staleness_checks"),
+        _check_step35_component(app, "project-memory-selection-service", "sovereign_project_memory_use_records"),
     ]
 
     components = [
