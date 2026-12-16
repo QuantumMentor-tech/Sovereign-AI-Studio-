@@ -1,0 +1,9 @@
+{
+  "agent_id": "sovereign.writing-publishing-agent",
+  "display_name": "Sovereign Writing and Publishing Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "writing",
+  "enabled_by_default": false,
+  "local_first": true,
+  "schema_version": 38
+}

@@ -290,6 +290,9 @@ def make_lifespan(settings: "BackendSettings"):
             from sovereign_backend.agents.coding_agent import CodingAgentService
             coding_agent_svc = CodingAgentService(db_config.db_path)
             coding_agent_svc.recover_on_startup()
+            from sovereign_backend.agents.writing_agent import WritingAgentService
+            writing_agent_svc = WritingAgentService(db_config.db_path)
+            writing_agent_svc.recover_on_startup()
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -317,6 +320,7 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.rag_service = rag_svc if db_manager is not None else None
         app.state.general_assistant_service = general_assistant_svc if db_manager is not None else None
         app.state.coding_agent_service = coding_agent_svc if db_manager is not None else None
+        app.state.writing_agent_service = writing_agent_svc if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker

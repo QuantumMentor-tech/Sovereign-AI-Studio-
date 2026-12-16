@@ -61,12 +61,12 @@ def test_runtime_route_exists():
 
 def test_latest_version_is_8():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 37  # updated in Step 65
+    assert LATEST_VERSION == 38  # updated in Step 66
 
 
 def test_all_migrations_has_8():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 37  # updated in Step 65
+    assert len(ALL_MIGRATIONS) == 38  # updated in Step 66
 
 
 def test_production_registry_has_4_tasks():

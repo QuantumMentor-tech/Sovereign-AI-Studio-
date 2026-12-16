@@ -54,6 +54,7 @@ import { RETRIEVAL_IPC_CHANNELS } from '../shared/retrieval-ipc-channels.js';
 import { RAG_IPC_CHANNELS } from '../shared/rag-ipc-channels.js';
 import { GENERAL_ASSISTANT_IPC_CHANNELS } from '../shared/general-assistant-ipc-channels.js';
 import { CODING_AGENT_IPC_CHANNELS } from '../shared/coding-agent-ipc-channels.js';
+import { WRITING_AGENT_IPC_CHANNELS } from '../shared/writing-agent-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1324,6 +1325,59 @@ contextBridge.exposeInMainWorld('sovereign', {
       const handler = (_evt: unknown, payload: unknown) => listener(payload);
       ipcRenderer.on(CODING_AGENT_IPC_CHANNELS.EVENT, handler);
       return () => ipcRenderer.removeListener(CODING_AGENT_IPC_CHANNELS.EVENT, handler);
+    },
+  }),
+  writingAgent: Object.freeze({
+    getSettings: (): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.GET_SETTINGS),
+    updateSettings: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.UPDATE_SETTINGS, request),
+    getStatus: (): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.GET_STATUS),
+    enable: (request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.ENABLE, request ?? {}),
+    disable: (expectedRevision?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.DISABLE, expectedRevision),
+    listProjects: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.LIST_PROJECTS, query),
+    createProject: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.CREATE_PROJECT, request),
+    getProject: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.GET_PROJECT, projectId),
+    updateProject: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.UPDATE_PROJECT, projectId, request),
+    getOutline: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.GET_OUTLINE, projectId),
+    createOutline: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.CREATE_OUTLINE, projectId, request),
+    updateOutline: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.UPDATE_OUTLINE, projectId, request),
+    approveOutline: (projectId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.APPROVE_OUTLINE, projectId, request ?? {}),
+    listDrafts: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.LIST_DRAFTS, projectId),
+    createDraft: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.CREATE_DRAFT, projectId, request),
+    getDraft: (draftId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.GET_DRAFT, draftId),
+    reviseDraft: (draftId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.REVISE_DRAFT, draftId, request),
+    reviewDraft: (draftId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.REVIEW_DRAFT, draftId, request ?? {}),
+    getClaims: (draftId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.GET_CLAIMS, draftId),
+    getCitations: (draftId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.GET_CITATIONS, draftId),
+    getEditorialReview: (draftId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.GET_EDITORIAL_REVIEW, draftId),
+    exportDraft: (draftId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.EXPORT_DRAFT, draftId, request),
+    cancelTask: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(WRITING_AGENT_IPC_CHANNELS.CANCEL_TASK, taskId),
+    onEvent: (listener: (event: unknown) => void): (() => void) => {
+      const handler = (_evt: unknown, payload: unknown) => listener(payload);
+      ipcRenderer.on(WRITING_AGENT_IPC_CHANNELS.EVENT, handler);
+      return () => ipcRenderer.removeListener(WRITING_AGENT_IPC_CHANNELS.EVENT, handler);
     },
   }),
 });

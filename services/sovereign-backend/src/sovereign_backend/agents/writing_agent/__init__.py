@@ -1,0 +1,52 @@
+"""
+Step 66: Sovereign Writing and Publishing Agent package exports.
+"""
+from sovereign_backend.agents.writing_agent.models import (
+    CreateDraftRequest,
+    CreateOutlineRequest,
+    CreateWritingProjectRequest,
+    DraftRecord,
+    ExportDraftRequest,
+    ExportFormat,
+    OriginalityState,
+    OutlineRecord,
+    OutlineSection,
+    ReadinessStatus,
+    ReviseDraftRequest,
+    SourceBindingInput,
+    UpdateWritingProjectRequest,
+    WritingAgentSettings,
+    WritingAgentSettingsUpdate,
+    WritingContentType,
+    WritingMode,
+    WritingProjectRecord,
+    WritingProjectStatus,
+    WritingPurpose,
+    WritingTone,
+)
+from sovereign_backend.agents.writing_agent.service import WritingAgentService
+
+__all__ = [
+    "CreateDraftRequest",
+    "CreateOutlineRequest",
+    "CreateWritingProjectRequest",
+    "DraftRecord",
+    "ExportDraftRequest",
+    "ExportFormat",
+    "OriginalityState",
+    "OutlineRecord",
+    "OutlineSection",
+    "ReadinessStatus",
+    "ReviseDraftRequest",
+    "SourceBindingInput",
+    "UpdateWritingProjectRequest",
+    "WritingAgentService",
+    "WritingAgentSettings",
+    "WritingAgentSettingsUpdate",
+    "WritingContentType",
+    "WritingMode",
+    "WritingProjectRecord",
+    "WritingProjectStatus",
+    "WritingPurpose",
+    "WritingTone",
+]

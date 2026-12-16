@@ -634,6 +634,32 @@ declare global {
         getCompletionReport: (taskId: string) => Promise<unknown>;
         onEvent: (listener: (event: unknown) => void) => () => void;
       };
+      writingAgent: {
+        getSettings: () => Promise<unknown>;
+        updateSettings: (request: unknown) => Promise<unknown>;
+        getStatus: () => Promise<unknown>;
+        enable: (request?: unknown) => Promise<unknown>;
+        disable: (expectedRevision?: unknown) => Promise<unknown>;
+        listProjects: (query?: unknown) => Promise<unknown>;
+        createProject: (request: unknown) => Promise<unknown>;
+        getProject: (projectId: string) => Promise<unknown>;
+        updateProject: (projectId: string, request: unknown) => Promise<unknown>;
+        getOutline: (projectId: string) => Promise<unknown>;
+        createOutline: (projectId: string, request: unknown) => Promise<unknown>;
+        updateOutline: (projectId: string, request: unknown) => Promise<unknown>;
+        approveOutline: (projectId: string, request?: unknown) => Promise<unknown>;
+        listDrafts: (projectId: string) => Promise<unknown>;
+        createDraft: (projectId: string, request: unknown) => Promise<unknown>;
+        getDraft: (draftId: string) => Promise<unknown>;
+        reviseDraft: (draftId: string, request: unknown) => Promise<unknown>;
+        reviewDraft: (draftId: string, request?: unknown) => Promise<unknown>;
+        getClaims: (draftId: string) => Promise<unknown>;
+        getCitations: (draftId: string) => Promise<unknown>;
+        getEditorialReview: (draftId: string) => Promise<unknown>;
+        exportDraft: (draftId: string, request: unknown) => Promise<unknown>;
+        cancelTask: (taskId: string) => Promise<unknown>;
+        onEvent: (listener: (event: unknown) => void) => () => void;
+      };
     };
   }
 }

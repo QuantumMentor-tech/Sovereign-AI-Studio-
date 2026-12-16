@@ -6,3 +6,5 @@ export { GeneralAssistantEventStore } from './general-assistant-event-store.js';
 export { registerCodingAgentIpc } from './coding-agent-ipc.js';
 export { BackendCodingAgentClient } from './backend-coding-agent-client.js';
 export { CodingAgentEventStore } from './coding-agent-event-store.js';
+export { registerWritingAgentIpc } from './writing-agent-ipc.js';
+export { BackendWritingAgentClient } from './backend-writing-agent-client.js';

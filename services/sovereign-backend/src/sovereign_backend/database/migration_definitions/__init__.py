@@ -36,6 +36,7 @@ from sovereign_backend.database.migration_definitions.v0034_embedding_vector_key
 from sovereign_backend.database.migration_definitions.v0035_rag_context_citations_memory_controls import MIGRATION_V0035
 from sovereign_backend.database.migration_definitions.v0036_sovereign_general_assistant import MIGRATION_V0036
 from sovereign_backend.database.migration_definitions.v0037_sovereign_coding_agent import MIGRATION_V0037
+from sovereign_backend.database.migration_definitions.v0038_sovereign_writing_publishing_agent import MIGRATION_V0038
 
 ALL_MIGRATIONS = [
     MIGRATION_V0001, MIGRATION_V0002, MIGRATION_V0003, MIGRATION_V0004,
@@ -48,4 +49,5 @@ ALL_MIGRATIONS = [
     MIGRATION_V0030, MIGRATION_V0031, MIGRATION_V0032, MIGRATION_V0033, MIGRATION_V0034, MIGRATION_V0035,
     MIGRATION_V0036,
     MIGRATION_V0037,
+    MIGRATION_V0038,
 ]

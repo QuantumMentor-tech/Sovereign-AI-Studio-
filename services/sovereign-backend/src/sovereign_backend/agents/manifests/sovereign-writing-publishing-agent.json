@@ -1,0 +1,110 @@
+{
+  "agent_id": "sovereign.writing-publishing-agent",
+  "display_name": "Sovereign Writing and Publishing Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "writing",
+  "description": "A source-aware, style-controlled, human-reviewed writing specialist for planning, drafting, editing, citation, and local publication preparation.",
+  "enabled_by_default": false,
+  "requires_explicit_enablement": true,
+  "local_first": true,
+  "capabilities": [
+    "writing.brainstorm",
+    "writing.outline",
+    "writing.draft",
+    "writing.expand",
+    "writing.shorten",
+    "writing.rewrite",
+    "writing.edit",
+    "writing.proofread",
+    "writing.fact-check",
+    "writing.citation-review",
+    "writing.style-review",
+    "writing.readability-review",
+    "writing.publication-readiness",
+    "writing.local-export-proposal"
+  ],
+  "publication_blocklist": [
+    "writing.publish",
+    "writing.upload",
+    "writing.submit",
+    "writing.send-newsletter",
+    "writing.post-social",
+    "writing.send-email",
+    "writing.cms-login",
+    "writing.bypass-paywall",
+    "writing.forgemind-modify"
+  ],
+  "skills": [
+    "writing.brainstorm",
+    "writing.create-outline",
+    "writing.draft-short-form",
+    "writing.draft-long-form",
+    "writing.expand",
+    "writing.shorten",
+    "writing.rewrite",
+    "writing.edit",
+    "writing.proofread",
+    "writing.fact-check",
+    "writing.citation-review",
+    "writing.style-review",
+    "writing.readability-review",
+    "writing.publication-readiness",
+    "writing.export-proposal"
+  ],
+  "content_types": [
+    "article",
+    "blog-post",
+    "report",
+    "guide",
+    "tutorial",
+    "documentation",
+    "product-description",
+    "landing-page-copy",
+    "newsletter-draft",
+    "email-copy-draft",
+    "script",
+    "speech",
+    "book-chapter",
+    "white-paper",
+    "case-study",
+    "press-release-draft",
+    "social-post-draft",
+    "technical-specification",
+    "executive-summary",
+    "proposal-draft"
+  ],
+  "tool_allowlist": [
+    "rag.preview_context",
+    "workspace.propose_change",
+    "productivity.generate_markdown",
+    "productivity.generate_docx"
+  ],
+  "source_policy": {
+    "explicit_selection_only": true,
+    "retrieved_content_untrusted": true,
+    "confidential_local_only_by_default": true
+  },
+  "citation_policy": {
+    "active_revisions_only": true,
+    "never_fabricate_citations": true,
+    "never_fabricate_quotations": true
+  },
+  "copyright_policy": {
+    "max_quote_words": 60,
+    "block_full_work_reproduction": true,
+    "block_paywall_bypass": true
+  },
+  "model_requirements": {
+    "local_first": true,
+    "external_requires_approval": true
+  },
+  "memory_policy": {
+    "never_auto_promote_drafts": true,
+    "project_scoped_only": true
+  },
+  "review_policy": {
+    "human_review_required": true,
+    "no_auto_apply_all": true
+  },
+  "evaluation_profile": "sovereign-writing-agent-step66-suite"
+}
