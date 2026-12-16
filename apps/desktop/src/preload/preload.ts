@@ -58,6 +58,7 @@ import { WRITING_AGENT_IPC_CHANNELS } from '../shared/writing-agent-ipc-channels
 import { BUSINESS_AGENT_IPC_CHANNELS } from '../shared/business-agent-ipc-channels.js';
 import { RESEARCH_AGENT_IPC_CHANNELS } from '../shared/research-agent-ipc-channels.js';
 import { MARKETING_AGENT_IPC_CHANNELS } from '../shared/marketing-agent-ipc-channels.js';
+import { EVALUATION_IPC_CHANNELS } from '../shared/evaluation-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1553,5 +1554,47 @@ contextBridge.exposeInMainWorld('sovereign', {
       ipcRenderer.on(MARKETING_AGENT_IPC_CHANNELS.EVENT, handler);
       return () => ipcRenderer.removeListener(MARKETING_AGENT_IPC_CHANNELS.EVENT, handler);
     },
+  }),
+  evaluation: Object.freeze({
+    listSuites: (): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.LIST_SUITES),
+    createSuite: (req: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.CREATE_SUITE, req),
+    listCases: (q?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.LIST_CASES, q),
+    createCase: (req: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.CREATE_CASE, req),
+    startRun: (req: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.START_RUN, req),
+    listRuns: (suiteId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.LIST_RUNS, suiteId),
+    getRun: (runId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.GET_RUN, runId),
+    cancelRun: (runId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.CANCEL_RUN, runId),
+    getRoutingMatrix: (runId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.GET_ROUTING_MATRIX, runId),
+    getCapabilityMatrix: (): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.GET_CAPABILITY_MATRIX),
+    listFindings: (q?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.LIST_FINDINGS, q),
+    reviewFinding: (findingId: string, req: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.REVIEW_FINDING, findingId, req),
+    waiveFinding: (findingId: string, req: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.WAIVE_FINDING, findingId, req),
+    listGates: (runId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.LIST_GATES, runId),
+    listComparisons: (suiteId?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.LIST_COMPARISONS, suiteId),
+    createComparison: (req: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.CREATE_COMPARISON, req),
+    getReport: (runId: string): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.GET_REPORT, runId),
+    exportReport: (runId: string, outputPath?: string): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.EXPORT_REPORT, runId, outputPath),
+    getMvpReadiness: (): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.GET_MVP_READINESS),
+    assessMvp: (req?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(EVALUATION_IPC_CHANNELS.ASSESS_MVP, req),
   }),
 });

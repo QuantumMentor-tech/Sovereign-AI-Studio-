@@ -40,6 +40,7 @@ from sovereign_backend.database.migration_definitions.v0038_sovereign_writing_pu
 from sovereign_backend.database.migration_definitions.v0039_sovereign_business_email_agent import MIGRATION_V0039
 from sovereign_backend.database.migration_definitions.v0040_sovereign_research_agent import MIGRATION_V0040
 from sovereign_backend.database.migration_definitions.v0041_sovereign_seo_marketing_agent import MIGRATION_V0041
+from sovereign_backend.database.migration_definitions.v0042_specialist_evaluation_routing_suite import MIGRATION_V0042
 
 ALL_MIGRATIONS = [
     MIGRATION_V0001, MIGRATION_V0002, MIGRATION_V0003, MIGRATION_V0004,
@@ -56,4 +57,5 @@ ALL_MIGRATIONS = [
     MIGRATION_V0039,
     MIGRATION_V0040,
     MIGRATION_V0041,
+    MIGRATION_V0042,
 ]

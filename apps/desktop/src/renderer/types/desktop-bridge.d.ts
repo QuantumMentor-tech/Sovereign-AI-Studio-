@@ -759,6 +759,28 @@ interface SovereignBridge {
     cancelTask(taskId: string): Promise<unknown>;
     onEvent(listener: (event: unknown) => void): () => void;
   };
+  evaluation: {
+    listSuites(): Promise<unknown>;
+    createSuite(req: unknown): Promise<unknown>;
+    listCases(q?: unknown): Promise<unknown>;
+    createCase(req: unknown): Promise<unknown>;
+    startRun(req: unknown): Promise<unknown>;
+    listRuns(suiteId?: string): Promise<unknown>;
+    getRun(runId: string): Promise<unknown>;
+    cancelRun(runId: string): Promise<unknown>;
+    getRoutingMatrix(runId: string): Promise<unknown>;
+    getCapabilityMatrix(): Promise<unknown>;
+    listFindings(q?: unknown): Promise<unknown>;
+    reviewFinding(findingId: string, req: unknown): Promise<unknown>;
+    waiveFinding(findingId: string, req: unknown): Promise<unknown>;
+    listGates(runId?: string): Promise<unknown>;
+    listComparisons(suiteId?: string): Promise<unknown>;
+    createComparison(req: unknown): Promise<unknown>;
+    getReport(runId: string): Promise<unknown>;
+    exportReport(runId: string, outputPath?: string): Promise<unknown>;
+    getMvpReadiness(): Promise<unknown>;
+    assessMvp(req?: unknown): Promise<unknown>;
+  };
 }
 
 declare global {

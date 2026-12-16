@@ -1,0 +1,16 @@
+{
+  "phase": 11,
+  "step": 70,
+  "milestone": "first-practical-mvp",
+  "six_agents": [
+    "sovereign.general-assistant",
+    "sovereign.coding-agent",
+    "sovereign.writing-publishing-agent",
+    "sovereign.business-email-agent",
+    "sovereign.research-agent",
+    "sovereign-seo-marketing-agent"
+  ],
+  "required_gates": 13,
+  "auto_promotion": false,
+  "production_mutation": false
+}

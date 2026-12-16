@@ -59,6 +59,7 @@ from sovereign_backend.api.routes.observability import observability_router
 from sovereign_backend.api.routes.tools import tools_router
 from sovereign_backend.api.routes.workspace_tools import workspace_tools_router
 from sovereign_backend.api.routes.terminal_tools import terminal_tools_router
+from sovereign_backend.api.routes.evaluation import evaluation_router
 
 __all__ = ["register_routers"]
 
@@ -124,3 +125,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(business_agent_router)
     app.include_router(research_agent_router)
     app.include_router(marketing_agent_router)
+    app.include_router(evaluation_router)
