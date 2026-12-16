@@ -12,3 +12,5 @@ export { registerBusinessAgentIpc } from './business-agent-ipc.js';
 export { BackendBusinessAgentClient } from './backend-business-agent-client.js';
 export { registerResearchAgentIpc } from './research-agent-ipc.js';
 export { BackendResearchAgentClient } from './backend-research-agent-client.js';
+export { registerMarketingAgentIpc } from './marketing-agent-ipc.js';
+export { BackendMarketingAgentClient } from './backend-marketing-agent-client.js';

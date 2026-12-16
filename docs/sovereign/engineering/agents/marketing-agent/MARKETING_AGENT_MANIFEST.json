@@ -1,0 +1,10 @@
+{
+  "agent_id": "sovereign-seo-marketing-agent",
+  "display_name": "Sovereign SEO and Digital Marketing Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "marketing",
+  "enabled_by_default": false,
+  "local_first": true,
+  "accounts_connected": false,
+  "schema_version": 41
+}

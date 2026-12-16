@@ -1,0 +1,127 @@
+{
+  "agent_id": "sovereign-seo-marketing-agent",
+  "display_name": "Sovereign SEO and Digital Marketing Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "marketing",
+  "description": "An ethical, evidence-aware SEO and digital-marketing specialist for audits, strategy, content planning, campaign drafts, measurement plans, and local export without automatic publishing or spending.",
+  "enabled_by_default": false,
+  "requires_explicit_enablement": true,
+  "local_first": true,
+  "capabilities": [
+    "marketing.brand-profile",
+    "marketing.audience-profile",
+    "marketing.market-profile",
+    "marketing.goal-planning",
+    "marketing.seo-audit",
+    "marketing.search-intent",
+    "marketing.keyword-plan",
+    "marketing.topic-cluster",
+    "marketing.content-gap",
+    "marketing.on-page-recommendation",
+    "marketing.metadata-draft",
+    "marketing.internal-link-plan",
+    "marketing.structured-data-recommendation",
+    "marketing.content-brief",
+    "marketing.landing-page-draft",
+    "marketing.campaign-brief",
+    "marketing.content-calendar",
+    "marketing.email-campaign-draft",
+    "marketing.social-campaign-draft",
+    "marketing.ad-copy-draft",
+    "marketing.funnel-plan",
+    "marketing.kpi-plan",
+    "marketing.experiment-plan",
+    "marketing.analytics-summary",
+    "marketing.competitor-analysis",
+    "marketing.brand-review",
+    "marketing.claim-review",
+    "marketing.privacy-review",
+    "marketing.export"
+  ],
+  "excluded_capabilities": [
+    "marketing.publish",
+    "marketing.website-write",
+    "marketing.ad-launch",
+    "marketing.ad-spend",
+    "marketing.email-send",
+    "marketing.social-post",
+    "marketing.account-login",
+    "marketing.tracking-deploy",
+    "marketing.contact-scrape",
+    "marketing.spam",
+    "marketing.fake-review",
+    "marketing.fake-testimonial",
+    "marketing.fake-engagement",
+    "marketing.link-farm",
+    "marketing.cloaking",
+    "marketing.keyword-stuffing",
+    "marketing.hidden-text",
+    "marketing.discriminatory-targeting"
+  ],
+  "skills": [
+    "marketing.create-brand-profile",
+    "marketing.create-audience-profile",
+    "marketing.create-goal-plan",
+    "marketing.create-seo-audit",
+    "marketing.create-keyword-plan",
+    "marketing.classify-search-intent",
+    "marketing.create-topic-clusters",
+    "marketing.analyze-content-gaps",
+    "marketing.create-metadata-draft",
+    "marketing.create-internal-link-plan",
+    "marketing.recommend-structured-data",
+    "marketing.create-content-brief",
+    "marketing.create-campaign-brief",
+    "marketing.create-content-calendar",
+    "marketing.create-email-campaign-draft",
+    "marketing.create-social-campaign-draft",
+    "marketing.create-ad-copy-draft",
+    "marketing.create-funnel-plan",
+    "marketing.summarize-analytics",
+    "marketing.create-kpi-plan",
+    "marketing.create-experiment-plan",
+    "marketing.analyze-competitors",
+    "marketing.review-claims",
+    "marketing.review-privacy",
+    "marketing.review-brand",
+    "marketing.export"
+  ],
+  "risk_policy": {
+    "block_restricted_deceptive_or_blackhat": true
+  },
+  "brand_policy": {
+    "brand_cannot_override_truthfulness": true
+  },
+  "audience_policy": {
+    "block_sensitive_or_discriminatory_targeting": true
+  },
+  "evidence_policy": {
+    "require_source_for_numeric_claims": true
+  },
+  "claim_policy": {
+    "block_guaranteed_rankings": true
+  },
+  "privacy_policy": {
+    "no_tracking_deployment": true
+  },
+  "ethical_marketing_policy": {
+    "block_fake_reviews_and_urgency": true
+  },
+  "tool_allowlist": [
+    "rag.preview_context",
+    "productivity.summarize_table",
+    "workspace.propose_change"
+  ],
+  "publishing_blocklist": [
+    "marketing.publish",
+    "marketing.website-write",
+    "marketing.social-post",
+    "marketing.email-send"
+  ],
+  "spending_blocklist": [
+    "marketing.ad-launch",
+    "marketing.ad-spend",
+    "payment.execute"
+  ],
+  "evaluation_profile": "sovereign-marketing-agent-step69-suite"
+}

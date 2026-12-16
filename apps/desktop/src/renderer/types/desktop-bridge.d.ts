@@ -729,6 +729,36 @@ interface SovereignBridge {
     cancelTask(taskId: string): Promise<unknown>;
     onEvent(listener: (event: unknown) => void): () => void;
   };
+  marketingAgent: {
+    getSettings(): Promise<unknown>;
+    updateSettings(request: unknown): Promise<unknown>;
+    getStatus(): Promise<unknown>;
+    enable(request?: unknown): Promise<unknown>;
+    disable(expectedRevision?: unknown): Promise<unknown>;
+    listBrands(query?: unknown): Promise<unknown>;
+    createBrand(request: unknown): Promise<unknown>;
+    listAudiences(query?: unknown): Promise<unknown>;
+    createAudience(request: unknown): Promise<unknown>;
+    listSeoAudits(query?: unknown): Promise<unknown>;
+    createSeoAudit(request: unknown): Promise<unknown>;
+    getSeoAudit(auditId: string): Promise<unknown>;
+    listKeywordPlans(query?: unknown): Promise<unknown>;
+    createKeywordPlan(request: unknown): Promise<unknown>;
+    listContentBriefs(query?: unknown): Promise<unknown>;
+    createContentBrief(request: unknown): Promise<unknown>;
+    listCampaigns(query?: unknown): Promise<unknown>;
+    createCampaign(request: unknown): Promise<unknown>;
+    listCalendars(query?: unknown): Promise<unknown>;
+    createCalendar(request: unknown): Promise<unknown>;
+    listAnalytics(query?: unknown): Promise<unknown>;
+    createAnalytics(request: unknown): Promise<unknown>;
+    listExperiments(query?: unknown): Promise<unknown>;
+    createExperiment(request: unknown): Promise<unknown>;
+    reviewArtifact(artifactId: string): Promise<unknown>;
+    exportArtifact(artifactId: string, request: unknown): Promise<unknown>;
+    cancelTask(taskId: string): Promise<unknown>;
+    onEvent(listener: (event: unknown) => void): () => void;
+  };
 }
 
 declare global {

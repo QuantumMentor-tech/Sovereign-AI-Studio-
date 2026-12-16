@@ -492,6 +492,12 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "research-agent-evidence", "sovereign_research_agent_evidence"),
         _check_step35_component(app, "research-agent-claims", "sovereign_research_claims"),
         _check_step35_component(app, "research-agent-reports", "sovereign_research_reports"),
+        _check_step35_component(app, "marketing-agent-service", "sovereign_marketing_agent_settings"),
+        _check_step35_component(app, "marketing-agent-brands", "sovereign_brand_profiles"),
+        _check_step35_component(app, "marketing-agent-seo-audits", "sovereign_seo_audits"),
+        _check_step35_component(app, "marketing-agent-campaigns", "sovereign_campaign_briefs"),
+        _check_step35_component(app, "marketing-agent-experiments", "sovereign_experiment_plans"),
+        _check_step35_component(app, "marketing-agent-evaluations", "sovereign_marketing_evaluations"),
     ]
 
     components = [

@@ -48,6 +48,7 @@ from sovereign_backend.api.routes.coding_agent import coding_agent_router
 from sovereign_backend.api.routes.writing_agent import writing_agent_router
 from sovereign_backend.api.routes.business_agent import business_agent_router
 from sovereign_backend.api.routes.research_agent import research_agent_router
+from sovereign_backend.api.routes.marketing_agent import marketing_agent_router
 from sovereign_backend.api.routes.planning import planning_router
 from sovereign_backend.api.routes.agents import agents_router
 from sovereign_backend.api.routes.skills import skills_router
@@ -122,3 +123,4 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(writing_agent_router)
     app.include_router(business_agent_router)
     app.include_router(research_agent_router)
+    app.include_router(marketing_agent_router)

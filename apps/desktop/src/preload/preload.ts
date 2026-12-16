@@ -57,6 +57,7 @@ import { CODING_AGENT_IPC_CHANNELS } from '../shared/coding-agent-ipc-channels.j
 import { WRITING_AGENT_IPC_CHANNELS } from '../shared/writing-agent-ipc-channels.js';
 import { BUSINESS_AGENT_IPC_CHANNELS } from '../shared/business-agent-ipc-channels.js';
 import { RESEARCH_AGENT_IPC_CHANNELS } from '../shared/research-agent-ipc-channels.js';
+import { MARKETING_AGENT_IPC_CHANNELS } from '../shared/marketing-agent-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1490,6 +1491,67 @@ contextBridge.exposeInMainWorld('sovereign', {
       const handler = (_evt: unknown, payload: unknown) => listener(payload);
       ipcRenderer.on(RESEARCH_AGENT_IPC_CHANNELS.EVENT, handler);
       return () => ipcRenderer.removeListener(RESEARCH_AGENT_IPC_CHANNELS.EVENT, handler);
+    },
+  }),
+  marketingAgent: Object.freeze({
+    getSettings: (): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.GET_SETTINGS),
+    updateSettings: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.UPDATE_SETTINGS, request),
+    getStatus: (): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.GET_STATUS),
+    enable: (request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.ENABLE, request ?? {}),
+    disable: (expectedRevision?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.DISABLE, expectedRevision),
+    listBrands: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_BRANDS, query),
+    createBrand: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_BRAND, request),
+    listAudiences: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_AUDIENCES, query),
+    createAudience: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_AUDIENCE, request),
+    listSeoAudits: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_SEO_AUDITS, query),
+    createSeoAudit: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_SEO_AUDIT, request),
+    getSeoAudit: (auditId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.GET_SEO_AUDIT, auditId),
+    listKeywordPlans: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_KEYWORD_PLANS, query),
+    createKeywordPlan: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_KEYWORD_PLAN, request),
+    listContentBriefs: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_CONTENT_BRIEFS, query),
+    createContentBrief: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_CONTENT_BRIEF, request),
+    listCampaigns: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_CAMPAIGNS, query),
+    createCampaign: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_CAMPAIGN, request),
+    listCalendars: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_CALENDARS, query),
+    createCalendar: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_CALENDAR, request),
+    listAnalytics: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_ANALYTICS, query),
+    createAnalytics: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_ANALYTICS, request),
+    listExperiments: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.LIST_EXPERIMENTS, query),
+    createExperiment: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CREATE_EXPERIMENT, request),
+    reviewArtifact: (artifactId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.REVIEW_ARTIFACT, artifactId),
+    exportArtifact: (artifactId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.EXPORT_ARTIFACT, artifactId, request),
+    cancelTask: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(MARKETING_AGENT_IPC_CHANNELS.CANCEL_TASK, taskId),
+    onEvent: (listener: (event: unknown) => void): (() => void) => {
+      const handler = (_evt: unknown, payload: unknown) => listener(payload);
+      ipcRenderer.on(MARKETING_AGENT_IPC_CHANNELS.EVENT, handler);
+      return () => ipcRenderer.removeListener(MARKETING_AGENT_IPC_CHANNELS.EVENT, handler);
     },
   }),
 });
