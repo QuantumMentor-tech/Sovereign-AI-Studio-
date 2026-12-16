@@ -452,6 +452,16 @@ def run_all_checks(app: FastAPI) -> tuple[list[ComponentHealth], SafeHealthMetri
         _check_step35_component(app, "hybrid-search-service", "sovereign_hybrid_search_profiles"),
         _check_step35_component(app, "retrieval-index-coordinator", "sovereign_retrieval_index_jobs"),
         _check_step35_component(app, "retrieval-benchmark-service", "sovereign_search_benchmarks"),
+        _check_step35_component(app, "rag-policy-service", "sovereign_rag_settings"),
+        _check_step35_component(app, "rag-query-service", "sovereign_rag_retrieval_requests"),
+        _check_step35_component(app, "rag-retrieval-orchestrator", "sovereign_rag_runs"),
+        _check_step35_component(app, "rag-evidence-service", "sovereign_rag_evidence_blocks"),
+        _check_step35_component(app, "rag-injection-defense", "sovereign_rag_evidence_blocks"),
+        _check_step35_component(app, "rag-context-packer", "sovereign_rag_context_blocks"),
+        _check_step35_component(app, "rag-grounded-generation", "sovereign_rag_claims"),
+        _check_step35_component(app, "rag-citation-validator", "sovereign_rag_validation_results"),
+        _check_step35_component(app, "rag-transfer-preview", "sovereign_rag_transfer_previews"),
+        _check_step35_component(app, "rag-recovery-service", "sovereign_rag_run_events"),
     ]
 
     components = [

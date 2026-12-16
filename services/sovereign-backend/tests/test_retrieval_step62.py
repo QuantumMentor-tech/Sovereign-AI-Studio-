@@ -50,8 +50,8 @@ def ret_svc(db_path: Path) -> RetrievalService:
 
 
 def test_migration_v34_tables_and_fts5(db_path: Path) -> None:
-    assert LATEST_VERSION == 34
-    assert len(ALL_MIGRATIONS) == 34
+    assert LATEST_VERSION >= 34
+    assert len(ALL_MIGRATIONS) >= 34
     with open_connection(db_path) as conn:
         tables = {
             row["name"]

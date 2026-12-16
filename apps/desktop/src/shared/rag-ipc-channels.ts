@@ -1,0 +1,18 @@
+export const RAG_IPC_CHANNELS = {
+  GET_SETTINGS: "sovereign:rag:get-settings",
+  UPDATE_SETTINGS: "sovereign:rag:update-settings",
+  PREVIEW_CONTEXT: "sovereign:rag:preview-context",
+  CREATE_RUN: "sovereign:rag:create-run",
+  LIST_RUNS: "sovereign:rag:list-runs",
+  GET_RUN: "sovereign:rag:get-run",
+  CANCEL_RUN: "sovereign:rag:cancel-run",
+  GET_EVIDENCE: "sovereign:rag:get-evidence",
+  GET_CONTEXT: "sovereign:rag:get-context",
+  GET_CLAIMS: "sovereign:rag:get-claims",
+  GET_CITATIONS: "sovereign:rag:get-citations",
+  GET_VALIDATION: "sovereign:rag:get-validation",
+  APPROVE_EXTERNAL_TRANSFER: "sovereign:rag:approve-external-transfer",
+  REJECT_EXTERNAL_TRANSFER: "sovereign:rag:reject-external-transfer",
+  EXPORT_EVIDENCE: "sovereign:rag:export-evidence",
+  EVENT: "sovereign:rag:event",
+} as const;

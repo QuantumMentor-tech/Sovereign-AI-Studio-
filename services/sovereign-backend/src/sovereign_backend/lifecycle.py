@@ -281,6 +281,9 @@ def make_lifespan(settings: "BackendSettings"):
             from sovereign_backend.retrieval import RetrievalService
             retrieval_svc = RetrievalService(db_config.db_path)
             retrieval_svc.recover_on_startup()
+            from sovereign_backend.rag import RagService
+            rag_svc = RagService(db_config.db_path)
+            rag_svc.recover_on_startup()
         app.state.provider_gateway_service = provider_gateway
         app.state.compatible_provider_service = compatible_service
         app.state.provider_security_service = provider_security_svc
@@ -305,6 +308,7 @@ def make_lifespan(settings: "BackendSettings"):
         app.state.project_memory_service = project_memory_svc if db_manager is not None else None
         app.state.knowledge_service = knowledge_svc if db_manager is not None else None
         app.state.retrieval_service = retrieval_svc if db_manager is not None else None
+        app.state.rag_service = rag_svc if db_manager is not None else None
 
         event_broker = EventBroker()
         app.state.event_broker = event_broker

@@ -51,6 +51,7 @@ import { LONG_TERM_MEMORY_IPC_CHANNELS } from '../shared/long-term-memory-ipc-ch
 import { PROJECT_MEMORY_IPC_CHANNELS } from '../shared/project-memory-ipc-channels.js';
 import { KNOWLEDGE_IPC_CHANNELS } from '../shared/knowledge-ipc-channels.js';
 import { RETRIEVAL_IPC_CHANNELS } from '../shared/retrieval-ipc-channels.js';
+import { RAG_IPC_CHANNELS } from '../shared/rag-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1209,6 +1210,43 @@ contextBridge.exposeInMainWorld('sovereign', {
       const handler = (_evt: unknown, payload: unknown) => listener(payload);
       ipcRenderer.on(RETRIEVAL_IPC_CHANNELS.INDEX_EVENT, handler);
       return () => ipcRenderer.removeListener(RETRIEVAL_IPC_CHANNELS.INDEX_EVENT, handler);
+    },
+  }),
+  rag: Object.freeze({
+    getSettings: (): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.GET_SETTINGS),
+    updateSettings: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.UPDATE_SETTINGS, request),
+    previewContext: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.PREVIEW_CONTEXT, request),
+    createRun: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.CREATE_RUN, request),
+    listRuns: (query?: Record<string, unknown>): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.LIST_RUNS, query),
+    getRun: (ragRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.GET_RUN, ragRunId),
+    cancelRun: (ragRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.CANCEL_RUN, ragRunId),
+    getEvidence: (ragRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.GET_EVIDENCE, ragRunId),
+    getContext: (ragRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.GET_CONTEXT, ragRunId),
+    getClaims: (ragRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.GET_CLAIMS, ragRunId),
+    getCitations: (ragRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.GET_CITATIONS, ragRunId),
+    getValidation: (ragRunId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.GET_VALIDATION, ragRunId),
+    approveExternalTransfer: (ragRunId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.APPROVE_EXTERNAL_TRANSFER, ragRunId, request),
+    rejectExternalTransfer: (ragRunId: string, _expectedRevision?: number): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.REJECT_EXTERNAL_TRANSFER, ragRunId),
+    exportEvidence: (ragRunId: string, request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RAG_IPC_CHANNELS.EXPORT_EVIDENCE, ragRunId, request ?? {}),
+    onEvent: (listener: (event: unknown) => void): (() => void) => {
+      const handler = (_evt: unknown, payload: unknown) => listener(payload);
+      ipcRenderer.on(RAG_IPC_CHANNELS.EVENT, handler);
+      return () => ipcRenderer.removeListener(RAG_IPC_CHANNELS.EVENT, handler);
     },
   }),
 });

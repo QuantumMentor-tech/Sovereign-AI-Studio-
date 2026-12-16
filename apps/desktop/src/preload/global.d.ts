@@ -578,6 +578,24 @@ declare global {
         getBenchmark(benchmarkId: string): Promise<{ ok: boolean; data?: import('../shared/retrieval-benchmark-contracts.js').RetrievalBenchmarkRecord; error?: string }>;
         onIndexEvent(listener: (event: unknown) => void): () => void;
       };
+      rag: {
+        getSettings(): Promise<{ ok: boolean; data?: import('../shared/rag-contracts.js').RagSettings; error?: string }>;
+        updateSettings(request: Record<string, unknown>): Promise<{ ok: boolean; data?: import('../shared/rag-contracts.js').RagSettings; error?: string }>;
+        previewContext(request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+        createRun(request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+        listRuns(query?: Record<string, unknown>): Promise<{ ok: boolean; data?: { runs: import('../shared/rag-contracts.js').RagRunRecord[]; count: number }; error?: string }>;
+        getRun(ragRunId: string): Promise<{ ok: boolean; data?: import('../shared/rag-contracts.js').RagRunRecord; error?: string }>;
+        cancelRun(ragRunId: string): Promise<{ ok: boolean; data?: import('../shared/rag-contracts.js').RagRunRecord; error?: string }>;
+        getEvidence(ragRunId: string): Promise<{ ok: boolean; data?: { evidence: import('../shared/rag-evidence-contracts.js').RagEvidenceBlockRecord[]; count: number }; error?: string }>;
+        getContext(ragRunId: string): Promise<{ ok: boolean; data?: { context_blocks: import('../shared/rag-context-contracts.js').RagContextBlockRecord[]; count: number }; error?: string }>;
+        getClaims(ragRunId: string): Promise<{ ok: boolean; data?: { claims: import('../shared/rag-citation-contracts.js').RagClaimRecord[]; count: number }; error?: string }>;
+        getCitations(ragRunId: string): Promise<{ ok: boolean; data?: { citations: import('../shared/rag-citation-contracts.js').RagCitationRecord[]; count: number }; error?: string }>;
+        getValidation(ragRunId: string): Promise<{ ok: boolean; data?: import('../shared/rag-citation-contracts.js').RagValidationRecord; error?: string }>;
+        approveExternalTransfer(ragRunId: string, request: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+        rejectExternalTransfer(ragRunId: string, expectedRevision?: number): Promise<{ ok: boolean; data?: import('../shared/rag-contracts.js').RagRunRecord; error?: string }>;
+        exportEvidence(ragRunId: string, request?: Record<string, unknown>): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }>;
+        onEvent(listener: (event: unknown) => void): () => void;
+      };
     };
   }
 }

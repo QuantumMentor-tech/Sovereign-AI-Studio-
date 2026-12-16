@@ -7,7 +7,7 @@ from sovereign_backend.database.migrations import LATEST_VERSION
 
 
 def test_latest_version_is_4():
-    assert LATEST_VERSION == 34  # updated in Step 62
+    assert LATEST_VERSION == 35  # updated in Step 63
 
 
 @pytest.mark.asyncio
