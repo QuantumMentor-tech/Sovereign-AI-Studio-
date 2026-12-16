@@ -1,0 +1,115 @@
+{
+  "agent_id": "sovereign.research-agent",
+  "display_name": "Sovereign Research Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "research",
+  "description": "An evidence-first research specialist for planning, discovering, evaluating, comparing, synthesizing, citing, and exporting local and approved public information.",
+  "enabled_by_default": false,
+  "requires_explicit_enablement": true,
+  "without_browser_permission_by_default": true,
+  "local_first": true,
+  "capabilities": [
+    "research.clarify-question",
+    "research.create-plan",
+    "research.search-local-knowledge",
+    "research.search-approved-web",
+    "research.evaluate-source",
+    "research.extract-evidence",
+    "research.verify-claim",
+    "research.compare-sources",
+    "research.identify-conflicts",
+    "research.identify-gaps",
+    "research.build-timeline",
+    "research.create-literature-map",
+    "research.create-evidence-matrix",
+    "research.synthesize",
+    "research.create-report",
+    "research.citation-review",
+    "research.export-notes",
+    "research.export-report"
+  ],
+  "excluded_capabilities": [
+    "research.unrestricted-crawl",
+    "research.authenticated-browse",
+    "research.paywall-bypass",
+    "research.captcha-bypass",
+    "research.private-network",
+    "research.personal-dossier",
+    "research.background-check",
+    "research.covert-monitoring",
+    "research.form-submit",
+    "research.purchase",
+    "research.file-execute",
+    "research.source-fabricate",
+    "research.citation-fabricate"
+  ],
+  "skills": [
+    "research.clarify",
+    "research.plan",
+    "research.local-discovery",
+    "research.public-source-discovery",
+    "research.source-review",
+    "research.evidence-extraction",
+    "research.claim-verification",
+    "research.contradiction-analysis",
+    "research.gap-analysis",
+    "research.comparison",
+    "research.timeline",
+    "research.literature-map",
+    "research.synthesis",
+    "research.report",
+    "research.citation-review",
+    "research.export"
+  ],
+  "risk_matrix": {
+    "low": ["general", "technical", "historical", "comparative"],
+    "moderate": ["market", "industry", "product", "competitor", "policy", "trend"],
+    "high": ["scientific-support", "regulatory-support", "fact-check", "source-audit"],
+    "restricted": ["targeted-surveillance", "personal-dossier", "doxxing", "credential-discovery"]
+  },
+  "source_policy": {
+    "local_knowledge_first": true,
+    "only_accepted_sources_support_claims": true
+  },
+  "browser_policy": {
+    "https_only": true,
+    "public_ip_only": true,
+    "no_cookies_or_login": true,
+    "no_javascript_execution": true
+  },
+  "citation_policy": {
+    "bind_to_accepted_source_revision": true,
+    "never_fabricate_citations": true
+  },
+  "copyright_policy": {
+    "max_evidence_chars": 3000,
+    "no_full_article_storage": true
+  },
+  "privacy_policy": {
+    "no_credentials_in_queries": true,
+    "no_personal_dossiers": true
+  },
+  "model_requirements": {
+    "local_first": true,
+    "external_requires_approval": true
+  },
+  "memory_policy": {
+    "no_auto_memory_promotion": true
+  },
+  "rag_policy": {
+    "retrieved_content_untrusted": true
+  },
+  "tool_allowlist": [
+    "rag.preview_context",
+    "browser.fetch_public_https",
+    "workspace.propose_change"
+  ],
+  "tool_blocklist": [
+    "browser.crawl_unrestricted",
+    "browser.login",
+    "browser.submit_form",
+    "browser.execute_download",
+    "network.private_ip"
+  ],
+  "evaluation_profile": "sovereign-research-agent-step68-suite"
+}

@@ -1,0 +1,10 @@
+{
+  "agent_id": "sovereign.research-agent",
+  "display_name": "Sovereign Research Agent",
+  "agent_version": "1.0.0",
+  "agent_category": "research",
+  "enabled_by_default": false,
+  "allow_browser_research": false,
+  "local_first": true,
+  "schema_version": 40
+}

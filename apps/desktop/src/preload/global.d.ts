@@ -687,6 +687,33 @@ declare global {
         cancelTask: (taskId: string) => Promise<unknown>;
         onEvent: (listener: (event: unknown) => void) => () => void;
       };
+      researchAgent: {
+        getSettings: () => Promise<unknown>;
+        updateSettings: (request: unknown) => Promise<unknown>;
+        getStatus: () => Promise<unknown>;
+        enable: (request?: unknown) => Promise<unknown>;
+        disable: (expectedRevision?: unknown) => Promise<unknown>;
+        listProjects: (query?: unknown) => Promise<unknown>;
+        createProject: (request: unknown) => Promise<unknown>;
+        getProject: (projectId: string) => Promise<unknown>;
+        updateProject: (projectId: string, request: unknown) => Promise<unknown>;
+        getPlan: (projectId: string) => Promise<unknown>;
+        createPlan: (projectId: string, request: unknown) => Promise<unknown>;
+        approvePlan: (projectId: string) => Promise<unknown>;
+        listSources: (projectId: string) => Promise<unknown>;
+        discoverSources: (projectId: string, request: unknown) => Promise<unknown>;
+        acceptSource: (sourceId: string, reason?: string) => Promise<unknown>;
+        rejectSource: (sourceId: string, reason?: string) => Promise<unknown>;
+        listEvidence: (projectId: string) => Promise<unknown>;
+        listClaims: (projectId: string) => Promise<unknown>;
+        listContradictions: (projectId: string) => Promise<unknown>;
+        listGaps: (projectId: string) => Promise<unknown>;
+        synthesize: (projectId: string, request: unknown) => Promise<unknown>;
+        listReports: (projectId: string) => Promise<unknown>;
+        exportReport: (reportId: string, request: unknown) => Promise<unknown>;
+        cancelTask: (taskId: string) => Promise<unknown>;
+        onEvent: (listener: (event: unknown) => void) => () => void;
+      };
     };
   }
 }

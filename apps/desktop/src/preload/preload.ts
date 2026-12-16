@@ -56,6 +56,7 @@ import { GENERAL_ASSISTANT_IPC_CHANNELS } from '../shared/general-assistant-ipc-
 import { CODING_AGENT_IPC_CHANNELS } from '../shared/coding-agent-ipc-channels.js';
 import { WRITING_AGENT_IPC_CHANNELS } from '../shared/writing-agent-ipc-channels.js';
 import { BUSINESS_AGENT_IPC_CHANNELS } from '../shared/business-agent-ipc-channels.js';
+import { RESEARCH_AGENT_IPC_CHANNELS } from '../shared/research-agent-ipc-channels.js';
 import { GIT_IPC_CHANNELS } from '../shared/git-ipc-channels.js';
 import type {
   CompatibleProviderCreateRequest,
@@ -1434,6 +1435,61 @@ contextBridge.exposeInMainWorld('sovereign', {
       const handler = (_evt: unknown, payload: unknown) => listener(payload);
       ipcRenderer.on(BUSINESS_AGENT_IPC_CHANNELS.EVENT, handler);
       return () => ipcRenderer.removeListener(BUSINESS_AGENT_IPC_CHANNELS.EVENT, handler);
+    },
+  }),
+  researchAgent: Object.freeze({
+    getSettings: (): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.GET_SETTINGS),
+    updateSettings: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.UPDATE_SETTINGS, request),
+    getStatus: (): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.GET_STATUS),
+    enable: (request?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.ENABLE, request ?? {}),
+    disable: (expectedRevision?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.DISABLE, expectedRevision),
+    listProjects: (query?: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.LIST_PROJECTS, query),
+    createProject: (request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.CREATE_PROJECT, request),
+    getProject: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.GET_PROJECT, projectId),
+    updateProject: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.UPDATE_PROJECT, projectId, request),
+    getPlan: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.GET_PLAN, projectId),
+    createPlan: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.CREATE_PLAN, projectId, request),
+    approvePlan: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.APPROVE_PLAN, projectId),
+    listSources: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.LIST_SOURCES, projectId),
+    discoverSources: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.DISCOVER_SOURCES, projectId, request),
+    acceptSource: (sourceId: string, reason?: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.ACCEPT_SOURCE, sourceId, reason),
+    rejectSource: (sourceId: string, reason?: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.REJECT_SOURCE, sourceId, reason),
+    listEvidence: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.LIST_EVIDENCE, projectId),
+    listClaims: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.LIST_CLAIMS, projectId),
+    listContradictions: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.LIST_CONTRADICTIONS, projectId),
+    listGaps: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.LIST_GAPS, projectId),
+    synthesize: (projectId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.SYNTHESIZE, projectId, request),
+    listReports: (projectId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.LIST_REPORTS, projectId),
+    exportReport: (reportId: string, request: unknown): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.EXPORT_REPORT, reportId, request),
+    cancelTask: (taskId: string): Promise<unknown> =>
+      ipcRenderer.invoke(RESEARCH_AGENT_IPC_CHANNELS.CANCEL_TASK, taskId),
+    onEvent: (listener: (event: unknown) => void): (() => void) => {
+      const handler = (_evt: unknown, payload: unknown) => listener(payload);
+      ipcRenderer.on(RESEARCH_AGENT_IPC_CHANNELS.EVENT, handler);
+      return () => ipcRenderer.removeListener(RESEARCH_AGENT_IPC_CHANNELS.EVENT, handler);
     },
   }),
 });

@@ -59,12 +59,12 @@ def test_model_profiles_route():
 
 def test_latest_version_is_9():
     from sovereign_backend.database.migrations import LATEST_VERSION
-    assert LATEST_VERSION == 39  # updated in Step 67
+    assert LATEST_VERSION == 40  # updated in Step 68
 
 
 def test_all_migrations_has_9():
     from sovereign_backend.database.migration_definitions import ALL_MIGRATIONS
-    assert len(ALL_MIGRATIONS) == 39  # updated in Step 67
+    assert len(ALL_MIGRATIONS) == 40  # updated in Step 68
 
 
 def test_production_registry_has_4_tasks():
